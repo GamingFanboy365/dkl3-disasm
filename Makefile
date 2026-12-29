@@ -1,6 +1,7 @@
 # make            build every version whose base ROM is present in baseroms/
 # make us         build one version (us, reva, proto, jpproto, jp)
 # make compare    build and check against roms.sha1
+# make assets     extract levels, sprites, screens and text to assets/
 RGBDS ?=
 RGBASM  := $(RGBDS)rgbasm
 RGBLINK := $(RGBDS)rgblink
@@ -15,7 +16,7 @@ FLAG_proto   := BUILD_PROTO
 FLAG_jpproto := BUILD_JPPROTO
 FLAG_jp      := BUILD_JP
 
-.PHONY: all compare progress clean $(VERSIONS)
+.PHONY: all compare assets progress clean $(VERSIONS)
 .SECONDARY:
 
 all: $(AVAILABLE)
@@ -32,6 +33,9 @@ build/dkl3-%.gb: build/dkl3-%.o
 
 compare: all
 	@for v in $(AVAILABLE); do grep " build/dkl3-$$v.gb$$" roms.sha1 | sha1sum -c - || exit 1; done
+
+assets:
+	python3 tools/extract_assets.py
 
 progress:
 	RGBDS=$(RGBDS) python3 tools/progress.py

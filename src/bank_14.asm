@@ -16,16 +16,11 @@ CopyrightScreenTiles:
 ; bit-packed tilemap (00:3ab0): width, height, LSB-first bitstream, 20x18; boot screen (05:6142)
 CopyrightScreenTilemap:
 	baserom $008a
+ENDC
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 115 tiles; card matching game background, face-down cards with the R logo (05:5d35); ends with 2 zero pad bytes
 MatchingGameTiles:
 	baserom $0641
-ELIF _JP
-
-; huffman tiles (00:3a55): count byte + MSB-first bitstream, 73 tiles; boot screen with Rareware and Nintendo logos (05:6135); ends with 1 zero pad byte
-CopyrightScreenTiles:
-	baserom $0641
-ENDC
 
 ; bit-packed tilemap (00:3ab0): width, height, LSB-first bitstream, 21x18; 20-card board and status row (05:5d3f)
 MatchingGameTilemap:
@@ -59,10 +54,14 @@ ELIF _REVA
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 212 tiles; title screen (05:406e); ends with 1 zero pad byte
 TitleScreenTiles:
 	baserom $092a
-ELIF _JAPANESE
+ELIF _JPPROTO
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 212 tiles; title screen (05:406e); ends with 1 zero pad byte
 TitleScreenTiles:
+	baserom $0930
+ELIF _JP
+
+OldTitleTiles:
 	baserom $0930
 ENDC
 

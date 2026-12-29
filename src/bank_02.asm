@@ -8764,11 +8764,7 @@ ENDC
 	ld b, $00
 	sla c
 	rl b
-IF _ENGLISH
-	ld hl, HudDigitTiles
-ELIF _JAPANESE
 	ld hl, HudDigits8x16
-ENDC
 	add hl, bc
 	ld bc, $8e80
 	ld d, $1f
@@ -8784,11 +8780,7 @@ ENDC
 	ld b, $00
 	sla c
 	rl b
-IF _ENGLISH
-	ld hl, HudDigitTiles
-ELIF _JAPANESE
 	ld hl, HudDigits8x16
-ENDC
 	add hl, bc
 	ld bc, $8ea0
 	ld d, $1f
@@ -9935,11 +9927,7 @@ FileSelectMain:
 	ldh [rSCX], a
 	ld [wMenuScrollY], a
 	ld de, $9000
-IF _ENGLISH
 	ld hl, FileSelectTiles
-ELIF _JAPANESE
-	ld hl, WorldMapAnimTiles_597f
-ENDC
 	ld a, $1c
 	call DecompressTiles
 	call ClearTilemaps

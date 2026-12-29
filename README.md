@@ -29,7 +29,26 @@ The Japanese prototype calls itself `DONKEYKONGLAND 2` in its header, so dumps o
 | Japanese GBC release | `██████████████████████████████` **100.00%** | 612,263 (58.38%) | 436,313 (41.61%) | 0 (0.00%) | 0 |
 <!-- /progress -->
 
+**100% means that every byte is identified, not that everything is converted.** Graphics, level maps and music are
+labelled, but the build still copies them from your own ROM.
+
 [PROGRESS.md](PROGRESS.md) explains the columns. Refresh the numbers with `make progress`.
+
+## Asset extractor
+
+`make assets` turns your own ROMs into pictures and editable data for all five builds, in `assets/VERSION/`:
+
+| Folder | Contents |
+|---|---|
+| `levels/` | Every level, boss arena, warp and bonus stage: full map, map with its objects in place, and JSON with map rows, object groups and header |
+| `sprites/` | Every metasprite put together from its tiles as the game draws it: single frames, one sheet per sprite, and the piece layout |
+| `metatiles/` | The 32x32 blocks of each tileset, with tile numbers, collision bytes and colour attributes |
+| `tiles/` | Tile sheets, fonts and icons |
+| `screens/` | Title, menus, world maps, bonus and ending screens, Super Game Boy border |
+| `palettes/`, `text/` | Colour tables and all text |
+
+Game Boy levels use their Super Game Boy colours (`--grey` for greys), the Game Boy Color release its own. The files stay
+on your computer: git ignores them. See [INSTALL.md](INSTALL.md#extracting-assets).
 
 ## Layout
 
@@ -38,7 +57,7 @@ The Japanese prototype calls itself `DONKEYKONGLAND 2` in its header, so dumps o
 | `src/bank_XX.asm` | The game, one file per ROM bank |
 | `src/ram.asm` | RAM, HRAM and SRAM symbols |
 | `include/` | Version switches, hardware registers, macros |
-| `tools/` | ROM setup and progress measurement |
+| `tools/` | ROM setup, asset extraction and progress measurement |
 
 Where builds differ, the source says so with `IF _REVA`, `IF _JAPANESE` and similar blocks, so searching for `IF ` finds
 every revisional and regional change. The switches are defined in `include/version.inc`.

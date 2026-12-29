@@ -1,0 +1,96 @@
+"""Names shared by the extractor. Order follows the tables in the ROM; "-" means empty."""
+
+LEVELS = """
+SeabedShanty CoralQuarrel DeepReefGrief TotalRekoil LiftshaftLottery MillerInstinct KocoChannel
+RiverbankRiot SurfaceTension BlackIceBlitz PolarPitfalls TundraBlunda RedWharf FordKnocks
+JettyJitters MinkyMischief RedwoodRampage SimianShimmy VertigoVerge RockfaceChase
+ClifftopCritters RocketeerRally FootlooseFalls RicketyRapids StalagmiteFrights HauntedHollows
+GhoulishGrotto JungleJeopardy TropicalTightropes RainforestRumble KarbineKaos BazukaBombard
+KuchukaKarnage BarrelBoulevard UglyDucting WhiplashDash BarbosBastion BleakMagic ArichAttack
+KrazyKaos KRoolDuel KRoolsLastStand
+""".split()
+
+TILESETS = """
+Mill Snow Stilt River Coral Tree Cliff Falls Cave Jungle Machine Tube
+""".split()
+
+MAPS = """
+SeabedShanty CoralQuarrel DeepReefGrief TotalRekoil LiftshaftLottery MillerInstinct KocoChannel
+RiverbankRiot SurfaceTension BlackIceBlitz PolarPitfalls TundraBlunda RedWharf FordKnocks
+JettyJitters MinkyMischief RedwoodRampage SimianShimmy VertigoVerge RockfaceChase
+ClifftopCritters RocketeerRally FootlooseFalls RicketyRapids StalagmiteFrights HauntedHollows
+GhoulishGrotto JungleJeopardy TropicalTightropes RainforestRumble KarbineKaos BazukaBombard
+KuchukaKarnage BarrelBoulevard UglyDucting WhiplashDash BarbosBastion ArichAttack KrazyKaos
+BleakMagic KRoolDuel KRoolsLastStand SeabedShanty_Bonus1 SeabedShanty_Bonus2 CoralQuarrel_Bonus1
+CoralQuarrel_Bonus2 DeepReefGrief_Bonus1 DeepReefGrief_Bonus2 TotalRekoil_Bonus1
+TotalRekoil_Bonus2 LiftshaftLottery_Bonus1 LiftshaftLottery_Bonus2 MillerInstinct_Bonus1
+MillerInstinct_Bonus2 KocoChannel_Bonus1 KocoChannel_Bonus2 RiverbankRiot_Bonus1
+RiverbankRiot_Bonus2 SurfaceTension_Bonus1 SurfaceTension_Bonus2 PolarPitfalls_Bonus1
+PolarPitfalls_Bonus2 TundraBlunda_Bonus1 TundraBlunda_Bonus2 BlackIceBlitz_Bonus2
+BlackIceBlitz_Bonus1 RedWharf_Bonus1 RedWharf_Bonus2 FordKnocks_Bonus1 FordKnocks_Bonus2
+JettyJitters_Bonus1 JettyJitters_Bonus2 MinkyMischief_Bonus1 MinkyMischief_Bonus2
+RedwoodRampage_Bonus1 RedwoodRampage_Bonus2 SimianShimmy_Bonus1 SimianShimmy_Bonus2
+VertigoVerge_Bonus1 VertigoVerge_Bonus2 RockfaceChase_Bonus1 RockfaceChase_Bonus2
+ClifftopCritters_Bonus1 ClifftopCritters_Bonus2 RocketeerRally_Bonus1 RocketeerRally_Bonus2
+FootlooseFalls_Bonus1 FootlooseFalls_Bonus2 RicketyRapids_Bonus1 RicketyRapids_Bonus2
+StalagmiteFrights_Bonus1 StalagmiteFrights_Bonus2 HauntedHollows_Bonus1 HauntedHollows_Bonus2
+GhoulishGrotto_Bonus1 GhoulishGrotto_Bonus2 JungleJeopardy_Bonus1 JungleJeopardy_Bonus2
+TropicalTightropes_Bonus1 TropicalTightropes_Bonus2 RainforestRumble_Bonus1
+RainforestRumble_Bonus2 KarbineKaos_Bonus1 KarbineKaos_Bonus2 BazukaBombard_Bonus1
+BazukaBombard_Bonus2 KuchukaKarnage_Bonus1 KuchukaKarnage_Bonus2 BarrelBoulevard_Bonus1
+BarrelBoulevard_Bonus2 UglyDucting_Bonus1 UglyDucting_Bonus2 WhiplashDash_Bonus1
+WhiplashDash_Bonus2 SeabedShanty_Warp TotalRekoil_Warp LiftshaftLottery_Warp KocoChannel_Warp
+RedWharf_Warp FordKnocks_Warp
+""".split()
+
+BONUS_STAGES = """
+SeabedShanty_Bonus1 SeabedShanty_Bonus2 CoralQuarrel_Bonus1 CoralQuarrel_Bonus2
+DeepReefGrief_Bonus1 DeepReefGrief_Bonus2 TotalRekoil_Bonus1 TotalRekoil_Bonus2
+LiftshaftLottery_Bonus1 LiftshaftLottery_Bonus2 MillerInstinct_Bonus1 MillerInstinct_Bonus2
+KocoChannel_Bonus1 KocoChannel_Bonus2 RiverbankRiot_Bonus1 RiverbankRiot_Bonus2
+SurfaceTension_Bonus1 SurfaceTension_Bonus2 PolarPitfalls_Bonus1 PolarPitfalls_Bonus2
+TundraBlunda_Bonus1 TundraBlunda_Bonus2 BlackIceBlitz_Bonus2 BlackIceBlitz_Bonus1
+RedWharf_Bonus1 RedWharf_Bonus2 FordKnocks_Bonus1 FordKnocks_Bonus2 JettyJitters_Bonus1
+JettyJitters_Bonus2 MinkyMischief_Bonus1 MinkyMischief_Bonus2 RedwoodRampage_Bonus1
+RedwoodRampage_Bonus2 SimianShimmy_Bonus1 SimianShimmy_Bonus2 VertigoVerge_Bonus1
+VertigoVerge_Bonus2 RockfaceChase_Bonus1 RockfaceChase_Bonus2 ClifftopCritters_Bonus1
+ClifftopCritters_Bonus2 RocketeerRally_Bonus1 RocketeerRally_Bonus2 FootlooseFalls_Bonus1
+FootlooseFalls_Bonus2 RicketyRapids_Bonus1 RicketyRapids_Bonus2 StalagmiteFrights_Bonus1
+StalagmiteFrights_Bonus2 HauntedHollows_Bonus1 HauntedHollows_Bonus2 GhoulishGrotto_Bonus1
+GhoulishGrotto_Bonus2 JungleJeopardy_Bonus1 JungleJeopardy_Bonus2 TropicalTightropes_Bonus1
+TropicalTightropes_Bonus2 RainforestRumble_Bonus1 RainforestRumble_Bonus2 KarbineKaos_Bonus1
+KarbineKaos_Bonus2 BazukaBombard_Bonus1 BazukaBombard_Bonus2 KuchukaKarnage_Bonus1
+KuchukaKarnage_Bonus2 BarrelBoulevard_Bonus1 BarrelBoulevard_Bonus2 UglyDucting_Bonus1
+UglyDucting_Bonus2 WhiplashDash_Bonus1 WhiplashDash_Bonus2 SeabedShanty_Warp TotalRekoil_Warp
+LiftshaftLottery_Warp KocoChannel_Warp RedWharf_Warp FordKnocks_Warp
+""".split()
+
+OBJECTS = """
+Sneek ReKoil Buzz BuzzVertical NikNak Krimp Skidda KongLetter ExtraLifeBalloon BananaBunch
+BonusBarrel StarBarrel DKBarrel WoodenBarrel DefeatedKong BonusStageCoin - - WaterSplash Kobble
+Coin Koco KocoVertical BootyBird BootyBirdWalker Krusha BarrelCannon SteelKeg AnimalBarrel
+SquitterWeb NoAnimalSign MillPlatform BountyBass GoalFlag Bazza ExitTrigger Lurchin BazzaSpawner
+UnusedType26 Klasp Bristles SquawksEgg Nid Krumple KlaspCopy InvisibleNoAnimalSign Lemguin
+LemguinSpawner TobogganRider Toboggan Koin Minky VerticalMover MinkyAcorn CrumblingPlatform
+BarbosHomingLurchin BoosterBarrel SteerableBarrel Kopter Barbos Kuchuka KuchukaBomb Bazuka
+BlinkingBarrelCannon BazukaBarrel Wrinkly FileSelectCursor EllieWaterShot Karbine
+KarbineFollower KarbineFireball Bear IdleDixie RewardItem Arich ArichShot Kaos KaosFlame KaosBar
+Bleak BleakSnowball KRool KRoolLightning CastMember KRoolBomb BaronKRoolenstein
+BarbosLurchinShot
+""".split()
+
+SPRITES = """
+NikNak Kobble Koco Krimp Skidda BootyBird Klasp Krusha SteelKeg Bazza BountyBass
+GoalFlagComplete BoxPlatform Lurchin GoalFlag Bristles Nid AcornAndEgg ReKoil Minky Lemguin Buzz
+Krumple Koin Sneek VerticalMover CrumblingPlatform BoosterBarrel SteerableBarrel Kopter Barbos
+Kuchuka Bomb BlinkingBarrelCannon Dixie22 Dixie23 Dixie24 Dixie25 Dixie26 Dixie27 Dixie28
+Dixie29 Dixie2A Dixie2B Dixie2C Dixie2D Bazuka Wrinkly UnusedArrow EllieWaterShot Dixie32
+Dixie33 Karbine KongLetters BearCoin BonusCoin DKCoin SmallWatchCoin BananaBunch Balloon Puff
+BarrelCannon TNTBarrel Dixie3F Dixie40 Dixie41 Dixie42 BarrelPieces Fireball Bear Watch Kiddy47
+Kiddy48 Kiddy49 Kiddy4A Kiddy4B Arich Kiddy4D Kiddy4E Kiddy4F ArichShot Kiddy51 Kiddy52 Ellie53
+Ellie54 Ellie55 Kiddy56 Kiddy57 Kiddy58 Kiddy59 UnusedTailedFigure Kiddy5B Kiddy5C Squitter5D
+Squitter5E Squawks Kiddy60 Enguarde Toboggan Web Kaos KaosFlame KaosBar Splash Bleak
+BaronKRoolenstein WoodenBarrel Lightning - BonusAndWarpBarrel StarBarrel Blank
+UnusedMarkedBarrels DKBarrel NoAnimalSign AnimalBarrels - - - KiddyToboggan DixieToboggan - - -
+UnusedDust - CoinOutlines - - - - UnusedParrot - - - UnusedHornedAnimal -
+""".split()

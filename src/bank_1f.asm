@@ -13,16 +13,16 @@ ObjectDefinitions:
 Bank1fPageAlignGarbage:
 	baserom $009f
 
-; 8 rows of 16 heights; row = bits 5-7 of the first collision property byte
-SlopeHeights:
+; 8 rows x 16 bytes: surface height per pixel column of a sloped tile. Row = collision byte bits 5-7, column = X&15 (mirrored when flag bit 0 is set) (00:2c8f, 00:2cdd)
+SlopeHeightTables:
 	baserom $0080
 
 ; 64 pairs (cos, sin), amplitude 255, covering 0 to 90 degrees; no code reads it
 UnusedCosSinTable:
 	baserom $0080
 
-; default object sub-cell Y per tileset, to FFE0
-TilesetObjectY:
+; 12 bytes, one per level tileset, stored in hFFE0: Y offset within the metatile for objects whose layout byte has no Y offset of its own (00:30be, 00:23b2)
+TilesetObjectYOffsets:
 	baserom $000c
 
 ; uncompressed 2bpp; 8 tiles, 4 frames of a 2-tile water surface wave; no code reads them
@@ -61,15 +61,15 @@ UnusedAnimTiles_Twinkle:
 MapAnimTiles_SharedD:
 	baserom $0060
 
-; 10 digits, 2 tiles each
-HudDigitTiles:
+; uncompressed 2bpp; digits 0-9, 2 tiles each (8x16 OBJ order), for banana, bonus timer and coin counters (00:1ca4, 02:73dc, 05:4502, 05:4873)
+HudDigits8x16:
 	baserom $0140
 
-; 2 tiles
-LifeIconTiles:
+; uncompressed 2bpp; 2 tiles, heart-shaped life icon drawn once per life in the window, copied to $8e60 (00:1d9a)
+HudLifeIconTiles:
 	baserom $0020
 
-; 8 tiles
+; uncompressed 2bpp; 4 frames of 8x16, copied to $8780 when a stage loads (00:31cb)
 BananaTiles:
 	baserom $0080
 
@@ -77,8 +77,8 @@ BananaTiles:
 CollectibleSpinFrames:
 	baserom $0008
 
-; 8 tiles
-StarTiles:
+; uncompressed 2bpp; 4 tile pairs (8x16), replace the banana tiles at $8780 in Collect the Stars stages (00:31bb)
+BonusStarTiles:
 	baserom $0080
 
 ; uncompressed 2bpp; 7 icons x 4 tiles (16x16), indexed by character $DF00 (0-6: Kiddy, Dixie, Ellie, Squawks, Enguarde, Squitter, and the unused Rattly), copied to $8e20 (05:46af)
@@ -590,24 +590,24 @@ WeatherTile_Snow:
 WeatherTile_Rain:
 	baserom $0010
 
-; 1 tile, used on SGB
-WaterSurfaceTileSgb:
+; uncompressed 2bpp; 1 tile, bubble for $8e10 in stages with water, used when hSGBFlag = 0 (00:3124)
+BubbleTile_SGB:
 	baserom $0010
 
-; 1 tile, used on a plain Game Boy
-WaterSurfaceTileDmg:
+; uncompressed 2bpp; 1 tile, lighter bubble used when hSGBFlag != 0 (00:312c)
+BubbleTile_DMG:
 	baserom $0010
 
-; 26 tiles A-Z
-LetterTiles:
+; uncompressed 2bpp; 26 tiles A-Z (copied by 00:3724)
+FontLetters:
 	baserom $01a0
 
-; 10 tiles 0-9
-DigitTiles:
+; uncompressed 2bpp; 10 tiles 0-9 (copied by 00:3743; single digits by 05:4604)
+FontDigits:
 	baserom $00a0
 
-; 15 tiles
-PunctuationTiles:
+; uncompressed 2bpp; 7 tiles: slash, !, %, apostrophe, comma, period, dash; 00:3754 copies 15 tiles starting here
+FontPunctuation:
 	baserom $0070
 
 ; uncompressed 2bpp; 1 tile, colon; also copied alone to $8e70 for the time attack clock (00:1d8a)
@@ -662,8 +662,8 @@ MapAnimTiles_SharedC:
 SpriteHitboxes:
 	baserom $0110
 
-; per tileset, to FFF8: Falls 1, Jungle 2, others 0
-TilesetTileAnimType:
+; 12 bytes, one per metatile set, stored in hFFF8: 0 none, 1 waterfall (05:4724), 2 moving rope (05:46ef) (00:309c)
+MetatileSetAnimTypes:
 	baserom $000c
 
 ; unused end of bank: 10976 leftover random bytes that differ in every build

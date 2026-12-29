@@ -2606,11 +2606,7 @@ UpdateItemCounterPopup:
 	ld d, $00
 	sla e
 	rl d
-IF _ENGLISH
-	ld hl, HudDigitTiles
-ELIF _JAPANESE
 	ld hl, HudDigits8x16
-ENDC
 	add hl, de
 	ld d, $1f
 	ld e, $02
@@ -2629,11 +2625,7 @@ ENDC
 	ld d, $00
 	sla e
 	rl d
-IF _ENGLISH
-	ld hl, HudDigitTiles
-ELIF _JAPANESE
 	ld hl, HudDigits8x16
-ENDC
 	add hl, de
 	ld d, $1f
 	ld e, $02
@@ -2771,11 +2763,7 @@ DrawTimerDigit:
 	jp z, .l4611
 	swap a
 	push hl
-IF _ENGLISH
-	ld bc, DigitTiles
-ELIF _JAPANESE
 	ld bc, FontDigits
-ENDC
 	add a, c
 	ld c, a
 	ld a, b
@@ -3240,11 +3228,7 @@ ENDC
 	ld d, $00
 	sla e
 	rl d
-IF _ENGLISH
-	ld hl, HudDigitTiles
-ELIF _JAPANESE
 	ld hl, HudDigits8x16
-ENDC
 	add hl, de
 	ld d, $1f
 	ld e, $02
@@ -3263,11 +3247,7 @@ ENDC
 	ld d, $00
 	sla e
 	rl d
-IF _ENGLISH
-	ld hl, HudDigitTiles
-ELIF _JAPANESE
 	ld hl, HudDigits8x16
-ENDC
 	add hl, de
 	ld d, $1f
 	ld e, $02
@@ -6776,11 +6756,7 @@ CardMatchGame:
 	ld hl, $9a40
 	call ClearMemory8
 	ld de, $9000
-IF !_JP
 	ld hl, MatchingGameTiles
-ELIF _JP
-	ld hl, CopyrightScreenTiles
-ENDC
 	ld a, $14
 	call DecompressTiles
 	ld a, $14

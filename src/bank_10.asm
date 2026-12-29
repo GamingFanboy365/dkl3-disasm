@@ -3,17 +3,10 @@ SECTION "Bank 10", ROMX[$4000], BANK[$10]
 ; bank number byte ($10)
 BankNumber10:
 	db BANK(@)
-IF !_JP
 
 ; 8 big-endian pointers in bank 10: level headers, maps, tilesets, metatiles, object sets, object layouts, bonus headers, bonus object layouts
 LevelMasterTable:
 	dwbe LevelHeaderPointers
-ELIF _JP
-
-; 8 big-endian pointers in bank 10: level headers, maps, tilesets, metatiles, object sets, object layouts, bonus headers, bonus object layouts
-LevelMasterTable:
-	dwbe LevelHeaderPointers_2
-ENDC
 
 LevelMapPointersPtr:
 	dwbe LevelMapPointers
@@ -33,59 +26,13 @@ BonusHeaderPointersPtr:
 
 BonusObjectLayoutPointersPtr:
 	dwbe BonusObjectLayoutPointers
-IF !_JP
+IF _JP
 
-LevelHeaderPointers:
-	dwbe LevelHeader_SeabedShanty
-
-LevelHeaderPointers_2:
-	dwbe LevelHeader_CoralQuarrel
-	dwbe LevelHeader_DeepReefGrief
-	dwbe LevelHeader_TotalRekoil
-	dwbe LevelHeader_LiftshaftLottery
-	dwbe LevelHeader_MillerInstinct
-	dwbe LevelHeader_KocoChannel
-	dwbe LevelHeader_RiverbankRiot
-	dwbe LevelHeader_SurfaceTension
-	dwbe LevelHeader_BlackIceBlitz
-	dwbe LevelHeader_PolarPitfalls
-	dwbe LevelHeader_TundraBlunda
-	dwbe LevelHeader_RedWharf
-	dwbe LevelHeader_FordKnocks
-	dwbe LevelHeader_JettyJitters
-	dwbe LevelHeader_MinkyMischief
-	dwbe LevelHeader_RedwoodRampage
-	dwbe LevelHeader_SimianShimmy
-	dwbe LevelHeader_VertigoVerge
-	dwbe LevelHeader_RockfaceChase
-	dwbe LevelHeader_ClifftopCritters
-	dwbe LevelHeader_RocketeerRally
-	dwbe LevelHeader_FootlooseFalls
-	dwbe LevelHeader_RicketyRapids
-	dwbe LevelHeader_StalagmiteFrights
-	dwbe LevelHeader_HauntedHollows
-	dwbe LevelHeader_GhoulishGrotto
-	dwbe LevelHeader_JungleJeopardy
-	dwbe LevelHeader_TropicalTightropes
-	dwbe LevelHeader_RainforestRumble
-	dwbe LevelHeader_KarbineKaos
-	dwbe LevelHeader_BazukaBombard
-	dwbe LevelHeader_KuchukaKarnage
-	dwbe LevelHeader_BarrelBoulevard
-	dwbe LevelHeader_UglyDucting
-	dwbe LevelHeader_WhiplashDash
-	dwbe LevelHeader_BarbosBastion
-	dwbe LevelHeader_BleakMagic
-	dwbe LevelHeader_ArichAttack
-	dwbe LevelHeader_KrazyKaos
-	dwbe LevelHeader_KRoolDuel
-	dwbe LevelHeader_KRoolsLastStand
-ELIF _JP
-
-LevelHeaderPointers:
+LevelPalettePointersPtr:
 	dwbe LevelPalettePointers
+ENDC
 
-LevelHeaderPointers_2:
+LevelHeaderPointers:
 	dwbe LevelHeader_SeabedShanty
 	dwbe LevelHeader_CoralQuarrel
 	dwbe LevelHeader_DeepReefGrief
@@ -128,7 +75,6 @@ LevelHeaderPointers_2:
 	dwbe LevelHeader_KrazyKaos
 	dwbe LevelHeader_KRoolDuel
 	dwbe LevelHeader_KRoolsLastStand
-ENDC
 
 LevelHeader_TotalRekoil:
 	db $03, $00, $00, $00, $11, $ff, $ff ; map, tileset, objects, flags, music, water row, particles

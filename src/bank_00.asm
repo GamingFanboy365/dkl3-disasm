@@ -5184,11 +5184,7 @@ UpdateBananaHud:
 	ld b, $00
 	sla c
 	rl b
-IF _ENGLISH
-	ld hl, HudDigitTiles
-ELIF _JAPANESE
 	ld hl, HudDigits8x16
-ENDC
 	add hl, bc
 	ld bc, $8e80
 	ld d, $1f
@@ -5201,11 +5197,7 @@ ENDC
 	ld b, $00
 	sla c
 	rl b
-IF _ENGLISH
-	ld hl, HudDigitTiles
-ELIF _JAPANESE
 	ld hl, HudDigits8x16
-ENDC
 	add hl, bc
 	ld bc, $8ea0
 	ld d, $1f
@@ -5368,11 +5360,7 @@ ENDC
 InitWindowHudLives:
 	ld a, $1f
 	ld [$2000], a
-IF _ENGLISH
-	ld bc, LifeIconTiles
-ELIF _JAPANESE
 	ld bc, HudLifeIconTiles
-ENDC
 	ld d, $02
 	ld hl, $8e60
 	call CopyTiles
@@ -8941,16 +8929,12 @@ LoadStage:
 	push af
 	call LoadMetatilePointers
 	pop af
-IF _ENGLISH
-	ld hl, TilesetTileAnimType
-ELIF _JPPROTO
-	ld hl, MetatileSetAnimTypes
-ELIF _JP
+IF _JP
 	push af
 	call LoadTilesetColorPointers
 	pop af
-	ld hl, MetatileSetAnimTypes
 ENDC
+	ld hl, MetatileSetAnimTypes
 	ld c, a
 	ld b, $00
 	add hl, bc
@@ -8969,11 +8953,7 @@ ENDC
 	ld b, a
 	ld a, $1f
 	ld [$2000], a
-IF _ENGLISH
-	ld hl, TilesetObjectY
-ELIF _JAPANESE
 	ld hl, TilesetObjectYOffsets
-ENDC
 	ld e, b
 	ld d, $00
 	add hl, de
@@ -9044,21 +9024,13 @@ ENDC
 	push hl
 	ld a, $1f
 	ld [$2000], a
-IF _ENGLISH
-	ld bc, WaterSurfaceTileSgb
-	ldh a, [hPlainGameBoy]
-	and a, a
-	jr z, .l312f
-	ld bc, WaterSurfaceTileDmg
-ELIF _JPPROTO
+IF !_JP
 	ld bc, BubbleTile_SGB
 	ldh a, [hPlainGameBoy]
 	and a, a
 	jr z, .l312f
-	ld bc, BubbleTile_DMG
-ELIF _JP
-	ld bc, BubbleTile_DMG
 ENDC
+	ld bc, BubbleTile_DMG
 .l312f:
 	ld hl, $8e10
 	ld d, $01
@@ -9147,11 +9119,7 @@ ENDC
 	ld [hl], a
 	ld a, $1f
 	ld [$2000], a
-IF _ENGLISH
-	ld bc, StarTiles
-ELIF _JAPANESE
 	ld bc, BonusStarTiles
-ENDC
 	ld hl, $8780
 	ld d, $08
 	jp CopyTiles
@@ -10360,11 +10328,7 @@ LoadLetterTiles:
 	push af
 	ld a, $1f
 	ld [$2000], a
-IF _ENGLISH
-	ld bc, LetterTiles
-ELIF _JAPANESE
 	ld bc, FontLetters
-ENDC
 	ld de, $00cf
 
 CopyFontTiles:
@@ -10387,11 +10351,7 @@ LoadDigitTiles:
 	push af
 	ld a, $1f
 	ld [$2000], a
-IF _ENGLISH
-	ld bc, DigitTiles
-ELIF _JAPANESE
 	ld bc, FontDigits
-ENDC
 	ld de, $004f
 	jr CopyFontTiles
 
@@ -10401,11 +10361,7 @@ LoadPunctuationTiles:
 	push af
 	ld a, $1f
 	ld [$2000], a
-IF _ENGLISH
-	ld bc, PunctuationTiles
-ELIF _JAPANESE
 	ld bc, FontPunctuation
-ENDC
 	ld de, $0077
 	jr CopyFontTiles
 
@@ -11550,7 +11506,7 @@ LoadTilesetColorPointers:
 	add a, b
 	ld c, a
 	ld b, $00
-	ld hl, LevelHeaderPointers
+	ld hl, LevelPalettePointersPtr
 	ld a, [hl+]
 	ld l, [hl]
 	ld h, a

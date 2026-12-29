@@ -66,7 +66,8 @@ WorldMapTiles_Overview:
 	baserom $0aee
 ELIF _JAPANESE
 
-WorldMapAnimTiles_597f:
+; huffman tiles (00:3a55): count byte + MSB-first bitstream, 46 tiles; file select / save screen panels (02:7c7b); ends with 1 zero pad byte
+FileSelectTiles:
 	baserom $036f
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 99 tiles; BASH THE BADDIES bonus intro picture, stage type 2 (05:6224); ends with 1 zero pad byte

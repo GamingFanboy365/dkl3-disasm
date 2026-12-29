@@ -68,10 +68,14 @@ IF _US || _PROTO
 ; bit-packed tilemap (00:3ab0): width, height, LSB-first bitstream, 20x18; title screen (05:4081)
 TitleScreenTilemap:
 	baserom $0084
-ELIF _REVA || _JPPROTO || _JP
+ELIF _REVA || _JPPROTO
 
 ; bit-packed tilemap (00:3ab0): width, height, LSB-first bitstream, 20x18; title screen (05:4081)
 TitleScreenTilemap:
+	baserom $008d
+ELIF _JP
+
+OldTitleTilemap:
 	baserom $008d
 ENDC
 
