@@ -44,10 +44,10 @@ DEF wC131                    EQU $c631
 ENDC
 DEF wC1E0                    EQU $c1e0
 DEF wCollectibles            EQU $c200 ; 20 slots x 8: +0/1 SRAM spawn byte ptr, +2 bit number, +3/4 X, +5/6 Y (screen position and speed once collected), +7 collected flag
-DEF wC2E0                    EQU $c2e0
-DEF wC300                    EQU $c300
-DEF wC301                    EQU $c301
-DEF wC3C0                    EQU $c3c0
+DEF wSpriteTileUnits         EQU $c2e0 ; 12 bytes: how many ten-tile units each allocation holds, 0 = free
+DEF wTransferCount           EQU $c300 ; tiles queued for VRAM this frame
+DEF wTransferQueue           EQU $c301 ; 6-byte entries: continue flag, bank, dest lo, dest hi, src lo, src hi; $FF ends
+DEF wTransferCode            EQU $c3c0 ; generated VRAM copy code, 51 bytes per tile
 DEF wStartPositions          EQU $c5a0 ; 5 x,y pairs in 32 pixel block units: start, checkpoint, return from bonus 1-3
 DEF wBonusStageIds           EQU $c5aa ; 3 bonus stage numbers of this level, $FF = none
 DEF wBonusReturnFacing       EQU $c5ad ; 3 facing values used after each bonus stage
@@ -57,9 +57,9 @@ DEF wMapPathReversed         EQU $c5b6 ; world map: path is walked backwards
 DEF wGameBeaten              EQU $c5b8 ; set after clearing K.Rool Duel or K.Rool's Last Stand
 DEF wFlatFloorMode           EQU $c5b9 ; nonzero on shop/menu screens: movement uses no level map
 DEF wClockFrames             EQU $c5ba ; frame counter (0-59) of the play time clock
-DEF wSkipMusicIntro          EQU $c5bb ; non-zero: 00:30ec adds $14 to the stage music id (intro-less version); set at 00:02d4 on every stage start, cleared at 05:63ff
+DEF wMusicOffsetFlag         EQU $c5bb ; nonzero: the next LoadStage adds $14 to the song id, then clears this
 DEF wHintToggle              EQU $c5bc ; alternates between the two hints of a world
-DEF wC5BD                    EQU $c5bd
+DEF wTimeAttackSavePtr       EQU $c5bd ; big-endian SRAM address: $A350, $A383 or $A3B6
 DEF wLostWorldGateFlags      EQU $c5bf ; bit 1 = 35 DK coin check passed, bit 0 = Last Stand check passed
 IF _ENGLISH
 DEF wParticleType            EQU $c5c0 ; falling particles from the level header: 0 snow, 1 leaves, $FF none (reused by the card game)
@@ -84,9 +84,9 @@ ELIF _JAPANESE
 DEF wCardGameWon             EQU $c5c4 ; card game result read by the shop (used for something else in levels)
 ENDC
 IF _ENGLISH
-DEF wC5C4                    EQU $c5c4
+DEF wMetaspriteTemp          EQU $c5c4 ; scratch in DrawMetasprite
 ELIF _JAPANESE
-DEF wC5C4                    EQU $c5c5
+DEF wMetaspriteTemp          EQU $c5c5 ; scratch in DrawMetasprite
 ENDC
 IF _ENGLISH
 DEF wC5C5                    EQU $c5c5
@@ -104,19 +104,19 @@ ELIF _JAPANESE
 DEF wCameraStepY             EQU $c5c8 ; camera Y movement this frame, -4..4
 ENDC
 IF _ENGLISH
-DEF wC5C8                    EQU $c5c8
+DEF wParticleSpawnX          EQU $c5c8 ; running X position for new weather particles and bubbles
 ELIF _JAPANESE
-DEF wC5C8                    EQU $c5c9
+DEF wParticleSpawnX          EQU $c5c9 ; running X position for new weather particles and bubbles
 ENDC
 IF _ENGLISH
-DEF wC5C9                    EQU $c5c9
+DEF wParticleTimer           EQU $c5c9 ; frames to the next weather particle or bubble
 ELIF _JAPANESE
-DEF wC5C9                    EQU $c5ca
+DEF wParticleTimer           EQU $c5ca ; frames to the next weather particle or bubble
 ENDC
 IF _ENGLISH
-DEF wC5CA                    EQU $c5ca
+DEF wParticles               EQU $c5ca ; weather and bubble slots of 3 bytes; also the 20 cards of the pairs game (bit 7 = face down)
 ELIF _JAPANESE
-DEF wC5CA                    EQU $c5cb
+DEF wParticles               EQU $c5cb ; weather and bubble slots of 3 bytes; also the 20 cards of the pairs game (bit 7 = face down)
 ENDC
 IF _ENGLISH
 DEF wC5DE                    EQU $c5de
@@ -154,9 +154,9 @@ ELIF _JAPANESE
 DEF wC5E4                    EQU $c5e5
 ENDC
 IF _ENGLISH
-DEF wC5E5                    EQU $c5e5
+DEF wBossPathPtr             EQU $c5e5 ; big-endian pointer to the current path point; cursor column/row in the pairs game
 ELIF _JAPANESE
-DEF wC5E5                    EQU $c5e6
+DEF wBossPathPtr             EQU $c5e6 ; big-endian pointer to the current path point; cursor column/row in the pairs game
 ENDC
 IF _ENGLISH
 DEF wC5E6                    EQU $c5e6
@@ -164,14 +164,14 @@ ELIF _JAPANESE
 DEF wC5E6                    EQU $c5e7
 ENDC
 IF _ENGLISH
-DEF wC5E7                    EQU $c5e7
+DEF wBossPathNewPoint        EQU $c5e7 ; $FF when a new path point was just selected
 ELIF _JAPANESE
-DEF wC5E7                    EQU $c5e8
+DEF wBossPathNewPoint        EQU $c5e8 ; $FF when a new path point was just selected
 ENDC
 IF _ENGLISH
-DEF wTextScrollY             EQU $c5e8 ; rSCY for the text area below the split
+DEF wMenuScrollY             EQU $c5e8 ; SCY used by UpdateMenuScreen
 ELIF _JAPANESE
-DEF wTextScrollY             EQU $c5e9 ; rSCY for the text area below the split
+DEF wMenuScrollY             EQU $c5e9 ; SCY used by UpdateMenuScreen
 ENDC
 IF _ENGLISH
 DEF wObjectExtraPtr          EQU $c5e9 ; low byte of the current object's wObjectExtra entry
@@ -204,14 +204,14 @@ ELIF _JAPANESE
 DEF wC5EE                    EQU $c5ef
 ENDC
 IF _ENGLISH
-DEF wC5EF                    EQU $c5ef
+DEF wBonusTimerTiles         EQU $c5ef ; sprite tile base of the bonus timer, 0 = none
 ELIF _JAPANESE
-DEF wC5EF                    EQU $c5f0
+DEF wBonusTimerTiles         EQU $c5f0 ; sprite tile base of the bonus timer, 0 = none
 ENDC
 IF _ENGLISH
-DEF wC5F0                    EQU $c5f0
+DEF wDrawnBonusTimer         EQU $c5f0 ; last timer value drawn, $FF = redraw
 ELIF _JAPANESE
-DEF wC5F0                    EQU $c5f1
+DEF wDrawnBonusTimer         EQU $c5f1 ; last timer value drawn, $FF = redraw
 ENDC
 IF _ENGLISH
 DEF wCharacterBeforeBonus    EQU $c5f1 ; character when the bonus barrel was entered
@@ -229,9 +229,9 @@ ELIF _JAPANESE
 DEF wLevelEndTimer           EQU $c5f4 ; counts down every 4 frames; at 0 the level ends
 ENDC
 IF _ENGLISH
-DEF wC5F4                    EQU $c5f4
+DEF wType5ObjectCount        EQU $c5f4 ; decremented when an object of type 5 is removed (Kiddy/Dixie only)
 ELIF _JAPANESE
-DEF wC5F4                    EQU $c5f5
+DEF wType5ObjectCount        EQU $c5f5 ; decremented when an object of type 5 is removed (Kiddy/Dixie only)
 ENDC
 IF _ENGLISH
 DEF wMapAutoWalk             EQU $c5f5 ; 1 makes the map walk to the next node by itself
@@ -239,14 +239,14 @@ ELIF _JAPANESE
 DEF wMapAutoWalk             EQU $c5f6 ; 1 makes the map walk to the next node by itself
 ENDC
 IF _ENGLISH
-DEF wC5F6                    EQU $c5f6
+DEF wSavedClock              EQU $c5f6 ; 3 bytes: play clock kept during Time Attack; holds the last run afterwards
 ELIF _JAPANESE
-DEF wC5F6                    EQU $c5f7
+DEF wSavedClock              EQU $c5f7 ; 3 bytes: play clock kept during Time Attack; holds the last run afterwards
 ENDC
 IF _ENGLISH
-DEF wC5F9                    EQU $c5f9
+DEF wTimerDigitsShown        EQU $c5f9 ; 3 bytes: minutes, seconds, hundredths currently drawn
 ELIF _JAPANESE
-DEF wC5F9                    EQU $c5fa
+DEF wTimerDigitsShown        EQU $c5fa ; 3 bytes: minutes, seconds, hundredths currently drawn
 ENDC
 IF _ENGLISH
 DEF wC5FA                    EQU $c5fa
@@ -264,9 +264,9 @@ ELIF _JAPANESE
 DEF wC5FC                    EQU $c5fd
 ENDC
 IF _ENGLISH
-DEF wC5FE                    EQU $c5fe
+DEF wTimeAttackAllBeaten     EQU $c5fe ; 1 = show the congratulations once
 ELIF _JAPANESE
-DEF wC5FE                    EQU $c5ff
+DEF wTimeAttackAllBeaten     EQU $c5ff ; 1 = show the congratulations once
 ENDC
 DEF wMapRowPointers          EQU $c600 ; big-endian pointer per map row, the last row repeated 4 times; the level map itself follows
 DEF wC610                    EQU $c610
@@ -283,7 +283,7 @@ DEF wCF16                    EQU $cf16
 DEF wCF1C                    EQU $cf1c
 DEF wCF44                    EQU $cf44
 DEF wD000                    EQU $d000
-DEF wD100                    EQU $d100
+DEF wTitleInputRing          EQU $d100 ; 256-byte ring of title-screen presses
 DEF wD100_JP                 EQU $d100
 DEF wD200_JPProto            EQU $d200
 DEF wD200_JP                 EQU $d200
@@ -298,22 +298,22 @@ DEF wMusicSweep              EQU $dafb ; NR10 value written while channel 1 has 
 DEF wDB00                    EQU $db00
 DEF wSoundCh1SfxActive       EQU $db39 ; non-zero (2*id-1) while a sound effect owns the channel
 DEF wMapObjectIndex          EQU $db80 ; per map page ($C6xx up): index of its first entry in the SRAM list at $A400
-DEF wDBD0                    EQU $dbd0
-DEF wDBD2                    EQU $dbd2
+DEF wMetatilePlanes          EQU $dbd0 ; metatile tile table: address lo, hi
+DEF wMetatileBank            EQU $dbd2
 DEF wDBD2_JP                 EQU $dbd2
-DEF wDBD8                    EQU $dbd8
+DEF wMapStrip                EQU $dbd8 ; expanded tiles of the strip to draw
 DEF wDBD8_JP                 EQU $dbd8
 DEF wDBF8_JP                 EQU $dbf8
 DEF wDBFA_JP                 EQU $dbfa
 DEF wDBFB_JP                 EQU $dbfb
 DEF wDC00                    EQU $dc00
-DEF wDC80                    EQU $dc80
+DEF wRowDrawCode             EQU $dc80 ; generated code
 DEF wDC83_JP                 EQU $dc83
 DEF wDC86                    EQU $dc86
 DEF wDC87                    EQU $dc87
 DEF wDC88                    EQU $dc88
 DEF wDD00                    EQU $dd00
-DEF wDD80                    EQU $dd80
+DEF wColumnDrawCode          EQU $dd80 ; generated code
 DEF wDD84_JP                 EQU $dd84
 DEF wDD87                    EQU $dd87
 DEF wDD88                    EQU $dd88
@@ -327,18 +327,18 @@ DEF wBlockScrollX            EQU $de84 ; camera X in 8 pixel tiles (BE word), us
 DEF wDE85                    EQU $de85
 DEF wBlockScrollY            EQU $de86 ; camera Y in 8 pixel tiles (BE word)
 DEF wDE87                    EQU $de87
-DEF wDE88                    EQU $de88
+DEF wLastBlockScrollX        EQU $de88 ; previous tile camera X, big-endian
 DEF wDE89                    EQU $de89
-DEF wDE8A                    EQU $de8a
+DEF wLastBlockScrollY        EQU $de8a
 DEF wDE8B                    EQU $de8b
-DEF wDE8C                    EQU $de8c
-DEF wDE8D                    EQU $de8d
-DEF wDE8E                    EQU $de8e
+DEF wStripColumn             EQU $de8c ; tilemap column of the strip
+DEF wStripRow                EQU $de8d
+DEF wStripPending            EQU $de8e
 DEF wScreenOffsetX           EQU $de8f ; added to a world X to get screen X + $30 (BE word)
 DEF wDE90                    EQU $de90
 DEF wScreenOffsetY           EQU $de91 ; added to a world Y to get screen Y + $30 (BE word)
 DEF wDE92                    EQU $de92
-DEF wDE93                    EQU $de93
+DEF wCameraLookahead         EQU $de93 ; horizontal look-ahead; BCD seconds in the pairs game
 DEF wDE94                    EQU $de94
 DEF wObjectScanPhase         EQU $de95 ; alternates column and row scans
 DEF wScanBlockX              EQU $de96 ; block column being scanned
@@ -350,31 +350,31 @@ DEF wSpawnBlockY             EQU $de9b ; block Y of the marker being queued or s
 DEF wDespawnObjectSlot       EQU $de9c ; object slot checked by DespawnFarObjects, 0-7
 DEF wDespawnCollectibleSlot  EQU $de9d ; slot checked by DespawnFarCollectibles, 0-19
 DEF wDE9E                    EQU $de9e
-DEF wDE9F                    EQU $de9f
-DEF wDEA0                    EQU $dea0
+DEF wBitBuffer               EQU $de9f ; bit buffer of the tilemap decompressor
+DEF wBitsLeft                EQU $dea0 ; bits left + 1
 DEF wDEA1                    EQU $dea1
 DEF wDEA2                    EQU $dea2
 DEF wAHeldFrames             EQU $dea3 ; number of frames A has been held
 DEF wForwardInput            EQU $dea4 ; held buttons with Left/Right swapped to Backward (bit 5)/Forward (bit 4)
 DEF wForwardInputPressed     EQU $dea5 ; newly pressed buttons, same mapping
-DEF wDEA6                    EQU $dea6
+DEF wRandomState             EQU $dea6 ; 4 bytes
 DEF wDEA7                    EQU $dea7
 DEF wDEA8                    EQU $dea8
 DEF wDEA9                    EQU $dea9
-DEF wDEAA                    EQU $deaa
+DEF wRandomSeed              EQU $deaa
 DEF wTemp                    EQU $deab ; general scratch byte
 DEF wTemp2                   EQU $deac ; scratch byte, often a saved bank
-DEF wDEAD                    EQU $dead
+DEF wSpriteCountTemp         EQU $dead ; OAM bytes (DrawMetasprite) / tile count (DecompressTiles)
 DEF wSavedSP                 EQU $deae ; stack pointer saved while SP is used for fast copies
 DEF wDEAF                    EQU $deaf
-DEF wDEB0                    EQU $deb0
+DEF wTransferWritePtr        EQU $deb0 ; big-endian
 DEF wDEB1                    EQU $deb1
 DEF wGfxPhase                EQU $deb4 ; 0-2, advanced after each VBlank transfer; staggers tile uploads
-DEF wDEB5                    EQU $deb5
+DEF wSpriteQueueCursor       EQU $deb5 ; big-endian pointer into C0B0
 DEF wDEB6                    EQU $deb6
 DEF wDEB7                    EQU $deb7
 DEF wDEB8                    EQU $deb8
-DEF wDEBA                    EQU $deba
+DEF wNewTransferCount        EQU $deba ; scratch in QueueTileTransfer
 DEF wOamOffset               EQU $debb ; next free byte in the OAM buffer, $FF = full
 DEF wMoveX                   EQU $debc ; whole pixels to move in X, collision routine input
 DEF wMoveY                   EQU $debd ; whole pixels to move in Y, collision routine input
@@ -397,14 +397,14 @@ DEF wDECD                    EQU $decd
 DEF wDECE                    EQU $dece
 DEF wDECF                    EQU $decf
 DEF wSpriteAttributes        EQU $ded0 ; attribute bits ORed into every sprite drawn
-DEF wDED1                    EQU $ded1
+DEF wBananaHudY              EQU $ded1 ; slide position, 0-$1e
 DEF wBananaHudTimer          EQU $ded2 ; set to $78 when a collectible is touched
 DEF wDrawnBananas            EQU $ded3 ; banana count last drawn in the HUD
-DEF wDED4                    EQU $ded4
+DEF wDrawnLives              EQU $ded4
 DEF wSpawnQueueHead          EQU $ded5 ; write counter
-DEF wDEF7                    EQU $def7
-DEF wDEF8                    EQU $def8
-DEF wDEF9                    EQU $def9
+DEF wKongLetterTiles         EQU $def7 ; sprite tile slot of the letters, 0 = not loaded
+DEF wKongLetterTimer         EQU $def8 ; frames the letters stay out
+DEF wKongLetterSlide         EQU $def9 ; slide position
 DEF wCameraBlockX            EQU $defa ; camera block X for the despawn check
 DEF wCameraBlockY            EQU $defb ; camera block Y for the despawn check
 DEF wPlatformTimer           EQU $defc ; 4 frame timer renewed while standing on a platform object
@@ -437,17 +437,17 @@ DEF wLaunchTimerY            EQU $df25 ; barrel launch timer; swim/flap stroke t
 DEF wLaunchTimerX            EQU $df26 ; frames without air steering after a barrel launch
 DEF wCarriedSlot             EQU $df28 ; slot offset of the carried object, $FF = none
 DEF wDF29                    EQU $df29
-DEF wDF2A                    EQU $df2a
+DEF wPlayerSubmerged         EQU $df2a ; 1 while the player is below the water line
 DEF wDF2B                    EQU $df2b
 DEF wPlayerGroundAccel       EQU $df2d ; high nibble frame mask, low nibble shift
 DEF wPlayerDefaultState      EQU $df2f ; state restored after damage
 DEF wDF30                    EQU $df30
-DEF wDF50                    EQU $df50
-DEF wDF51                    EQU $df51
-DEF wDF52                    EQU $df52
-DEF wDF53                    EQU $df53
-DEF wDF54                    EQU $df54
-DEF wDF55                    EQU $df55
+DEF wCoinCounterTimer        EQU $df50
+DEF wCoinCounterValue        EQU $df51
+DEF wDrawnCoinCounter        EQU $df52
+DEF wCoinCounterDelay        EQU $df53 ; frames until the new value shows
+DEF wCoinCounterTiles        EQU $df54
+DEF wPopupReady              EQU $df55 ; 1 once the digits are loaded
 DEF wSfxRequest1             EQU $df56 ; sound request, 0 = none
 DEF wSfxRequest2             EQU $df57 ; sound request, 0 = none
 DEF wSfxRequest3             EQU $df58 ; sound request, 0 = none
@@ -459,10 +459,10 @@ DEF wStateAnimTable          EQU $df5f ; current character's animation table (BE
 DEF wClimbingOntoRope        EQU $df61 ; 1 for one frame after stepping down onto a rope top
 DEF wLevelProperties         EQU $df62 ; bit 0 slippery, 3 start facing left (not used at checkpoints), 5 camera holds Y when jumping off a rope or platform (set in no header), 6 water line r
 DEF wLevelBottom             EQU $df63 ; Y (BE word at DF63/DF64) below which the player falls out; DF64 doubles as file menu selection outside levels
-DEF wFileSelectMode          EQU $df64 ; 0 load, 1 clear, 2 save (reused in levels)
+DEF wLevelBottomLo           EQU $df64
 DEF wShopDoAction            EQU $df65 ; shop left by buying the card game / saving
 DEF wPlayerLeaving           EQU $df67 ; 1 dying, 2 leaving through an exit; ignores input effects and collisions
-DEF wDF68                    EQU $df68
+DEF wInitialSpawn            EQU $df68 ; 1 while InitObjects fills the first screen
 DEF wPlayerFreezeTimer       EQU $df69 ; player is neither updated nor drawn while nonzero
 DEF wBlankTimer              EQU $df6a ; frames until the palettes are switched on; input is ignored meanwhile
 DEF wPartnerIconDirty        EQU $df6b ; reload the partner icon tiles
@@ -470,11 +470,11 @@ DEF wStageCleared            EQU $df6e ; 1 when the level or bonus stage was com
 DEF wRawHeldButtons          EQU $df6f ; shops: real held buttons
 DEF wShopDone                EQU $df70 ; scene loop ends when non-zero
 DEF wLevelObjects            EQU $df71 ; bank and BE pointer of the level's object list
-DEF wDF74                    EQU $df74
+DEF wUnusedObjectSetPointer  EQU $df74 ; written only by dead code 00:3205
 DEF wBlockCollision          EQU $df77 ; bank and BE pointer of the block collision table (4 bytes per block: shape, attributes for left and right half)
 DEF wInBonusStage            EQU $df7a ; 1 when the loaded header is a bonus stage header
-DEF wDF7B                    EQU $df7b
-DEF wTextTileBase            EQU $df7c ; first tile of the font
+DEF wWaterRow                EQU $df7b ; header +5, $FF = no water
+DEF wCollisionColumn         EQU $df7c ; 5 map cells copied for the floor check
 DEF wDF7D                    EQU $df7d
 DEF wTextPtr                 EQU $df7e ; big-endian, DF7E-DF7F
 DEF wDF7F                    EQU $df7f
@@ -486,10 +486,10 @@ DEF wDF86                    EQU $df86
 DEF wMapPathPtr              EQU $df87 ; big-endian
 DEF wMapLinkPtr              EQU $df89 ; big-endian
 DEF wShopScriptPtr           EQU $df8b ; big-endian, DF8B-DF8C
-DEF wDF8C                    EQU $df8c
-DEF wDF8D                    EQU $df8d
-DEF wTeleporting             EQU $df8e ; leave the Bear shop to the right through the teleporter
-DEF wDF8F                    EQU $df8f
+DEF wBossVar1                EQU $df8c ; boss-specific: Lurchin homing speed, Kaos hits taken, Arich path toggle; map sea timer
+DEF wBossVulnerable          EQU $df8d ; K. Rool and Bleak: 1 while a barrel hit counts; Barbos: frames without a Lurchin
+DEF wMenuState8E             EQU $df8e ; cleared by SetupMenuScreen
+DEF wInputFreeze             EQU $df8f ; frames the pad is ignored
 DEF wMapCoordTable           EQU $df90 ; big-endian pointer for the current map
 DEF wDF91                    EQU $df91
 DEF wMapAutoWalkTable        EQU $df92 ; big-endian pointer for the current map
@@ -511,8 +511,8 @@ DEF wDFA4_JP                 EQU $dfa4
 DEF wDFA9_JP                 EQU $dfa9
 DEF wDFFF                    EQU $dfff
 DEF hFF80                    EQU $ff80
-DEF hFFA0                    EQU $ffa0
-DEF hSGBFlag                 EQU $ffa1 ; 0 = running on Super Game Boy, 3 = not; set by 04:40df
+DEF hTransferCursor          EQU $ffa0 ; low byte of the next entry in the transfer queue
+DEF hPlainGameBoy            EQU $ffa1 ; nonzero = not on a Super Game Boy (palettes complemented when 0)
 IF !_JP
 DEF hSaveFileOffset          EQU $ffa3 ; $00, $50 or $a0
 ELIF _JP
@@ -625,14 +625,14 @@ DEF hFFB8                    EQU $ffb7
 ENDC
 DEF hFFD0                    EQU $ffd0
 IF !_JP
-DEF hFFD7                    EQU $ffd7
+DEF hSpawnParam0             EQU $ffd7 ; first parameter for a spawned object
 ELIF _JP
-DEF hFFD7                    EQU $ffd6
+DEF hSpawnParam0             EQU $ffd6 ; first parameter for a spawned object
 ENDC
 IF !_JP
-DEF hFFD8                    EQU $ffd8
+DEF hSpawnParam1             EQU $ffd8 ; second parameter for a spawned object
 ELIF _JP
-DEF hFFD8                    EQU $ffd7
+DEF hSpawnParam1             EQU $ffd7 ; second parameter for a spawned object
 ENDC
 IF !_JP
 DEF hFFD9                    EQU $ffd9
@@ -650,26 +650,26 @@ ELIF _JP
 DEF hFFDF                    EQU $ffde
 ENDC
 IF !_JP
-DEF hFFE0                    EQU $ffe0
+DEF hDefaultObjectY          EQU $ffe0 ; sub-cell Y used when a record gives 0
 ELIF _JP
-DEF hFFE0                    EQU $ffdf
+DEF hDefaultObjectY          EQU $ffdf ; sub-cell Y used when a record gives 0
 ENDC
 IF !_JP
-DEF hFFE1                    EQU $ffe1
+DEF hDemoActive              EQU $ffe1
 ELIF _JP
-DEF hFFE1                    EQU $ffe0
+DEF hDemoActive              EQU $ffe0
 ENDC
 DEF hFFE1_JP                 EQU $ffe1
-DEF hFFE2                    EQU $ffe2
+DEF hDemoPointer             EQU $ffe2 ; 2 bytes, big-endian, bank $14
 IF !_JP
-DEF hFFE4                    EQU $ffe4
+DEF hDemoFrames              EQU $ffe4 ; frames left in this pair
 ELIF _JP
-DEF hFFE4                    EQU $ffe3
+DEF hDemoFrames              EQU $ffe3 ; frames left in this pair
 ENDC
 IF !_JP
-DEF hFFE5                    EQU $ffe5
+DEF hDemoButtons             EQU $ffe5
 ELIF _JP
-DEF hFFE5                    EQU $ffe4
+DEF hDemoButtons             EQU $ffe4
 ENDC
 IF !_JP
 DEF hHudLine                 EQU $ffe6 ; scanline of the status bar
@@ -702,9 +702,9 @@ ELIF _JP
 DEF hWaterLineActive         EQU $ffea ; 1 when the next STAT interrupt is the water line, 0 for the status bar
 ENDC
 IF !_JP
-DEF hFFEC                    EQU $ffec
+DEF hWaterSplitEnabled       EQU $ffec ; header flag bit 6
 ELIF _JP
-DEF hFFEC                    EQU $ffeb
+DEF hWaterSplitEnabled       EQU $ffeb ; header flag bit 6
 ENDC
 IF !_JP
 DEF hSavedBananas            EQU $ffed ; banana count kept during a star stage
@@ -719,9 +719,9 @@ ELIF _JP
 DEF hFFF0                    EQU $ffef
 ENDC
 IF !_JP
-DEF hFFF1                    EQU $fff1
+DEF hWaterOffset             EQU $fff1 ; header +6 when flag bit 6 is set, else $FF
 ELIF _JP
-DEF hFFF1                    EQU $fff0
+DEF hWaterOffset             EQU $fff0 ; header +6 when flag bit 6 is set, else $FF
 ENDC
 DEF hFFF2                    EQU $fff2
 DEF hFFF4                    EQU $fff4
@@ -737,9 +737,9 @@ ELIF _JP
 DEF hOnRopeOrPlatform        EQU $fff6 ; set by ropes and platform objects, cleared on solid ground; read only by the unused camera hold (wLevelProperties bit 5)
 ENDC
 IF !_JP
-DEF hFFF8                    EQU $fff8
+DEF hTileAnimType            EQU $fff8 ; 0 none, 1 Falls, 2 Jungle
 ELIF _JP
-DEF hFFF8                    EQU $fff7
+DEF hTileAnimType            EQU $fff7 ; 0 none, 1 Falls, 2 Jungle
 ENDC
 IF !_JP
 DEF hFFF9                    EQU $fff9

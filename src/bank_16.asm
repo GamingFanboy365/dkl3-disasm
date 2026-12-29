@@ -31,6 +31,9 @@ Map_MillerInstinct:
 
 Map_BarrelBoulevard:
 	baserom $07e5
+
+Map_RiverbankRiot:
+	baserom $04da
 ELIF _PROTO
 
 Map_TotalRekoil:
@@ -44,7 +47,10 @@ Map_MillerInstinct:
 
 Map_BarrelBoulevard:
 	baserom $07e0
-ENDC
 
 Map_RiverbankRiot:
+	baserom $04de
+ENDC
+
+Padding_16:
 	baserom_rest

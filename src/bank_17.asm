@@ -112,6 +112,25 @@ Map_WhiplashDash_Bonus1:
 
 Map_WhiplashDash_Bonus2:
 	baserom $007b
+IF _US || _REVA || _JPPROTO
 
 Map_WhiplashDash:
+	baserom $0359
+
+Padding_17:
 	baserom_rest
+ELIF _PROTO
+
+Map_WhiplashDash:
+	baserom $0354
+
+Padding_17:
+	baserom_rest
+ELIF _JP
+
+Map_WhiplashDash:
+	baserom $0359
+
+Padding_17_2:
+	ds 131, $00
+ENDC

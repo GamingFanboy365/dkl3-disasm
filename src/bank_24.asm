@@ -9,10 +9,10 @@ Data_24_4001_JP:
 Data_24_4801_JP:
 	baserom $0800
 
-Data_24_5001_JP:
+UncompressedMapLoadedAt24:
 	baserom $0402
 
-Data_24_5403_JP:
+UncompressedMapLoadedAt24_2:
 	baserom $0402
 
 Data_24_5805_JP:
@@ -32,22 +32,22 @@ Func_24_5845_JP:
 	ldh [rSCY], a
 	ld [wLevelProperties], a
 	ld a, $24
-	ld bc, Data_24_5001_JP
+	ld bc, UncompressedMapLoadedAt24
 	ld hl, $9800
 	call Func_00_3b51_JP
 	ld bc, Data_24_4001_JP
 	ld hl, $8800
 	ld d, $80
-	call Func_00_3949
+	call CopyTilesLong
 	ld bc, Data_24_4801_JP
 	ld hl, $9000
 	ld d, $80
-	call Func_00_3949
+	call CopyTilesLong
 	ld a, $01
 	ldh [rVBK], a
-	call Func_00_3927
+	call ClearTilemaps
 	ld a, $24
-	ld bc, Data_24_5403_JP
+	ld bc, UncompressedMapLoadedAt24_2
 	ld hl, $9800
 	call Func_00_3b51_JP
 	xor a, a
@@ -55,24 +55,24 @@ Func_24_5845_JP:
 	ld a, $24
 	ld hl, Data_24_5805_JP
 	call Func_00_3b9d_JP
-	call Func_00_365b
+	call SetSgbScreen3
 	call BlankPalettes
 	call Func_00_37ea_JP
 	ld a, $b4
 	ld [wTemp], a
 	ld a, $00
-	call Func_00_39e7
+	call PlayMusic
 .l58a5_jp:
 	ld b, $00
-	call Func_00_3655
+	call WaitForScanline
 	call UpdateFadeIn
-	call Func_00_39d6
+	call UpdateSound
 	ld a, [wTemp]
 	dec a
 	ld [wTemp], a
 	jr nz, .l58a5_jp
-	call Func_00_3a31
+	call SilenceSound
 	call Func_00_3800_JP
-	jp Unused_00_3988
+	jp UnusedLcdOff
 	ds 10046, $00
 ENDC

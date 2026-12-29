@@ -1,12 +1,12 @@
 SECTION "Bank 11", ROMX[$4000], BANK[$11]
 
-Metatiles_River:
+Metatiles_Wharf:
 	baserom $007f
 
 Metatiles_Tree:
 	baserom $0f81
 
-Metatiles_Snow:
+Metatiles_River:
 	baserom $006a
 
 Metatiles_Jungle:
@@ -21,8 +21,8 @@ Metatiles_Cliff:
 Metatiles_Cave:
 	baserom $0f65
 
-Metatiles_Coral:
+Metatiles_Mill:
 	baserom $006d
 
-Metatiles_Mill:
+Metatiles_Snow:
 	baserom_rest

@@ -95,4 +95,13 @@ Map_KRoolDuel:
 	baserom $003d
 
 Map_KRoolsLastStand:
+	baserom $0053
+IF !_JP
+
+Padding_1a:
 	baserom_rest
+ELIF _JP
+
+Padding_1a_2:
+	ds 417, $00
+ENDC

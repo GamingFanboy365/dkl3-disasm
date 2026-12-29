@@ -1,11 +1,16 @@
 SECTION "Bank 10", ROMX[$4000], BANK[$10]
+
+; bank number byte ($10)
+BankNumber10:
 	db BANK(@)
 IF !_JP
 
+; 8 big-endian pointers in bank 10: level headers, maps, tilesets, metatiles, object sets, object layouts, bonus headers, bonus object layouts
 LevelMasterTable:
 	dwbe LevelHeaderPointers
 ELIF _JP
 
+; 8 big-endian pointers in bank 10: level headers, maps, tilesets, metatiles, object sets, object layouts, bonus headers, bonus object layouts
 LevelMasterTable:
 	dwbe LevelHeaderPointers_2
 ENDC
@@ -70,9 +75,9 @@ LevelHeaderPointers_2:
 	dwbe LevelHeader_UglyDucting
 	dwbe LevelHeader_WhiplashDash
 	dwbe LevelHeader_BarbosBastion
+	dwbe LevelHeader_BleakMagic
 	dwbe LevelHeader_ArichAttack
 	dwbe LevelHeader_KrazyKaos
-	dwbe LevelHeader_BleakMagic
 	dwbe LevelHeader_KRoolDuel
 	dwbe LevelHeader_KRoolsLastStand
 ELIF _JP
@@ -118,310 +123,352 @@ LevelHeaderPointers_2:
 	dwbe LevelHeader_UglyDucting
 	dwbe LevelHeader_WhiplashDash
 	dwbe LevelHeader_BarbosBastion
+	dwbe LevelHeader_BleakMagic
 	dwbe LevelHeader_ArichAttack
 	dwbe LevelHeader_KrazyKaos
-	dwbe LevelHeader_BleakMagic
 	dwbe LevelHeader_KRoolDuel
 	dwbe LevelHeader_KRoolsLastStand
 ENDC
 
 LevelHeader_TotalRekoil:
-	db $03, $00, $00, $00, $11, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
+	db $03, $00, $00, $00, $11, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
 	db $30, $32, $07, $15 ; start X/Y, star barrel X/Y
-	db $30, $32, $32, $06, $0e, $05 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $06, $07, $c9 ; bonus 1, bonus 2, warp stage
-	db $00, $01, $01, $06, $80
+	db $30, $32, $32, $06, $0e, $05 ; return X/Y after bonus 1, bonus 2, warp
+	db $06, $07, $c9 ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $01, $01 ; facing after each return
+	db $06, $80 ; Y below which the player dies ($ffff = none)
 
 LevelHeader_LiftshaftLottery:
-	db $04, $00, $00, $00, $11, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
+	db $04, $00, $00, $00, $11, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
 	db $05, $45, $1c, $17 ; start X/Y, star barrel X/Y
-	db $1a, $30, $03, $0c, $03, $16 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $08, $09, $ca ; bonus 1, bonus 2, warp stage
-	db $01, $00, $00, $08, $e0
+	db $1a, $30, $03, $0c, $03, $16 ; return X/Y after bonus 1, bonus 2, warp
+	db $08, $09, $ca ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $01, $00, $00 ; facing after each return
+	db $08, $e0 ; Y below which the player dies ($ffff = none)
 
 LevelHeader_MillerInstinct:
-	db $05, $00, $00, $00, $11, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
+	db $05, $00, $00, $00, $11, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
 	db $02, $6d, $10, $43 ; start X/Y, star barrel X/Y
-	db $10, $63, $0d, $15, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $0a, $0b, $ff ; bonus 1, bonus 2, warp stage
-	db $01, $01, $01, $0d, $e0
+	db $10, $63, $0d, $15, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $0a, $0b, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $01, $01, $01 ; facing after each return
+	db $0d, $e0 ; Y below which the player dies ($ffff = none)
 
 LevelHeader_BlackIceBlitz:
-	db $09, $01, $01, $01, $12, $ff, $00 ; map, tileset, metatiles, flags, music, water, weather
+	db $09, $01, $01, $01, $12, $ff, $00 ; map, tileset, objects, flags, music, water row, particles
 	db $02, $05, $6a, $07 ; start X/Y, star barrel X/Y
-	db $ea, $04, $c6, $05, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $17, $16, $ff ; bonus 1, bonus 2, warp stage
-	db $01, $00, $01, $01, $a0
+	db $ea, $04, $c6, $05, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $17, $16, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $01, $00, $01 ; facing after each return
+	db $01, $a0 ; Y below which the player dies ($ffff = none)
 
 LevelHeader_PolarPitfalls:
-	db $0a, $01, $01, $01, $15, $ff, $00 ; map, tileset, metatiles, flags, music, water, weather
+	db $0a, $01, $01, $01, $15, $ff, $00 ; map, tileset, objects, flags, music, water row, particles
 	db $02, $03, $74, $04 ; start X/Y, star barrel X/Y
-	db $57, $06, $a1, $06, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $12, $13, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $00, $01, $01, $e0
+	db $57, $06, $a1, $06, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $12, $13, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $01 ; facing after each return
+	db $01, $e0 ; Y below which the player dies ($ffff = none)
 
 LevelHeader_TundraBlunda:
-	db $0b, $01, $01, $01, $15, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
+	db $0b, $01, $01, $01, $15, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
 	db $0a, $03, $76, $04 ; start X/Y, star barrel X/Y
-	db $02, $03, $50, $06, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $14, $15, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $00, $01, $01, $80
-
-LevelHeader_ArichAttack:
-	db $27, $01, $01, $09, $1b, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $04, $06, $00, $00 ; start X/Y, star barrel X/Y
-	db $00, $00, $00, $00, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $ff, $ff, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $00, $00, $01, $40
-
-LevelHeader_RedWharf:
-	db $0c, $02, $02, $00, $0b, $08, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $02, $07, $53, $04 ; start X/Y, star barrel X/Y
-	db $4a, $07, $84, $07, $93, $06 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $18, $19, $cc ; bonus 1, bonus 2, warp stage
-	db $00, $00, $00, $01, $c0
-
-LevelHeader_FordKnocks:
-	db $0d, $02, $02, $00, $0b, $08, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $03, $05, $66, $04 ; start X/Y, star barrel X/Y
-	db $31, $04, $7c, $02, $ba, $05 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $1a, $1b, $cd ; bonus 1, bonus 2, warp stage
-	db $00, $00, $00, $01, $c0
-
-LevelHeader_JettyJitters:
-	db $0e, $02, $02, $00, $0b, $08, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $08, $05, $65, $04 ; start X/Y, star barrel X/Y
-	db $97, $03, $54, $05, $ba, $05 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $1c, $1d, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $00, $00, $01, $c0
-
-LevelHeader_KocoChannel:
-	db $06, $03, $03, $00, $0c, $08, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $02, $07, $4d, $0a ; start X/Y, star barrel X/Y
-	db $47, $03, $89, $07, $9f, $05 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $0c, $0d, $cb ; bonus 1, bonus 2, warp stage
-	db $00, $00, $00, $01, $c0
-
-LevelHeader_RiverbankRiot:
-	db $07, $03, $03, $00, $0c, $0c, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $05, $04, $5a, $09 ; start X/Y, star barrel X/Y
-	db $12, $0f, $90, $0f, $9f, $05 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $0e, $0f, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $00, $00, $02, $40
-
-LevelHeader_SurfaceTension:
-	db $08, $03, $03, $00, $0c, $09, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $0a, $08, $6c, $07 ; start X/Y, star barrel X/Y
-	db $02, $06, $4c, $05, $9f, $05 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $10, $11, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $00, $00, $01, $e0
-
-LevelHeader_SeabedShanty:
-	db $00, $04, $04, $00, $10, $00, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $04, $02, $10, $25 ; start X/Y, star barrel X/Y
-	db $0b, $43, $33, $43, $43, $39 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $00, $01, $c8 ; bonus 1, bonus 2, warp stage
-	db $00, $00, $00, $09, $00
-
-LevelHeader_CoralQuarrel:
-	db $01, $04, $04, $00, $10, $00, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $02, $45, $2c, $3d ; start X/Y, star barrel X/Y
-	db $1c, $3b, $08, $17, $06, $04 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $02, $03, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $01, $01, $09, $20
-
-LevelHeader_DeepReefGrief:
-	db $02, $04, $04, $00, $10, $00, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $02, $07, $36, $0b ; start X/Y, star barrel X/Y
-	db $22, $02, $41, $33, $08, $17 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $04, $05, $ff ; bonus 1, bonus 2, warp stage
-	db $01, $00, $01, $09, $60
-
-LevelHeader_BarbosBastion:
-	db $24, $04, $04, $00, $1b, $00, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $03, $03, $00, $00 ; start X/Y, star barrel X/Y
-	db $00, $00, $00, $00, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $ff, $ff, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $00, $00, $01, $20
-
-LevelHeader_MinkyMischief:
-	db $0f, $05, $05, $00, $0e, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $03, $2e, $1f, $23 ; start X/Y, star barrel X/Y
-	db $1b, $24, $3c, $01, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $1e, $1f, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $00, $00, $06, $20
-
-LevelHeader_RedwoodRampage:
-	db $10, $05, $05, $00, $0e, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $03, $03, $1f, $0a ; start X/Y, star barrel X/Y
-	db $03, $14, $28, $19, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $20, $21, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $00, $00, $05, $00
-
-LevelHeader_SimianShimmy:
-	db $11, $05, $05, $08, $0e, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $3e, $20, $1a, $1f ; start X/Y, star barrel X/Y
-	db $23, $12, $12, $06, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $22, $23, $ff ; bonus 1, bonus 2, warp stage
-	db $01, $01, $00, $04, $60
-
-LevelHeader_KrazyKaos:
-	db $25, $05, $05, $00, $1b, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $03, $06, $00, $00 ; start X/Y, star barrel X/Y
-	db $00, $00, $00, $00, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $ff, $ff, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $00, $00, $01, $20
-
-LevelHeader_VertigoVerge:
-	db $12, $06, $06, $00, $0f, $ff, $01 ; map, tileset, metatiles, flags, music, water, weather
-	db $02, $05, $09, $3c ; start X/Y, star barrel X/Y
-	db $0d, $22, $09, $5f, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $24, $25, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $01, $00, $0c, $60
-
-LevelHeader_RockfaceChase:
-	db $13, $06, $06, $00, $0f, $ff, $01 ; map, tileset, metatiles, flags, music, water, weather
-	db $02, $43, $15, $1b ; start X/Y, star barrel X/Y
-	db $0a, $25, $33, $04, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $26, $27, $ff ; bonus 1, bonus 2, warp stage
-	db $01, $01, $00, $08, $a0
-
-LevelHeader_ClifftopCritters:
-	db $14, $06, $06, $08, $0f, $ff, $01 ; map, tileset, metatiles, flags, music, water, weather
-	db $20, $04, $14, $2b ; start X/Y, star barrel X/Y
-	db $09, $16, $07, $66, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $28, $29, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $00, $00, $0e, $80
-
-LevelHeader_RocketeerRally:
-	db $15, $07, $07, $08, $15, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $17, $6d, $0e, $2e ; start X/Y, star barrel X/Y
-	db $18, $5c, $06, $0d, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $2a, $2b, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $00, $00, $0e, $00
-
-LevelHeader_FootlooseFalls:
-	db $16, $07, $07, $00, $15, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $02, $51, $1c, $2b ; start X/Y, star barrel X/Y
-	db $18, $33, $2c, $03, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $2c, $2d, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $01, $00, $0a, $80
-
-LevelHeader_RicketyRapids:
-	db $17, $07, $07, $08, $15, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $48, $36, $29, $1f ; start X/Y, star barrel X/Y
-	db $32, $21, $03, $05, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $2e, $2f, $ff ; bonus 1, bonus 2, warp stage
-	db $01, $00, $00, $07, $60
-
-LevelHeader_StalagmiteFrights:
-	db $18, $08, $08, $00, $16, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $02, $15, $60, $14 ; start X/Y, star barrel X/Y
-	db $3f, $06, $05, $21, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $30, $31, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $00, $00, $05, $20
-
-LevelHeader_HauntedHollows:
-	db $19, $08, $08, $48, $16, $25, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $3a, $2d, $24, $1b ; start X/Y, star barrel X/Y
-	db $1e, $31, $18, $13, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $32, $33, $ff ; bonus 1, bonus 2, warp stage
-	db $01, $00, $00, $07, $20
-
-LevelHeader_GhoulishGrotto:
-	db $1a, $08, $08, $00, $16, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $02, $08, $1a, $2b ; start X/Y, star barrel X/Y
-	db $1b, $22, $20, $35, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $34, $35, $ff ; bonus 1, bonus 2, warp stage
-	db $01, $01, $00, $08, $e0
-
-LevelHeader_KRoolsLastStand:
-	db $29, $08, $08, $00, $1b, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $06, $07, $00, $00 ; start X/Y, star barrel X/Y
-	db $00, $00, $00, $00, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $ff, $ff, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $00, $00, $01, $60
-
-LevelHeader_JungleJeopardy:
-	db $1b, $09, $09, $00, $13, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $02, $04, $86, $05 ; start X/Y, star barrel X/Y
-	db $3d, $07, $c5, $07, $02, $02 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $36, $37, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $00, $01, $01, $60
-
-LevelHeader_TropicalTightropes:
-	db $1c, $09, $09, $00, $13, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $05, $04, $5e, $06 ; start X/Y, star barrel X/Y
-	db $5a, $06, $e7, $01, $02, $02 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $38, $39, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $01, $01, $01, $80
-
-LevelHeader_RainforestRumble:
-	db $1d, $09, $09, $00, $13, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $10, $04, $65, $03 ; start X/Y, star barrel X/Y
-	db $d4, $03, $10, $04, $10, $04 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $3a, $3b, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $00, $01, $01, $40
-
-LevelHeader_KarbineKaos:
-	db $1e, $0a, $0a, $00, $0d, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $02, $06, $27, $15 ; start X/Y, star barrel X/Y
-	db $41, $06, $1d, $28, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $3c, $3d, $ff ; bonus 1, bonus 2, warp stage
-	db $01, $00, $01, $05, $40
-
-LevelHeader_BazukaBombard:
-	db $1f, $0a, $0a, $00, $0d, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $02, $44, $2a, $25 ; start X/Y, star barrel X/Y
-	db $08, $30, $3f, $16, $02, $02 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $3e, $3f, $ff ; bonus 1, bonus 2, warp stage
-	db $01, $01, $01, $08, $c0
-
-LevelHeader_KuchukaKarnage:
-	db $20, $0a, $0a, $00, $0d, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $02, $26, $2c, $14 ; start X/Y, star barrel X/Y
-	db $4c, $1f, $04, $08, $02, $02 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $40, $41, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $00, $01, $05, $40
-
-LevelHeader_BarrelBoulevard:
-	db $21, $0a, $0a, $08, $0d, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
-	db $1b, $06, $0a, $24 ; start X/Y, star barrel X/Y
-	db $33, $17, $2f, $45, $02, $02 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $42, $43, $ff ; bonus 1, bonus 2, warp stage
-IF !_PROTO
-	db $01, $00, $01, $ff, $ff
-ELIF _PROTO
-	db $01, $00, $01, $0a, $00
-ENDC
+	db $02, $03, $50, $06, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $14, $15, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $01 ; facing after each return
+	db $01, $80 ; Y below which the player dies ($ffff = none)
 
 LevelHeader_BleakMagic:
-	db $26, $0a, $0a, $00, $1b, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
+	db $27, $01, $01, $09, $1b, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $04, $06, $00, $00 ; start X/Y, star barrel X/Y
+	db $00, $00, $00, $00, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $ff, $ff, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $00 ; facing after each return
+	db $01, $40 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_RedWharf:
+	db $0c, $02, $02, $00, $0b, $08, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $07, $53, $04 ; start X/Y, star barrel X/Y
+	db $4a, $07, $84, $07, $93, $06 ; return X/Y after bonus 1, bonus 2, warp
+	db $18, $19, $cc ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $00 ; facing after each return
+	db $01, $c0 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_FordKnocks:
+	db $0d, $02, $02, $00, $0b, $08, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $03, $05, $66, $04 ; start X/Y, star barrel X/Y
+	db $31, $04, $7c, $02, $ba, $05 ; return X/Y after bonus 1, bonus 2, warp
+	db $1a, $1b, $cd ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $00 ; facing after each return
+	db $01, $c0 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_JettyJitters:
+	db $0e, $02, $02, $00, $0b, $08, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $08, $05, $65, $04 ; start X/Y, star barrel X/Y
+	db $97, $03, $54, $05, $ba, $05 ; return X/Y after bonus 1, bonus 2, warp
+	db $1c, $1d, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $00 ; facing after each return
+	db $01, $c0 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_KocoChannel:
+	db $06, $03, $03, $00, $0c, $08, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $07, $4d, $0a ; start X/Y, star barrel X/Y
+	db $47, $03, $89, $07, $9f, $05 ; return X/Y after bonus 1, bonus 2, warp
+	db $0c, $0d, $cb ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $00 ; facing after each return
+	db $01, $c0 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_RiverbankRiot:
+	db $07, $03, $03, $00, $0c, $0c, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $05, $04, $5a, $09 ; start X/Y, star barrel X/Y
+	db $12, $0f, $90, $0f, $9f, $05 ; return X/Y after bonus 1, bonus 2, warp
+	db $0e, $0f, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $00 ; facing after each return
+	db $02, $40 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_SurfaceTension:
+	db $08, $03, $03, $00, $0c, $09, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $0a, $08, $6c, $07 ; start X/Y, star barrel X/Y
+	db $02, $06, $4c, $05, $9f, $05 ; return X/Y after bonus 1, bonus 2, warp
+	db $10, $11, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $00 ; facing after each return
+	db $01, $e0 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_SeabedShanty:
+	db $00, $04, $04, $00, $10, $00, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $04, $02, $10, $25 ; start X/Y, star barrel X/Y
+	db $0b, $43, $33, $43, $43, $39 ; return X/Y after bonus 1, bonus 2, warp
+	db $00, $01, $c8 ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $00 ; facing after each return
+	db $09, $00 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_CoralQuarrel:
+	db $01, $04, $04, $00, $10, $00, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $45, $2c, $3d ; start X/Y, star barrel X/Y
+	db $1c, $3b, $08, $17, $06, $04 ; return X/Y after bonus 1, bonus 2, warp
+	db $02, $03, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $01, $01 ; facing after each return
+	db $09, $20 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_DeepReefGrief:
+	db $02, $04, $04, $00, $10, $00, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $07, $36, $0b ; start X/Y, star barrel X/Y
+	db $22, $02, $41, $33, $08, $17 ; return X/Y after bonus 1, bonus 2, warp
+	db $04, $05, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $01, $00, $01 ; facing after each return
+	db $09, $60 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_BarbosBastion:
+	db $24, $04, $04, $00, $1b, $00, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $03, $03, $00, $00 ; start X/Y, star barrel X/Y
+	db $00, $00, $00, $00, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $ff, $ff, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $00 ; facing after each return
+	db $01, $20 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_MinkyMischief:
+	db $0f, $05, $05, $00, $0e, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $03, $2e, $1f, $23 ; start X/Y, star barrel X/Y
+	db $1b, $24, $3c, $01, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $1e, $1f, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $00 ; facing after each return
+	db $06, $20 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_RedwoodRampage:
+	db $10, $05, $05, $00, $0e, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $03, $03, $1f, $0a ; start X/Y, star barrel X/Y
+	db $03, $14, $28, $19, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $20, $21, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $00 ; facing after each return
+	db $05, $00 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_SimianShimmy:
+	db $11, $05, $05, $08, $0e, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $3e, $20, $1a, $1f ; start X/Y, star barrel X/Y
+	db $23, $12, $12, $06, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $22, $23, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $01, $01, $00 ; facing after each return
+	db $04, $60 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_ArichAttack:
+	db $25, $05, $05, $00, $1b, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $03, $06, $00, $00 ; start X/Y, star barrel X/Y
+	db $00, $00, $00, $00, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $ff, $ff, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $00 ; facing after each return
+	db $01, $20 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_VertigoVerge:
+	db $12, $06, $06, $00, $0f, $ff, $01 ; map, tileset, objects, flags, music, water row, particles
+	db $02, $05, $09, $3c ; start X/Y, star barrel X/Y
+	db $0d, $22, $09, $5f, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $24, $25, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $01, $00 ; facing after each return
+	db $0c, $60 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_RockfaceChase:
+	db $13, $06, $06, $00, $0f, $ff, $01 ; map, tileset, objects, flags, music, water row, particles
+	db $02, $43, $15, $1b ; start X/Y, star barrel X/Y
+	db $0a, $25, $33, $04, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $26, $27, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $01, $01, $00 ; facing after each return
+	db $08, $a0 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_ClifftopCritters:
+	db $14, $06, $06, $08, $0f, $ff, $01 ; map, tileset, objects, flags, music, water row, particles
+	db $20, $04, $14, $2b ; start X/Y, star barrel X/Y
+	db $09, $16, $07, $66, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $28, $29, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $00 ; facing after each return
+	db $0e, $80 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_RocketeerRally:
+	db $15, $07, $07, $08, $15, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $17, $6d, $0e, $2e ; start X/Y, star barrel X/Y
+	db $18, $5c, $06, $0d, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $2a, $2b, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $00 ; facing after each return
+	db $0e, $00 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_FootlooseFalls:
+	db $16, $07, $07, $00, $15, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $51, $1c, $2b ; start X/Y, star barrel X/Y
+	db $18, $33, $2c, $03, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $2c, $2d, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $01, $00 ; facing after each return
+	db $0a, $80 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_RicketyRapids:
+	db $17, $07, $07, $08, $15, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $48, $36, $29, $1f ; start X/Y, star barrel X/Y
+	db $32, $21, $03, $05, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $2e, $2f, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $01, $00, $00 ; facing after each return
+	db $07, $60 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_StalagmiteFrights:
+	db $18, $08, $08, $00, $16, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $15, $60, $14 ; start X/Y, star barrel X/Y
+	db $3f, $06, $05, $21, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $30, $31, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $00 ; facing after each return
+	db $05, $20 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_HauntedHollows:
+	db $19, $08, $08, $48, $16, $25, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $3a, $2d, $24, $1b ; start X/Y, star barrel X/Y
+	db $1e, $31, $18, $13, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $32, $33, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $01, $00, $00 ; facing after each return
+	db $07, $20 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_GhoulishGrotto:
+	db $1a, $08, $08, $00, $16, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $08, $1a, $2b ; start X/Y, star barrel X/Y
+	db $1b, $22, $20, $35, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $34, $35, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $01, $01, $00 ; facing after each return
+	db $08, $e0 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_KRoolsLastStand:
+	db $29, $08, $08, $00, $1b, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $06, $07, $00, $00 ; start X/Y, star barrel X/Y
+	db $00, $00, $00, $00, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $ff, $ff, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $00 ; facing after each return
+	db $01, $60 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_JungleJeopardy:
+	db $1b, $09, $09, $00, $13, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $04, $86, $05 ; start X/Y, star barrel X/Y
+	db $3d, $07, $c5, $07, $02, $02 ; return X/Y after bonus 1, bonus 2, warp
+	db $36, $37, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $01 ; facing after each return
+	db $01, $60 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_TropicalTightropes:
+	db $1c, $09, $09, $00, $13, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $05, $04, $5e, $06 ; start X/Y, star barrel X/Y
+	db $5a, $06, $e7, $01, $02, $02 ; return X/Y after bonus 1, bonus 2, warp
+	db $38, $39, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $01, $01 ; facing after each return
+	db $01, $80 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_RainforestRumble:
+	db $1d, $09, $09, $00, $13, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $10, $04, $65, $03 ; start X/Y, star barrel X/Y
+	db $d4, $03, $10, $04, $10, $04 ; return X/Y after bonus 1, bonus 2, warp
+	db $3a, $3b, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $01 ; facing after each return
+	db $01, $40 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_KarbineKaos:
+	db $1e, $0a, $0a, $00, $0d, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $06, $27, $15 ; start X/Y, star barrel X/Y
+	db $41, $06, $1d, $28, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $3c, $3d, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $01, $00, $01 ; facing after each return
+	db $05, $40 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_BazukaBombard:
+	db $1f, $0a, $0a, $00, $0d, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $44, $2a, $25 ; start X/Y, star barrel X/Y
+	db $08, $30, $3f, $16, $02, $02 ; return X/Y after bonus 1, bonus 2, warp
+	db $3e, $3f, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $01, $01, $01 ; facing after each return
+	db $08, $c0 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_KuchukaKarnage:
+	db $20, $0a, $0a, $00, $0d, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $26, $2c, $14 ; start X/Y, star barrel X/Y
+	db $4c, $1f, $04, $08, $02, $02 ; return X/Y after bonus 1, bonus 2, warp
+	db $40, $41, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $01 ; facing after each return
+	db $05, $40 ; Y below which the player dies ($ffff = none)
+
+LevelHeader_BarrelBoulevard:
+	db $21, $0a, $0a, $08, $0d, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $1b, $06, $0a, $24 ; start X/Y, star barrel X/Y
+	db $33, $17, $2f, $45, $02, $02 ; return X/Y after bonus 1, bonus 2, warp
+	db $42, $43, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $01, $00, $01 ; facing after each return
+IF !_PROTO
+	db $ff, $ff ; Y below which the player dies ($ffff = none)
+ELIF _PROTO
+	db $0a, $00 ; Y below which the player dies ($ffff = none)
+ENDC
+
+LevelHeader_KrazyKaos:
+	db $26, $0a, $0a, $00, $1b, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
 	db $02, $09, $00, $00 ; start X/Y, star barrel X/Y
-	db $00, $00, $00, $00, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $ff, $ff, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $00, $00, $01, $80
+	db $00, $00, $00, $00, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $ff, $ff, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $00 ; facing after each return
+	db $01, $80 ; Y below which the player dies ($ffff = none)
 
 LevelHeader_UglyDucting:
-	db $22, $0b, $0b, $40, $16, $1d, $ff ; map, tileset, metatiles, flags, music, water, weather
+	db $22, $0b, $0b, $40, $16, $1d, $ff ; map, tileset, objects, flags, music, water row, particles
 	db $22, $2f, $12, $1a ; start X/Y, star barrel X/Y
-	db $04, $2b, $2d, $0d, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $44, $45, $ff ; bonus 1, bonus 2, warp stage
-	db $01, $01, $01, $06, $60
+	db $04, $2b, $2d, $0d, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $44, $45, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $01, $01, $01 ; facing after each return
+	db $06, $60 ; Y below which the player dies ($ffff = none)
 
 LevelHeader_WhiplashDash:
-	db $23, $0b, $0b, $00, $12, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
+	db $23, $0b, $0b, $00, $12, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
 	db $03, $04, $6c, $06 ; start X/Y, star barrel X/Y
-	db $be, $04, $be, $04, $02, $02 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $46, $47, $ff ; bonus 1, bonus 2, warp stage
-	db $01, $01, $01, $01, $a0
+	db $be, $04, $be, $04, $02, $02 ; return X/Y after bonus 1, bonus 2, warp
+	db $46, $47, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $01, $01, $01 ; facing after each return
+	db $01, $a0 ; Y below which the player dies ($ffff = none)
 
 LevelHeader_KRoolDuel:
-	db $28, $0b, $0b, $40, $1b, $ff, $ff ; map, tileset, metatiles, flags, music, water, weather
+	db $28, $0b, $0b, $40, $1b, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
 	db $04, $02, $00, $00 ; start X/Y, star barrel X/Y
-	db $00, $00, $00, $00, $00, $00 ; bonus 1 X/Y, bonus 2 X/Y, warp X/Y
-	db $ff, $ff, $ff ; bonus 1, bonus 2, warp stage
-	db $00, $00, $00, $01, $40
+	db $00, $00, $00, $00, $00, $00 ; return X/Y after bonus 1, bonus 2, warp
+	db $ff, $ff, $ff ; stage IDs of bonus 1, bonus 2, warp ($ff = none)
+	db $00, $00, $00 ; facing after each return
+	db $01, $40 ; Y below which the player dies ($ffff = none)
 
 BonusHeaderPointers:
 	dwbe StageHeader_SeabedShanty_Bonus1
@@ -442,20 +489,16 @@ BonusHeaderPointers:
 	dwbe StageHeader_RiverbankRiot_Bonus2
 	dwbe StageHeader_SurfaceTension_Bonus1
 	dwbe StageHeader_SurfaceTension_Bonus2
-	dwbe StageHeader_BlackIceBlitz_Bonus1
-	dwbe StageHeader_BlackIceBlitz_Bonus2
 	dwbe StageHeader_PolarPitfalls_Bonus1
 	dwbe StageHeader_PolarPitfalls_Bonus2
 	dwbe StageHeader_TundraBlunda_Bonus1
 	dwbe StageHeader_TundraBlunda_Bonus2
+	dwbe StageHeader_BlackIceBlitz_Bonus2
+	dwbe StageHeader_BlackIceBlitz_Bonus1
 	dwbe StageHeader_RedWharf_Bonus1
 	dwbe StageHeader_RedWharf_Bonus2
 	dwbe StageHeader_FordKnocks_Bonus1
-IF !_PROTO
 	dwbe StageHeader_FordKnocks_Bonus2
-ELIF _PROTO
-	dwbe StageHeader_FordKnocks_Bonus2_2
-ENDC
 	dwbe StageHeader_JettyJitters_Bonus1
 	dwbe StageHeader_JettyJitters_Bonus2
 	dwbe StageHeader_MinkyMischief_Bonus1
@@ -479,11 +522,7 @@ ENDC
 	dwbe StageHeader_StalagmiteFrights_Bonus1
 	dwbe StageHeader_StalagmiteFrights_Bonus2
 	dwbe StageHeader_HauntedHollows_Bonus1
-IF !_PROTO
 	dwbe StageHeader_HauntedHollows_Bonus2
-ELIF _PROTO
-	dwbe StageHeader_HauntedHollows_Bonus2_2
-ENDC
 	dwbe StageHeader_GhoulishGrotto_Bonus1
 	dwbe StageHeader_GhoulishGrotto_Bonus2
 	dwbe StageHeader_JungleJeopardy_Bonus1
@@ -512,252 +551,410 @@ ENDC
 	dwbe StageHeader_FordKnocks_Warp
 
 StageHeader_TotalRekoil_Bonus1:
-	db $30, $00, $00, $00, $f3, $ff, $ff, $02, $20, $04, $02, $05, $00, $e0
+	db $30, $00, $00, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $20, $04 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $05, $00, $e0 ; start X/Y, Y below which the player dies
 
 StageHeader_TotalRekoil_Bonus2:
-	db $31, $00, $00, $00, $f3, $ff, $ff, $01, $20, $22, $02, $04, $01, $20
+	db $31, $00, $00, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $20, $22 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $04, $01, $20 ; start X/Y, Y below which the player dies
 
 StageHeader_LiftshaftLottery_Bonus1:
-	db $32, $00, $00, $08, $f3, $ff, $ff, $01, $35, $33, $04, $0e, $02, $00
+	db $32, $00, $00, $08, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $35, $33 ; stage type, time limit (BCD), item count (BCD)
+	db $04, $0e, $02, $00 ; start X/Y, Y below which the player dies
 
 StageHeader_LiftshaftLottery_Bonus2:
-	db $33, $00, $00, $00, $f3, $ff, $ff, $00, $30, $00, $02, $0c, $01, $e0
+	db $33, $00, $00, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $30, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $0c, $01, $e0 ; start X/Y, Y below which the player dies
 
 StageHeader_MillerInstinct_Bonus1:
-	db $34, $00, $00, $00, $f3, $ff, $ff, $01, $30, $36, $02, $03, $01, $80
+	db $34, $00, $00, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $30, $36 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $03, $01, $80 ; start X/Y, Y below which the player dies
 
 StageHeader_MillerInstinct_Bonus2:
-	db $35, $00, $00, $08, $f3, $ff, $ff, $00, $20, $00, $07, $0b, $01, $a0
+	db $35, $00, $00, $08, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $20, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $07, $0b, $01, $a0 ; start X/Y, Y below which the player dies
 
 StageHeader_TotalRekoil_Warp:
-	db $73, $00, $00, $00, $f3, $ff, $ff, $03, $10, $00, $02, $04, $00, $e0
+	db $73, $00, $00, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $03, $10, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $04, $00, $e0 ; start X/Y, Y below which the player dies
 
 StageHeader_LiftshaftLottery_Warp:
-	db $74, $00, $00, $00, $f3, $ff, $ff, $03, $10, $00, $04, $04, $01, $00
+	db $74, $00, $00, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $03, $10, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $04, $04, $01, $00 ; start X/Y, Y below which the player dies
 
 StageHeader_RedWharf_Bonus1:
-	db $42, $02, $02, $00, $f3, $04, $ff, $00, $15, $00, $02, $03, $01, $20
+	db $42, $02, $02, $00, $f3, $04, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $15, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $03, $01, $20 ; start X/Y, Y below which the player dies
 
 StageHeader_RedWharf_Bonus2:
-	db $43, $02, $02, $00, $f3, $08, $ff, $01, $15, $15, $02, $07, $01, $a0
+	db $43, $02, $02, $00, $f3, $08, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $15, $15 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $07, $01, $a0 ; start X/Y, Y below which the player dies
 
 StageHeader_FordKnocks_Bonus1:
-	db $44, $02, $02, $00, $f3, $07, $ff, $02, $15, $02, $02, $06, $02, $07
+	db $44, $02, $02, $00, $f3, $07, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $15, $02 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $06, $02, $07 ; start X/Y, Y below which the player dies
+
+; 2 surplus bytes $01,$60 at the end of a 16-byte stage header; never read (see notes)
+StageHeader_FordKnocks_Bonus1_Extra:
 	baserom $0002
-IF !_PROTO
 
 StageHeader_FordKnocks_Bonus2:
-	db $45, $02, $02, $00, $f3, $09, $ff, $02, $15, $04, $02, $02, $02, $04
+	db $45, $02, $02, $00, $f3, $09, $ff ; map, tileset, objects, flags, music, water row, particles
+IF !_PROTO
+	db $02, $15, $04 ; stage type, time limit (BCD), item count (BCD)
 ELIF _PROTO
-
-StageHeader_FordKnocks_Bonus2_2:
-	db $45, $02, $02, $00, $f3, $09, $ff, $02, $15, $05, $02, $02, $02, $04
+	db $02, $15, $05 ; stage type, time limit (BCD), item count (BCD)
 ENDC
+	db $02, $02, $02, $04 ; start X/Y, Y below which the player dies
+
+; 2 surplus bytes $01,$00 at the end of a 16-byte stage header; never read (see notes)
+StageHeader_FordKnocks_Bonus2_Extra:
 	baserom $0002
 
 StageHeader_JettyJitters_Bonus1:
-	db $46, $02, $02, $00, $f3, $07, $ff, $00, $20, $00, $02, $05, $01, $80
+	db $46, $02, $02, $00, $f3, $07, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $20, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $05, $01, $80 ; start X/Y, Y below which the player dies
 
 StageHeader_JettyJitters_Bonus2:
-	db $47, $02, $02, $00, $f3, $09, $ff, $01, $40, $63, $08, $08, $01, $c0
+	db $47, $02, $02, $00, $f3, $09, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $40, $63 ; stage type, time limit (BCD), item count (BCD)
+	db $08, $08, $01, $c0 ; start X/Y, Y below which the player dies
 
 StageHeader_RedWharf_Warp:
-	db $76, $02, $02, $00, $f3, $07, $ff, $03, $10, $00, $03, $04, $00, $e0
+	db $76, $02, $02, $00, $f3, $07, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $03, $10, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $03, $04, $00, $e0 ; start X/Y, Y below which the player dies
 
 StageHeader_FordKnocks_Warp:
-	db $77, $02, $02, $00, $f3, $05, $ff, $03, $10, $00, $02, $04, $01, $40
+	db $77, $02, $02, $00, $f3, $05, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $03, $10, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $04, $01, $40 ; start X/Y, Y below which the player dies
 
 StageHeader_KocoChannel_Bonus1:
-	db $36, $03, $03, $00, $f3, $06, $ff, $00, $20, $00, $02, $05, $01, $a0
+	db $36, $03, $03, $00, $f3, $06, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $20, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $05, $01, $a0 ; start X/Y, Y below which the player dies
 
 StageHeader_KocoChannel_Bonus2:
-	db $37, $03, $03, $00, $f3, $04, $ff, $01, $35, $30, $02, $03, $01, $60
+	db $37, $03, $03, $00, $f3, $04, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $35, $30 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $03, $01, $60 ; start X/Y, Y below which the player dies
 
 StageHeader_RiverbankRiot_Bonus1:
-	db $38, $03, $03, $00, $f3, $06, $ff, $00, $20, $00, $02, $04, $01, $40
+	db $38, $03, $03, $00, $f3, $06, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $20, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $04, $01, $40 ; start X/Y, Y below which the player dies
 
 StageHeader_RiverbankRiot_Bonus2:
-	db $39, $03, $03, $00, $f3, $0f, $ff, $02, $25, $06, $02, $03, $01, $c0
+	db $39, $03, $03, $00, $f3, $0f, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $25, $06 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $03, $01, $c0 ; start X/Y, Y below which the player dies
 
 StageHeader_SurfaceTension_Bonus1:
-	db $3a, $03, $03, $00, $f3, $06, $ff, $02, $15, $04, $02, $05, $01, $60
+	db $3a, $03, $03, $00, $f3, $06, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $15, $04 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $05, $01, $60 ; start X/Y, Y below which the player dies
 
 StageHeader_SurfaceTension_Bonus2:
-	db $3b, $03, $03, $00, $f3, $07, $ff, $00, $25, $00, $02, $05, $01, $a0
+	db $3b, $03, $03, $00, $f3, $07, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $25, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $05, $01, $a0 ; start X/Y, Y below which the player dies
 
 StageHeader_KocoChannel_Warp:
-	db $75, $03, $03, $00, $f3, $05, $ff, $03, $10, $00, $02, $04, $00, $e0
+	db $75, $03, $03, $00, $f3, $05, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $03, $10, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $04, $00, $e0 ; start X/Y, Y below which the player dies
 
 StageHeader_SeabedShanty_Bonus1:
-	db $2a, $04, $04, $00, $f3, $00, $ff, $02, $30, $05, $0b, $06, $02, $00
+	db $2a, $04, $04, $00, $f3, $00, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $30, $05 ; stage type, time limit (BCD), item count (BCD)
+	db $0b, $06, $02, $00 ; start X/Y, Y below which the player dies
 
 StageHeader_SeabedShanty_Bonus2:
-	db $2b, $04, $04, $00, $f3, $00, $ff, $01, $30, $42, $03, $0b, $02, $00
+	db $2b, $04, $04, $00, $f3, $00, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $30, $42 ; stage type, time limit (BCD), item count (BCD)
+	db $03, $0b, $02, $00 ; start X/Y, Y below which the player dies
 
 StageHeader_CoralQuarrel_Bonus1:
-	db $2c, $04, $04, $00, $f3, $00, $ff, $00, $20, $00, $03, $03, $01, $20
+	db $2c, $04, $04, $00, $f3, $00, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $20, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $03, $03, $01, $20 ; start X/Y, Y below which the player dies
 
 StageHeader_CoralQuarrel_Bonus2:
-	db $2d, $04, $04, $00, $f3, $00, $ff, $01, $20, $12, $03, $04, $01, $a0
+	db $2d, $04, $04, $00, $f3, $00, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $20, $12 ; stage type, time limit (BCD), item count (BCD)
+	db $03, $04, $01, $a0 ; start X/Y, Y below which the player dies
 
 StageHeader_DeepReefGrief_Bonus1:
-	db $2e, $04, $04, $00, $f3, $00, $ff, $01, $30, $32, $0a, $03, $02, $00
+	db $2e, $04, $04, $00, $f3, $00, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $30, $32 ; stage type, time limit (BCD), item count (BCD)
+	db $0a, $03, $02, $00 ; start X/Y, Y below which the player dies
 
 StageHeader_DeepReefGrief_Bonus2:
-	db $2f, $04, $04, $00, $f3, $00, $ff, $00, $40, $00, $03, $04, $02, $60
+	db $2f, $04, $04, $00, $f3, $00, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $40, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $03, $04, $02, $60 ; start X/Y, Y below which the player dies
 
 StageHeader_SeabedShanty_Warp:
-	db $72, $04, $04, $00, $f3, $00, $ff, $03, $10, $00, $04, $04, $01, $20
-
-StageHeader_BlackIceBlitz_Bonus1:
-	db $3c, $01, $01, $01, $f3, $ff, $ff, $00, $15, $00, $02, $06, $01, $20
-
-StageHeader_BlackIceBlitz_Bonus2:
-	db $3d, $01, $01, $01, $f3, $ff, $ff, $02, $15, $04, $02, $05, $01, $c0
+	db $72, $04, $04, $00, $f3, $00, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $03, $10, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $04, $04, $01, $20 ; start X/Y, Y below which the player dies
 
 StageHeader_PolarPitfalls_Bonus1:
-	db $3e, $01, $01, $01, $f3, $ff, $ff, $02, $25, $03, $02, $07, $01, $40
+	db $3c, $01, $01, $01, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $15, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $06, $01, $20 ; start X/Y, Y below which the player dies
 
 StageHeader_PolarPitfalls_Bonus2:
-	db $3f, $01, $01, $01, $f3, $ff, $ff, $00, $20, $00, $02, $05, $01, $80
+	db $3d, $01, $01, $01, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $15, $04 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $05, $01, $c0 ; start X/Y, Y below which the player dies
 
 StageHeader_TundraBlunda_Bonus1:
-	db $40, $01, $01, $01, $f3, $ff, $ff, $01, $10, $18, $03, $03, $01, $20
+	db $3e, $01, $01, $01, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $25, $03 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $07, $01, $40 ; start X/Y, Y below which the player dies
 
 StageHeader_TundraBlunda_Bonus2:
-	db $41, $01, $01, $01, $f3, $ff, $ff, $00, $15, $00, $02, $07, $01, $40
+	db $3f, $01, $01, $01, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $20, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $05, $01, $80 ; start X/Y, Y below which the player dies
+
+StageHeader_BlackIceBlitz_Bonus2:
+	db $40, $01, $01, $01, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $10, $18 ; stage type, time limit (BCD), item count (BCD)
+	db $03, $03, $01, $20 ; start X/Y, Y below which the player dies
+
+StageHeader_BlackIceBlitz_Bonus1:
+	db $41, $01, $01, $01, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $15, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $07, $01, $40 ; start X/Y, Y below which the player dies
 
 StageHeader_MinkyMischief_Bonus1:
-	db $48, $05, $05, $00, $f3, $ff, $ff, $01, $20, $22, $09, $13, $02, $c0
+	db $48, $05, $05, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $20, $22 ; stage type, time limit (BCD), item count (BCD)
+	db $09, $13, $02, $c0 ; start X/Y, Y below which the player dies
 
 StageHeader_MinkyMischief_Bonus2:
-	db $49, $05, $05, $00, $f3, $ff, $ff, $00, $40, $00, $02, $0d, $02, $20
+	db $49, $05, $05, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $40, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $0d, $02, $20 ; start X/Y, Y below which the player dies
 
 StageHeader_RedwoodRampage_Bonus1:
-	db $4a, $05, $05, $00, $f3, $ff, $ff, $00, $30, $00, $03, $1a, $03, $a0
+	db $4a, $05, $05, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $30, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $03, $1a, $03, $a0 ; start X/Y, Y below which the player dies
 
 StageHeader_RedwoodRampage_Bonus2:
-	db $4b, $05, $05, $00, $f3, $ff, $ff, $02, $40, $08, $03, $0c, $03, $60
+	db $4b, $05, $05, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $40, $08 ; stage type, time limit (BCD), item count (BCD)
+	db $03, $0c, $03, $60 ; start X/Y, Y below which the player dies
 
 StageHeader_SimianShimmy_Bonus1:
-	db $4c, $05, $05, $00, $f3, $ff, $ff, $01, $20, $27, $03, $0e, $02, $20
+	db $4c, $05, $05, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $20, $27 ; stage type, time limit (BCD), item count (BCD)
+	db $03, $0e, $02, $20 ; start X/Y, Y below which the player dies
 
 StageHeader_SimianShimmy_Bonus2:
-	db $4d, $05, $05, $00, $f3, $ff, $ff, $00, $40, $00, $03, $0e, $02, $40
+	db $4d, $05, $05, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $40, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $03, $0e, $02, $40 ; start X/Y, Y below which the player dies
 
 StageHeader_VertigoVerge_Bonus1:
-	db $4e, $06, $06, $00, $f3, $ff, $ff, $01, $30, $11, $04, $0a, $01, $80
+	db $4e, $06, $06, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $30, $11 ; stage type, time limit (BCD), item count (BCD)
+	db $04, $0a, $01, $80 ; start X/Y, Y below which the player dies
 
 StageHeader_VertigoVerge_Bonus2:
-	db $4f, $06, $06, $00, $f3, $ff, $ff, $00, $20, $00, $0b, $10, $02, $40
+	db $4f, $06, $06, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $20, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $0b, $10, $02, $40 ; start X/Y, Y below which the player dies
 
 StageHeader_RockfaceChase_Bonus1:
-	db $50, $06, $06, $00, $f3, $ff, $ff, $02, $20, $05, $07, $06, $01, $60
+	db $50, $06, $06, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $20, $05 ; stage type, time limit (BCD), item count (BCD)
+	db $07, $06, $01, $60 ; start X/Y, Y below which the player dies
 
 StageHeader_RockfaceChase_Bonus2:
-	db $51, $06, $06, $00, $f3, $ff, $ff, $01, $20, $27, $03, $09, $02, $00
+	db $51, $06, $06, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $20, $27 ; stage type, time limit (BCD), item count (BCD)
+	db $03, $09, $02, $00 ; start X/Y, Y below which the player dies
 
 StageHeader_ClifftopCritters_Bonus1:
-	db $52, $06, $06, $00, $f3, $ff, $ff, $01, $20, $08, $0a, $0a, $01, $80
+	db $52, $06, $06, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $20, $08 ; stage type, time limit (BCD), item count (BCD)
+	db $0a, $0a, $01, $80 ; start X/Y, Y below which the player dies
 
 StageHeader_ClifftopCritters_Bonus2:
-	db $53, $06, $06, $00, $f3, $ff, $ff, $00, $30, $00, $05, $16, $03, $00
+	db $53, $06, $06, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $30, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $05, $16, $03, $00 ; start X/Y, Y below which the player dies
 
 StageHeader_RocketeerRally_Bonus1:
-	db $54, $07, $07, $08, $f3, $ff, $ff, $01, $40, $08, $06, $15, $03, $00
+	db $54, $07, $07, $08, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $40, $08 ; stage type, time limit (BCD), item count (BCD)
+	db $06, $15, $03, $00 ; start X/Y, Y below which the player dies
 
 StageHeader_RocketeerRally_Bonus2:
-	db $55, $07, $07, $08, $f3, $ff, $ff, $01, $25, $06, $07, $18, $03, $60
+	db $55, $07, $07, $08, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $25, $06 ; stage type, time limit (BCD), item count (BCD)
+	db $07, $18, $03, $60 ; start X/Y, Y below which the player dies
 
 StageHeader_FootlooseFalls_Bonus1:
-	db $56, $07, $07, $00, $f3, $ff, $ff, $01, $35, $18, $03, $11, $02, $80
+	db $56, $07, $07, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $35, $18 ; stage type, time limit (BCD), item count (BCD)
+	db $03, $11, $02, $80 ; start X/Y, Y below which the player dies
 
 StageHeader_FootlooseFalls_Bonus2:
-	db $57, $07, $07, $00, $f3, $ff, $ff, $00, $20, $00, $03, $12, $02, $a0
+	db $57, $07, $07, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $20, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $03, $12, $02, $a0 ; start X/Y, Y below which the player dies
 
 StageHeader_RicketyRapids_Bonus1:
-	db $58, $07, $07, $00, $f3, $ff, $ff, $00, $30, $00, $06, $14, $ff, $ff
+	db $58, $07, $07, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $30, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $06, $14, $ff, $ff ; start X/Y, Y below which the player dies
 
 StageHeader_RicketyRapids_Bonus2:
-	db $59, $07, $07, $08, $f3, $ff, $ff, $01, $20, $06, $07, $14, $ff, $ff
+	db $59, $07, $07, $08, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $20, $06 ; stage type, time limit (BCD), item count (BCD)
+	db $07, $14, $ff, $ff ; start X/Y, Y below which the player dies
 
 StageHeader_StalagmiteFrights_Bonus1:
-	db $5a, $08, $08, $00, $f3, $ff, $ff, $00, $20, $00, $03, $07, $01, $40
+	db $5a, $08, $08, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $20, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $03, $07, $01, $40 ; start X/Y, Y below which the player dies
 
 StageHeader_StalagmiteFrights_Bonus2:
-	db $5b, $08, $08, $00, $f3, $ff, $ff, $00, $30, $00, $02, $0d, $02, $00
+	db $5b, $08, $08, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $30, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $0d, $02, $00 ; start X/Y, Y below which the player dies
 
 StageHeader_HauntedHollows_Bonus1:
-	db $5c, $08, $08, $00, $f3, $ff, $ff, $01, $20, $12, $02, $07, $01, $40
-IF !_PROTO
+	db $5c, $08, $08, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $20, $12 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $07, $01, $40 ; start X/Y, Y below which the player dies
 
 StageHeader_HauntedHollows_Bonus2:
-	db $5d, $08, $08, $00, $f3, $ff, $ff, $02, $40, $09, $03, $06, $01, $80
+	db $5d, $08, $08, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $40, $09 ; stage type, time limit (BCD), item count (BCD)
+IF !_PROTO
+	db $03, $06, $01, $80 ; start X/Y, Y below which the player dies
 ELIF _PROTO
-
-StageHeader_HauntedHollows_Bonus2_2:
-	db $5d, $08, $08, $00, $f3, $ff, $ff, $02, $40, $09, $03, $06, $01, $60
+	db $03, $06, $01, $60 ; start X/Y, Y below which the player dies
 ENDC
 
 StageHeader_GhoulishGrotto_Bonus1:
-	db $5e, $08, $08, $00, $f3, $ff, $ff, $01, $20, $20, $02, $04, $03, $40
+	db $5e, $08, $08, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $20, $20 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $04, $03, $40 ; start X/Y, Y below which the player dies
 
 StageHeader_GhoulishGrotto_Bonus2:
-	db $5f, $08, $08, $00, $f3, $ff, $ff, $02, $30, $05, $02, $08, $01, $60
+	db $5f, $08, $08, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $30, $05 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $08, $01, $60 ; start X/Y, Y below which the player dies
 
 StageHeader_JungleJeopardy_Bonus1:
-	db $60, $09, $09, $00, $f3, $ff, $ff, $01, $20, $18, $04, $01, $01, $40
+	db $60, $09, $09, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $20, $18 ; stage type, time limit (BCD), item count (BCD)
+	db $04, $01, $01, $40 ; start X/Y, Y below which the player dies
 
 StageHeader_JungleJeopardy_Bonus2:
-	db $61, $09, $09, $00, $f3, $ff, $ff, $00, $30, $00, $02, $05, $01, $00
+	db $61, $09, $09, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $30, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $05, $01, $00 ; start X/Y, Y below which the player dies
 
 StageHeader_TropicalTightropes_Bonus1:
-	db $62, $09, $09, $08, $f3, $ff, $ff, $01, $35, $09, $1b, $07, $01, $40
+	db $62, $09, $09, $08, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $35, $09 ; stage type, time limit (BCD), item count (BCD)
+	db $1b, $07, $01, $40 ; start X/Y, Y below which the player dies
 
 StageHeader_TropicalTightropes_Bonus2:
-	db $63, $09, $09, $00, $f3, $ff, $ff, $00, $15, $00, $02, $05, $01, $00
+	db $63, $09, $09, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $15, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $05, $01, $00 ; start X/Y, Y below which the player dies
 
 StageHeader_RainforestRumble_Bonus1:
-	db $64, $09, $09, $08, $f3, $ff, $ff, $01, $20, $12, $16, $03, $02, $00
+	db $64, $09, $09, $08, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $20, $12 ; stage type, time limit (BCD), item count (BCD)
+	db $16, $03, $02, $00 ; start X/Y, Y below which the player dies
 
 StageHeader_RainforestRumble_Bonus2:
-	db $65, $09, $09, $08, $f3, $ff, $ff, $01, $20, $04, $13, $07, $01, $e0
+	db $65, $09, $09, $08, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $20, $04 ; stage type, time limit (BCD), item count (BCD)
+	db $13, $07, $01, $e0 ; start X/Y, Y below which the player dies
 
 StageHeader_KarbineKaos_Bonus1:
-	db $66, $0a, $0a, $00, $f3, $ff, $ff, $00, $30, $00, $02, $05, $01, $40
+	db $66, $0a, $0a, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $30, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $05, $01, $40 ; start X/Y, Y below which the player dies
 
 StageHeader_KarbineKaos_Bonus2:
-	db $67, $0a, $0a, $00, $f3, $ff, $ff, $01, $20, $09, $02, $05, $01, $20
+	db $67, $0a, $0a, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $20, $09 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $05, $01, $20 ; start X/Y, Y below which the player dies
 
 StageHeader_BazukaBombard_Bonus1:
-	db $68, $0a, $0a, $00, $f3, $ff, $ff, $01, $20, $11, $03, $21, $04, $80
+	db $68, $0a, $0a, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $20, $11 ; stage type, time limit (BCD), item count (BCD)
+	db $03, $21, $04, $80 ; start X/Y, Y below which the player dies
 
 StageHeader_BazukaBombard_Bonus2:
-	db $69, $0a, $0a, $00, $f3, $ff, $ff, $02, $20, $06, $02, $04, $01, $c0
+	db $69, $0a, $0a, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $20, $06 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $04, $01, $c0 ; start X/Y, Y below which the player dies
 
 StageHeader_KuchukaKarnage_Bonus1:
-	db $6a, $0a, $0a, $00, $f3, $ff, $ff, $01, $20, $18, $02, $04, $01, $00
+	db $6a, $0a, $0a, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $20, $18 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $04, $01, $00 ; start X/Y, Y below which the player dies
 
 StageHeader_KuchukaKarnage_Bonus2:
-	db $6b, $0a, $0a, $00, $f3, $ff, $ff, $01, $20, $13, $03, $1a, $03, $80
+	db $6b, $0a, $0a, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $20, $13 ; stage type, time limit (BCD), item count (BCD)
+	db $03, $1a, $03, $80 ; start X/Y, Y below which the player dies
 
 StageHeader_BarrelBoulevard_Bonus1:
-	db $6c, $0a, $0a, $00, $f3, $ff, $ff, $01, $20, $16, $02, $0a, $01, $c0
+	db $6c, $0a, $0a, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $20, $16 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $0a, $01, $c0 ; start X/Y, Y below which the player dies
 
 StageHeader_BarrelBoulevard_Bonus2:
-	db $6d, $0a, $0a, $08, $f3, $ff, $ff, $00, $20, $00, $02, $08, $01, $c0
+	db $6d, $0a, $0a, $08, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $00, $20, $00 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $08, $01, $c0 ; start X/Y, Y below which the player dies
 
 StageHeader_UglyDucting_Bonus1:
-	db $6e, $0b, $0b, $00, $f3, $00, $ff, $01, $30, $19, $02, $10, $02, $60
+	db $6e, $0b, $0b, $00, $f3, $00, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $30, $19 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $10, $02, $60 ; start X/Y, Y below which the player dies
 
 StageHeader_UglyDucting_Bonus2:
-	db $6f, $0b, $0b, $00, $f3, $ff, $ff, $02, $20, $05, $02, $0a, $01, $a0
+	db $6f, $0b, $0b, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $02, $20, $05 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $0a, $01, $a0 ; start X/Y, Y below which the player dies
 
 StageHeader_WhiplashDash_Bonus1:
-	db $70, $0b, $0b, $00, $f3, $ff, $ff, $01, $35, $09, $02, $04, $00, $e0
+	db $70, $0b, $0b, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $35, $09 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $04, $00, $e0 ; start X/Y, Y below which the player dies
 
 StageHeader_WhiplashDash_Bonus2:
-	db $71, $0b, $0b, $00, $f3, $ff, $ff, $01, $10, $15, $02, $05, $01, $20
+	db $71, $0b, $0b, $00, $f3, $ff, $ff ; map, tileset, objects, flags, music, water row, particles
+	db $01, $10, $15 ; stage type, time limit (BCD), item count (BCD)
+	db $02, $05, $01, $20 ; start X/Y, Y below which the player dies
 
 LevelMapPointers:
 	farptr Map_SeabedShanty
@@ -820,12 +1017,12 @@ LevelMapPointers:
 	farptr Map_RiverbankRiot_Bonus2
 	farptr Map_SurfaceTension_Bonus1
 	farptr Map_SurfaceTension_Bonus2
-	farptr Map_BlackIceBlitz_Bonus1
-	farptr Map_BlackIceBlitz_Bonus2
 	farptr Map_PolarPitfalls_Bonus1
 	farptr Map_PolarPitfalls_Bonus2
 	farptr Map_TundraBlunda_Bonus1
 	farptr Map_TundraBlunda_Bonus2
+	farptr Map_BlackIceBlitz_Bonus2
+	farptr Map_BlackIceBlitz_Bonus1
 	farptr Map_RedWharf_Bonus1
 	farptr Map_RedWharf_Bonus2
 	farptr Map_FordKnocks_Bonus1
@@ -882,11 +1079,11 @@ LevelMapPointers:
 	farptr Map_FordKnocks_Warp
 
 LevelTilesetPointers:
-	farptr Tiles_Coral
 	farptr Tiles_Mill
-	farptr Tiles_River
 	farptr Tiles_Snow
-	farptr Tiles_Stilt
+	farptr Tiles_Wharf
+	farptr Tiles_River
+	farptr Tiles_Coral
 	farptr Tiles_Tree
 	farptr Tiles_Cliff
 	farptr Tiles_Falls
@@ -896,16 +1093,16 @@ LevelTilesetPointers:
 	farptr Tiles_Tube
 
 LevelMetatilePointers:
-	farptr_le Metatiles_Coral
-	farptr MetatileProps_Coral
 	farptr_le Metatiles_Mill
 	farptr MetatileProps_Mill
-	farptr_le Metatiles_River
-	farptr MetatileProps_River
 	farptr_le Metatiles_Snow
 	farptr MetatileProps_Snow
-	farptr_le Metatiles_Stilt
-	farptr MetatileProps_Stilt
+	farptr_le Metatiles_Wharf
+	farptr MetatileProps_Wharf
+	farptr_le Metatiles_River
+	farptr MetatileProps_River
+	farptr_le Metatiles_Coral
+	farptr MetatileProps_Coral
 	farptr_le Metatiles_Tree
 	farptr MetatileProps_Tree
 	farptr_le Metatiles_Cliff
@@ -923,16 +1120,16 @@ LevelMetatilePointers:
 IF _JP
 
 LevelPalettePointers:
-	farptr_le GBCMetatiles_Coral
-	farptr_le GBCMetatileAttrs_Coral
 	farptr_le GBCMetatiles_Mill
 	farptr_le GBCMetatileAttrs_Mill
-	farptr_le GBCMetatiles_River
-	farptr_le GBCMetatileAttrs_River
 	farptr_le GBCMetatiles_Snow
 	farptr_le GBCMetatileAttrs_Snow
-	farptr_le GBCMetatiles_Stilt
-	farptr_le GBCMetatileAttrs_Stilt
+	farptr_le GBCMetatiles_Wharf
+	farptr_le GBCMetatileAttrs_Wharf
+	farptr_le GBCMetatiles_River
+	farptr_le GBCMetatileAttrs_River
+	farptr_le GBCMetatiles_Coral
+	farptr_le GBCMetatileAttrs_Coral
 	farptr_le GBCMetatiles_Tree
 	farptr_le GBCMetatileAttrs_Tree
 	farptr_le GBCMetatiles_Cliff
@@ -990,11 +1187,11 @@ LevelSpriteSetPointers:
 	farptr SpriteSet_37
 
 LevelObjectLayoutPointers:
-	farptr ObjectLayout_Coral
 	farptr ObjectLayout_Mill
-	farptr ObjectLayout_River
 	farptr ObjectLayout_Snow
-	farptr ObjectLayout_Stilt
+	farptr ObjectLayout_Wharf
+	farptr ObjectLayout_River
+	farptr ObjectLayout_Coral
 	farptr ObjectLayout_Tree
 	farptr ObjectLayout_Cliff
 	farptr ObjectLayout_Falls
@@ -1004,11 +1201,11 @@ LevelObjectLayoutPointers:
 	farptr ObjectLayout_Tube
 
 BonusObjectLayoutPointers:
-	farptr BonusObjectLayout_Coral
 	farptr BonusObjectLayout_Mill
-	farptr BonusObjectLayout_River
 	farptr BonusObjectLayout_Snow
-	farptr BonusObjectLayout_Stilt
+	farptr BonusObjectLayout_Wharf
+	farptr BonusObjectLayout_River
+	farptr BonusObjectLayout_Coral
 	farptr BonusObjectLayout_Tree
 	farptr BonusObjectLayout_Cliff
 	farptr BonusObjectLayout_Falls
@@ -1018,30 +1215,30 @@ BonusObjectLayoutPointers:
 	farptr BonusObjectLayout_Tube
 IF !_PROTO
 
-ObjectLayout_Stilt:
+ObjectLayout_Coral:
 	baserom $0108
 ELIF _PROTO
 
-ObjectLayout_Stilt:
+ObjectLayout_Coral:
 	baserom $0105
 ENDC
 
-ObjectLayout_Coral:
+ObjectLayout_Mill:
 	baserom $013e
 
-ObjectLayout_Snow:
+ObjectLayout_River:
 	baserom $0123
 IF !_PROTO
 
-ObjectLayout_River:
+ObjectLayout_Wharf:
 	baserom $015c
 ELIF _PROTO
 
-ObjectLayout_River:
+ObjectLayout_Wharf:
 	baserom $0159
 ENDC
 
-ObjectLayout_Mill:
+ObjectLayout_Snow:
 	baserom $0129
 
 ObjectLayout_Tree:
@@ -1083,31 +1280,31 @@ ObjectLayout_Tube:
 	baserom $010e
 ENDC
 
-BonusObjectLayout_Stilt:
+BonusObjectLayout_Coral:
 	baserom $0060
 IF !_PROTO
 
-BonusObjectLayout_Coral:
+BonusObjectLayout_Mill:
 	baserom $005a
 ELIF _PROTO
 
-BonusObjectLayout_Coral:
+BonusObjectLayout_Mill:
 	baserom $0057
 ENDC
 
-BonusObjectLayout_Snow:
+BonusObjectLayout_River:
 	baserom $0057
 IF !_PROTO
 
-BonusObjectLayout_River:
+BonusObjectLayout_Wharf:
 	baserom $0063
 ELIF _PROTO
 
-BonusObjectLayout_River:
+BonusObjectLayout_Wharf:
 	baserom $0060
 ENDC
 
-BonusObjectLayout_Mill:
+BonusObjectLayout_Snow:
 	baserom $004e
 
 BonusObjectLayout_Tree:
@@ -1264,19 +1461,19 @@ SpriteSet_36:
 SpriteSet_37:
 	baserom $0028
 
-MetatileProps_Mill:
+MetatileProps_Snow:
 	baserom $019c
 
-MetatileProps_Stilt:
+MetatileProps_Coral:
 	baserom $00c8
 
-MetatileProps_Coral:
+MetatileProps_Mill:
 	baserom $01b4
 
-MetatileProps_Snow:
+MetatileProps_River:
 	baserom $01a0
 
-MetatileProps_River:
+MetatileProps_Wharf:
 	baserom $01fc
 
 MetatileProps_Tree:
@@ -1299,6 +1496,25 @@ MetatileProps_Machine:
 
 MetatileProps_Tube:
 	baserom $01a8
+IF _US || _REVA || _JPPROTO
 
 Map_UglyDucting:
+	baserom $046f
+
+Padding_10:
 	baserom_rest
+ELIF _PROTO
+
+Map_UglyDucting:
+	baserom $0471
+
+Padding_10:
+	baserom_rest
+ELIF _JP
+
+Map_UglyDucting:
+	baserom $046f
+
+Padding_10_2:
+	ds 393, $00
+ENDC

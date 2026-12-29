@@ -99,10 +99,10 @@ InitSGB:
 .l40de:
 	xor a, a
 .l40df:
-	ld [hSGBFlag], a
+	ld [hPlainGameBoy], a
 	ld hl, SGBPacket_OnePlayer
 	call SendPacketAndWait
-	ld a, [hSGBFlag]
+	ld a, [hPlainGameBoy]
 	and a, a
 	ret nz
 	ld hl, SGBPacket_BiosPatch1
@@ -194,7 +194,7 @@ SendPacketAndWait:
 
 ; SGB only: decompress data at HL to $9000, show it as a 20x13 tile map, send the *_TRN packet at DE, turn the LCD off
 SGBTransferTiles:
-	ld a, [hSGBFlag]
+	ld a, [hPlainGameBoy]
 	and a, a
 	ret nz
 	di
@@ -210,7 +210,7 @@ SGBTransferTiles:
 	push de
 	ld a, [$4000]
 	ld de, $9000
-	call Func_00_3a55
+	call DecompressTiles
 	ld hl, $9800
 	ld de, $000c
 	ld a, $00
@@ -260,7 +260,7 @@ SGBDelay:
 
 ; SGB only: MASK_EN freeze, CHR_TRN 0 and 1, PCT_TRN, clear VRAM, MASK_EN cancel
 LoadSGBBorder:
-	ld a, [hSGBFlag]
+	ld a, [hPlainGameBoy]
 	and a, a
 	ret nz
 	ld hl, SGBPacket_MaskFreeze
@@ -301,7 +301,7 @@ LoadSGBBorder:
 
 ; SGB only: send attribute packet B from SGBAttributePointers
 SendSGBAttributes:
-	ld a, [hSGBFlag]
+	ld a, [hPlainGameBoy]
 	and a, a
 	ret nz
 	ld a, b
@@ -321,7 +321,7 @@ SendPacketFromTable:
 
 ; SGB only: send palette packet B from SGBPalettePointers
 SendSGBPalette:
-	ld a, [hSGBFlag]
+	ld a, [hPlainGameBoy]
 	and a, a
 	ret nz
 	ld a, b
@@ -593,15 +593,15 @@ SGBPalette_BarbosBastion:
 	baserom $0010
 
 ; length $0f + PAL01 packet: 7 little-endian RGB555 colours (shared colour 0, then 2 x 3); table index $2b
-SGBPalette_ArichAttack:
+SGBPalette_BleakMagic:
 	baserom $0010
 
 ; length $0f + PAL01 packet: 7 little-endian RGB555 colours (shared colour 0, then 2 x 3); table index $2c
-SGBPalette_KrazyKaos:
+SGBPalette_ArichAttack:
 	baserom $0010
 
 ; length $0f + PAL01 packet: 7 little-endian RGB555 colours (shared colour 0, then 2 x 3); table index $2d
-SGBPalette_BleakMagic:
+SGBPalette_KrazyKaos:
 	baserom $0010
 
 ; length $0f + PAL01 packet: 7 little-endian RGB555 colours (shared colour 0, then 2 x 3); table index $2e
@@ -615,7 +615,7 @@ SGBPalette_KRoolsLastStand:
 ; SGB only: build a 6-packet ATTR_CHR at $C600 from attribute map A and send it
 SendSGBAttributeMap:
 	ld d, a
-	ld a, [hSGBFlag]
+	ld a, [hPlainGameBoy]
 	and a, a
 	ret nz
 	ld hl, wMapRowPointers
@@ -816,10 +816,10 @@ InitSGB:
 .l40de:
 	xor a, a
 .l40df:
-	ld [hSGBFlag], a
+	ld [hPlainGameBoy], a
 	ld hl, SGBPacket_OnePlayer
 	call SendPacketAndWait
-	ld a, [hSGBFlag]
+	ld a, [hPlainGameBoy]
 	and a, a
 	ret nz
 	ld hl, SGBPacket_BiosPatch1
@@ -911,7 +911,7 @@ SendPacketAndWait:
 
 ; SGB only: decompress data at HL to $9000, show it as a 20x13 tile map, send the *_TRN packet at DE, turn the LCD off
 SGBTransferTiles:
-	ld a, [hSGBFlag]
+	ld a, [hPlainGameBoy]
 	and a, a
 	ret nz
 	di
@@ -927,7 +927,7 @@ SGBTransferTiles:
 	push de
 	ld a, [$4000]
 	ld de, $9000
-	call Func_00_3a55
+	call DecompressTiles
 	ld hl, $9800
 	ld de, $000c
 	ld a, $00
@@ -977,21 +977,21 @@ SGBDelay:
 
 ; SGB only: MASK_EN freeze, CHR_TRN 0 and 1, PCT_TRN, clear VRAM, MASK_EN cancel
 LoadSGBBorder:
-	ld a, [hSGBFlag]
+	ld a, [hPlainGameBoy]
 	and a, a
 	ret nz
 	ld hl, SGBPacket_MaskFreeze
 	call SendPacketAndWait
 	ld a, $04
 	ld [$2000], a
-	ld hl, Data_04_47a2_RevA
+	ld hl, SgbTransferDataSentAt04
 	ld de, SGBPacket_ChrTransfer0
 	call SGBTransferTiles
-	ld hl, Data_04_5412_RevA
+	ld hl, SgbTransferDataSentAt04_2
 	ld de, SGBPacket_ChrTransfer1
 	call SGBTransferTiles
 	ld de, SGBPacket_PctTransfer
-	ld hl, Data_04_5ffb_RevA
+	ld hl, SgbTransferDataSentAt04_3
 	call SGBTransferTiles
 	ld hl, rLCDC
 	res 7, [hl]
@@ -1018,7 +1018,7 @@ LoadSGBBorder:
 
 ; SGB only: send attribute packet B from SGBAttributePointers
 SendSGBAttributes:
-	ld a, [hSGBFlag]
+	ld a, [hPlainGameBoy]
 	and a, a
 	ret nz
 	ld a, b
@@ -1038,7 +1038,7 @@ SendPacketFromTable:
 
 ; SGB only: send palette packet B from SGBPalettePointers
 SendSGBPalette:
-	ld a, [hSGBFlag]
+	ld a, [hPlainGameBoy]
 	and a, a
 	ret nz
 	ld a, b
@@ -1310,15 +1310,15 @@ SGBPalette_BarbosBastion:
 	baserom $0010
 
 ; length $0f + PAL01 packet: 7 little-endian RGB555 colours (shared colour 0, then 2 x 3); table index $2b
-SGBPalette_ArichAttack:
+SGBPalette_BleakMagic:
 	baserom $0010
 
 ; length $0f + PAL01 packet: 7 little-endian RGB555 colours (shared colour 0, then 2 x 3); table index $2c
-SGBPalette_KrazyKaos:
+SGBPalette_ArichAttack:
 	baserom $0010
 
 ; length $0f + PAL01 packet: 7 little-endian RGB555 colours (shared colour 0, then 2 x 3); table index $2d
-SGBPalette_BleakMagic:
+SGBPalette_KrazyKaos:
 	baserom $0010
 
 ; length $0f + PAL01 packet: 7 little-endian RGB555 colours (shared colour 0, then 2 x 3); table index $2e
@@ -1332,7 +1332,7 @@ SGBPalette_KRoolsLastStand:
 ; SGB only: build a 6-packet ATTR_CHR at $C600 from attribute map A and send it
 SendSGBAttributeMap:
 	ld d, a
-	ld a, [hSGBFlag]
+	ld a, [hPlainGameBoy]
 	and a, a
 	ret nz
 	ld hl, wMapRowPointers
@@ -1421,13 +1421,16 @@ Data_04_4748_RevA:
 SGBAttributeMap_Title:
 	baserom $0055
 
-Data_04_47a2_RevA:
+SgbTransferDataSentAt04:
 	baserom $0c70
 
-Data_04_5412_RevA:
+SgbTransferDataSentAt04_2:
 	baserom $0be9
 
-Data_04_5ffb_RevA:
+SgbTransferDataSentAt04_3:
+	baserom $05c5
+
+Data_04_65c0_RevA:
 	baserom_rest
 ELIF _JPPROTO
 
@@ -1529,10 +1532,10 @@ InitSGB:
 .l40de:
 	xor a, a
 .l40df:
-	ld [hSGBFlag], a
+	ld [hPlainGameBoy], a
 	ld hl, SGBPacket_OnePlayer
 	call SendPacketAndWait
-	ld a, [hSGBFlag]
+	ld a, [hPlainGameBoy]
 	and a, a
 	ret nz
 	ld hl, SGBPacket_BiosPatch1
@@ -1624,7 +1627,7 @@ SendPacketAndWait:
 
 ; SGB only: decompress data at HL to $9000, show it as a 20x13 tile map, send the *_TRN packet at DE, turn the LCD off
 SGBTransferTiles:
-	ld a, [hSGBFlag]
+	ld a, [hPlainGameBoy]
 	and a, a
 	ret nz
 	di
@@ -1640,7 +1643,7 @@ SGBTransferTiles:
 	push de
 	ld a, [$4000]
 	ld de, $9000
-	call Func_00_3a55
+	call DecompressTiles
 	ld hl, $9800
 	ld de, $000c
 	ld a, $00
@@ -1690,21 +1693,21 @@ SGBDelay:
 
 ; SGB only: MASK_EN freeze, CHR_TRN 0 and 1, PCT_TRN, clear VRAM, MASK_EN cancel
 LoadSGBBorder:
-	ld a, [hSGBFlag]
+	ld a, [hPlainGameBoy]
 	and a, a
 	ret nz
 	ld hl, SGBPacket_MaskFreeze
 	call SendPacketAndWait
 	ld a, $04
 	ld [$2000], a
-	ld hl, Data_04_47a2_RevA
+	ld hl, SgbTransferDataSentAt04
 	ld de, SGBPacket_ChrTransfer0
 	call SGBTransferTiles
-	ld hl, Data_04_5412_RevA
+	ld hl, SgbTransferDataSentAt04_2
 	ld de, SGBPacket_ChrTransfer1
 	call SGBTransferTiles
 	ld de, SGBPacket_PctTransfer
-	ld hl, Data_04_5ffb_RevA
+	ld hl, SgbTransferDataSentAt04_3
 	call SGBTransferTiles
 	ld hl, rLCDC
 	res 7, [hl]
@@ -1731,7 +1734,7 @@ LoadSGBBorder:
 
 ; SGB only: send attribute packet B from SGBAttributePointers
 SendSGBAttributes:
-	ld a, [hSGBFlag]
+	ld a, [hPlainGameBoy]
 	and a, a
 	ret nz
 	ld a, b
@@ -1751,7 +1754,7 @@ SendPacketFromTable:
 
 ; SGB only: send palette packet B from SGBPalettePointers
 SendSGBPalette:
-	ld a, [hSGBFlag]
+	ld a, [hPlainGameBoy]
 	and a, a
 	ret nz
 	ld a, b
@@ -2023,15 +2026,15 @@ SGBPalette_BarbosBastion:
 	baserom $0010
 
 ; length $0f + PAL01 packet: 7 little-endian RGB555 colours (shared colour 0, then 2 x 3); table index $2b
-SGBPalette_ArichAttack:
+SGBPalette_BleakMagic:
 	baserom $0010
 
 ; length $0f + PAL01 packet: 7 little-endian RGB555 colours (shared colour 0, then 2 x 3); table index $2c
-SGBPalette_KrazyKaos:
+SGBPalette_ArichAttack:
 	baserom $0010
 
 ; length $0f + PAL01 packet: 7 little-endian RGB555 colours (shared colour 0, then 2 x 3); table index $2d
-SGBPalette_BleakMagic:
+SGBPalette_KrazyKaos:
 	baserom $0010
 
 ; length $0f + PAL01 packet: 7 little-endian RGB555 colours (shared colour 0, then 2 x 3); table index $2e
@@ -2045,7 +2048,7 @@ SGBPalette_KRoolsLastStand:
 ; SGB only: build a 6-packet ATTR_CHR at $C600 from attribute map A and send it
 SendSGBAttributeMap:
 	ld d, a
-	ld a, [hSGBFlag]
+	ld a, [hPlainGameBoy]
 	and a, a
 	ret nz
 	ld hl, wMapRowPointers
@@ -2134,13 +2137,16 @@ Data_04_4748_RevA:
 SGBAttributeMap_Title:
 	baserom $0055
 
-Data_04_47a2_RevA:
+SgbTransferDataSentAt04:
 	baserom $0c71
 
-Data_04_5412_RevA:
+SgbTransferDataSentAt04_2:
 	baserom $0bea
 
-Data_04_5ffb_RevA:
+SgbTransferDataSentAt04_3:
+	baserom $05c5
+
+Data_04_65c0_RevA:
 	baserom_rest
 ELIF _JP
 

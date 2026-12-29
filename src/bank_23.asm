@@ -9,10 +9,10 @@ Data_23_4001_JP:
 Data_23_4801_JP:
 	baserom $0800
 
-Data_23_5001_JP:
+UncompressedMapLoadedAt23:
 	baserom $0402
 
-Data_23_5403_JP:
+UncompressedMapLoadedAt23_2:
 	baserom $0402
 
 Data_23_5805_JP:
@@ -27,7 +27,7 @@ Data_23_5845_JP:
 Data_23_6045_JP:
 	baserom $0800
 
-Data_23_6845_JP:
+UncompressedMapLoadedAt23_3:
 	baserom $0402
 
 Jump_23_6c47_jp:
@@ -84,7 +84,7 @@ Jump_23_6c47_jp:
 	dec d
 	jr nz, .l6c9a_jp
 	ld sp, wDFFF
-	call Unused_00_3988
+	call UnusedLcdOff
 	ld hl, rLCDC
 	set 0, [hl]
 	res 1, [hl]
@@ -94,13 +94,13 @@ Jump_23_6c47_jp:
 	ld bc, Data_23_5845_JP
 	ld hl, $8800
 	ld d, $80
-	call Func_00_3949
+	call CopyTilesLong
 	ld bc, Data_23_6045_JP
 	ld hl, $9000
 	ld d, $80
-	call Func_00_3949
+	call CopyTilesLong
 	ld a, $23
-	ld bc, Data_23_6845_JP
+	ld bc, UncompressedMapLoadedAt23_3
 	ld hl, $9800
 	call Func_00_3b51_JP
 	ld a, $e4
@@ -108,11 +108,11 @@ Jump_23_6c47_jp:
 	ld hl, rLCDC
 	set 7, [hl]
 	ld a, $00
-	call Func_00_39e7
+	call PlayMusic
 .l6ce1_jp:
 	ld b, $00
-	call Func_00_3655
-	call Func_00_39d6
+	call WaitForScanline
+	call UpdateSound
 	jr .l6ce1_jp
 
 Func_23_6ceb_JP:
@@ -122,7 +122,7 @@ Func_23_6ceb_JP:
 	xor a, a
 	ldh [rSCX], a
 	ldh [rSCY], a
-	ld [hFFE1], a
+	ld [hDemoActive], a
 	ld [hTimeAttack], a
 	ld [hFFF9], a
 	ld [hShopNoSkip], a
@@ -131,24 +131,24 @@ Func_23_6ceb_JP:
 	ld bc, Data_23_4001_JP
 	ld hl, $8800
 	ld d, $80
-	call Func_00_3949
+	call CopyTilesLong
 	ld bc, Data_23_4801_JP
 	ld hl, $9000
 	ld d, $80
-	call Func_00_3949
-	call Func_00_3927
+	call CopyTilesLong
+	call ClearTilemaps
 	ld hl, wC000
 	ld d, $14
-	call Func_00_397b
+	call ClearMemory8
 	ld a, $23
-	ld bc, Data_23_5001_JP
+	ld bc, UncompressedMapLoadedAt23
 	ld hl, $9800
 	call Func_00_3b51_JP
 	ld a, $01
 	ldh [rVBK], a
-	call Func_00_3927
+	call ClearTilemaps
 	ld a, $23
-	ld bc, Data_23_5403_JP
+	ld bc, UncompressedMapLoadedAt23_2
 	ld hl, $9800
 	call Func_00_3b51_JP
 	xor a, a
@@ -156,7 +156,7 @@ Func_23_6ceb_JP:
 	ld a, $23
 	ld hl, Data_23_5805_JP
 	call Func_00_3b9d_JP
-	call Func_00_36d7
+	call SetSgbTitle
 	call BlankPalettes
 	ld hl, rLCDC
 	set 1, [hl]
@@ -166,17 +166,17 @@ Func_23_6ceb_JP:
 	ld a, $1a
 	ld [wTemp], a
 	ld a, $02
-	call Func_00_39e7
+	call PlayMusic
 .l6d6d_jp:
 	ld b, $00
-	call Func_00_3655
+	call WaitForScanline
 	call UpdateFadeIn
-	call Func_00_386b
+	call ReadJoypad
 	call Func_23_6e32_JP
-	call Func_00_39d6
+	call UpdateSound
 	call PlayQueuedSfx
 	ld b, $90
-	call Func_00_3655
+	call WaitForScanline
 	call hFF80
 	ld hl, wDE9E
 	inc [hl]
@@ -193,21 +193,21 @@ Func_23_6ceb_JP:
 	jr z, .l6d6d_jp
 	call Func_00_3800_JP
 	di
-	call Func_00_364a
-	call Func_00_3634
+	call DisableVBlankInterrupt
+	call DisableStatInterrupt
 	ei
-	call Func_00_3a31
+	call SilenceSound
 	ld hl, rLCDC
 	res 1, [hl]
 	set 2, [hl]
-	jp Unused_00_3988
+	jp UnusedLcdOff
 .l6dba_jp:
-	call Func_00_3a31
+	call SilenceSound
 	call Func_00_3800_JP
 	ld hl, rLCDC
 	res 1, [hl]
 	set 2, [hl]
-	call Unused_00_3988
+	call UnusedLcdOff
 	ld a, $04
 	ld [hFFAA], a
 	xor a, a
@@ -215,10 +215,10 @@ Func_23_6ceb_JP:
 	ld [hFFB3], a
 	ld [hFFA9], a
 	ld [hFFAD], a
-	ld [hFFE5], a
+	ld [hDemoButtons], a
 	dec a
 	ld [hCheckpointLevel], a
-	ld [hFFE1], a
+	ld [hDemoActive], a
 	ld hl, hShopNoSkip
 	ld a, [hl]
 	and a, $03
@@ -248,7 +248,7 @@ Func_23_6ceb_JP:
 	ld [hl+], a
 	ld [hl], e
 	ld a, $01
-	ld [hFFE4], a
+	ld [hDemoFrames], a
 	xor a, a
 	ld [hFFAC], a
 	xor a, a

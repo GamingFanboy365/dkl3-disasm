@@ -312,9 +312,9 @@ ELIF _JP
 ENDC
 	ld a, $2a
 IF !_PROTO
-	jp Func_00_249f
+	jp SpawnObject
 ELIF _PROTO
-	call Func_00_249f
+	call SpawnObject
 	ret
 ENDC
 
@@ -957,9 +957,9 @@ EllieState_WaterSpray:
 	and a, a
 	jp z, .l45d8
 IF !_JP
-	ld bc, hFFE4
+	ld bc, hDemoFrames
 ELIF _JP
-	ld bc, hFFE5
+	ld bc, hDemoButtons
 ENDC
 .l45d8:
 	add hl, bc
@@ -976,7 +976,7 @@ ENDC
 	ld d, h
 	ld e, l
 	ld a, $44
-	call Func_00_249f
+	call SpawnObject
 	ld hl, wPlayerFrame
 	ld a, [hl]
 	and a, $0f
@@ -4405,7 +4405,7 @@ PlayerState_Swim:
 	ld d, a
 	ld e, [hl]
 	ld a, $13
-	call Func_00_249f
+	call SpawnObject
 	ret
 .l5877:
 	ld c, $00
@@ -5050,14 +5050,14 @@ ENDC
 	ld [wScrollY], a
 	ld b, $00
 	call SetHudHeight
-	call Func_00_340f
-	call Func_00_336d
+	call InitTileTransfers
+	call ClearSpriteTileQueue
 	call LoadMapGraphics
 	call hFF80
-	call Func_00_3671
+	call SetSgbScreenB
 	call BlankPalettes
 	ld a, $04
-	call Func_00_39e7
+	call PlayMusic
 	ldh a, [hFFAE]
 	cp a, $06
 	jr nz, .l5bf4
@@ -5080,13 +5080,13 @@ ENDC
 	call FindFurthestMapNode
 	ld d, $02
 	ld hl, $8000
-	call Func_00_397b
+	call ClearMemory8
 	ld a, $80
 	ldh [rWY], a
 	ld a, $67
 	ldh [rLCDC], a
 IF !_JP
-	call Func_00_39b4
+	call EnableLCD
 ELIF _JP
 	call Func_00_37ea_JP
 ENDC
@@ -5107,15 +5107,15 @@ WorldMapLoop_2:
 	call QueueMapAutoWalk
 	jr .l5c3c
 .l5c2e:
-	call Func_00_386b
+	call ReadJoypad
 	ld a, [wGameBeaten]
 	and a, a
 	jr z, .l5c3c
 	ld a, $03
 	ld [wDEA1], a
 .l5c3c:
-	call Func_00_39d6
-	call Func_00_2231
+	call UpdateSound
+	call ClearOamBuffer
 	call HandleMapInput
 	call HandleMapInput
 	call DrawMapPlayerIcon
@@ -5125,12 +5125,12 @@ IF _ENGLISH
 ELIF _JAPANESE
 	call Func_02_5f7a
 ENDC
-	call Func_00_33ee
+	call UpdateScreenTilesOnly
 IF _ENGLISH
 	ld bc, wObjects
 	ld hl, $9c00
 	ld d, $04
-	call Func_00_3935
+	call CopyTiles
 ELIF _JAPANESE
 	call UpdateMapScroll
 	call UpdateMapScroll
@@ -5148,10 +5148,10 @@ IF _JP
 	call Func_00_3800_JP
 ENDC
 	di
-	call Func_00_364a
-	call Func_00_3634
+	call DisableVBlankInterrupt
+	call DisableStatInterrupt
 	ei
-	call Func_00_3a31
+	call SilenceSound
 IF !_JP
 	ld c, $02
 	ld b, $04
@@ -5159,7 +5159,7 @@ IF !_JP
 	push bc
 	call UpdateMapScroll
 	ld b, $7f
-	call Func_00_3655
+	call WaitForScanline
 	xor a, a
 	ldh [rSCX], a
 	inc a
@@ -5168,7 +5168,7 @@ IF !_JP
 	set 4, [hl]
 	res 1, [hl]
 	ld b, $90
-	call Func_00_3655
+	call WaitForScanline
 	ld hl, rLCDC
 	res 4, [hl]
 	set 1, [hl]
@@ -5189,9 +5189,9 @@ ENDC
 	res 1, [hl]
 IF !_JP
 	xor a, a
-	call Func_00_3998
+	call DisableLCD
 ELIF _JP
-	call Unused_00_3988
+	call UnusedLcdOff
 ENDC
 	ldh a, [hFFA6]
 	cp a, $7e
@@ -5400,9 +5400,9 @@ ENDC
 .l5de1:
 	ld a, $02
 IF !_PROTO
-	jp Func_00_2192
+	jp DrawMetasprite
 ELIF _PROTO
-	call Func_00_2192
+	call DrawMetasprite
 	ret
 ENDC
 
@@ -5489,7 +5489,7 @@ HandleMapInput:
 	ld bc, hFFA6
 	ld [bc], a
 	xor a, a
-	ld [wTeleporting], a
+	ld [wMenuState8E], a
 	ret
 
 ; b = signed node delta from the link table; forward moves need the node to be unlocked
@@ -5719,7 +5719,7 @@ IF _ENGLISH
 DrawMapNodeName:
 	ld hl, wObjects
 	ld d, $08
-	call Func_00_397b
+	call ClearMemory8
 ENDC
 
 Func_02_5f7a:
@@ -5825,7 +5825,7 @@ ENDC
 LoadMapGraphics:
 	ld d, $04
 	ld hl, $9a40
-	call Func_00_397b
+	call ClearMemory8
 	ldh a, [hFFAE]
 	add a, a
 	ld b, a
@@ -5849,7 +5849,7 @@ ENDC
 	ld h, a
 	ld a, e
 	ld de, $9000
-	call Func_00_3a55
+	call DecompressTiles
 	pop hl
 	inc hl
 	inc hl
@@ -5861,7 +5861,7 @@ ENDC
 	ld b, a
 	ld hl, $9800
 	ld a, e
-	call Func_00_3ab0
+	call DecompressTilemap
 IF _US
 	ld hl, MapAutoWalkTinCanValley
 ELIF _REVA
@@ -5884,10 +5884,10 @@ ELIF _JP
 	ld a, $01
 	ldh [rVBK], a
 	push hl
-	call Func_00_3927
+	call ClearTilemaps
 	ld d, $08
 	ld hl, $9c00
-	call Func_00_397b
+	call ClearMemory8
 	pop hl
 	ld a, [hl+]
 	ld c, a
@@ -5912,44 +5912,62 @@ ELIF _JP
 	call Func_00_3b9d_JP
 	ld hl, $5efc
 ENDC
-	ld a, [wTeleporting]
+	ld a, [wMenuState8E]
 	and a, a
 	jr nz, .l605a
-IF !_JP
-	ld hl, Data_14_63f3
+IF _US || _PROTO
+	ld hl, MapSpriteTiles_KRool
+ELIF _REVA
+	ld hl, WorldMapAnimTiles_6390
+ELIF _JPPROTO
+	ld hl, WorldMapAnimTiles_6395
 ELIF _JP
-	ld hl, Data_14_5f88
+	ld hl, WorldMapAnimTiles_604c
 ENDC
 	ld a, [wGameBeaten]
 	and a, a
 	jr nz, .l605a
-IF !_JP
-	ld hl, Data_14_5f88
+IF _US || _PROTO
+	ld hl, MapSpriteTiles_Kong0
+ELIF _REVA
+	ld hl, WorldMapAnimTiles_5f25
+ELIF _JPPROTO
+	ld hl, WorldMapAnimTiles_5f2a
 ELIF _JP
-	ld hl, Data_14_4c93
+	ld hl, WorldMapAnimTiles_5be1
 ENDC
 	ldh a, [hFFAC]
 	and a, a
 	jr z, .l605a
-IF !_JP
-	ld hl, Data_14_60ef
+IF _US || _PROTO
+	ld hl, MapSpriteTiles_Kong1
+ELIF _REVA
+	ld hl, WorldMapAnimTiles_608c
+ELIF _JPPROTO
+	ld hl, WorldMapAnimTiles_6091
 ELIF _JP
-	ld hl, Data_14_55fa
+	ld hl, WorldMapAnimTiles_5d48
 ENDC
 .l605a:
 	ld a, $14
 	ld de, $80a0
 IF _ENGLISH
-	call Func_00_3a55
+	call DecompressTiles
 	ld hl, $8df0
-	call Func_00_3724
+	call LoadLetterTiles
 ELIF _JAPANESE
-	call Func_00_3a55
+	call DecompressTiles
 ENDC
 	ld de, $8f90
-	ld hl, Data_1b_71a1
+IF _US || _PROTO
+	ld hl, WorldMapIconTiles
+ELIF _REVA
+	ld hl, MapMiscTiles
+ELIF _JAPANESE
+	ld hl, WorldMapAnimTiles_71a0
+ENDC
 	ld a, $1b
-	call Func_00_3a55
+	call DecompressTiles
 	ldh a, [hFFAE]
 	add a, $30
 	ld b, a
@@ -6041,8 +6059,8 @@ ENDC
 ; window, RNG seed and the six table pointers for the current map
 InitWorldMap:
 	ld a, $e7
-	ld [wDEAA], a
-	call Func_00_3837
+	ld [wRandomSeed], a
+	call SeedRandom
 	ld a, $1e
 	ld [wLevelEndTimer], a
 	ld a, $07
@@ -6051,8 +6069,8 @@ InitWorldMap:
 	ldh [rWY], a
 	xor a, a
 	ld [wShopScriptPtr], a
-	ld [wDF8C], a
-	ld [wDF8D], a
+	ld [wBossVar1], a
+	ld [wBossVulnerable], a
 	ld [wMapPathReversed], a
 	ldh [hFFA6], a
 	inc a
@@ -7537,7 +7555,7 @@ ELIF _JPPROTO
 Jump_02_692e_jpproto:
 	ld [wDE81], a
 	ld a, $32
-	ld [wC5C8], a
+	ld [wParticleSpawnX], a
 	xor a, a
 
 Jump_02_6cf0:
@@ -7547,7 +7565,7 @@ ELIF _JP
 Jump_02_692e_jpproto:
 	ld [wDE81], a
 	ld a, $32
-	ld [wC5C8], a
+	ld [wParticleSpawnX], a
 	xor a, a
 
 Jump_02_6cf0:
@@ -7578,11 +7596,15 @@ ENDC
 	ldh [rWY], a
 	ld d, $04
 	ld hl, $9a40
-	call Func_00_397b
+	call ClearMemory8
 	ld de, $9000
-	ld hl, Data_1c_6a73
+IF _US || _PROTO
+	ld hl, WrinklyRefugeTiles
+ELIF _REVA || _JPPROTO || _JP
+	ld hl, WrinklySRoom_Tiles
+ENDC
 	ld a, $1c
-	call Func_00_3a55
+	call DecompressTiles
 	ld a, $1b
 IF _US || _PROTO
 	ld bc, $7e41
@@ -7594,11 +7616,11 @@ ELIF _JP
 	ld bc, Data_02_7e49_JP
 ENDC
 	ld hl, $9800
-	call Func_00_3ab0
+	call DecompressTilemap
 IF _JP
 	ld a, $01
 	ldh [rVBK], a
-	call Func_00_3927
+	call ClearTilemaps
 	ld a, $22
 	ld bc, Data_02_6abb_JP
 	ld hl, $9800
@@ -7610,19 +7632,19 @@ IF _JP
 	call Func_00_3b9d_JP
 ENDC
 	ld a, $c2
-	ld [wTextTileBase], a
+	ld [wCollisionColumn], a
 IF _ENGLISH
 	ld hl, $8c20
-	call Func_00_3724
+	call LoadLetterTiles
 	ld hl, $8dc0
-	call Func_00_3743
+	call LoadDigitTiles
 	ld hl, $8e60
-	call Func_00_3754
+	call LoadPunctuationTiles
 ENDC
 	call hFF80
 	call BlankPalettes
 	ld a, $1c
-	call Func_00_39e7
+	call PlayMusic
 	ld a, $98
 	ldh [rWY], a
 	xor a, a
@@ -7630,10 +7652,10 @@ ENDC
 	ld b, $00
 IF _ENGLISH
 	call SetHudHeight
-	call Func_00_3697
+	call SetupMenuScreen
 ELIF _JAPANESE
 	call SetHudHeight
-	call Func_00_3697
+	call SetupMenuScreen
 	call Func_02_6a58_JPProto
 ENDC
 	ld a, [wDE81]
@@ -7643,28 +7665,28 @@ ENDC
 	ld [wDF06], a
 .l6d80:
 	call ClearSceneObjects
-	call Func_00_340f
-	call Func_00_336d
+	call InitTileTransfers
+	call ClearSpriteTileQueue
 	ld bc, $0052
 	ld de, $0050
 	ld a, $42
-	call Func_00_249f
+	call SpawnObject
 	ld a, $67
 	ldh [rLCDC], a
 IF !_JP
-	call Func_00_39b4
+	call EnableLCD
 ELIF _JP
 	call Func_00_37ea_JP
 ENDC
 
 WrinklyRefugeLoop:
-	call Func_00_2231
-	call Func_00_386b
+	call ClearOamBuffer
+	call ReadJoypad
 	call SceneControlPlayer
 	ld a, [wDEA2]
 	and a, $cf
 	ld [wDEA2], a
-	call Func_00_39d6
+	call UpdateSound
 	call PlayQueuedSfx
 	call FarUpdatePlayerAndObjects
 IF _ENGLISH
@@ -7679,12 +7701,12 @@ ELIF _JAPANESE
 	ld a, [hl+]
 	ld b, a
 	ld c, [hl]
-	ld a, [wTextTileBase]
+	ld a, [wCollisionColumn]
 	ld d, a
 	ld hl, $99e0
 	call Func_00_0500_JPProto
 ENDC
-	call Func_00_33c9
+	call UpdateMenuScreen
 	call UpdateFadeIn
 	ld hl, wDE9E
 	inc [hl]
@@ -7703,20 +7725,20 @@ IF _JP
 	call Func_00_3800_JP
 ENDC
 	di
-	call Func_00_364a
-	call Func_00_3634
+	call DisableVBlankInterrupt
+	call DisableStatInterrupt
 	ei
-	call Func_00_3a31
+	call SilenceSound
 IF !_JP
-	call Func_00_39ba
+	call FadeToWhite
 ENDC
 	ld hl, rLCDC
 	res 1, [hl]
 IF !_JP
 	xor a, a
-	call Func_00_3998
+	call DisableLCD
 ELIF _JP
-	call Unused_00_3988
+	call UnusedLcdOff
 ENDC
 	ld a, [wShopDoAction]
 	and a, a
@@ -7731,7 +7753,7 @@ ResetSceneScroll:
 	xor a, a
 	ldh [rSCY], a
 	ldh [rSCX], a
-	ld [wTextScrollY], a
+	ld [wMenuScrollY], a
 	ldh [hFFE9], a
 	ld [wPlayerFreezeTimer], a
 	ret
@@ -7741,7 +7763,7 @@ Func_02_6a58_JPProto:
 	ld bc, Data_02_6a63_JPProto
 	ld hl, $8ff0
 	ld d, $01
-	jp Func_00_3935
+	jp CopyTiles
 
 Data_02_6a63_JPProto:
 	db $60, $00, $70, $20, $78, $30, $7c, $38, $7c, $38, $78, $30, $70, $20, $60, $00
@@ -7751,7 +7773,7 @@ Func_02_6a58_JPProto:
 	ld bc, Data_02_6ab2_JP
 	ld hl, $8ff0
 	ld d, $01
-	jp Func_00_3935
+	jp CopyTiles
 
 Data_02_6ab2_JP:
 	db $60, $00, $70, $20, $78, $30, $7c, $38, $7c
@@ -7779,7 +7801,7 @@ ENDC
 	and a, a
 	jr z, .l6e27
 	ld a, $8a
-	ld [wDE8C], a
+	ld [wStripColumn], a
 IF _US || _REVA
 	ld bc, ShopScript_CardsWon
 ELIF _PROTO
@@ -7883,14 +7905,14 @@ IF _JPPROTO
 
 Jump_02_6aee_jpproto:
 	ld a, $32
-	ld [wC5C8], a
+	ld [wParticleSpawnX], a
 	xor a, a
 	ld [wC5C0_JPProto], a
 ELIF _JP
 
 Jump_02_6aee_jpproto:
 	ld a, $32
-	ld [wC5C8], a
+	ld [wParticleSpawnX], a
 	xor a, a
 	ld [wC5C0_JP], a
 ENDC
@@ -7918,11 +7940,11 @@ Jump_02_6e87:
 	ldh [rWY], a
 	ld d, $04
 	ld hl, $9a40
-	call Func_00_397b
+	call ClearMemory8
 	ld de, $9000
-	ld hl, Data_1c_4a76
+	ld hl, SheepyShopTiles
 	ld a, $1c
-	call Func_00_3a55
+	call DecompressTiles
 IF _US || _PROTO
 	ld a, $1c
 	ld bc, $7e33
@@ -7937,11 +7959,11 @@ ELIF _JP
 	ld bc, Data_02_7bbd_JPProto
 ENDC
 	ld hl, $9800
-	call Func_00_3ab0
+	call DecompressTilemap
 IF _JP
 	ld a, $01
 	ldh [rVBK], a
-	call Func_00_3927
+	call ClearTilemaps
 	ld a, $22
 	ld bc, Anim_02_4c11
 	ld hl, $9800
@@ -7953,19 +7975,19 @@ IF _JP
 	call Func_00_3b9d_JP
 ENDC
 	ld a, $b4
-	ld [wTextTileBase], a
+	ld [wCollisionColumn], a
 IF _ENGLISH
 	ld hl, $8b40
-	call Func_00_3724
+	call LoadLetterTiles
 	ld hl, $8ce0
-	call Func_00_3743
+	call LoadDigitTiles
 	ld hl, $8d80
-	call Func_00_3754
+	call LoadPunctuationTiles
 ENDC
 	call hFF80
 	call BlankPalettes
 	ld a, $05
-	call Func_00_39e7
+	call PlayMusic
 	ld a, $98
 	ldh [rWY], a
 	xor a, a
@@ -7973,10 +7995,10 @@ ENDC
 	ld b, $00
 IF _ENGLISH
 	call SetHudHeight
-	call Func_00_3697
+	call SetupMenuScreen
 ELIF _JAPANESE
 	call SetHudHeight
-	call Func_00_3697
+	call SetupMenuScreen
 	call Func_02_6a58_JPProto
 ENDC
 	ld a, [wDE81]
@@ -7986,30 +8008,30 @@ ENDC
 	ld [wDF06], a
 .l6f11:
 	call ClearSceneObjects
-	call Func_00_340f
-	call Func_00_336d
+	call InitTileTransfers
+	call ClearSpriteTileQueue
 	ld bc, $0074
 	ld de, $003f
 	ld a, $48
-	call Func_00_249f
+	call SpawnObject
 	call InitBearCoinCounter
 	ld a, $67
 	ldh [rLCDC], a
 IF !_JP
-	call Func_00_39b4
+	call EnableLCD
 ELIF _JP
 	call Func_00_37ea_JP
 ENDC
 
 SheepyShopLoop:
-	call Func_00_2231
-	call Func_00_386b
+	call ClearOamBuffer
+	call ReadJoypad
 	call SceneControlPlayer
 	call UpdateBearCoinCounter
 	ld a, [wDEA2]
 	and a, $cf
 	ld [wDEA2], a
-	call Func_00_39d6
+	call UpdateSound
 	call PlayQueuedSfx
 	call FarUpdatePlayerAndObjects
 IF _ENGLISH
@@ -8024,12 +8046,12 @@ ELIF _JAPANESE
 	ld a, [hl+]
 	ld b, a
 	ld c, [hl]
-	ld a, [wTextTileBase]
+	ld a, [wCollisionColumn]
 	ld d, a
 	ld hl, $99e0
 	call Func_00_0500_JPProto
 ENDC
-	call Func_00_33c9
+	call UpdateMenuScreen
 	call UpdateFadeIn
 	ld hl, wDE9E
 	inc [hl]
@@ -8048,23 +8070,23 @@ IF _JP
 	call Func_00_3800_JP
 ENDC
 	di
-	call Func_00_364a
-	call Func_00_3634
+	call DisableVBlankInterrupt
+	call DisableStatInterrupt
 	ei
 IF !_JP
-	call Func_00_3a31
-	call Func_00_39ba
+	call SilenceSound
+	call FadeToWhite
 ELIF _JP
-	call Func_00_3a31
+	call SilenceSound
 ENDC
 	ld hl, rLCDC
 	res 1, [hl]
 	xor a, a
 	ld [wMapAutoWalk], a
 IF !_JP
-	call Func_00_3998
+	call DisableLCD
 ELIF _JP
-	call Unused_00_3988
+	call UnusedLcdOff
 ENDC
 	ld a, [wShopDoAction]
 	and a, a
@@ -8169,7 +8191,7 @@ ENDC
 	call DrawShopText
 IF _ENGLISH
 	ld b, $90
-	call Func_00_3655
+	call WaitForScanline
 	ld hl, $99ee
 	ld b, $ce
 	ld de, BonusCoinRequirements
@@ -8204,7 +8226,7 @@ IF _ENGLISH
 	and a, $0f
 	add a, b
 	ld [hl+], a
-	call Func_00_39d6
+	call UpdateSound
 ELIF _JAPANESE
 	call Func_02_6c9f_JPProto
 	inc de
@@ -8258,7 +8280,7 @@ ShopOp_CheckRecord:
 	ld b, [hl]
 	xor a, a
 	ld [$0000], a
-	ld a, [wDE93]
+	ld a, [wCameraLookahead]
 	cp a, b
 	jp nc, .l7085
 	ld c, a
@@ -8339,7 +8361,7 @@ ENDC
 IF _ENGLISH
 	call DrawShopText
 	ld b, $90
-	call Func_00_3655
+	call WaitForScanline
 	ld hl, $9a06
 	ld b, $ce
 ELIF _JPPROTO
@@ -8351,7 +8373,7 @@ ELIF _JP
 .l6d4b_jpproto:
 	ld hl, wD240_JP
 ENDC
-	ld a, [wDE93]
+	ld a, [wCameraLookahead]
 	push af
 IF _JAPANESE
 	and a, $f0
@@ -8367,7 +8389,7 @@ IF _ENGLISH
 	and a, $0f
 	add a, b
 	ld [hl+], a
-	call Func_00_39d6
+	call UpdateSound
 ELIF _JAPANESE
 	and a, $f0
 	call Func_02_6c9f_JPProto
@@ -8425,14 +8447,14 @@ ShopOp_GivePrizes:
 	cp a, $04
 	ret nc
 .l7122:
-	ldh [hFFD7], a
+	ldh [hSpawnParam0], a
 	ld a, $4a
 	ld bc, $0074
 	ld de, $003f
 IF !_PROTO
-	jp Func_00_249f
+	jp SpawnObject
 ELIF _PROTO
-	call Func_00_249f
+	call SpawnObject
 	ret
 ENDC
 
@@ -8511,7 +8533,7 @@ ENDC
 	ld a, $06
 	ldh [hFFAE], a
 	ld a, $01
-	ld [wTeleporting], a
+	ld [wMenuState8E], a
 
 ; 04: the Kong walks out (in the ending: sets $df9d instead)
 ShopOp_End:
@@ -8685,7 +8707,7 @@ ShopHandleChoice:
 	and a, $7f
 	ld [wLevelWind], a
 	xor a, a
-	ld [wTextScrollY], a
+	ld [wMenuScrollY], a
 	ld a, [wClimbingOntoRope]
 	bit 0, a
 	jr z, .l7287
@@ -8712,7 +8734,7 @@ ENDC
 	ret z
 IF _ENGLISH
 .l7295:
-	ld a, [wTextTileBase]
+	ld a, [wCollisionColumn]
 	add a, $30
 	ld b, a
 ELIF _JAPANESE
@@ -8842,7 +8864,7 @@ Jump_02_7336:
 ; first byte = line count (1-3), then $ff-terminated lines; leaves wTextPtr after the text
 DrawShopText:
 	xor a, a
-	ld [wTextScrollY], a
+	ld [wMenuScrollY], a
 IF _ENGLISH
 	xor a, a
 	ld [wTextReady], a
@@ -8858,12 +8880,12 @@ ENDC
 	ld hl, wMapRowPointers
 	ld d, $0c
 IF _ENGLISH
-	call Func_00_397b
+	call ClearMemory8
 	ld a, [wTextPtr]
 	ld d, a
 	ld a, [wDF7F]
 	ld e, a
-	ld a, [wTextTileBase]
+	ld a, [wCollisionColumn]
 	ld c, a
 	ld a, [de]
 	inc de
@@ -8890,14 +8912,14 @@ IF _ENGLISH
 	ld a, e
 	ld [wDF7F], a
 	ld b, $90
-	call Func_00_3655
+	call WaitForScanline
 	ld bc, wMapRowPointers
 	ld hl, $99e0
 	ld d, $06
-	call Func_00_3935
-	call Func_00_39d6
+	call CopyTiles
+	call UpdateSound
 ELIF _JAPANESE
-	call Func_00_397b
+	call ClearMemory8
 	ret
 ENDC
 
@@ -8906,13 +8928,13 @@ Func_02_73a9:
 
 ; spawns object $15 and forces a redraw
 InitBearCoinCounter:
-	ld bc, hFFD7
+	ld bc, hSpawnParam0
 	ld a, $00
 	ld [bc], a
 	ld bc, $000a
 	ld de, $000a
 	ld a, $15
-	call Func_00_249f
+	call SpawnObject
 	ld a, $ff
 	ld [wDrawnBananas], a
 	ret
@@ -8948,7 +8970,7 @@ ENDC
 	ld bc, $8e80
 	ld d, $1f
 	ld e, $02
-	call Func_00_3423
+	call QueueTileTransfer
 	pop bc
 	and a, a
 	jr nz, .l740b
@@ -8964,7 +8986,7 @@ ENDC
 	ld bc, $8ea0
 	ld d, $1f
 	ld e, $02
-	call Func_00_3423
+	call QueueTileTransfer
 	and a, a
 IF !_JP
 	jr z, .l7411
@@ -8987,7 +9009,7 @@ ENDC
 	ld l, $00
 	ld bc, CoinCounterLayout
 	ld a, $02
-	jp Func_00_2192
+	jp DrawMetasprite
 
 ; 2 x (dy,dx)
 CoinCounterLayout:
@@ -10119,7 +10141,7 @@ ENDC
 ; saves with hWorld = 4 without opening the save screen
 SaveGameAfterKRool:
 	ld a, $02
-	ld [wFileSelectMode], a
+	ld [wLevelBottomLo], a
 	ld a, $04
 	ldh [hFFAE], a
 	call CopySaveFilesToWram
@@ -10129,13 +10151,13 @@ SaveGameAfterKRool:
 LoadGameScreen:
 	call CopySaveFilesToWram
 	xor a, a
-	ld [wFileSelectMode], a
+	ld [wLevelBottomLo], a
 	jr FileSelectMain
 
 ; file select in save mode; writes the save first
 SaveGameScreen:
 	ld a, $02
-	ld [wFileSelectMode], a
+	ld [wLevelBottomLo], a
 	call CopySaveFilesToWram
 	call WriteSaveFile
 	ld a, $01
@@ -10148,18 +10170,24 @@ FileSelectMain:
 	xor a, a
 	ldh [rSCY], a
 	ldh [rSCX], a
-	ld [wTextScrollY], a
+	ld [wMenuScrollY], a
 	ld de, $9000
-	ld hl, Data_1c_597e
+IF _US || _PROTO
+	ld hl, FileSelectTiles
+ELIF _REVA
+	ld hl, FileSelectScreen_Tiles
+ELIF _JAPANESE
+	ld hl, WorldMapAnimTiles_597f
+ENDC
 	ld a, $1c
-	call Func_00_3a55
-	call Func_00_3927
+	call DecompressTiles
+	call ClearTilemaps
 	ld hl, $88a0
-	call Func_00_3724
+	call LoadLetterTiles
 	ld hl, $8a00
-	call Func_00_3743
+	call LoadDigitTiles
 	ld hl, $8aa0
-	call Func_00_3754
+	call LoadPunctuationTiles
 	ld bc, $8a00
 	ld hl, $8b80
 	call BuildTallDigitTiles
@@ -10177,12 +10205,12 @@ ELIF _JP
 ENDC
 	ld hl, $9800
 IF !_JP
-	call Func_00_3ab0
+	call DecompressTilemap
 ELIF _JP
-	call Func_00_3ab0
+	call DecompressTilemap
 	ld a, $01
 	ldh [rVBK], a
-	call Func_00_3927
+	call ClearTilemaps
 	ld a, $22
 	ld bc, $5306
 	ld hl, $9800
@@ -10196,14 +10224,14 @@ ENDC
 	call FarPrintFileSlots
 	ld b, $00
 	call SetHudHeight
-	call Func_00_3697
+	call SetupMenuScreen
 	call ClearSceneObjects
-	call Func_00_340f
-	call Func_00_336d
+	call InitTileTransfers
+	call ClearSpriteTileQueue
 	ld bc, $0094
 	ld de, $004a
 	ld a, $43
-	call Func_00_249f
+	call SpawnObject
 	xor a, a
 	ld [wInBonusStage], a
 	ld [wShopDone], a
@@ -10213,21 +10241,21 @@ ENDC
 	ld a, $47
 	ldh [rLCDC], a
 IF !_JP
-	call Func_00_39b4
+	call EnableLCD
 ELIF _JP
 	call Func_00_37ea_JP
 ENDC
 	ld a, $03
-	call Func_00_39e7
+	call PlayMusic
 
 FileSelectLoop:
-	call Func_00_2231
-	call Func_00_386b
-	call Func_00_39d6
+	call ClearOamBuffer
+	call ReadJoypad
+	call UpdateSound
 	call PlayQueuedSfx
-	call Func_00_3765
+	call AnimateMenuTiles
 	call FarRunObjects
-	call Func_00_33c9
+	call UpdateMenuScreen
 	call FarPrintFileMenuAction
 	call UpdateFadeIn
 	ld hl, wDE9E
@@ -10238,20 +10266,20 @@ FileSelectLoop:
 	ld a, [wDEA2]
 	bit 2, a
 	jr z, .l7d1a
-	ld a, [wFileSelectMode]
+	ld a, [wLevelBottomLo]
 	inc a
 	and a, $01
-	ld [wFileSelectMode], a
+	ld [wLevelBottomLo], a
 .l7d1a:
 	ld a, [wDEA2]
 	and a, $0b
 	jr z, FileSelectLoop
-	ld a, [wFileSelectMode]
+	ld a, [wLevelBottomLo]
 	cp a, $01
 	jr nz, .l7d39
 IF _ENGLISH
 	call FadeOutScene
-	call Func_00_3716
+	call FarSetupLostWorldFile
 ELIF _JPPROTO
 	call FadeOutScene
 	call Func_00_04e0_JPProto
@@ -10262,7 +10290,7 @@ ENDC
 	inc b
 	call nz, EraseSaveFile
 	xor a, a
-	ld [wFileSelectMode], a
+	ld [wLevelBottomLo], a
 	jp LoadGameScreen
 .l7d39:
 	call LoadSaveFile
@@ -10274,22 +10302,22 @@ ENDC
 
 FadeOutScene:
 	di
-	call Func_00_364a
-	call Func_00_3634
+	call DisableVBlankInterrupt
+	call DisableStatInterrupt
 	ei
 IF !_JP
-	call Func_00_3a31
-	call Func_00_39ba
+	call SilenceSound
+	call FadeToWhite
 ELIF _JP
-	call Func_00_3a31
+	call SilenceSound
 ENDC
 	ld hl, rLCDC
 	res 1, [hl]
 	xor a, a
 IF !_JP
-	jp Func_00_3998
+	jp DisableLCD
 ELIF _JP
-	jp Unused_00_3988
+	jp UnusedLcdOff
 ENDC
 
 ; makes 10 8x16 digits: 8 blank bytes, 16 tile bytes, 8 blank bytes
@@ -10551,7 +10579,7 @@ SceneControlPlayer:
 	ld a, [wDF06]
 	bit 7, a
 	jr nz, .l7eb7
-	ld a, [wTeleporting]
+	ld a, [wMenuState8E]
 	and a, a
 	jr z, .l7eb4
 	set 4, [hl]
@@ -10583,7 +10611,7 @@ ClearSceneObjects:
 	add hl, bc
 	dec e
 	jr nz, .l7ed5
-	ld hl, wC2E0
+	ld hl, wSpriteTileUnits
 	ld e, $0c
 	xor a, a
 .l7ee0:
@@ -10599,12 +10627,12 @@ KRoolFarewellScene:
 	ret z
 IF _JPPROTO
 	ld a, $01
-	ld [wC5C8], a
+	ld [wParticleSpawnX], a
 	xor a, a
 	ld [wC5C0_JPProto], a
 ELIF _JP
 	ld a, $01
-	ld [wC5C8], a
+	ld [wParticleSpawnX], a
 	xor a, a
 	ld [wC5C0_JP], a
 ENDC
@@ -10669,13 +10697,13 @@ ENDC
 	ld a, $07
 	ldh [rWX], a
 	ld de, $9000
-IF !_JP
-	ld hl, Data_14_6a17
-ELIF _JP
-	ld hl, Data_14_63f3
+IF _US || _PROTO
+	ld hl, TimeAttackUnlockTiles
+ELIF _REVA || _JPPROTO || _JP
+	ld hl, StartGateScene_Tiles
 ENDC
 	ld a, $14
-	call Func_00_3a55
+	call DecompressTiles
 	ld a, $14
 IF _US
 	ld bc, Data_02_659e
@@ -10689,11 +10717,11 @@ ELIF _JP
 	ld bc, Data_02_61f7_JP
 ENDC
 	ld hl, $9800
-	call Func_00_3ab0
+	call DecompressTilemap
 IF _JP
 	ld a, $01
 	ldh [rVBK], a
-	call Func_00_3927
+	call ClearTilemaps
 	ld a, $22
 	ld bc, CharacterStateTables
 	ld hl, $9800
@@ -10705,53 +10733,53 @@ IF _JP
 	call Func_00_3b9d_JP
 ENDC
 	ld a, $cc
-	ld [wTextTileBase], a
+	ld [wCollisionColumn], a
 IF _ENGLISH
 	ld hl, $8cc0
-	call Func_00_3724
+	call LoadLetterTiles
 	ld hl, $8f00
-	call Func_00_3754
+	call LoadPunctuationTiles
 ENDC
 	call hFF80
 	call BlankPalettes
 	ld a, $05
-	call Func_00_39e7
+	call PlayMusic
 	ld a, $98
 	ldh [rWY], a
 	xor a, a
 	ld [wDEA1], a
 	ld b, $08
 	call SetHudHeight
-	call Func_00_3697
+	call SetupMenuScreen
 	ld a, $28
 	ld [wDF06], a
 	call ClearSceneObjects
-	call Func_00_340f
-	call Func_00_336d
+	call InitTileTransfers
+	call ClearSpriteTileQueue
 	ld bc, $0074
 	ld de, $003f
 	ld a, $56
-	call Func_00_249f
+	call SpawnObject
 	ld bc, $0010
 	ld de, $0078
 	ld a, $43
-	call Func_00_249f
+	call SpawnObject
 	ld a, $67
 	ldh [rLCDC], a
 IF !_JP
-	call Func_00_39b4
+	call EnableLCD
 ELIF _JP
 	call Func_00_37ea_JP
 ENDC
 
 KRoolFarewellLoop:
-	call Func_00_2231
-	call Func_00_386b
+	call ClearOamBuffer
+	call ReadJoypad
 	call SceneControlPlayer
 	ld a, [wDEA2]
 	and a, $0f
 	ld [wDEA2], a
-	call Func_00_39d6
+	call UpdateSound
 	call FarUpdatePlayerAndObjects
 IF _ENGLISH
 	call RunShopScript
@@ -10765,12 +10793,12 @@ ELIF _JAPANESE
 	ld a, [hl+]
 	ld b, a
 	ld c, [hl]
-	ld a, [wTextTileBase]
+	ld a, [wCollisionColumn]
 	ld d, a
 	ld hl, $99e0
 	call Func_00_0500_JPProto
 ENDC
-	call Func_00_3403
+	call UpdateScreenWithObjects
 	call UpdateFadeIn
 	ld hl, wDE9E
 	inc [hl]
@@ -10789,23 +10817,23 @@ IF _JP
 	call Func_00_3800_JP
 ENDC
 	di
-	call Func_00_364a
-	call Func_00_3634
+	call DisableVBlankInterrupt
+	call DisableStatInterrupt
 	ei
 IF !_JP
-	call Func_00_3a31
-	call Func_00_39ba
+	call SilenceSound
+	call FadeToWhite
 ELIF _JP
-	call Func_00_3a31
+	call SilenceSound
 ENDC
 	ld hl, rLCDC
 	res 1, [hl]
 	xor a, a
 	ld [wMapAutoWalk], a
 IF !_JP
-	call Func_00_3998
+	call DisableLCD
 ELIF _JP
-	call Unused_00_3988
+	call UnusedLcdOff
 ENDC
 	ret
 IF _US

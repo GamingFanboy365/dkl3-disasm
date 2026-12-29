@@ -26,17 +26,46 @@ ENDC
 Tiles_Machine:
 	baserom $0a22
 
-Tiles_Snow:
+Tiles_River:
 	baserom $0ae2
 IF _US || _PROTO
 
 Tiles_Tree:
 	baserom $0aba
-ELIF _REVA || _JPPROTO || _JP
+
+Tiles_Tube:
+	baserom $0841
+
+Padding_13:
+	baserom_rest
+ELIF _REVA
 
 Tiles_Tree:
 	baserom $0abb
-ENDC
 
 Tiles_Tube:
+	baserom $0841
+
+Padding_13:
 	baserom_rest
+ELIF _JPPROTO
+
+Tiles_Tree:
+	baserom $0abb
+
+Tiles_Tube:
+	baserom $0840
+
+Padding_13:
+	baserom_rest
+ELIF _JP
+
+Tiles_Tree:
+	baserom $0abb
+
+Tiles_Tube:
+	baserom $0840
+
+Padding_13_2:
+	ds 124, $00
+ENDC

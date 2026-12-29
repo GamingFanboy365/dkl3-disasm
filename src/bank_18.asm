@@ -64,28 +64,28 @@ Map_SurfaceTension_Bonus1:
 Map_SurfaceTension_Bonus2:
 	baserom $00ad
 
-Map_BlackIceBlitz_Bonus1:
+Map_PolarPitfalls_Bonus1:
 	baserom $00a8
 IF !_PROTO
 
-Map_BlackIceBlitz_Bonus2:
+Map_PolarPitfalls_Bonus2:
 	baserom $00cb
 ELIF _PROTO
 
-Map_BlackIceBlitz_Bonus2:
+Map_PolarPitfalls_Bonus2:
 	baserom $00c7
 ENDC
 
-Map_PolarPitfalls_Bonus1:
+Map_TundraBlunda_Bonus1:
 	baserom $0094
 
-Map_PolarPitfalls_Bonus2:
+Map_TundraBlunda_Bonus2:
 	baserom $00c7
 
-Map_TundraBlunda_Bonus1:
+Map_BlackIceBlitz_Bonus2:
 	baserom $00d4
 
-Map_TundraBlunda_Bonus2:
+Map_BlackIceBlitz_Bonus1:
 	baserom $0093
 
 Map_RedWharf_Bonus1:
@@ -260,4 +260,13 @@ Map_GhoulishGrotto_Bonus2:
 	baserom $007e
 
 Map_StalagmiteFrights:
+	baserom $06a8
+IF !_JP
+
+Padding_18:
 	baserom_rest
+ELIF _JP
+
+Padding_18_2:
+	ds 245, $00
+ENDC

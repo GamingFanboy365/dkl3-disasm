@@ -2,13 +2,13 @@ IF _JP
 
 SECTION "Bank 20", ROMX[$4000], BANK[$20]
 
-GBCMetatiles_River:
+GBCMetatiles_Wharf:
 	baserom $007f
 
 GBCMetatiles_Tree:
 	baserom $0f81
 
-GBCMetatiles_Snow:
+GBCMetatiles_River:
 	baserom $006a
 
 GBCMetatiles_Jungle:
@@ -23,9 +23,9 @@ GBCMetatiles_Cliff:
 GBCMetatiles_Cave:
 	baserom $0f65
 
-GBCMetatiles_Coral:
+GBCMetatiles_Mill:
 	baserom $006d
 
-GBCMetatiles_Mill:
+GBCMetatiles_Snow:
 	baserom_rest
 ENDC

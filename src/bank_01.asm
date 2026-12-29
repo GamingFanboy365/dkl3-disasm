@@ -10,7 +10,7 @@ StartSongEntry:
 
 ; Bank 1 entry 2: jump to UpdateSound (called by 00:39d6)
 UpdateSoundEntry:
-	jp UpdateSound
+	jp UpdateSound_2
 	jp SoundInit
 
 ; Start a sound effect on channel page B ($DB-$DE); A = 2*id-1 (0 stops); reads SfxPointers, sets speed then loads instrument
@@ -374,7 +374,7 @@ StartSongChannelLoop:
 	ret
 
 ; Per-update driver: advance tempo, run music and SFX for 4 channels, flush register shadows to the APU
-UpdateSound:
+UpdateSound_2:
 	ld hl, wMusicTempo
 	ld a, [hl-]
 	add a, [hl]
@@ -2719,7 +2719,7 @@ Music1C_Ch4:
 MusicSub_61AD:
 	baserom $000c
 
-; music stream, song $0d channel 1 (Ugly Ducting, Whiplash Dash, Barbos Bastion, Arich Attack)
+; music stream, song $0d channel 1 (Ugly Ducting, Whiplash Dash, Barbos Bastion, Bleak Magic)
 Music0D_Ch1:
 	baserom $0004
 
@@ -2771,7 +2771,7 @@ MusicSub_623D:
 MusicSub_6246:
 	baserom $0014
 
-; music stream, song $0d channel 2 (Ugly Ducting, Whiplash Dash, Barbos Bastion, Arich Attack)
+; music stream, song $0d channel 2 (Ugly Ducting, Whiplash Dash, Barbos Bastion, Bleak Magic)
 Music0D_Ch2:
 	baserom $0003
 
@@ -2783,7 +2783,7 @@ Music21_Ch2:
 MusicSub_62A4:
 	baserom $0013
 
-; music stream, song $0d channel 3 (Ugly Ducting, Whiplash Dash, Barbos Bastion, Arich Attack)
+; music stream, song $0d channel 3 (Ugly Ducting, Whiplash Dash, Barbos Bastion, Bleak Magic)
 Music0D_Ch3:
 	baserom $000c
 
@@ -2811,7 +2811,7 @@ MusicSub_6324:
 MusicSub_6333:
 	baserom $0014
 
-; music stream, song $0d channel 4 (Ugly Ducting, Whiplash Dash, Barbos Bastion, Arich Attack); song $21 channel 4 (song $0d entered after its intro)
+; music stream, song $0d channel 4 (Ugly Ducting, Whiplash Dash, Barbos Bastion, Bleak Magic); song $21 channel 4 (song $0d entered after its intro)
 Music0D_Ch4:
 	baserom $001a
 
@@ -3443,7 +3443,7 @@ MusicSub_6E3D:
 MusicSub_6E42:
 	baserom $0008
 
-; music stream, song $1b channel 1 (Koco Channel, Redwood Rampage, Clifftop Critters, Karbine Kaos, Krazy Kaos, K.Rools Last Stand)
+; music stream, song $1b channel 1 (Koco Channel, Redwood Rampage, Clifftop Critters, Karbine Kaos, Arich Attack, K.Rools Last Stand)
 Music1B_Ch1:
 	baserom $003a
 
@@ -3503,7 +3503,7 @@ MusicSub_6F36:
 MusicSub_6F43:
 	baserom $000e
 
-; music stream, song $1b channel 2 (Koco Channel, Redwood Rampage, Clifftop Critters, Karbine Kaos, Krazy Kaos, K.Rools Last Stand)
+; music stream, song $1b channel 2 (Koco Channel, Redwood Rampage, Clifftop Critters, Karbine Kaos, Arich Attack, K.Rools Last Stand)
 Music1B_Ch2:
 	baserom $001b
 
@@ -3523,7 +3523,7 @@ MusicSub_6F80:
 MusicSub_6F87:
 	baserom $0009
 
-; music stream, song $1b channel 3 (Koco Channel, Redwood Rampage, Clifftop Critters, Karbine Kaos, Krazy Kaos, K.Rools Last Stand)
+; music stream, song $1b channel 3 (Koco Channel, Redwood Rampage, Clifftop Critters, Karbine Kaos, Arich Attack, K.Rools Last Stand)
 Music1B_Ch3:
 	baserom $0052
 
@@ -3555,7 +3555,7 @@ MusicSub_700C:
 MusicSub_702C:
 	baserom $0010
 
-; music stream, song $1b channel 4 (Koco Channel, Redwood Rampage, Clifftop Critters, Karbine Kaos, Krazy Kaos, K.Rools Last Stand)
+; music stream, song $1b channel 4 (Koco Channel, Redwood Rampage, Clifftop Critters, Karbine Kaos, Arich Attack, K.Rools Last Stand)
 Music1B_Ch4:
 	baserom $0067
 
@@ -3923,7 +3923,7 @@ MusicSub_78AA:
 MusicSub_78B0:
 	baserom $0009
 
-; music stream, song $16 channel 1 (Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble, Bleak Magic)
+; music stream, song $16 channel 1 (Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble, Krazy Kaos)
 Music16_Ch1:
 	baserom $000f
 
@@ -3999,7 +3999,7 @@ MusicSub_79C6:
 MusicSub_79C9:
 	baserom $002b
 
-; music stream, song $16 channel 2 (Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble, Bleak Magic)
+; music stream, song $16 channel 2 (Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble, Krazy Kaos)
 Music16_Ch2:
 	baserom $001c
 
@@ -4019,7 +4019,7 @@ MusicSub_7A19:
 MusicSub_7A25:
 	baserom $0013
 
-; music stream, song $16 channel 3 (Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble, Bleak Magic)
+; music stream, song $16 channel 3 (Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble, Krazy Kaos)
 Music16_Ch3:
 	baserom $0003
 
@@ -4039,7 +4039,7 @@ MusicSub_7A54:
 MusicSub_7A5B:
 	baserom $0006
 
-; music stream, song $16 channel 4 (Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble, Bleak Magic)
+; music stream, song $16 channel 4 (Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble, Krazy Kaos)
 Music16_Ch4:
 	baserom $000c
 
