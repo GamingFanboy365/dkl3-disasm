@@ -161,8 +161,8 @@ ELIF _JP
 ENDC
 	ld [$2000], a
 IF !_JP
-	call Func_04_40a2
-	call Func_04_41c7
+	call InitSGB
+	call LoadSGBBorder
 ELIF _JP
 	call Func_06_7f29_JP
 ENDC
@@ -177,7 +177,7 @@ ELIF _JP
 ENDC
 	call Func_00_3837
 IF !_JP
-	ldh a, [hFFA1]
+	ldh a, [hSGBFlag]
 	and a, a
 	ld a, $1b
 	jr nz, StoreDefaultPalette
@@ -260,7 +260,7 @@ ENDC
 ; forget the checkpoint level ($FFA7 = $FF) and open the map
 EnterWorldMap:
 	xor a, a
-	ld [wC5B5], a
+	ld [wMapMoving], a
 	dec a
 	ldh [hCheckpointLevel], a
 
@@ -363,7 +363,7 @@ PlayLevel:
 	ld b, $05
 	ld a, $04
 	ld [$2000], a
-	call Func_04_4232
+	call SendSGBPalette
 ENDC
 
 Func_00_0237:
@@ -389,9 +389,9 @@ ENDC
 	call Func_00_378a
 IF !_JP
 	ld b, $04
-	call Func_04_421d
+	call SendSGBAttributes
 	ld b, $05
-	call Func_04_421d
+	call SendSGBAttributes
 ENDC
 	ld b, $08
 	jr PlayLevelLoadHeader
@@ -400,9 +400,9 @@ IF !_JP
 ; non-boss SGB packets, HUD height 0
 PlayLevelNormalSetup:
 	ld b, $02
-	call Func_04_421d
+	call SendSGBAttributes
 	ld b, $03
-	call Func_04_421d
+	call SendSGBAttributes
 ENDC
 .l0268:
 	ld b, $00
@@ -453,7 +453,7 @@ PlayLevelReadFlags:
 	ld [wScreenFlashes], a
 	ld hl, wLevelProperties
 	res 3, [hl]
-	ld hl, sA31C
+	ld hl, sLevelFlags
 	ldh a, [hFFA6]
 	add a, l
 	ld l, a
@@ -470,7 +470,7 @@ PlayLevelReadFlags:
 ; common start for a level, a bonus stage and the return from a bonus stage
 StartStage:
 	ld a, $01
-	ld [wC5BB], a
+	ld [wSkipMusicIntro], a
 	call BlankPalettes
 	call Func_00_1d64
 	ld a, $05
@@ -650,7 +650,7 @@ LeaveNormalLevel:
 
 ; store hLevelFlags in SRAM $A31C+level and take one life (not below 0)
 LoseLife:
-	ld bc, sA31C
+	ld bc, sLevelFlags
 	ldh a, [hFFA6]
 	add a, c
 	ld c, a
@@ -773,9 +773,9 @@ IF !_JP
 	ld b, $02
 	ld a, $04
 	ld [$2000], a
-	call Func_04_421d
+	call SendSGBAttributes
 	ld b, $03
-	call Func_04_421d
+	call SendSGBAttributes
 ENDC
 	ld b, $00
 	pop af
@@ -1176,7 +1176,7 @@ UpdatePlayer:
 	call Func_05_4b78
 	xor a, a
 	ld [wC5C2], a
-	ld [wC5C3], a
+	ld [wCardGameWon], a
 	ld [wParticleRise], a
 	ld a, $05
 	ld [$2000], a
@@ -2469,7 +2469,7 @@ ENDC
 	ld a, [wLevelBottom]
 	cp a, d
 	jr nz, .l0e77
-	ld a, [wDF64]
+	ld a, [wFileSelectMode]
 	cp a, e
 	jr c, PlayerFellOut
 .l0e77:
@@ -3970,7 +3970,7 @@ ScanMapForObjects:
 	ld b, a
 	ld c, [hl]
 IF !_JP
-	ld hl, hFFFC
+	ld hl, hShopNoSkip
 ELIF _JP
 	ld hl, hFFFC_JP
 ENDC
@@ -3991,7 +3991,7 @@ ENDC
 	ld d, a
 	ld e, [hl]
 IF !_JP
-	ld hl, hFFFC
+	ld hl, hShopNoSkip
 ELIF _JP
 	ld hl, hFFFC_JP
 ENDC
@@ -7689,7 +7689,7 @@ Func_00_29bd:
 	dec b
 .l2a0a:
 	inc e
-	ld hl, wDF7C
+	ld hl, wTextTileBase
 	ld d, $05
 .l2a10:
 	ld a, [bc]
@@ -7901,7 +7901,7 @@ Func_00_2ae6:
 	dec b
 .l2b38:
 	inc e
-	ld hl, wDF7C
+	ld hl, wTextTileBase
 	ld d, $03
 .l2b3e:
 	ld a, [bc]
@@ -7925,7 +7925,7 @@ Func_00_2ae6:
 	dec d
 	jr nz, .l2b54
 .l2b58:
-	ld bc, wDF7C
+	ld bc, wTextTileBase
 	pop hl
 	call Func_00_2c62
 	jr nc, .l2b65
@@ -8934,7 +8934,7 @@ ENDC
 IF !_JP
 	ld a, $04
 	ld [$2000], a
-	call Func_04_4232
+	call SendSGBPalette
 ELIF _JP
 	ld a, [hl]
 	ld l, c
@@ -8963,11 +8963,11 @@ ENDC
 .l30f8:
 	ld a, $10
 	ld [$2000], a
-	ld a, [wC5BB]
+	ld a, [wSkipMusicIntro]
 	and a, a
 	jr z, .l310c
 	xor a, a
-	ld [wC5BB], a
+	ld [wSkipMusicIntro], a
 	ld a, [hl+]
 	add a, $14
 	jr .l310d
@@ -8988,13 +8988,13 @@ ENDC
 	ld [$2000], a
 IF _ENGLISH
 	ld bc, $4bd4
-	ldh a, [hFFA1]
+	ldh a, [hSGBFlag]
 	and a, a
 	jr z, .l312f
 	ld bc, Data_1f_4be4
 ELIF _JPPROTO
 	ld bc, $4bd4
-	ldh a, [hFFA1]
+	ldh a, [hSGBFlag]
 	and a, a
 	jr z, .l312f
 	ld bc, Data_1f_4be4_JPProto
@@ -9113,7 +9113,7 @@ Func_00_31d6:
 	ld a, [hl+]
 	ld [wLevelBottom], a
 	ld a, [hl+]
-	ld [wDF64], a
+	ld [wFileSelectMode], a
 	ret
 
 Func_00_31df:
@@ -9513,7 +9513,7 @@ Func_00_33c9:
 	call Func_00_3472
 	ld b, $78
 	call Func_00_3655
-	ld a, [wC5E8]
+	ld a, [wTextScrollY]
 	ldh [rSCY], a
 	call Func_00_353f
 	xor a, a
@@ -10111,15 +10111,15 @@ IF _ENGLISH
 	ld a, $04
 	ld [$2000], a
 	ld b, $03
-	call Func_04_4232
+	call SendSGBPalette
 	ld b, $01
-	call Func_04_421d
+	call SendSGBAttributes
 	jp Jump_00_3704
 ELIF _JPPROTO
 	ld a, $04
 	ld [$2000], a
 	ld b, $03
-	call Func_04_4232
+	call SendSGBPalette
 	ld b, $01
 	jp Jump_00_3701
 ELIF _JP
@@ -10132,14 +10132,14 @@ Func_00_3671:
 IF _ENGLISH
 	ld a, $04
 	ld [$2000], a
-	call Func_04_4232
+	call SendSGBPalette
 	ld b, $02
-	call Func_04_421d
+	call SendSGBAttributes
 	jp Jump_00_3704
 ELIF _JPPROTO
 	ld a, $04
 	ld [$2000], a
-	call Func_04_4232
+	call SendSGBPalette
 	ld b, $02
 	jr Jump_00_3701
 ELIF _JP
@@ -10163,16 +10163,16 @@ ENDC
 
 Func_00_3697:
 	xor a, a
-	ld [wDF8E], a
+	ld [wTeleporting], a
 	ld a, [$4000]
 	push af
 IF !_JP
 	ld a, $04
 	ld [$2000], a
 	ld b, $04
-	call Func_04_4232
+	call SendSGBPalette
 	ld b, $00
-	call Func_04_421d
+	call SendSGBAttributes
 ENDC
 	ld bc, $0000
 	ld de, $0070
@@ -10182,7 +10182,7 @@ IF !_PROTO
 ELIF _PROTO
 	ld [wLevelProperties], a
 	ld [wC5C2], a
-	ld [wC5C3], a
+	ld [wCardGameWon], a
 	ld [wParticleRise], a
 ENDC
 	dec a
@@ -10210,11 +10210,11 @@ IF !_JP
 	ld a, $04
 	ld [$2000], a
 	ld b, $01
-	call Func_04_4232
+	call SendSGBPalette
 	ld b, $02
-	call Func_04_4232
+	call SendSGBPalette
 	ld b, $00
-	call Func_04_46bf
+	call SendSGBAttributeMap
 ENDC
 	jr Jump_00_3704
 
@@ -10227,11 +10227,11 @@ IF !_JP
 	ld b, $04
 
 Jump_00_36fc:
-	call Func_04_4232
+	call SendSGBPalette
 	ld b, $00
 
 Jump_00_3701:
-	call Func_04_421d
+	call SendSGBAttributes
 ENDC
 
 Jump_00_3704:
@@ -10570,7 +10570,7 @@ ENDC
 IF !_JP
 
 Func_00_3909:
-	ldh a, [hFFA1]
+	ldh a, [hSGBFlag]
 	and a, a
 	ld a, b
 	jr nz, .l3910
@@ -10580,7 +10580,7 @@ Func_00_3909:
 	ret
 
 Func_00_3913:
-	ldh a, [hFFA1]
+	ldh a, [hSGBFlag]
 	and a, a
 	ld a, b
 	jr nz, .l391a
@@ -10590,7 +10590,7 @@ Func_00_3913:
 	ret
 
 Func_00_391d:
-	ldh a, [hFFA1]
+	ldh a, [hSGBFlag]
 	and a, a
 	ld a, b
 	jr nz, .l3924
@@ -10792,7 +10792,7 @@ Func_00_39d6:
 	push af
 	ld a, $01
 	ld [$2000], a
-	call Func_01_4004
+	call UpdateSoundEntry
 	pop af
 	ld [$2000], a
 	ret
@@ -10804,7 +10804,7 @@ Func_00_39e7:
 	ld a, $01
 	ld [$2000], a
 	ld a, b
-	call Func_01_4001
+	call StartSongEntry
 	xor a, a
 	ldh [$ff10], a
 	ld a, $80
@@ -10841,7 +10841,7 @@ Jump_00_3a0c:
 	rla
 	set 0, a
 .l3a1d:
-	call Func_01_400a
+	call StartSfx
 	pop af
 	ld [$2000], a
 	ret

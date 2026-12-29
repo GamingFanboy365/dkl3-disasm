@@ -2,11 +2,11 @@
 DEF sA000                    EQU $a000
 DEF sA050                    EQU $a050
 DEF sA0A0                    EQU $a0a0
-DEF sA300                    EQU $a300
-DEF sA30D                    EQU $a30d
-DEF sA315                    EQU $a315
-DEF sA316                    EQU $a316
-DEF sA31C                    EQU $a31c
+DEF sWorkSave                EQU $a300 ; current game, same layout as a save file
+DEF sMapFlags                EQU $a30d ; 7 bytes, one per map: bit 0 boss cleared, 1 all DK coins, 6 everything complete
+DEF sBestCardTime            EQU $a315 ; BCD seconds, default $31
+DEF sShopFlags               EQU $a316 ; 6 bytes, one per world: bit 0 card game played, 1 DK coin won, 6 watch won
+DEF sLevelFlags              EQU $a31c ; $2a bytes, one per level: bit 0 cleared, 1 DK coin, 3-5 bonus stages, 6 all bonuses, 7 cleared as Kiddy/Dixie
 DEF sA340                    EQU $a340
 DEF sA350                    EQU $a350
 DEF sA381                    EQU $a381
@@ -52,15 +52,15 @@ DEF wStartPositions          EQU $c5a0 ; 5 x,y pairs in 32 pixel block units: st
 DEF wBonusStageIds           EQU $c5aa ; 3 bonus stage numbers of this level, $FF = none
 DEF wBonusReturnFacing       EQU $c5ad ; 3 facing values used after each bonus stage
 DEF wExitCode                EQU $c5b1 ; $FF none, 0-2 bonus stage entered, 3 bonus stage finished
-DEF wC5B5                    EQU $c5b5
-DEF wC5B6                    EQU $c5b6
+DEF wMapMoving               EQU $c5b5 ; world map: 1 while walking a path
+DEF wMapPathReversed         EQU $c5b6 ; world map: path is walked backwards
 DEF wGameBeaten              EQU $c5b8 ; set after clearing K.Rool Duel or K.Rool's Last Stand
 DEF wFlatFloorMode           EQU $c5b9 ; nonzero on shop/menu screens: movement uses no level map
 DEF wClockFrames             EQU $c5ba ; frame counter (0-59) of the play time clock
-DEF wC5BB                    EQU $c5bb
-DEF wC5BC                    EQU $c5bc
+DEF wSkipMusicIntro          EQU $c5bb ; non-zero: 00:30ec adds $14 to the stage music id (intro-less version); set at 00:02d4 on every stage start, cleared at 05:63ff
+DEF wHintToggle              EQU $c5bc ; alternates between the two hints of a world
 DEF wC5BD                    EQU $c5bd
-DEF wC5BF                    EQU $c5bf
+DEF wLostWorldGateFlags      EQU $c5bf ; bit 1 = 35 DK coin check passed, bit 0 = Last Stand check passed
 IF _ENGLISH
 DEF wParticleType            EQU $c5c0 ; falling particles from the level header: 0 snow, 1 leaves, $FF none (reused by the card game)
 ELIF _JAPANESE
@@ -79,9 +79,9 @@ ELIF _JAPANESE
 DEF wC5C2                    EQU $c5c3
 ENDC
 IF _ENGLISH
-DEF wC5C3                    EQU $c5c3
+DEF wCardGameWon             EQU $c5c3 ; card game result read by the shop (used for something else in levels)
 ELIF _JAPANESE
-DEF wC5C3                    EQU $c5c4
+DEF wCardGameWon             EQU $c5c4 ; card game result read by the shop (used for something else in levels)
 ENDC
 IF _ENGLISH
 DEF wC5C4                    EQU $c5c4
@@ -169,9 +169,9 @@ ELIF _JAPANESE
 DEF wC5E7                    EQU $c5e8
 ENDC
 IF _ENGLISH
-DEF wC5E8                    EQU $c5e8
+DEF wTextScrollY             EQU $c5e8 ; rSCY for the text area below the split
 ELIF _JAPANESE
-DEF wC5E8                    EQU $c5e9
+DEF wTextScrollY             EQU $c5e9 ; rSCY for the text area below the split
 ENDC
 IF _ENGLISH
 DEF wObjectExtraPtr          EQU $c5e9 ; low byte of the current object's wObjectExtra entry
@@ -277,7 +277,7 @@ DEF wC650                    EQU $c650
 DEF wC660_JPProto            EQU $c660
 DEF wC660_JP                 EQU $c660
 DEF wC6A0                    EQU $c6a0
-DEF wCF00                    EQU $cf00
+DEF wMapSaveCopy             EQU $cf00 ; copy of SRAM $a300-$a34f used by the map
 DEF wCF0D                    EQU $cf0d
 DEF wCF16                    EQU $cf16
 DEF wCF1C                    EQU $cf1c
@@ -291,12 +291,12 @@ DEF wD240_JPProto            EQU $d240
 DEF wD240_JP                 EQU $d240
 DEF wD280_JPProto            EQU $d280
 DEF wD280_JP                 EQU $d280
-DEF wDAF6                    EQU $daf6
-DEF wDAF7                    EQU $daf7
-DEF wDAF8                    EQU $daf8
-DEF wDAFB                    EQU $dafb
+DEF wMusicTempoPhase         EQU $daf6 ; tempo accumulator
+DEF wMusicTempo              EQU $daf7 ; added to the phase every update
+DEF wMusicTickFlag           EQU $daf8 ; bit 7 = phase overflowed, one music tick this update
+DEF wMusicSweep              EQU $dafb ; NR10 value written while channel 1 has no SFX
 DEF wDB00                    EQU $db00
-DEF wDB39                    EQU $db39
+DEF wSoundCh1SfxActive       EQU $db39 ; non-zero (2*id-1) while a sound effect owns the channel
 DEF wMapObjectIndex          EQU $db80 ; per map page ($C6xx up): index of its first entry in the SRAM list at $A400
 DEF wDBD0                    EQU $dbd0
 DEF wDBD2                    EQU $dbd2
@@ -433,8 +433,8 @@ DEF wLandTriggerDistance     EQU $df1c ; see animation command $92; 0 = off
 DEF wContactX                EQU $df20 ; half distance to the touched object, sign gives knockback direction
 DEF wContactTimer            EQU $df22 ; object collision is off while nonzero
 DEF wKongLetters             EQU $df23 ; bits 0-3 K,O,N,G collected; bit 4 = extra life given
-DEF wDF25                    EQU $df25
-DEF wDF26                    EQU $df26
+DEF wLaunchTimerY            EQU $df25 ; barrel launch timer; swim/flap stroke timer
+DEF wLaunchTimerX            EQU $df26 ; frames without air steering after a barrel launch
 DEF wCarriedSlot             EQU $df28 ; slot offset of the carried object, $FF = none
 DEF wDF29                    EQU $df29
 DEF wDF2A                    EQU $df2a
@@ -459,48 +459,48 @@ DEF wStateAnimTable          EQU $df5f ; current character's animation table (BE
 DEF wClimbingOntoRope        EQU $df61 ; 1 for one frame after stepping down onto a rope top
 DEF wLevelProperties         EQU $df62 ; bit 0 slippery, 3 start facing left (not used at checkpoints), 5 camera holds Y when jumping off a rope or platform (set in no header), 6 water line r
 DEF wLevelBottom             EQU $df63 ; Y (BE word at DF63/DF64) below which the player falls out; DF64 doubles as file menu selection outside levels
-DEF wDF64                    EQU $df64
-DEF wDF65                    EQU $df65
+DEF wFileSelectMode          EQU $df64 ; 0 load, 1 clear, 2 save (reused in levels)
+DEF wShopDoAction            EQU $df65 ; shop left by buying the card game / saving
 DEF wPlayerLeaving           EQU $df67 ; 1 dying, 2 leaving through an exit; ignores input effects and collisions
 DEF wDF68                    EQU $df68
 DEF wPlayerFreezeTimer       EQU $df69 ; player is neither updated nor drawn while nonzero
 DEF wBlankTimer              EQU $df6a ; frames until the palettes are switched on; input is ignored meanwhile
 DEF wPartnerIconDirty        EQU $df6b ; reload the partner icon tiles
 DEF wStageCleared            EQU $df6e ; 1 when the level or bonus stage was completed
-DEF wDF6F                    EQU $df6f
-DEF wDF70                    EQU $df70
+DEF wRawHeldButtons          EQU $df6f ; shops: real held buttons
+DEF wShopDone                EQU $df70 ; scene loop ends when non-zero
 DEF wLevelObjects            EQU $df71 ; bank and BE pointer of the level's object list
 DEF wDF74                    EQU $df74
 DEF wBlockCollision          EQU $df77 ; bank and BE pointer of the block collision table (4 bytes per block: shape, attributes for left and right half)
 DEF wInBonusStage            EQU $df7a ; 1 when the loaded header is a bonus stage header
 DEF wDF7B                    EQU $df7b
-DEF wDF7C                    EQU $df7c
+DEF wTextTileBase            EQU $df7c ; first tile of the font
 DEF wDF7D                    EQU $df7d
-DEF wDF7E                    EQU $df7e
+DEF wTextPtr                 EQU $df7e ; big-endian, DF7E-DF7F
 DEF wDF7F                    EQU $df7f
-DEF wDF80                    EQU $df80
-DEF wDF82                    EQU $df82
+DEF wTextReady               EQU $df80 ; 1 = next script text may be drawn
+DEF wTextTimer               EQU $df82 ; shops: $b4 frames per text. Map: DF82-DF86 = current path segment
 DEF wDF83                    EQU $df83
 DEF wDF84                    EQU $df84
 DEF wDF86                    EQU $df86
-DEF wDF87                    EQU $df87
-DEF wDF89                    EQU $df89
-DEF wDF8B                    EQU $df8b
+DEF wMapPathPtr              EQU $df87 ; big-endian
+DEF wMapLinkPtr              EQU $df89 ; big-endian
+DEF wShopScriptPtr           EQU $df8b ; big-endian, DF8B-DF8C
 DEF wDF8C                    EQU $df8c
 DEF wDF8D                    EQU $df8d
-DEF wDF8E                    EQU $df8e
+DEF wTeleporting             EQU $df8e ; leave the Bear shop to the right through the teleporter
 DEF wDF8F                    EQU $df8f
-DEF wDF90                    EQU $df90
+DEF wMapCoordTable           EQU $df90 ; big-endian pointer for the current map
 DEF wDF91                    EQU $df91
-DEF wDF92                    EQU $df92
+DEF wMapAutoWalkTable        EQU $df92 ; big-endian pointer for the current map
 DEF wDF93                    EQU $df93
-DEF wDF94                    EQU $df94
+DEF wMapLinkTable            EQU $df94 ; big-endian pointer for the current map
 DEF wDF95                    EQU $df95
-DEF wDF96                    EQU $df96
+DEF wMapNameTable            EQU $df96 ; big-endian pointer for the current map
 DEF wDF97                    EQU $df97
-DEF wDF98                    EQU $df98
+DEF wMapPathTable            EQU $df98 ; big-endian pointer for the current map
 DEF wDF99                    EQU $df99
-DEF wDF9A                    EQU $df9a
+DEF wMapNodeTable            EQU $df9a ; big-endian pointer for the current map
 DEF wDF9B                    EQU $df9b
 DEF wLevelWind               EQU $df9c ; wind in levels $1B-$1D, chosen by player X (05:4B78); signed value added to the player's target X velocity in the air and on the ground
 DEF wScreenFlashes           EQU $df9d ; remaining screen flashes (Ugly Ducting and Haunted Hollows)
@@ -512,11 +512,11 @@ DEF wDFA9_JP                 EQU $dfa9
 DEF wDFFF                    EQU $dfff
 DEF hFF80                    EQU $ff80
 DEF hFFA0                    EQU $ffa0
-DEF hFFA1                    EQU $ffa1
+DEF hSGBFlag                 EQU $ffa1 ; 0 = running on Super Game Boy, 3 = not; set by 04:40df
 IF !_JP
-DEF hFFA3                    EQU $ffa3
+DEF hSaveFileOffset          EQU $ffa3 ; $00, $50 or $a0
 ELIF _JP
-DEF hFFA3                    EQU $ffa2
+DEF hSaveFileOffset          EQU $ffa2 ; $00, $50 or $a0
 ENDC
 IF !_JP
 DEF hParentLevel             EQU $ffa4 ; level to return to after a bonus stage
@@ -757,8 +757,8 @@ ELIF _JP
 DEF hTimeAttack              EQU $fffa ; nonzero in time attack mode
 ENDC
 IF !_JP
-DEF hFFFC                    EQU $fffc
+DEF hShopNoSkip              EQU $fffc ; shops: 1 = after the card game, Left does not leave
 ELIF _JP
-DEF hFFFC                    EQU $fffb
+DEF hShopNoSkip              EQU $fffb ; shops: 1 = after the card game, Left does not leave
 ENDC
 DEF hFFFC_JP                 EQU $fffc

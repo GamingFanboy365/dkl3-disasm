@@ -5806,17 +5806,17 @@ Func_03_60c9:
 	ld l, a
 	xor a, a
 	ld [wDF8D], a
-	ld a, [wDF8E]
+	ld a, [wTeleporting]
 	and a, a
 	jr z, .l60dd
 	ld c, $00
 	jp Func_03_739a
 .l60dd:
-	ld a, [wDF8B]
+	ld a, [wShopScriptPtr]
 	and a, a
 	jp z, .l60eb
 	dec a
-	ld [wDF8B], a
+	ld [wShopScriptPtr], a
 	jp .l6160
 .l60eb:
 	ld a, [hl]
@@ -5872,7 +5872,7 @@ Func_03_60c9:
 	cp a, $02
 	jp nz, .l6152
 	ld a, $ff
-	ld [wDF8B], a
+	ld [wShopScriptPtr], a
 	xor a, a
 	ld [hl], a
 	ld bc, Anim_03_61bb
@@ -5928,7 +5928,7 @@ Func_03_60c9:
 	ld l, a
 	res 0, [hl]
 	pop hl
-	ld a, [wDF8B]
+	ld a, [wShopScriptPtr]
 	cp a, $3c
 	ret nc
 	dec l
@@ -5943,7 +5943,7 @@ Func_03_60c9:
 	add a, $17
 	ld l, a
 	res 5, [hl]
-	ld a, [wDF8B]
+	ld a, [wShopScriptPtr]
 	and a, $04
 	ret z
 	set 5, [hl]
@@ -6678,7 +6678,7 @@ Func_03_657c:
 	inc c
 	ld a, [bc]
 	dec c
-	ld [wDF8B], a
+	ld [wShopScriptPtr], a
 .l659c:
 	push de
 	inc bc
@@ -6700,7 +6700,7 @@ Func_03_657c:
 	ld [hl+], a
 	ld a, [wTemp2]
 	ld [hl+], a
-	ld a, [wDF8B]
+	ld a, [wShopScriptPtr]
 	ld [hl], a
 	pop hl
 	ld a, l
@@ -7070,7 +7070,7 @@ Func_03_67e5:
 	bit 7, [hl]
 	ret z
 	ld a, $01
-	ld [wDF70], a
+	ld [wShopDone], a
 	ret
 
 Anim_03_6800:
@@ -7198,7 +7198,7 @@ Func_03_6877:
 	ld c, $6e
 	jr .l68a4
 .l6895:
-	ldh a, [hFFA3]
+	ldh a, [hSaveFileOffset]
 	ld c, $72
 	and a, a
 	jr nz, .l689e
@@ -7217,7 +7217,7 @@ Func_03_68ab:
 	and a, a
 	ret nz
 	ld bc, sA350
-	ldh a, [hFFA3]
+	ldh a, [hSaveFileOffset]
 	and a, a
 	jr z, .l68c2
 	ld bc, sA383
@@ -7240,7 +7240,7 @@ Func_03_68ab:
 	jr z, .l68d9
 	ld b, $00
 .l68d9:
-	ldh a, [hFFA3]
+	ldh a, [hSaveFileOffset]
 	and a, a
 	jr z, .l68e6
 	bit 6, b
@@ -7255,7 +7255,7 @@ Func_03_68ab:
 	add a, $50
 	jr .l68f2
 .l68f2:
-	ldh [hFFA3], a
+	ldh [hSaveFileOffset], a
 	ld c, $72
 	and a, a
 	jr nz, .l68fb
@@ -7710,7 +7710,7 @@ Func_03_6b1f:
 	ldh a, [hFFAE]
 	ld e, a
 	ld d, $00
-	ld hl, sA316
+	ld hl, sShopFlags
 	add hl, de
 	ld a, $0a
 	ld [$0000], a
@@ -7724,7 +7724,7 @@ Func_03_6b1f:
 	ldh a, [hFFAE]
 	ld e, a
 	ld d, $00
-	ld hl, sA316
+	ld hl, sShopFlags
 	add hl, de
 	ld a, $0a
 	ld [$0000], a
@@ -9158,7 +9158,7 @@ Func_03_73b7:
 	ld l, [hl]
 	ld h, a
 IF !_JP
-	ld de, hFFFC
+	ld de, hShopNoSkip
 ELIF _JP
 	ld de, hFFFC_JP
 ENDC
@@ -9344,7 +9344,7 @@ ELIF _JAPANESE
 Func_03_755b:
 	ld hl, Data_03_7574_JPProto
 ENDC
-	ld a, [wDF64]
+	ld a, [wFileSelectMode]
 	add a, a
 	ld c, a
 	ld b, $00
@@ -9631,7 +9631,7 @@ ELIF _JP
 	ld hl, $53fb
 	call Func_00_3b9d_JP
 ENDC
-	ld hl, wC5BF
+	ld hl, wLostWorldGateFlags
 	ld c, $a0
 IF _ENGLISH
 	ld de, Data_03_7774

@@ -125,7 +125,7 @@ Func_23_6ceb_JP:
 	ld [hFFE1], a
 	ld [hTimeAttack], a
 	ld [hFFF9], a
-	ld [hFFFC], a
+	ld [hShopNoSkip], a
 	ld a, $ff
 	ld [wDEA1], a
 	ld bc, Data_23_4001_JP
@@ -219,7 +219,7 @@ Func_23_6ceb_JP:
 	dec a
 	ld [hCheckpointLevel], a
 	ld [hFFE1], a
-	ld hl, hFFFC
+	ld hl, hShopNoSkip
 	ld a, [hl]
 	and a, $03
 	inc [hl]
@@ -275,10 +275,10 @@ Func_23_6e32_JP:
 	ret z
 	ld b, a
 	ld hl, wD100_JP
-	ld a, [hFFFC]
+	ld a, [hShopNoSkip]
 	ld l, a
 	inc a
-	ld [hFFFC], a
+	ld [hShopNoSkip], a
 	ld [hl], b
 	ret
 .l6e4f_jp:
@@ -294,7 +294,7 @@ Func_23_6e61_JP:
 	inc bc
 	ld d, a
 	ld e, a
-	ld a, [hFFFC]
+	ld a, [hShopNoSkip]
 	sub a, d
 	ld l, a
 .l6e6a_jp:

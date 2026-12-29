@@ -118,9 +118,9 @@ Func_1f_5600_JPProto:
 	ld l, [hl]
 	ld h, a
 	ld de, wC5FE
-	ld a, [wC5C3]
+	ld a, [wCardGameWon]
 	inc a
-	ld [wC5C3], a
+	ld [wCardGameWon], a
 	add a, e
 	jr nc, .l562e_jpproto
 	inc d
@@ -143,10 +143,10 @@ Func_1f_5600_JPProto:
 	inc h
 .l5647_jpproto:
 	ld l, a
-	ld a, [wC5C3]
+	ld a, [wCardGameWon]
 	and a, $e0
 	add a, $20
-	ld [wC5C3], a
+	ld [wCardGameWon], a
 	ld de, wParticleRise
 	ld a, h
 	ld [de], a
@@ -172,7 +172,7 @@ Func_1f_5600_JPProto:
 	swap a
 	add a, $80
 	ld h, a
-	ld a, [wDF7C]
+	ld a, [wTextTileBase]
 	ld c, a
 	ld a, b
 	sub a, c
@@ -240,7 +240,7 @@ Func_1f_5600_JPProto:
 	jr .l56c2_jpproto
 .l56d7_jpproto:
 	xor a, a
-	ld [wC5C3], a
+	ld [wCardGameWon], a
 	ld hl, wParticleRise
 	pop bc
 	ld [hl], b
@@ -261,7 +261,7 @@ Func_1f_56e8_JPProto:
 	push hl
 	call Func_1f_572d_JPProto
 	xor a, a
-	ld [wC5C3], a
+	ld [wCardGameWon], a
 	ld hl, wParticleRise
 	pop bc
 	ld [hl], b
@@ -615,9 +615,9 @@ Func_1f_5600_JPProto:
 	ld l, [hl]
 	ld h, a
 	ld de, wC5FE
-	ld a, [wC5C3]
+	ld a, [wCardGameWon]
 	inc a
-	ld [wC5C3], a
+	ld [wCardGameWon], a
 	add a, e
 	jr nc, .l562e_jpproto
 	inc d
@@ -640,10 +640,10 @@ Func_1f_5600_JPProto:
 	inc h
 .l5647_jpproto:
 	ld l, a
-	ld a, [wC5C3]
+	ld a, [wCardGameWon]
 	and a, $e0
 	add a, $20
-	ld [wC5C3], a
+	ld [wCardGameWon], a
 	ld de, wParticleRise
 	ld a, h
 	ld [de], a
@@ -669,7 +669,7 @@ Func_1f_5600_JPProto:
 	swap a
 	add a, $80
 	ld h, a
-	ld a, [wDF7C]
+	ld a, [wTextTileBase]
 	ld c, a
 	ld a, b
 	sub a, c
@@ -737,7 +737,7 @@ Func_1f_5600_JPProto:
 	jr .l56c2_jpproto
 .l56d7_jpproto:
 	xor a, a
-	ld [wC5C3], a
+	ld [wCardGameWon], a
 	ld hl, wParticleRise
 	pop bc
 	ld [hl], b
@@ -758,7 +758,7 @@ Func_1f_56e8_JPProto:
 	push hl
 	call Func_1f_572d_JPProto
 	xor a, a
-	ld [wC5C3], a
+	ld [wCardGameWon], a
 	ld hl, wParticleRise
 	pop bc
 	ld [hl], b
