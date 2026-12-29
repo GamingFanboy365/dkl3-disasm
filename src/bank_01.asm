@@ -2721,7 +2721,7 @@ MusicSub_4F1C:
 	rest 192
 	endsub
 
-; music stream, song $0b channel 2 (Riverbank Riot, Surface Tension, Black Ice Blitz)
+; music stream, song $0b channel 2 (Red Wharf, Ford Knocks, Jetty Jitters)
 Music0B_Ch2:
 	transpose 0
 	duty 1, $63
@@ -2858,7 +2858,7 @@ MusicSub_4FA1:
 	note D_4, 48
 	endsub
 
-; music stream, song $0b channel 1 (Riverbank Riot, Surface Tension, Black Ice Blitz)
+; music stream, song $0b channel 1 (Red Wharf, Ford Knocks, Jetty Jitters)
 Music0B_Ch1:
 	transpose 0
 	duty 2, $63
@@ -3127,7 +3127,7 @@ MusicSub_514A:
 	note D_4
 	endsub
 
-; music stream, song $0b channel 3 (Riverbank Riot, Surface Tension, Black Ice Blitz)
+; music stream, song $0b channel 3 (Red Wharf, Ford Knocks, Jetty Jitters)
 Music0B_Ch3:
 	transpose 0
 	instrument $cf, $50, $40
@@ -3372,7 +3372,7 @@ MusicSub_5282:
 	note E_2, 6
 	endsub
 
-; music stream, song $0b channel 4 (Riverbank Riot, Surface Tension, Black Ice Blitz)
+; music stream, song $0b channel 4 (Red Wharf, Ford Knocks, Jetty Jitters)
 Music0B_Ch4:
 	transpose 0
 	rest 24
@@ -3437,7 +3437,7 @@ MusicSub_52DD:
 	envelope $24
 	endsub
 
-; music stream, song $11 channel 1 (Seabed Shanty, Coral Quarrel, Deep Reef Grief)
+; music stream, song $11 channel 1 (Total Rekoil, Liftshaft Lottery, Miller Instinct)
 Music11_Ch1:
 	duty 0, $64
 	transpose 0
@@ -3715,7 +3715,7 @@ MusicSub_548C:
 	note C_5
 	endsub
 
-; music stream, song $11 channel 2 (Seabed Shanty, Coral Quarrel, Deep Reef Grief)
+; music stream, song $11 channel 2 (Total Rekoil, Liftshaft Lottery, Miller Instinct)
 Music11_Ch2:
 	transpose 0
 	duty 0, $25
@@ -3841,7 +3841,7 @@ MusicSub_5546:
 	note C_3, 4
 	endsub
 
-; music stream, song $11 channel 3 (Seabed Shanty, Coral Quarrel, Deep Reef Grief)
+; music stream, song $11 channel 3 (Total Rekoil, Liftshaft Lottery, Miller Instinct)
 Music11_Ch3:
 	transpose 0
 	callsub 3, MusicSub_4F1C
@@ -3962,7 +3962,7 @@ MusicSub_5606:
 	note A#2, 12
 	endsub
 
-; music stream, song $11 channel 4 (Seabed Shanty, Coral Quarrel, Deep Reef Grief); song $25 channel 4 (song $11 entered after its intro)
+; music stream, song $11 channel 4 (Total Rekoil, Liftshaft Lottery, Miller Instinct); song $25 channel 4 (song $11 entered after its intro)
 Music11_Ch4:
 	transpose 0
 	callsub 1, MusicSub_561A
@@ -4991,7 +4991,7 @@ MusicSub_5C59:
 	note NOISE_66, 6
 	endsub
 
-; music stream, song $0c channel 1 (Polar Pitfalls, Tundra Blunda, Red Wharf)
+; music stream, song $0c channel 1 (Koco Channel, Riverbank Riot, Surface Tension)
 Music0C_Ch1:
 	transpose 0
 	callsub 8, MusicSub_5CFD
@@ -5208,7 +5208,7 @@ MusicSub_5D9A:
 	note C#3
 	endsub
 
-; music stream, song $0c channel 2 (Polar Pitfalls, Tundra Blunda, Red Wharf)
+; music stream, song $0c channel 2 (Koco Channel, Riverbank Riot, Surface Tension)
 Music0C_Ch2:
 	transpose -7
 	callsub 8, MusicSub_5CFD
@@ -5273,7 +5273,7 @@ MusicSub_5E08:
 	variable_length
 	endsub
 
-; music stream, song $0c channel 3 (Polar Pitfalls, Tundra Blunda, Red Wharf)
+; music stream, song $0c channel 3 (Koco Channel, Riverbank Riot, Surface Tension)
 Music0C_Ch3:
 	instrument $d0, $40, $40
 	transpose 0
@@ -5476,7 +5476,7 @@ MusicSub_5F23:
 	variable_length
 	endsub
 
-; music stream, song $0c channel 4 (Polar Pitfalls, Tundra Blunda, Red Wharf); song $20 channel 4 (song $0c entered after its intro)
+; music stream, song $0c channel 4 (Koco Channel, Riverbank Riot, Surface Tension); song $20 channel 4 (song $0c entered after its intro)
 Music0C_Ch4:
 	callsub 1, MusicSub_5F2F
 	jumpback Music0C_Ch4
@@ -5941,7 +5941,7 @@ MusicSub_61AD:
 	note NOISE_66, 6
 	endsub
 
-; music stream, song $0d channel 1 (Ugly Ducting, Whiplash Dash, Barbos Bastion, Bleak Magic)
+; music stream, song $0d channel 1 (Karbine Kaos, Bazuka Bombard, Kuchuka Karnage, Barrel Boulevard)
 Music0D_Ch1:
 	transpose 0
 	callsub 4, MusicSub_61F7
@@ -6061,7 +6061,7 @@ MusicSub_6246:
 	callsub 1, MusicSub_62E6
 	endsub
 
-; music stream, song $0d channel 2 (Ugly Ducting, Whiplash Dash, Barbos Bastion, Bleak Magic)
+; music stream, song $0d channel 2 (Karbine Kaos, Bazuka Bombard, Kuchuka Karnage, Barrel Boulevard)
 Music0D_Ch2:
 	callsub 2, MusicSub_4F1C
 
@@ -6122,7 +6122,7 @@ MusicSub_62A4:
 	variable_length
 	endsub
 
-; music stream, song $0d channel 3 (Ugly Ducting, Whiplash Dash, Barbos Bastion, Bleak Magic)
+; music stream, song $0d channel 3 (Karbine Kaos, Bazuka Bombard, Kuchuka Karnage, Barrel Boulevard)
 Music0D_Ch3:
 	transpose 0
 	rest 192
@@ -6224,7 +6224,7 @@ MusicSub_6333:
 	variable_length
 	endsub
 
-; music stream, song $0d channel 4 (Ugly Ducting, Whiplash Dash, Barbos Bastion, Bleak Magic); song $21 channel 4 (song $0d entered after its intro)
+; music stream, song $0d channel 4 (Karbine Kaos, Bazuka Bombard, Kuchuka Karnage, Barrel Boulevard); song $21 channel 4 (song $0d entered after its intro)
 Music0D_Ch4:
 	transpose 0
 	fixed_length 6
@@ -6253,7 +6253,7 @@ MusicSub_6364:
 	note NOISE_66
 	endsub
 
-; music stream, song $0e channel 2 (Simian Shimmy, Vertigo Verge, Rockface Chase)
+; music stream, song $0e channel 2 (Minky Mischief, Redwood Rampage, Simian Shimmy)
 Music0E_Ch2:
 	transpose 0
 	callsub 1, MusicSub_6394
@@ -6377,7 +6377,7 @@ MusicSub_63F5:
 	add_transpose 12
 	endsub
 
-; music stream, song $0e channel 1 (Simian Shimmy, Vertigo Verge, Rockface Chase)
+; music stream, song $0e channel 1 (Minky Mischief, Redwood Rampage, Simian Shimmy)
 Music0E_Ch1:
 	callsub 2, MusicSub_4F1C
 
@@ -6429,7 +6429,7 @@ MusicSub_6454:
 	note C_2, 6
 	endsub
 
-; music stream, song $0e channel 3 (Simian Shimmy, Vertigo Verge, Rockface Chase)
+; music stream, song $0e channel 3 (Minky Mischief, Redwood Rampage, Simian Shimmy)
 Music0E_Ch3:
 	transpose 0
 	load_wave 6
@@ -6452,7 +6452,7 @@ MusicSub_646A:
 	note C_3, 6
 	endsub
 
-; music stream, song $0e channel 4 (Simian Shimmy, Vertigo Verge, Rockface Chase)
+; music stream, song $0e channel 4 (Minky Mischief, Redwood Rampage, Simian Shimmy)
 Music0E_Ch4:
 	transpose 0
 	callsub 2, MusicSub_648D
@@ -6549,7 +6549,7 @@ MusicSub_64E1:
 	callsub 1, MusicSub_64DC
 	endsub
 
-; music stream, song $0f channel 1 (Rocketeer Rally, Footloose Falls, Rickety Rapids)
+; music stream, song $0f channel 1 (Vertigo Verge, Rockface Chase, Clifftop Critters)
 Music0F_Ch1:
 	callsub 2, MusicSub_4F1C
 	rest 96
@@ -6661,7 +6661,7 @@ MusicSub_6591:
 	note D#4
 	endsub
 
-; music stream, song $0f channel 2 (Rocketeer Rally, Footloose Falls, Rickety Rapids)
+; music stream, song $0f channel 2 (Vertigo Verge, Rockface Chase, Clifftop Critters)
 Music0F_Ch2:
 	callsub 2, MusicSub_4F1C
 	rest 96
@@ -6722,7 +6722,7 @@ MusicSub_65E6:
 	note C#5, 12
 	endsub
 
-; music stream, song $0f channel 3 (Rocketeer Rally, Footloose Falls, Rickety Rapids)
+; music stream, song $0f channel 3 (Vertigo Verge, Rockface Chase, Clifftop Critters)
 Music0F_Ch3:
 	transpose 0
 	load_wave 6
@@ -6816,7 +6816,7 @@ MusicSub_6680:
 	callsub 1, MusicSub_6667
 	endsub
 
-; music stream, song $0f channel 4 (Rocketeer Rally, Footloose Falls, Rickety Rapids)
+; music stream, song $0f channel 4 (Vertigo Verge, Rockface Chase, Clifftop Critters)
 Music0F_Ch4:
 	callsub 5, MusicSub_66C2
 
@@ -6921,7 +6921,7 @@ MusicSub_6708:
 	variable_length
 	endsub
 
-; music stream, song $10 channel 1 (Ford Knocks, Jetty Jitters, Minky Mischief)
+; music stream, song $10 channel 1 (Seabed Shanty, Coral Quarrel, Deep Reef Grief)
 Music10_Ch1:
 	transpose 0
 	callsub 2, MusicSub_6763
@@ -7029,7 +7029,7 @@ MusicSub_67A5:
 	variable_length
 	endsub
 
-; music stream, song $10 channel 2 (Ford Knocks, Jetty Jitters, Minky Mischief)
+; music stream, song $10 channel 2 (Seabed Shanty, Coral Quarrel, Deep Reef Grief)
 Music10_Ch2:
 	transpose -12
 	add_transpose -7
@@ -7139,7 +7139,7 @@ MusicSub_6846:
 	duty 0, $72
 	endsub
 
-; music stream, song $10 channel 3 (Ford Knocks, Jetty Jitters, Minky Mischief)
+; music stream, song $10 channel 3 (Seabed Shanty, Coral Quarrel, Deep Reef Grief)
 Music10_Ch3:
 	rest 192
 
@@ -7180,7 +7180,7 @@ MusicSub_688F:
 	callsub 2, MusicSub_682F
 	endsub
 
-; music stream, song $10 channel 4 (Ford Knocks, Jetty Jitters, Minky Mischief)
+; music stream, song $10 channel 4 (Seabed Shanty, Coral Quarrel, Deep Reef Grief)
 Music10_Ch4:
 	transpose 0
 	rest 162
@@ -7231,7 +7231,7 @@ MusicSub_68C1:
 	note NOISE_66, 16
 	endsub
 
-; music stream, song $12 channel 1 (Total Rekoil, K.Rool Duel)
+; music stream, song $12 channel 1 (Black Ice Blitz, Whiplash Dash)
 Music12_Ch1:
 	transpose 0
 	duty 1, $72
@@ -7452,7 +7452,7 @@ MusicSub_6A20:
 	note D#4, 6
 	endsub
 
-; music stream, song $12 channel 2 (Total Rekoil, K.Rool Duel)
+; music stream, song $12 channel 2 (Black Ice Blitz, Whiplash Dash)
 Music12_Ch2:
 	transpose 0
 	duty 1, $63
@@ -7512,7 +7512,7 @@ MusicSub_6A84:
 	variable_length
 	endsub
 
-; music stream, song $12 channel 3 (Total Rekoil, K.Rool Duel)
+; music stream, song $12 channel 3 (Black Ice Blitz, Whiplash Dash)
 Music12_Ch3:
 	transpose 0
 	load_wave 3
@@ -7573,7 +7573,7 @@ MusicSub_6ADF:
 	variable_length
 	endsub
 
-; music stream, song $12 channel 4 (Total Rekoil, K.Rool Duel)
+; music stream, song $12 channel 4 (Black Ice Blitz, Whiplash Dash)
 Music12_Ch4:
 	rest 144
 	callsub 1, MusicSub_5A52
@@ -8155,7 +8155,7 @@ MusicSub_6E42:
 	note NOISE_66, 5
 	endsub
 
-; music stream, song $1b channel 1 (Koco Channel, Redwood Rampage, Clifftop Critters, Karbine Kaos, Arich Attack, K.Rools Last Stand)
+; music stream, song $1b channel 1 (Barbos Bastion, Bleak Magic, Arich Attack, Krazy Kaos, K. Rool Duel, K. Rool's Last Stand)
 Music1B_Ch1:
 	transpose 0
 	duty 2, $48
@@ -8354,7 +8354,7 @@ MusicSub_6F43:
 	callsub 1, MusicSub_6F36
 	endsub
 
-; music stream, song $1b channel 2 (Koco Channel, Redwood Rampage, Clifftop Critters, Karbine Kaos, Arich Attack, K.Rools Last Stand)
+; music stream, song $1b channel 2 (Barbos Bastion, Bleak Magic, Arich Attack, Krazy Kaos, K. Rool Duel, K. Rool's Last Stand)
 Music1B_Ch2:
 	transpose 0
 	callsub 1, MusicSub_6F6C
@@ -8405,7 +8405,7 @@ MusicSub_6F87:
 	variable_length
 	endsub
 
-; music stream, song $1b channel 3 (Koco Channel, Redwood Rampage, Clifftop Critters, Karbine Kaos, Arich Attack, K.Rools Last Stand)
+; music stream, song $1b channel 3 (Barbos Bastion, Bleak Magic, Arich Attack, Krazy Kaos, K. Rool Duel, K. Rool's Last Stand)
 Music1B_Ch3:
 	transpose 0
 	instrument $81, $40, $40
@@ -8528,7 +8528,7 @@ MusicSub_702C:
 	variable_length
 	endsub
 
-; music stream, song $1b channel 4 (Koco Channel, Redwood Rampage, Clifftop Critters, Karbine Kaos, Arich Attack, K.Rools Last Stand)
+; music stream, song $1b channel 4 (Barbos Bastion, Bleak Magic, Arich Attack, Krazy Kaos, K. Rool Duel, K. Rool's Last Stand)
 Music1B_Ch4:
 	transpose 0
 	rest 192
@@ -8668,7 +8668,7 @@ MusicSub_7100:
 	callsub 2, MusicSub_70A3
 	endsub
 
-; music stream, song $13 channel 1 (Bazuka Bombard, Kuchuka Karnage, Barrel Boulevard)
+; music stream, song $13 channel 1 (Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble)
 Music13_Ch1:
 	transpose -12
 	rest 188
@@ -8813,7 +8813,7 @@ MusicSub_7210:
 	note C_3
 	endsub
 
-; music stream, song $13 channel 2 (Bazuka Bombard, Kuchuka Karnage, Barrel Boulevard)
+; music stream, song $13 channel 2 (Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble)
 Music13_Ch2:
 	rest 192
 
@@ -8916,7 +8916,7 @@ MusicSub_72C9:
 	note F#2, 4
 	endsub
 
-; music stream, song $13 channel 3 (Bazuka Bombard, Kuchuka Karnage, Barrel Boulevard)
+; music stream, song $13 channel 3 (Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble)
 Music13_Ch3:
 	rest 192
 
@@ -9003,7 +9003,7 @@ MusicSub_7364:
 	note G_2
 	endsub
 
-; music stream, song $13 channel 4 (Bazuka Bombard, Kuchuka Karnage, Barrel Boulevard)
+; music stream, song $13 channel 4 (Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble)
 Music13_Ch4:
 	callsub 1, MusicSub_739E
 
@@ -9491,7 +9491,7 @@ MusicSub_763A:
 	note NOISE_66, 3
 	endsub
 
-; music stream, song $15 channel 1 (Liftshaft Lottery, Miller Instinct, Stalagmite Frights, Haunted Hollows, Ghoulish Grotto)
+; music stream, song $15 channel 1 (Polar Pitfalls, Tundra Blunda, Rocketeer Rally, Footloose Falls, Rickety Rapids)
 Music15_Ch1:
 	transpose 0
 	duty 2, $51
@@ -9647,7 +9647,7 @@ MusicSub_770B:
 	note C_3, 156
 	endsub
 
-; music stream, song $15 channel 2 (Liftshaft Lottery, Miller Instinct, Stalagmite Frights, Haunted Hollows, Ghoulish Grotto)
+; music stream, song $15 channel 2 (Polar Pitfalls, Tundra Blunda, Rocketeer Rally, Footloose Falls, Rickety Rapids)
 Music15_Ch2:
 	rest 12
 	transpose 0
@@ -9726,7 +9726,7 @@ MusicSub_778F:
 	note C_3
 	endsub
 
-; music stream, song $15 channel 3 (Liftshaft Lottery, Miller Instinct, Stalagmite Frights, Haunted Hollows, Ghoulish Grotto)
+; music stream, song $15 channel 3 (Polar Pitfalls, Tundra Blunda, Rocketeer Rally, Footloose Falls, Rickety Rapids)
 Music15_Ch3:
 	transpose 0
 	instrument $81, $50, $40
@@ -9840,7 +9840,7 @@ MusicSub_7852:
 	note C_3, 24
 	endsub
 
-; music stream, song $15 channel 4 (Liftshaft Lottery, Miller Instinct, Stalagmite Frights, Haunted Hollows, Ghoulish Grotto)
+; music stream, song $15 channel 4 (Polar Pitfalls, Tundra Blunda, Rocketeer Rally, Footloose Falls, Rickety Rapids)
 Music15_Ch4:
 	callsub 4, MusicSub_4F1C
 
@@ -9900,7 +9900,7 @@ MusicSub_78B0:
 	note NOISE_66, 6
 	endsub
 
-; music stream, song $16 channel 1 (Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble, Krazy Kaos)
+; music stream, song $16 channel 1 (Stalagmite Frights, Haunted Hollows, Ghoulish Grotto, Ugly Ducting)
 Music16_Ch1:
 	rest 192
 	transpose -12
@@ -10133,7 +10133,7 @@ MusicSub_79C9:
 	add_transpose 12
 	endsub
 
-; music stream, song $16 channel 2 (Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble, Krazy Kaos)
+; music stream, song $16 channel 2 (Stalagmite Frights, Haunted Hollows, Ghoulish Grotto, Ugly Ducting)
 Music16_Ch2:
 	transpose 0
 	callsub 1, MusicSub_7A15
@@ -10186,7 +10186,7 @@ MusicSub_7A25:
 	note C_3
 	endsub
 
-; music stream, song $16 channel 3 (Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble, Krazy Kaos)
+; music stream, song $16 channel 3 (Stalagmite Frights, Haunted Hollows, Ghoulish Grotto, Ugly Ducting)
 Music16_Ch3:
 	callsub 3, MusicSub_4F1C
 
@@ -10222,7 +10222,7 @@ MusicSub_7A5B:
 	note C_3, 36
 	endsub
 
-; music stream, song $16 channel 4 (Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble, Krazy Kaos)
+; music stream, song $16 channel 4 (Stalagmite Frights, Haunted Hollows, Ghoulish Grotto, Ugly Ducting)
 Music16_Ch4:
 	callsub 4, MusicSub_4F1C
 	rest 144
