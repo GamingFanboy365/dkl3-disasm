@@ -164,6 +164,6 @@ ELIF _JP
 SheepyShopTilemap:
 	baserom $00b3
 
-Padding_14_2:
+Padding_14:
 	ds 936, $00
 ENDC

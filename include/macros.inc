@@ -156,6 +156,7 @@ ENDM
 ; Cartridge header ($0104-$014f). The logo comes from the base ROM.
 ; ---------------------------------------------------------------------------
 MACRO cartridge_header
+NintendoLogo:
 	baserom $30
 IF _US
 	db "DONKEYKONGLAND " ; title
@@ -223,4 +224,13 @@ ELIF _JP
 	db $56 ; header checksum
 	db $83, $98 ; global checksum
 ENDC
+ENDM
+
+; ---------------------------------------------------------------------------
+; Metasprites. Each sprite is a frame count, one sprite_frame per frame, then
+; one (Y, X) pair per 8x16 tile, relative to the previous tile.
+; ---------------------------------------------------------------------------
+MACRO sprite_frame ; number of 8x16 tiles, tile graphics (32-byte aligned)
+	db \1
+	db BANK(\2) << 3 | HIGH(\2) >> 5, LOW(\2 >> 5)
 ENDM

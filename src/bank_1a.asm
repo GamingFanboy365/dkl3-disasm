@@ -102,6 +102,6 @@ Padding_1a:
 	baserom_rest
 ELIF _JP
 
-Padding_1a_2:
+Padding_1a:
 	ds 417, $00
 ENDC

@@ -131,6 +131,6 @@ ELIF _JP
 Map_WhiplashDash:
 	baserom $0359
 
-Padding_17_2:
+Padding_17:
 	ds 131, $00
 ENDC

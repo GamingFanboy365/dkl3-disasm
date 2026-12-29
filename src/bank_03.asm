@@ -81,12 +81,12 @@ ObjectInitPointers:
 	farptr IdleDixieInit
 	farptr RewardItemInit
 	farptr ArichInit
-	farptr KaosShotInit
-	farptr KaosInit
-	farptr BleakEffect65Init
-	farptr BleakEffect66Init
-	farptr BleakInit
 	farptr ArichShotInit
+	farptr KaosInit
+	farptr KaosFlameInit
+	farptr KaosBarInit
+	farptr BleakInit
+	farptr BleakSnowballInit
 	farptr KRoolInit
 	farptr KRoolLightningInit
 	farptr CastMemberInit
@@ -171,12 +171,12 @@ ObjectUpdatePointers:
 	farptr WrinklyUpdate
 	farptr RewardItemUpdate
 	farptr ArichUpdate
-	farptr KaosShotUpdate
-	farptr KaosUpdate
-	farptr BleakEffect65Update
-	farptr BleakEffect66Update
-	farptr BleakUpdate
 	farptr ArichShotUpdate
+	farptr KaosUpdate
+	farptr KaosFlameUpdate
+	farptr KaosBarUpdate
+	farptr BleakUpdate
+	farptr BleakSnowballUpdate
 	farptr KRoolUpdate
 	farptr KRoolLightningUpdate
 	farptr CastMemberUpdate
@@ -750,15 +750,14 @@ KongLetterInit:
 	jr nz, .l44ca
 .l44cf:
 	and a, $01
-	jr z, Jump_03_44da
+	jr z, KongLetterAnim.l44da
 	ld bc, KongLetterAnim
 	jp SetObjectScript
 
 ; object animation script
 KongLetterAnim:
 	anim_despawn
-
-Jump_03_44da:
+.l44da:
 	ld a, e
 	add a, $0e
 	ld l, a
@@ -886,21 +885,21 @@ ExtraLifeBalloonUpdate:
 IF !_PROTO
 	ld bc, BalloonCollectAnim
 ELIF _PROTO
-	ld bc, Anim_03_4587_Proto
+	ld bc, BalloonCollectAnim_2
 ENDC
 	call SetObjectScript
 .l4586:
 	ret
 IF _PROTO
 
-Anim_03_4587_Proto:
+BalloonCollectAnim_2:
 	anim_extralife
 	anim_sprite $3b
 	frame 0, 6
 	frame 1, 6
 	frame 0, 6
 	frame 1, 6
-	anim_jump BalloonCollectAnim_Loop
+	anim_jump PuffAnim
 ENDC
 
 ; object animation script, sprite $3B
@@ -922,11 +921,12 @@ BalloonHiddenAnim_Loop:
 	frame 2, 3
 	anim_jump BalloonHiddenAnim_Loop
 
-; object animation script, sprite $3C
+; object animation script
 BalloonCollectAnim:
 	anim_extralife
 
-BalloonCollectAnim_Loop:
+; object animation script, sprite $3C
+PuffAnim:
 	anim_sprite $3c
 	frame 0, 3
 	frame 1, 3
@@ -1087,8 +1087,6 @@ BananaBunchAnim:
 	frame 3, 5
 	frame 2, 6
 	frame 1, 6
-
-Anim_03_4671:
 	frame 0, 5
 	anim_jump BananaBunchAnim
 
@@ -1397,7 +1395,7 @@ WoodenBarrelUpdate:
 	call CheckObjectBelowWater
 	bit 0, b
 	jp z, .l4830
-	ld bc, SteelKegStopAnim
+	ld bc, SteelKegFallAnim
 	jp SetObjectScript
 .l4830:
 	bit 6, [hl]
@@ -1680,7 +1678,7 @@ GetDirectionVelocity:
 	pop hl
 	ret
 
-; 5 x 3 bytes: launch sprite/state preset and timers, chosen by cannon argument
+; 5 x 3 bytes: [wLaunchTimerY, wLaunchTimerX, speed scale: 0 full, 1 three quarters, 2 half]; the cannon argument picks the entry
 BarrelLaunchPresets:
 	db $1e, $1e, $01, $64, $64, $01, $0f, $00, $01, $14, $00, $02, $00, $0f, $01
 
@@ -1704,11 +1702,11 @@ DefeatedKongInit:
 	ld l, a
 	res 0, [hl]
 	set 1, [hl]
-	ld bc, DefeatedKiddyAnim
+	ld bc, DefeatedDixieAnim
 	ldh a, [hFFAC]
 	and a, a
 	jr z, .l49e8
-	ld bc, DefeatedDixieAnim
+	ld bc, DefeatedKiddyAnim
 .l49e8:
 	jp SetObjectScript
 
@@ -1717,7 +1715,7 @@ DefeatedKongUpdate:
 	ret
 
 ; object animation script, sprite $51
-DefeatedDixieAnim:
+DefeatedKiddyAnim:
 	anim_yvel $c4
 	anim_velocity $f3, $c4
 	anim_sprite $51
@@ -1732,7 +1730,7 @@ DefeatedDixieAnim:
 	anim_end
 
 ; object animation script, sprite $33
-DefeatedKiddyAnim:
+DefeatedDixieAnim:
 	anim_yvel $c4
 	anim_velocity $f3, $c4
 	anim_sprite $33
@@ -2107,7 +2105,7 @@ KocoVerticalInit:
 	ld l, e
 	ld de, KocoVerticalAnim
 	call InitVerticalPatrol
-	jp Jump_03_4bff
+	jp KocoInit.l4bff
 
 ; type $15: swimming fish
 KocoInit:
@@ -2115,8 +2113,7 @@ KocoInit:
 	ld l, e
 	ld de, KocoAnim
 	call InitHorizontalPatrol
-
-Jump_03_4bff:
+.l4bff:
 	ld a, l
 	and a, $e0
 	add a, $16
@@ -2145,17 +2142,18 @@ KocoVerticalUpdate:
 ; object animation script
 KocoVerticalAnim:
 	anim_velocity $00, $00
-	anim_jump KocoAnim_Loop
+	anim_jump KocoSwimAnim
 
-; object animation script, sprite $02
+; object animation script
 KocoAnim:
 	anim_velocity $0a, $00
 
-KocoAnim_Loop:
+; object animation script, sprite $02
+KocoSwimAnim:
 	anim_state $80
 	anim_sprite $02
 
-KocoAnim_Loop2:
+KocoSwimAnim_Loop:
 	frame 0, 6
 	frame 1, 6
 	frame 2, 6
@@ -2164,7 +2162,7 @@ KocoAnim_Loop2:
 	frame 5, 6
 	frame 6, 6
 	frame 7, 6
-	anim_jump KocoAnim_Loop2
+	anim_jump KocoSwimAnim_Loop
 
 ; object animation script, sprite $02
 KocoTurnAnim:
@@ -2192,11 +2190,7 @@ KocoDefeatAnim:
 BootyBirdInit:
 	ld h, d
 	ld l, e
-IF !_PROTO
 	ld de, BootyBirdHoverAnim
-ELIF _PROTO
-	ld de, Data_03_4ceb_Proto
-ENDC
 	push bc
 	call InitVerticalPatrol
 	pop bc
@@ -2210,7 +2204,7 @@ ENDC
 	dec bc
 	dec bc
 	ld [hl], a
-	jp Jump_03_4c75
+	jp BootyBirdWalkerInit.l4c75
 
 ; type $18: horizontal Booty Bird without an item (never placed)
 BootyBirdWalkerInit:
@@ -2218,8 +2212,7 @@ BootyBirdWalkerInit:
 	ld l, e
 	ld de, BootyBirdFlyAnim
 	call InitHorizontalPatrol
-
-Jump_03_4c75:
+.l4c75:
 	ld a, l
 	and a, $e0
 	add a, $16
@@ -2252,7 +2245,7 @@ BootyBirdUpdate:
 	ld [hl], a
 	pop af
 	push hl
-	ld hl, Data_03_4d16
+	ld hl, BootyBirdItemScript
 	ld b, $00
 	ld c, a
 	add hl, bc
@@ -2299,11 +2292,7 @@ BootyBirdWalkerUpdate:
 	ld l, e
 	ld bc, BootyBirdDefeatAnim
 	call CheckObjectDefeated
-IF !_PROTO
 	ld bc, BootyBirdTurnAnim
-ELIF _PROTO
-	ld bc, BootyBirdTurnAnim_2
-ENDC
 	jp TurnAtBoundsOrWall
 IF !_PROTO
 
@@ -2312,7 +2301,7 @@ BootyBirdHoverAnim:
 	db $82, $00, $00, $80, $4c, $f1
 ELIF _PROTO
 
-Data_03_4ceb_Proto:
+BootyBirdHoverAnim:
 	db $82, $00, $00, $80, $4c, $f6
 ENDC
 
@@ -2328,7 +2317,7 @@ BootyBirdTurnAnim:
 ELIF _PROTO
 	db $4c, $f8
 
-BootyBirdTurnAnim_2:
+BootyBirdTurnAnim:
 	db $81, $05, $82, $00, $00, $20, $24, $90, $24, $20, $80, $4c, $f1
 ENDC
 
@@ -2336,7 +2325,7 @@ ENDC
 BootyBirdDefeatAnim:
 	db $97, $bd, $91, $dd, $2a, $2e, $32, $36, $82, $00, $00
 
-Data_03_4d16:
+BootyBirdItemScript:
 	db $3a, $3e, $95
 
 ; 9 x 3 bytes [argument, physics flag, object def]; BootyBird argument 2 is the offset from $4D16 (03 = first)
@@ -2538,7 +2527,7 @@ KrushaUpdate:
 	ld [bc], a
 	ld c, $00
 	call SetObjectHitType
-	ld bc, KrushaStunnedAnim
+	ld bc, KrushaHideAnim
 	jp SetObjectScript
 .l4e69:
 	ld a, [wDF13]
@@ -2650,7 +2639,7 @@ KrushaUpdate:
 	ld c, $0e
 	jp SetObjectHitType
 
-; category 7 or 9 depending on state
+; 9 (can be picked up) for Kiddy and Dixie, 7 for animals
 KrushaSetHitType:
 	ld c, $07
 	ld a, [wDF00]
@@ -2696,7 +2685,7 @@ KrushaRiseAnim:
 	anim_jump KrushaWalkAnim
 
 ; object animation script, sprite $07
-KrushaStunnedAnim:
+KrushaHideAnim:
 	anim_state $80
 	anim_velocity $00, $00
 	anim_sprite $07
@@ -2864,7 +2853,7 @@ BarrelCannonUpdate:
 	ld a, [bc]
 	and a, $03
 	cp a, $00
-	jr z, Jump_03_5070
+	jr z, GetObjectColumn.l5070
 	cp a, $02
 	jr z, .l503b
 	ld a, l
@@ -2882,13 +2871,13 @@ BarrelCannonUpdate:
 	inc c
 	ld a, [bc]
 	cp a, e
-	jr c, Jump_03_5066
-	jr Jump_03_506a
+	jr c, GetObjectColumn.l5066
+	jr GetObjectColumn.l506a
 .l5035:
 	ld a, [bc]
 	cp a, e
-	jr nc, Jump_03_5066
-	jr Jump_03_506a
+	jr nc, GetObjectColumn.l5066
+	jr GetObjectColumn.l506a
 .l503b:
 	ld a, l
 	add a, $ec
@@ -2919,25 +2908,22 @@ GetObjectColumn:
 	sra d
 	rr e
 	ret
-
-Jump_03_5066:
+.l5066:
 	ld a, [hl]
 	dec a
 	cpl
 	ld [hl], a
-
-Jump_03_506a:
+.l506a:
 	ld a, l
 	and a, $e0
 	add a, $1f
 	ld l, a
-
-Jump_03_5070:
+.l5070:
 	ld a, [hl]
 	and a, a
 	ret z
 	cp a, $02
-	jp nc, Jump_03_522b
+	jp nc, AimCannonByPad.l522b
 	push hl
 	ld b, h
 	ld a, l
@@ -3079,7 +3065,7 @@ Jump_03_5070:
 	cp a, b
 	jr z, .l5153
 	pop bc
-	call SkipBlockedCannonDirections
+	call PauseCannonAtStops
 	ret
 .l5148:
 	pop bc
@@ -3155,11 +3141,11 @@ Jump_03_5070:
 	inc a
 	and a, $0f
 	ld [hl], a
-	call SkipBlockedCannonDirections
+	call PauseCannonAtStops
 	ret
 
-; stop the aim at directions the cannon argument allows
-SkipBlockedCannonDirections:
+; auto-rotating cannon waits 10 ticks at the diagonals (mode 1) or at up/down/left/right (mode 2)
+PauseCannonAtStops:
 	push bc
 	inc c
 	inc c
@@ -3249,8 +3235,7 @@ AimCannonByPad:
 	call RotateCannonToward
 	pop bc
 	ret
-
-Jump_03_522b:
+.l522b:
 	inc a
 	ld [hl], a
 	cp a, $19
@@ -3324,11 +3309,11 @@ BarrelCannonAnim:
 ; type $1b: steel keg to throw or ride
 SteelKegInit:
 	xor a, a
-	ld [wC5FC], a
+	ld [wKegRebounded], a
 	ld h, d
 	ld l, e
 	call InitThrowableBarrel
-	ld bc, SteelKegLoadTNTSprite
+	ld bc, SteelKegAnim
 	jp SetObjectScript
 
 ; type $1b: rolls and rebounds from a wall once ($C5FC)
@@ -3348,7 +3333,7 @@ SteelKegUpdate:
 	add a, $16
 	ld l, a
 	res 0, [hl]
-	ld bc, SteelKegStopAnim
+	ld bc, SteelKegFallAnim
 	jp SetObjectScript
 .l52a9:
 	call CheckObjectBelowWater
@@ -3357,7 +3342,7 @@ SteelKegUpdate:
 	bit 0, c
 	ret nz
 .l52b4:
-	ld bc, SteelKegStopAnim
+	ld bc, SteelKegFallAnim
 	jp SetObjectScript
 .l52ba:
 	ld a, [hl]
@@ -3367,11 +3352,11 @@ SteelKegUpdate:
 	cp a, $03
 	jr z, .l52fe
 	ret nc
-	ld bc, SteelKegLoadTNTSprite
+	ld bc, SteelKegAnim
 	call SetObjectScript
 	ld c, $09
 	call SetObjectHitType
-	ld bc, SteelKegRideAnim
+	ld bc, SteelKegHitAnim
 	ld d, $00
 	ld e, $03
 	ld a, $00
@@ -3398,7 +3383,11 @@ SteelKegUpdate:
 	ld l, a
 	ld a, $03
 	ld [hl], a
+IF !_PROTO
+	ld bc, MapAnimTiles_World2
+ELIF _PROTO
 	ld bc, SteelKegRollAnim
+ENDC
 	jp SetObjectScript
 .l52fe:
 	ld a, e
@@ -3416,10 +3405,10 @@ SteelKegUpdate:
 	bit 1, [hl]
 	jr nz, .l531a
 	xor a, a
-	ld [wC5FC], a
+	ld [wKegRebounded], a
 	ret
 .l531a:
-	ld a, [wC5FC]
+	ld a, [wKegRebounded]
 	and a, a
 	jr z, .l5331
 	ld a, e
@@ -3435,14 +3424,14 @@ SteelKegUpdate:
 	jr .l52b4
 .l5331:
 	ld a, $01
-	ld [wC5FC], a
+	ld [wKegRebounded], a
 	ld a, l
 	and a, $e0
 	add a, $14
 	ld l, a
 	xor a, a
 	ld [hl], a
-	ld bc, SteelKegAnim
+	ld bc, SteelKegReboundAnim
 	jp SetObjectScript
 
 ; object animation script, sprite $08
@@ -3458,17 +3447,17 @@ SteelKegRollAnim_Loop:
 	anim_jump SteelKegRollAnim_Loop
 
 ; object animation script
-SteelKegAnim:
+SteelKegReboundAnim:
 	anim_flip
 	anim_jump SteelKegRollAnim
 
 ; object animation script, sprite $08
-SteelKegLoadTNTSprite:
+SteelKegAnim:
 	anim_sprite $08
 	anim_end
 
 ; object animation script
-SteelKegRideAnim:
+SteelKegHitAnim:
 	anim_state $84
 	anim_yvel $e2
 	anim_xvel $f1
@@ -3478,7 +3467,7 @@ SteelKegRideAnim:
 	anim_end
 
 ; object animation script
-SteelKegStopAnim:
+SteelKegFallAnim:
 	anim_velocity $00, $28
 	frame 8, 6
 	frame 8, 3
@@ -3764,7 +3753,7 @@ SquitterWebUpdate:
 	and a, a
 	jr nz, .l5516
 .l5510:
-	ld bc, WebHoldAnim
+	ld bc, RemoveShotAnim
 	jp SetObjectScript
 .l5516:
 	ld a, [wForwardInputPressed]
@@ -3847,7 +3836,7 @@ WebShotAnim:
 	anim_end
 
 ; object animation script
-WebHoldAnim:
+RemoveShotAnim:
 	anim_despawn
 
 ; object animation script, sprite $63
@@ -4189,7 +4178,7 @@ GoalFlagInit:
 	ld l, a
 	set 0, [hl]
 	res 1, [hl]
-	ld bc, GoalFlagAnim
+	ld bc, GoalFlagCompletedAnim
 	jp SetObjectScript
 
 ; type $21: starts the level end sequence
@@ -4233,12 +4222,12 @@ GoalFlagUpdate:
 	ld l, a
 	ld a, $01
 	ld [hl], a
-	ld bc, ExplosionAnim
+	ld bc, GoalFlagRaiseAnim
 	ldh a, [hFFE9]
 	and a, $1a
 	cp a, $1a
 	jp nz, .l5777
-	ld bc, GoalFlagRaiseAnim
+	ld bc, GoalFlagCompletedRaiseAnim
 .l5777:
 	call SetObjectScript
 	ldh a, [hFFA6]
@@ -4296,7 +4285,7 @@ UnusedBlowUpAllObjects:
 	ld [hl], a
 	ld c, $00
 	call SetObjectHitType
-	ld bc, BalloonCollectAnim_Loop
+	ld bc, PuffAnim
 	call SetObjectScript
 	ld [hl], d
 	inc d
@@ -4308,14 +4297,14 @@ UnusedBlowUpAllObjects:
 	ret
 
 ; object animation script, sprite $0B
-GoalFlagAnim:
+GoalFlagCompletedAnim:
 	anim_sprite $0b
 	anim_velocity $00, $00
 	frame 0, 3
 	anim_end
 
 ; object animation script
-GoalFlagRaiseAnim:
+GoalFlagCompletedRaiseAnim:
 	anim_velocity $00, $00
 	frame 1, 4
 	frame 2, 4
@@ -4326,16 +4315,16 @@ GoalFlagRaiseAnim:
 	frame 7, 4
 	frame 8, 4
 
-GoalFlagRaiseAnim_Loop:
+GoalFlagCompletedRaiseAnim_Loop:
 	frame 9, 5
 	frame 10, 5
 	frame 11, 5
 	frame 12, 5
-	anim_jump GoalFlagRaiseAnim_Loop
+	anim_jump GoalFlagCompletedRaiseAnim_Loop
 	anim_end
 
 ; object animation script, sprite $0E
-ExplosionAnim:
+GoalFlagRaiseAnim:
 	anim_sprite $0e
 	anim_velocity $00, $00
 	frame 1, 4
@@ -4346,12 +4335,12 @@ ExplosionAnim:
 	frame 6, 4
 	frame 7, 4
 
-ExplosionAnim_Loop:
+GoalFlagRaiseAnim_Loop:
 	frame 8, 5
 	frame 9, 5
 	frame 10, 5
 	frame 11, 5
-	anim_jump ExplosionAnim_Loop
+	anim_jump GoalFlagRaiseAnim_Loop
 	anim_end
 
 ; type $23: invisible area that ends the level (never placed)
@@ -4615,11 +4604,11 @@ BazzaUpdate:
 	cp a, b
 	jp nz, .l5960
 	cp a, c
-	jp z, Jump_03_597e
+	jp z, UnusedRet10.l597e
 .l5960:
 	dec bc
 	cp a, c
-	jp nz, Jump_03_5973
+	jp nz, UnusedRet10.l5973
 	pop hl
 	ld a, l
 	add a, $f8
@@ -4629,10 +4618,9 @@ BazzaUpdate:
 	jp SetObjectScript
 
 ; unreachable
-UnusedBazzaCode:
+UnusedRet10:
 	ret
-
-Jump_03_5973:
+.l5973:
 	ld [hl], c
 	dec hl
 	ld [hl], b
@@ -4640,8 +4628,7 @@ Jump_03_5973:
 	ld bc, BazzaDefeatAnim
 	call CheckObjectDefeated
 	ret
-
-Jump_03_597e:
+.l597e:
 	pop hl
 	ret
 
@@ -4670,7 +4657,7 @@ BazzaDefeatAnim:
 BazzaRemove:
 	anim_despawn
 
-; type $27: Kremling barrel hanging from ropes
+; type $27: Kremling in a barrel hanging from a rope
 KlaspInit:
 	ld h, d
 	ld l, e
@@ -4695,7 +4682,7 @@ KlaspUpdate:
 	ld bc, BarrelBreakAnim
 	jp SetObjectScript
 .l59bd:
-	ld bc, KlaspExplodeAnim
+	ld bc, KlaspTurnAnim
 	jp TurnAtBoundsOrWall
 
 ; object animation script, sprite $06
@@ -4714,7 +4701,7 @@ KlaspAnim_Loop:
 	anim_jump KlaspAnim_Loop
 
 ; object animation script, sprite $06
-KlaspExplodeAnim:
+KlaspTurnAnim:
 	anim_sprite $06
 	anim_velocity $00, $00
 	frame 10, 3
@@ -4949,7 +4936,7 @@ NidAnim:
 	frame 0, 3
 	anim_end
 
-; object animation script, sprite $10
+; object animation script
 NidBounceAnim:
 	frame 0, 4
 	frame 1, 4
@@ -4971,8 +4958,7 @@ NidBounceAnim:
 	anim_end
 	anim_sprite $10
 
-; object animation script
-NidDefeatAnim:
+NidCastAnim_Loop:
 	frame 0, 4
 	frame 1, 4
 	frame 2, 4
@@ -4987,7 +4973,7 @@ NidDefeatAnim:
 	frame 3, 4
 	frame 2, 4
 	frame 1, 4
-	anim_jump NidDefeatAnim
+	anim_jump NidCastAnim_Loop
 
 ; type $29: egg shot by Squawks
 SquawksEggInit:
@@ -5086,7 +5072,7 @@ SquawksEggUpdate:
 	ld a, [bc]
 	and a, a
 	ret nz
-	ld bc, WebHoldAnim
+	ld bc, RemoveShotAnim
 	jp SetObjectScript
 
 ; object animation script, sprite $11
@@ -6017,7 +6003,7 @@ MinkyAcornUpdate:
 	ld a, [bc]
 	and a, a
 	ret nz
-	ld bc, WebHoldAnim
+	ld bc, RemoveShotAnim
 	jp SetObjectScript
 
 ; type $37: Lurchin guided at the player by Barbos
@@ -6101,7 +6087,7 @@ BarbosHomingLurchinUpdate:
 	ld [hl], c
 	ld c, $0d
 	call SetObjectHitType
-	ld bc, HomingLurchinRemove
+	ld bc, HomingLurchinHitAnim
 	jp SetObjectScript
 .l6140:
 	cp a, $02
@@ -6133,7 +6119,7 @@ BarbosHomingLurchinUpdate:
 	ld d, h
 	ld e, l
 	pop hl
-	ld a, [wBossVar1]
+	ld a, [wBossShotSpeed]
 	ld c, a
 	ld a, [de]
 	bit 7, a
@@ -6216,7 +6202,7 @@ HomingLurchinOpenAnim_Loop:
 	anim_end
 
 ; object animation script
-HomingLurchinRemove:
+HomingLurchinHitAnim:
 	anim_end
 
 ; type $56: Lurchin fired in a straight line by Barbos; arguments: X and Y speed
@@ -6576,7 +6562,7 @@ SteerableBarrelAnim:
 	anim_velocity $00, $00
 	frame 0, 3
 
-Anim_03_63ba:
+EmptyAnim03:
 	anim_end
 
 ; put the player at an object and set launch speeds
@@ -6699,7 +6685,7 @@ KopterAnim_Loop:
 	frame 1, 6
 	frame 2, 6
 
-Anim_03_6463:
+KopterAnim_Start:
 	frame 3, 6
 	frame 4, 6
 	frame 5, 6
@@ -6711,7 +6697,7 @@ KopterDefeatAnim:
 	anim_xvel $dd
 	frame 6, 4
 
-Anim_03_646e:
+KopterDefeatAnim_Start:
 	frame 7, 4
 	frame 8, 4
 	frame 9, 4
@@ -6916,7 +6902,7 @@ KuchukaBombAnim:
 ; object animation script
 BombExplodeAnim:
 	anim_velocity $00, $00
-	anim_jump BalloonCollectAnim_Loop
+	anim_jump PuffAnim
 
 ; object animation script, sprite $20
 KRoolBombAnim:
@@ -7701,7 +7687,7 @@ EllieWaterShotUpdate:
 	ld a, [bc]
 	and a, a
 	ret nz
-	ld bc, WebHoldAnim
+	ld bc, RemoveShotAnim
 	jp SetObjectScript
 
 ; object animation script, sprite $31
@@ -7904,8 +7890,8 @@ KarbineFireballAnim:
 	frame 7, 5
 	anim_end
 
-; type $50: shot from Arich
-ArichShotInit:
+; type $50: snowball thrown by Bleak; arguments: X and Y speed
+BleakSnowballInit:
 	ld h, d
 	ld a, e
 	add a, $16
@@ -7926,15 +7912,15 @@ ArichShotInit:
 	ld [hl], a
 	ld c, $05
 	call SetObjectHitType
-	ld bc, ArichShotAnim
+	ld bc, BleakSnowballAnim
 	jp SetObjectScript
 
 ; type $50: nothing
-ArichShotUpdate:
+BleakSnowballUpdate:
 	ret
 
 ; object animation script, sprite $44
-ArichShotAnim:
+BleakSnowballAnim:
 	anim_sprite $44
 	frame 5, 3
 	anim_end
@@ -7961,13 +7947,7 @@ RewardItemInit:
 	ld e, a
 	ld d, $00
 	push hl
-IF _US || _REVA
 	ld hl, RewardScripts
-ELIF _PROTO
-	ld hl, RewardScripts_2
-ELIF _JAPANESE
-	ld hl, Data_03_6b17_JPProto
-ENDC
 	add hl, de
 	ld b, [hl]
 	inc hl
@@ -7981,11 +7961,11 @@ RewardScripts:
 	db $46, $61, $6b, $b8, $4b, $97, $4b, $92, $6b, $b3
 ELIF _PROTO
 
-RewardScripts_2:
+RewardScripts:
 	db $46, $6b, $6b, $b8, $4b, $9c, $4b, $97, $6b, $b3
 ELIF _JAPANESE
 
-Data_03_6b17_JPProto:
+RewardScripts:
 	db $46, $61, $6b, $ba, $4b, $97, $4b, $92, $6b, $b5
 ENDC
 
@@ -8100,8 +8080,8 @@ LifeRewardAnim_Loop:
 RemoveObjectAnim:
 	anim_despawn
 
-; type $4b: bouncing shot from KAOS
-KaosShotInit:
+; type $4b: bouncing shot from Arich
+ArichShotInit:
 	ld h, d
 	ld a, e
 	add a, $12
@@ -8118,11 +8098,11 @@ KaosShotInit:
 	set 0, [hl]
 	ld c, $05
 	call SetObjectHitType
-	ld bc, KaosShotAnim
+	ld bc, ArichShotAnim
 	jp SetObjectScript
 
 ; type $4b: bounces
-KaosShotUpdate:
+ArichShotUpdate:
 	ld h, d
 	ld a, e
 	add a, $19
@@ -8156,18 +8136,18 @@ KaosShotUpdate:
 	ret
 
 ; object animation script, sprite $50
-KaosShotAnim:
+ArichShotAnim:
 	anim_sprite $50
 
-KaosShotAnim_Loop:
+ArichShotAnim_Loop:
 	frame 0, 4
 	frame 1, 4
 	frame 2, 4
 	frame 3, 4
-	anim_jump KaosShotAnim_Loop
+	anim_jump ArichShotAnim_Loop
 
-; type $4d: Bleak helper object with sprite $65 (harmful category 6)
-BleakEffect65Init:
+; type $4d: flame fired by KAOS (harmful category 6)
+KaosFlameInit:
 	ld h, d
 	ld a, e
 	add a, $16
@@ -8181,17 +8161,17 @@ BleakEffect65Init:
 	ld [hl], a
 	ld c, $06
 	call SetObjectHitType
-	ld bc, BleakEffect65Anim
+	ld bc, KaosFlameAnim
 	jp SetObjectScript
 
 ; type $4d: nothing
-BleakEffect65Update:
+KaosFlameUpdate:
 	ld h, d
 	ld l, e
 	ret
 
 ; object animation script, sprite $65
-BleakEffect65Anim:
+KaosFlameAnim:
 	anim_sprite $65
 	frame 0, 6
 	frame 1, 6
@@ -8201,8 +8181,8 @@ BleakEffect65Anim:
 	frame 1, 6
 	anim_despawn
 
-; type $4e: Bleak helper object with sprite $66 (standable category 8)
-BleakEffect66Init:
+; type $4e: bar that extends from KAOS and retracts (category 8, can be stood on)
+KaosBarInit:
 	ld h, d
 	ld a, e
 	add a, $16
@@ -8216,17 +8196,17 @@ BleakEffect66Init:
 	ld [hl], a
 	ld c, $08
 	call SetObjectHitType
-	ld bc, BleakEffect66Anim
+	ld bc, KaosBarAnim
 	jp SetObjectScript
 
 ; type $4e: nothing
-BleakEffect66Update:
+KaosBarUpdate:
 	ld h, d
 	ld l, e
 	ret
 
 ; object animation script, sprite $66
-BleakEffect66Anim:
+KaosBarAnim:
 	anim_sprite $66
 	frame 3, 6
 	frame 3, 6
@@ -8326,7 +8306,7 @@ CastMemberUpdate:
 	push hl
 	ld a, $01
 	ld [de], a
-	ld hl, wDF7D
+	ld hl, wCastIndex
 	ld a, [hl]
 	cp a, $1d
 	jr nz, .l6ce0
@@ -8342,11 +8322,7 @@ CastMemberUpdate:
 	ld a, [hl]
 	inc [hl]
 	sla a
-IF !_PROTO
 	ld hl, CastScripts
-ELIF _PROTO
-	ld hl, CastScripts_2
-ENDC
 	add a, l
 	jr nc, .l6cf1
 	inc h
@@ -8385,7 +8361,7 @@ CastSquawksAnim:
 	db $81, $5f, $00, $04, $08, $0c, $10, $14, $18, $80, $6d, $7e
 ELIF _PROTO
 
-CastScripts_2:
+CastScripts:
 	db $58, $4f, $58, $4f, $58, $4f, $58, $4f, $42, $4d, $43, $9e, $42, $b3, $43, $d5
 	db $44, $58, $44, $9a, $4b, $d8, $4c, $31, $4c, $f6, $4f, $1d, $64, $b4, $57, $03
 	db $58, $8c, $59, $88, $59, $cd, $5a, $31, $5b, $16, $5c, $08, $5d, $3b, $5f, $f7
@@ -8419,16 +8395,16 @@ CastScripts:
 	db $6d, $af, $6d, $b7, $58, $4a, $58, $4a, $67, $b5, $68, $29, $6d, $53, $6d, $61
 	db "mpm~XJXJ"
 
-CastEllieAnim_2:
+CastEllieAnim:
 	db $81, $54, $82, $00, $00, $03, $07, $0b, $0f, $0b, $07, $80, $6d, $58
 
-CastEnguardeAnim_2:
+CastEnguardeAnim:
 	db $81, $61, $28, $2c, $30, $2c, $34, $00, $04, $08, $0d, $12, $80, $6d, $61
 
-CastSquitterAnim_2:
+CastSquitterAnim:
 	db $81, $5d, $82, $00, $00, $23, $27, $2b, $2f, $2b, $27, $80, $6d, $75
 
-CastSquawksAnim_2:
+CastSquawksAnim:
 	db $81, $5f, $00, $04, $08, $0c, $10, $14, $18, $80, $6d, $80
 ENDC
 
@@ -8452,7 +8428,7 @@ CastKaosAnim:
 ELIF _JAPANESE
 	db $80, $6d, $8c, $81, $68, $03, $07, $80, $6d, $9f, $95
 
-CastArichAnim_2:
+CastArichAnim:
 	db $81, $4c, $03, $07, $0b, $07, $03, $80, $6d, $a5, $81, $64, $01, $05, $09, $80
 	db $6d, $b1
 ENDC
@@ -8475,9 +8451,9 @@ HandleCarriedObject:
 	ld l, a
 	ld a, [hl]
 	cp a, $01
-	jr z, Jump_03_6df9
+	jr z, UnusedRet9.l6df9
 	cp a, $02
-	jp z, Jump_03_6f6b
+	jp z, UnusedRet9.l6f6b
 	cp a, $03
 	ret z
 	ld a, l
@@ -8510,8 +8486,7 @@ ENDC
 ; unreachable
 UnusedRet9:
 	ret
-
-Jump_03_6df9:
+.l6df9:
 	push de
 	ld de, wCarriedSlot
 	ld a, l
@@ -8542,7 +8517,7 @@ Jump_03_6df9:
 	ld a, [de]
 	ld [hl+], a
 	pop de
-	jp Jump_03_6f97
+	jp .l6f97
 .l6e29:
 	ld a, l
 	add a, $08
@@ -8736,8 +8711,7 @@ Jump_03_6df9:
 	set 1, [hl]
 	set 0, [hl]
 	ret
-
-Jump_03_6f6b:
+.l6f6b:
 	ld a, l
 	and a, $e0
 	add a, $1e
@@ -8750,7 +8724,7 @@ Jump_03_6f6b:
 	add a, $19
 	ld l, a
 	bit 1, [hl]
-	jr nz, Jump_03_6f97
+	jr nz, .l6f97
 	jp .l6f8e
 .l6f84:
 	ld a, l
@@ -8758,16 +8732,15 @@ Jump_03_6f6b:
 	add a, $19
 	ld l, a
 	bit 0, [hl]
-	jr nz, Jump_03_6f97
+	jr nz, .l6f97
 .l6f8e:
 	ld a, l
 	add a, $fe
 	ld l, a
 	bit 0, [hl]
-	jr nz, Jump_03_6f97
+	jr nz, .l6f97
 	ret
-
-Jump_03_6f97:
+.l6f97:
 	ld a, l
 	and a, $e0
 	add a, $1f
@@ -9599,25 +9572,25 @@ Filler73dd:
 	db $77, $03, $ff
 ELIF _REVA
 
-Filler73dd_3:
+Filler73dd:
 	db $dd, $75, $ed, $df, $ff, $03, $ff, $e3, $fe, $c5, $af, $ee, $f7, $d5, $37, $2b
 	db $f7, $7b, $5f, $87, $ef, $5d, $df, $ba, $eb, $52, $7e, $b2, $7b, $a9, $ff
 	db $ee, $f7, $9f, $ff
 ELIF _PROTO
 
-Filler73dd_2:
+Filler73dd:
 	db $dd, $01, $ed, $c5, $f7, $09, $ff, $85, $6e, $fc, $bb, $68, $f3, $f8, $1f, $00
 	db $c7, $30, $1b, $5f, $eb, $0c, $fd, $b0, $b6, $18, $79, $02, $7f, $a9, $7d, $ae
 	db $77, $03, $ff
 ELIF _JPPROTO
 
-Filler73dd_4:
+Filler73dd:
 	db $ed, $cd, $f7, $0d, $ff, $85, $6e, $f8, $bb, $68, $f3, $f8, $1f, $00, $c7, $30
 	db $5b, $9f, $eb, $0c, $fd, $b0, $b6, $50, $7d, $02, $33, $29, $7d, $ae, $7f, $03
 	db $ff
 ELIF _JP
 
-Filler73dd_5:
+Filler73dd:
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 	db $00
@@ -9705,17 +9678,10 @@ InitPlayerState:
 	xor a, a
 	ld [hl], a
 	ret
-IF _ENGLISH
 
 ; heading picked by $DF64
 DrawFileSelectHeading:
 	ld hl, FileSelectHeadings
-ELIF _JAPANESE
-
-; heading picked by $DF64
-DrawFileSelectHeading:
-	ld hl, Data_03_7574_JPProto
-ENDC
 	ld a, [wLevelBottomLo]
 	add a, a
 	ld c, a
@@ -9745,7 +9711,7 @@ ELIF _JAPANESE
 	inc de
 	jr .l756c_jpproto
 
-Data_03_7574_JPProto:
+FileSelectHeadings:
 	db $75, $7a, $75, $89, $75, $98, $00, $2e, $2f, $30, $31, $32, $33, $34, $35, $36
 	db $37, $38, $39, $00, $ff, $3a, $37, $35, $3b, $2e, $2f, $30, $31, $32, $3c, $3d
 	db $3e, $3f, $39, $ff, $00, $40, $41, $42, $43, $44, $41, $45, $46, $47, $48, $37
@@ -9879,14 +9845,14 @@ IF _JP
 	ldh [rVBK], a
 	call ClearTilemaps
 	ld a, $22
-	ld bc, $719b
+	ld bc, AttributeMap_GameOver
 	ld hl, $9822
-	call Func_00_3b51_JP
+	call CopyAttributeMap
 	xor a, a
 	ldh [rVBK], a
 	ld a, $21
 	ld hl, $5afb
-	call Func_00_3b9d_JP
+	call SetBGPalettePointer
 ENDC
 	call SetupMenuScreen
 	call BlankPalettes
@@ -9897,7 +9863,7 @@ ENDC
 IF !_JP
 	call EnableLCD
 ELIF _JP
-	call Func_00_37ea_JP
+	call EnableLCD_BlankOBJPalettes
 ENDC
 	ld a, $1e
 	call PlayMusic
@@ -9922,7 +9888,7 @@ ENDC
 IF !_JP
 	call FadeToWhite
 ELIF _JP
-	call Func_00_3800_JP
+	call BlankPalettesGBC
 ENDC
 	call SilenceSound
 IF !_JP
@@ -9963,14 +9929,14 @@ ELIF _JP
 	ldh [rVBK], a
 	call ClearTilemaps
 	ld a, $22
-	ld bc, Anim_03_4671
+	ld bc, AttributeMap_LostWorldGate
 	ld hl, $9822
-	call Func_00_3b51_JP
+	call CopyAttributeMap
 	xor a, a
 	ldh [rVBK], a
 	ld a, $21
 	ld hl, $53fb
-	call Func_00_3b9d_JP
+	call SetBGPalettePointer
 ENDC
 	ld hl, wLostWorldGateFlags
 	ld c, $a0
@@ -9990,7 +9956,7 @@ IF _ENGLISH
 ELIF _JPPROTO
 	ld de, $63d2
 ELIF _JP
-	ld de, Anim_03_63ba
+	ld de, EmptyAnim03
 ENDC
 .l76e2:
 	ldh a, [hFFA6]
@@ -10035,7 +10001,7 @@ IF _ENGLISH
 	call DrawMessageLine
 ELIF _JPPROTO
 	jr nz, .l76f1_jpproto
-	ld de, Anim_03_6463
+	ld de, KopterAnim_Start
 .l76f1_jpproto:
 	ld h, d
 	ld l, e
@@ -10043,10 +10009,10 @@ ELIF _JPPROTO
 	ld bc, $99a0
 	ld a, $00
 	ld [wTemp], a
-	call Func_00_0518_JPProto
+	call FarDrawTextBlock_Bank3_JP
 ELIF _JP
 	jr nz, .l76f1_jpproto
-	ld de, Anim_03_646e
+	ld de, KopterDefeatAnim_Start
 .l76f1_jpproto:
 	ld h, d
 	ld l, e
@@ -10054,7 +10020,7 @@ ELIF _JP
 	ld bc, $99a0
 	ld a, $00
 	ld [wTemp], a
-	call Func_00_0518_JPProto
+	call FarDrawTextBlock_Bank3_JP
 ENDC
 	call SetSgbPalette38
 	call BlankPalettes
@@ -10063,7 +10029,7 @@ ENDC
 IF !_JP
 	call EnableLCD
 ELIF _JP
-	call Func_00_37ea_JP
+	call EnableLCD_BlankOBJPalettes
 ENDC
 	ld a, $1d
 	call PlayMusic
@@ -10097,7 +10063,7 @@ ENDC
 IF !_JP
 	call FadeToWhite
 ELIF _JP
-	call Func_00_3800_JP
+	call BlankPalettesGBC
 ENDC
 	call SilenceSound
 	xor a, a
@@ -10292,10 +10258,10 @@ DrawFileInfo:
 	call DrawCompletion
 	and a, a
 	jr nz, .l7949
-	call DrawPlayTimeHours
-	call DrawCounterMiddle
-	call DrawCounterLeft
-	call DrawCounterRight
+	call DrawPlayTime
+	call DrawBonusCoinCount
+	call DrawDKCoinCount
+	call DrawWatchCount
 	ret
 .l7949:
 	ret
@@ -10304,8 +10270,8 @@ DrawFileInfo:
 Stray794a:
 	db $06, $10, $2a, $12, $13, $05, $20, $fa, $c9
 
-; BCD counter from file +$0C
-DrawCounterRight:
+; BCD watches from file +$0C
+DrawWatchCount:
 	push de
 	push hl
 	ld a, e
@@ -10318,8 +10284,8 @@ DrawCounterRight:
 	add a, $0c
 	jr DrawTwoDigits
 
-; BCD counter from file +$0A
-DrawCounterMiddle:
+; BCD bonus coins from file +$0A
+DrawBonusCoinCount:
 	push de
 	push hl
 	ld a, e
@@ -10332,8 +10298,8 @@ DrawCounterMiddle:
 	add a, $0a
 	jr DrawTwoDigits
 
-; BCD counter from file +$0B
-DrawCounterLeft:
+; BCD DK coins from file +$0B
+DrawDKCoinCount:
 	push de
 	push hl
 	ld a, e
@@ -10376,20 +10342,22 @@ DrawTwoDigits:
 	pop de
 	ret
 
-DrawPlayTimeHours:
+; file +6 and +7
+DrawPlayTime:
 	push de
 	push hl
 	ld a, l
 	add a, $06
 	ld l, a
-	call DrawPlayTimeMinutes
+	call DrawTimeDigits
 	inc e
-	call DrawPlayTimeMinutes
+	call DrawTimeDigits
 	pop hl
 	pop de
 	ret
 
-DrawPlayTimeMinutes:
+; one BCD byte
+DrawTimeDigits:
 	ld a, [hl]
 	swap a
 	and a, $0f
@@ -10570,13 +10538,19 @@ UnusedFileInfoRow1:
 ; tile row, address loaded and then overwritten without being read
 UnusedFileInfoRow2:
 	baserom $0011
-IF !_JP
+IF _ENGLISH
 
 ; unused end of the bank, uninitialised bytes; differs in every build
 EndFiller:
 	baserom_rest
+ELIF _JPPROTO
+
+; unused end of the bank, leftover bytes
+Bank03Padding:
+	baserom_rest
 ELIF _JP
 
-EndFiller_2:
+; zero fill
+Bank03Padding:
 	ds 1741, $00
 ENDC

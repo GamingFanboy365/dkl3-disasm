@@ -9,28 +9,28 @@ RstPadding:
 	db $bd, $b7, $05, $09, $22, $bf, $02, $79, $c3, $b0, $b9, $7f, $30, $a6, $91, $fb
 ELIF _REVA
 
-RstPadding_2:
+RstPadding:
 	db $00, $60, $80, $48, $00, $e6, $00, $b0, $41, $f4, $03, $f4, $40, $bc, $00, $5f
 	db $ad, $8a, $00, $62, $00, $0a, $01, $10, $00, $25, $00, $29, $00, $50, $40, $de
 	db $f7, $0c, $00, $11, $8c, $76, $00, $47, $01, $11, $01, $dd, $80, $37, $02, $bf
 	db $8d, $55, $01, $80, $00, $bb, $8a, $71, $c3, $b0, $b9, $1d, $10, $02, $40, $ce
 ELIF _PROTO
 
-RstPadding_3:
+RstPadding:
 	db $01, $10, $02, $10, $03, $10, $04, $10, $05, $10, $06, $10, $07, $10, $08, $10
 	db $09, $10, $0a, $10, $0b, $10, $0c, $10, $01, $10, $02, $10, $03, $10, $04, $10
 	db $05, $10, $06, $10, $07, $10, $08, $10, $09, $10, $0a, $10, $0b, $10, $0c, $10
 	db $01, $10, $02, $10, $03, $10, $04, $10, $c3, $b0, $b9, $10, $07, $10, $08, $10
 ELIF _JPPROTO
 
-RstPadding_4:
+RstPadding:
 	db $d4, $73, $80, $48, $20, $34, $02, $a9, $91, $e6, $81, $76, $01, $f6, $82, $ff
 	db $1e, $aa, $0e, $66, $42, $bc, $05, $bd, $48, $87, $c0, $5b, $01, $d8, $48, $9b
 	db $db, $4e, $24, $59, $98, $b6, $22, $c9, $21, $15, $21, $c9, $10, $13, $82, $7f
 	db $bd, $b7, $05, $99, $20, $bf, $02, $79, $c3, $b0, $b9, $7f, $32, $a6, $81, $fb
 ELIF _JP
 
-RstPadding_5:
+RstPadding:
 	ds 64, $00
 ENDC
 	push hl
@@ -46,7 +46,7 @@ VectorPadding1:
 	db $4f, $c0, $ce, $82, $7f
 ELIF _REVA
 
-VectorPadding1_2:
+VectorPadding1:
 	db $07, $40, $4c, $00, $f5
 ELIF _PROTO
 	db $10, $13, $10, $14, $10
@@ -132,7 +132,7 @@ IF _JP
 	cp a, $11
 	ld a, $23
 	ld [$2000], a
-	jp nz, Jump_23_6c47_jp
+	jp nz, ShowGBCOnlyScreen
 ENDC
 	jp ColdBootInit
 
@@ -153,10 +153,10 @@ IF _US || _REVA || _JPPROTO
 	call VerifySaveFiles
 	ld a, $04
 ELIF _PROTO
-	call Func_05_59db
+	call ValidateAllTimeAttackSaves
 	ld a, $04
 ELIF _JP
-	call Func_22_777a_JP
+	call EnableDoubleSpeed
 	ld a, $06
 ENDC
 	ld [$2000], a
@@ -164,7 +164,7 @@ IF !_JP
 	call InitSGB
 	call LoadSGBBorder
 ELIF _JP
-	call Func_06_7f29_JP
+	call LoadSpritePalettes
 ENDC
 
 ; also reached from the A+B+Select+Start check; resets the stack and goes back to the title sequence
@@ -192,7 +192,8 @@ ShowCopyrightAndTitle:
 	ld a, $05
 ELIF _JP
 
-Jump_00_0181_jp:
+; colour logo screen in bank $24, then the title
+ShowLogoAndTitle_GBC:
 	ld a, $24
 ENDC
 	ld [$2000], a
@@ -203,15 +204,16 @@ IF !_JP
 TitleLoop:
 	ld a, $05
 ELIF _JP
-	call Func_24_5845_JP
-.l0189_jp:
+	call ShowLogoScreen
+
+TitleLoop:
 	ld a, $23
 ENDC
 	ld [$2000], a
 IF !_JP
 	call TitleScreen
 ELIF _JP
-	call Func_23_6ceb_JP
+	call TitleScreen_GBC
 ENDC
 	ldh a, [hFFF9]
 	bit 0, a
@@ -221,11 +223,7 @@ ENDC
 	ld a, $05
 	ld [$2000], a
 	call CardMatchGame
-IF !_JP
 	jr TitleLoop
-ELIF _JP
-	jr .l0189_jp
-ENDC
 
 ; file select, best time validation
 FileSelect:
@@ -238,12 +236,10 @@ IF !_PROTO
 	ld a, $05
 ENDC
 	ld [$2000], a
-IF _US || _REVA
+IF !_PROTO
 	call ValidateTimeAttackSaves
 ELIF _PROTO
 	call LoadGameScreen
-ELIF _JAPANESE
-	call Func_05_61c9_JPProto
 ENDC
 
 ; time attack menu if enabled, apply the unlock-everything cheat, then the map
@@ -271,7 +267,7 @@ WorldMapLoop:
 IF _ENGLISH
 	call WorldMapMain
 ELIF _JAPANESE
-	call Func_02_5b5a_JPProto
+	call WorldMapMain_2
 ENDC
 	ldh a, [hFFA6]
 	cp a, $ff
@@ -304,7 +300,7 @@ ELIF _JP
 
 ; play hLevel; afterwards go to ending, map or game over
 PlaySelectedLevel:
-	call Func_00_0237
+	call PlayLevelMain
 ENDC
 	ld a, [wGameBeaten]
 	and a, a
@@ -318,7 +314,7 @@ ENDC
 IF !_JP
 	jp ShowCopyrightAndTitle
 ELIF _JP
-	jp Jump_00_0181_jp
+	jp ShowLogoAndTitle_GBC
 ENDC
 
 ; wGameBeaten set: save, ending sequence, then back to the file (or straight to the map after K.Rool Duel)
@@ -351,7 +347,7 @@ ELIF _JP
 
 ; PlayLevel wrapper that restores bank 5 (attract mode demo)
 FarPlayLevel:
-	call Func_00_0237
+	call PlayLevelMain
 	ld a, $23
 ENDC
 	ld [$2000], a
@@ -366,7 +362,8 @@ PlayLevel:
 	call SendSGBPalette
 ENDC
 
-Func_00_0237:
+; play the level in hLevel; bosses (levels $24 and up) set hFFDF first
+PlayLevelMain:
 	xor a, a
 	ldh [hFFDF], a
 	ldh a, [hFFA6]
@@ -382,7 +379,7 @@ PlayLevelLoadPalettes:
 IF !_JP
 	jr z, PlayLevelNormalSetup
 ELIF _JP
-	jr z, .l0268
+	jr z, PlayLevelSkipSGB
 ENDC
 	ld a, $01
 	ldh [hFFAD], a
@@ -404,7 +401,8 @@ PlayLevelNormalSetup:
 	ld b, $03
 	call SendSGBAttributes
 ENDC
-.l0268:
+
+PlayLevelSkipSGB:
 	ld b, $00
 
 ; clear level RAM, load the level header and choose start or checkpoint position
@@ -491,7 +489,7 @@ StartStage:
 IF !_JP
 	call EnableLCD
 ELIF _JP
-	call Func_00_37ea_JP
+	call EnableLCD_BlankOBJPalettes
 ENDC
 	ld a, $06
 	ld [wDFA1], a
@@ -565,7 +563,7 @@ IF !_JP
 	call StubFrameHook
 	call UpdateScreen
 ELIF _JP
-	call Func_05_47f8
+	call CountDownBonusTimer
 	call UpdateScreen
 ENDC
 	ld a, $05
@@ -583,7 +581,7 @@ ENDC
 IF _ENGLISH
 	call TickFrameCounters
 ELIF _JAPANESE
-	call Func_05_4a94_JPProto
+	call TickFrameCounters_2
 ENDC
 	ld a, [wExitLevel]
 	and a, a
@@ -592,7 +590,7 @@ ENDC
 	ld [$2000], a
 	call WaitExitTimer
 IF _JP
-	call Func_00_3800_JP
+	call BlankPalettesGBC
 ENDC
 	di
 	call DisableVBlankInterrupt
@@ -783,13 +781,14 @@ ENDC
 	jp StartStage
 IF _JAPANESE
 
-Func_00_04d6_JPProto:
+; loads the full Japanese font (1f:659f proto, 1f:65b8 final), returns to bank 5 (both Japanese builds)
+FarLoadKanaFont_JP:
 	ld a, $1f
 	ld [$2000], a
-	call Func_1f_659f_JPProto
+	call LoadKanaFont_JP
 	jr ReturnToBank5
 
-Func_00_04e0_JPProto:
+FarSetupLostWorldFile:
 	ld a, $05
 	ld [$2000], a
 	call ConfirmDeleteGame
@@ -810,50 +809,57 @@ FarRunWorldMap:
 IF _ENGLISH
 	call WorldMapMain
 ELIF _JAPANESE
-	call Func_02_5b5a_JPProto
+	call WorldMapMain_2
 ENDC
 
 ; tail shared by the bank 5 trampolines
 ReturnToBank5:
 	ld a, $05
 IF _JAPANESE
-	jr Jump_00_050b
+	jr ReturnToBank2.l050b
 
-Func_00_0500_JPProto:
+; one step of the character-by-character dialogue printer (1f:5600), returns to bank 2 (both Japanese builds)
+FarTypeTextChar_JP:
 	ld a, $1f
 ENDC
 	ld [$2000], a
 IF _JAPANESE
-	call Func_1f_5600_JPProto
+	call TypeTextChar_JP
 	jr ReturnToBank2
 
-Func_00_050a_JPProto:
+; DrawTextBlock in bank 1f; caller restores the bank (both Japanese builds)
+FarDrawTextBlock_JP:
 	ld a, $1f
 	ld [$2000], a
-	call Func_1f_57d6_JPProto
+	call DrawTextBlock_JP
 	ret
 
-Func_00_0513_JPProto:
-	call Func_00_050a_JPProto
+; DrawTextBlock, returns to bank 5 (both Japanese builds)
+FarDrawTextBlock_Bank5_JP:
+	call FarDrawTextBlock_JP
 	jr ReturnToBank5
 
-Func_00_0518_JPProto:
-	call Func_00_050a_JPProto
+; DrawTextBlock, returns to bank 3 (both Japanese builds)
+FarDrawTextBlock_Bank3_JP:
+	call FarDrawTextBlock_JP
 	ld a, $03
-	jr Jump_00_050b
+	jr ReturnToBank2.l050b
 
-Func_00_051f_JPProto:
-	call Func_00_0529_JPProto
+; DrawWholeText, returns to bank 2 (both Japanese builds)
+FarDrawWholeText_Bank2_JP:
+	call FarDrawWholeText_JP
 	jr ReturnToBank2
 
-Func_00_0524_JPProto:
-	call Func_00_0529_JPProto
+; DrawWholeText, returns to bank 5 (both Japanese builds)
+FarDrawWholeText_Bank5_JP:
+	call FarDrawWholeText_JP
 	jr ReturnToBank5
 
-Func_00_0529_JPProto:
+; DrawWholeText in bank 1f; caller restores the bank (both Japanese builds)
+FarDrawWholeText_JP:
 	ld a, $1f
 	ld [$2000], a
-	call Func_1f_56e8_JPProto
+	call DrawWholeText_JP
 ENDC
 	ret
 
@@ -866,8 +872,7 @@ FarRunCardGame:
 ; tail shared by the bank 2 trampolines
 ReturnToBank2:
 	ld a, $02
-
-Jump_00_050b:
+.l050b:
 	ld [$2000], a
 	ret
 
@@ -1057,12 +1062,12 @@ IF !_JP
 ELIF _JP
 	ld b, $91
 	call WaitForScanline
-	call Func_00_3bae_JP
+	call LoadBGPalettesFromPointer
 	ld a, [$4000]
 	push af
 	ld a, $06
 	ld [$2000], a
-	call Func_06_7f29_JP
+	call LoadSpritePalettes
 	pop af
 	ld [$2000], a
 ENDC
@@ -2438,7 +2443,7 @@ ELIF _JP
 .l0e28_jp:
 	ld l, $0b
 	ld c, [hl]
-	call Func_00_3b41_JP
+	call SetSpritePaletteById
 	ld h, $df
 ENDC
 	ld l, $01
@@ -2511,7 +2516,7 @@ ENDC
 PlayerFellOut:
 	ld a, [wLevelEndTimer]
 	and a, a
-	jr nz, Jump_00_0ef4
+	jr nz, PlayerOffScreen.l0ef4
 	ld a, $01
 	ld [wPlayerLeaving], a
 	ld a, [wC5EC]
@@ -2535,7 +2540,7 @@ ENDC
 .l0ecc:
 	ld a, $2f
 	ld [wLevelEndTimer], a
-	jr Jump_00_0ef4
+	jr PlayerOffScreen.l0ef4
 
 ; normal level: start the death timer
 PlayerFellOutNormal:
@@ -2545,20 +2550,19 @@ PlayerFellOutNormal:
 	ld [wPlayerGroundAccel], a
 	ld a, $34
 	ld [wLevelEndTimer], a
-	jr Jump_00_0ef4
+	jr PlayerOffScreen.l0ef4
 
 ; off screen after dying: leave the level at once
 PlayerOffScreen:
 	ld a, [wPlayerLeaving]
 	and a, a
-	jr z, Jump_00_0ef4
+	jr z, .l0ef4
 	ld a, [wStageCleared]
 	and a, a
-	jr nz, Jump_00_0ef4
+	jr nz, .l0ef4
 	ld a, $01
 	ld [wExitLevel], a
-
-Jump_00_0ef4:
+.l0ef4:
 	pop bc
 	pop hl
 	pop af
@@ -2604,13 +2608,8 @@ CheckPlayerObjectCollisionActive:
 	ld c, a
 	jr nc, .l0f2f
 	inc b
-IF _ENGLISH
 .l0f2f:
 	ld hl, SpriteHitboxes
-ELIF _JAPANESE
-.l0f2f:
-	ld hl, SpriteHitboxes_2
-ENDC
 	ld a, $1f
 	ld [$2000], a
 	add hl, bc
@@ -2796,7 +2795,7 @@ CheckPlatformContact:
 
 ; general box test with SpriteHitboxes
 CollideHitboxes:
-	ld hl, $5404
+	ld hl, SpriteHitboxes
 	ld a, e
 	and a, $e0
 	add a, $0f
@@ -3218,7 +3217,7 @@ FarAnimateWorldMap:
 IF _ENGLISH
 	call AnimateWorldMap
 ELIF _JAPANESE
-	call Func_05_4033
+	call EmptyRoutine05
 ENDC
 	ld a, $02
 	ld [$2000], a
@@ -4470,8 +4469,7 @@ FarUpdatePlayerAndObjects:
 	push af
 	call UpdatePlayerState
 	call DrawPlayer
-
-Jump_00_1911:
+.l1911:
 	call RunObjects
 	pop af
 	ld [$2000], a
@@ -4481,15 +4479,14 @@ Jump_00_1911:
 FarRunObjects:
 	ld a, [$4000]
 	push af
-	jr Jump_00_1911
+	jr FarUpdatePlayerAndObjects.l1911
 
 ; for all 8 slots: behaviour routine, animation, velocity, tile movement, tile upload
 RunObjects:
 	ld hl, wObjects
 	ld bc, wObjectSprites
 	ld e, $08
-
-Jump_00_1927:
+.l1927:
 	push de
 	ld a, [hl]
 	inc a
@@ -4772,7 +4769,7 @@ NextObject:
 	ld h, a
 	pop de
 	dec e
-	jp nz, Jump_00_1927
+	jp nz, RunObjects.l1927
 	ret
 
 ; advance the shared 32-frame spin of collectibles
@@ -4789,7 +4786,7 @@ AnimateCollectibles:
 IF _ENGLISH
 	ld hl, CollectibleSpinFrames
 ELIF _JAPANESE
-	ld hl, CollectibleSpinFrames_2
+	ld hl, BananaAnimFrames
 ENDC
 	ld c, a
 	ld b, $00
@@ -5188,11 +5185,9 @@ UpdateBananaHud:
 	sla c
 	rl b
 IF _ENGLISH
-	ld hl, $474c
-ELIF _JPPROTO
-	ld hl, Data_05_474c_JPProto
-ELIF _JP
-	ld hl, Data_05_474c_JP
+	ld hl, HudDigitTiles
+ELIF _JAPANESE
+	ld hl, HudDigits8x16
 ENDC
 	add hl, bc
 	ld bc, $8e80
@@ -5207,11 +5202,9 @@ ENDC
 	sla c
 	rl b
 IF _ENGLISH
-	ld hl, $474c
-ELIF _JPPROTO
-	ld hl, Data_05_474c_JPProto
-ELIF _JP
-	ld hl, Data_05_474c_JP
+	ld hl, HudDigitTiles
+ELIF _JAPANESE
+	ld hl, HudDigits8x16
 ENDC
 	add hl, bc
 	ld bc, $8ea0
@@ -5262,7 +5255,7 @@ ENDC
 IF _ENGLISH
 	ld hl, CollectibleSpinFrames
 ELIF _JAPANESE
-	ld hl, CollectibleSpinFrames_2
+	ld hl, BananaAnimFrames
 ENDC
 	ld a, [wCollectibleAnimClock]
 	sra a
@@ -5341,7 +5334,7 @@ ELIF _JP
 	call ResetStageTimer
 	ld a, $22
 	ld [$2000], a
-	call Func_22_7741_JP
+	call SetHudAttributes
 ENDC
 	ld hl, $9c01
 	ld a, $e2
@@ -5361,11 +5354,7 @@ ENDC
 	ld [hl+], a
 	ld a, $1f
 	ld [$2000], a
-IF _ENGLISH
 	ld bc, FontColon
-ELIF _JAPANESE
-	ld bc, FontColon_2
-ENDC
 	ld d, $01
 	ld hl, $8e70
 IF !_PROTO
@@ -5382,7 +5371,7 @@ InitWindowHudLives:
 IF _ENGLISH
 	ld bc, LifeIconTiles
 ELIF _JAPANESE
-	ld bc, LifeIconTiles_2
+	ld bc, HudLifeIconTiles
 ENDC
 	ld d, $02
 	ld hl, $8e60
@@ -5425,7 +5414,7 @@ ENDC
 IF _JP
 	ld a, $22
 	ld [$2000], a
-	call Func_22_7754_JP
+	call SetHudAttributes_Palette6
 ENDC
 	ld a, $01
 	ld [wPartnerIconDirty], a
@@ -5458,7 +5447,7 @@ ELIF _JP
 
 ; draws bananas/stars, then the object slots
 DrawObjects:
-	call Func_00_2095
+	call DrawAllCollectibles
 ENDC
 	call DrawObjectSlots
 	ret
@@ -5544,7 +5533,7 @@ ELIF _JP
 	push bc
 	push hl
 	ld c, a
-	call Func_00_3b41_JP
+	call SetSpritePaletteById
 	pop hl
 	pop bc
 ENDC
@@ -5615,7 +5604,7 @@ ENDC
 	add a, $17
 	ld l, a
 	bit 5, [hl]
-	jr nz, Jump_00_1f2d
+	jr nz, .l1f2d
 	ld a, l
 	add a, $07
 	ld l, a
@@ -5629,12 +5618,11 @@ ENDC
 	ld a, l
 	add a, $e5
 	ld l, a
-
-Jump_00_1ed1:
+.l1ed1:
 	ld a, [hl+]
 	ld [$2000], a
 	and a, a
-	jr z, Jump_00_1f2d
+	jr z, .l1f2d
 	ld a, [hl+]
 	ld b, a
 	ld a, [hl+]
@@ -5651,8 +5639,7 @@ Jump_00_1ed1:
 	ld e, [hl]
 	push de
 	push bc
-
-Jump_00_1ee8:
+.l1ee8:
 	ld a, l
 	add a, $12
 	ld l, a
@@ -5682,7 +5669,7 @@ Jump_00_1ee8:
 	add hl, de
 	ld a, h
 	and a, a
-	jr nz, Jump_00_1f29
+	jr nz, .l1f29
 	ld a, l
 	sub a, $20
 	ld e, a
@@ -5693,7 +5680,7 @@ Jump_00_1ee8:
 	add hl, bc
 	ld a, h
 	and a, a
-	jr nz, Jump_00_1f29
+	jr nz, .l1f29
 	ld a, l
 	sub a, $28
 	ld d, a
@@ -5701,17 +5688,14 @@ Jump_00_1ee8:
 	pop bc
 	pop hl
 	pop af
-
-Jump_00_1f24:
+.l1f24:
 	call DrawMetasprite
-	jr Jump_00_1f2d
-
-Jump_00_1f29:
+	jr .l1f2d
+.l1f29:
 	add sp, 6
 	pop hl
 	push hl
-
-Jump_00_1f2d:
+.l1f2d:
 	pop hl
 	pop bc
 	pop de
@@ -5742,7 +5726,7 @@ DrawKongLetter:
 	push af
 	push de
 	push bc
-	jr Jump_00_1ee8
+	jr DrawObject.l1ee8
 .l1f54:
 	push de
 	ld a, [hl]
@@ -5762,7 +5746,7 @@ DrawKongLetter:
 	ld a, $02
 	ld bc, KongLetterOffsets
 	pop hl
-	jr Jump_00_1f24
+	jr DrawObject.l1f24
 .l1f76:
 	ld a, l
 	add a, $0a
@@ -5801,7 +5785,7 @@ DrawKongLetter:
 	ld bc, KongLetterOffsets
 	pop hl
 	call DrawMetasprite
-	jp Jump_00_1f2d
+	jp DrawObject.l1f2d
 
 ; object types 8 and $14: when collected flies up, adds 1 (BCD, max 99) to FFB3+n and shows the counter
 DrawCoinObject:
@@ -5812,7 +5796,7 @@ DrawCoinObject:
 	jr nz, .l1fc0
 	add a, $e4
 	ld l, a
-	jp Jump_00_1ed1
+	jp DrawObject.l1ed1
 .l1fc0:
 	bit 6, [hl]
 	jr nz, .l2004
@@ -5827,7 +5811,7 @@ DrawCoinObject:
 	ld a, l
 	add a, $ee
 	ld l, a
-	jp Jump_00_1ed1
+	jp DrawObject.l1ed1
 .l1fd9:
 	ld a, l
 	add a, $0a
@@ -5857,7 +5841,7 @@ DrawCoinObject:
 	ld [hl], e
 	add a, $e6
 	ld l, a
-	jp Jump_00_1ed1
+	jp DrawObject.l1ed1
 .l2004:
 	ld a, l
 	ld e, a
@@ -5888,7 +5872,7 @@ DrawCoinObject:
 	ld a, l
 	add a, $e6
 	ld l, a
-	jp Jump_00_1ed1
+	jp DrawObject.l1ed1
 .l2030:
 	ld a, l
 	add a, $ef
@@ -5901,7 +5885,7 @@ DrawCoinObject:
 	ld a, l
 	add a, $f7
 	ld l, a
-	jp Jump_00_1ed1
+	jp DrawObject.l1ed1
 .l2041:
 	ld a, l
 	and a, $e0
@@ -5913,7 +5897,7 @@ DrawCoinObject:
 	ld l, a
 	ld a, [hl]
 	call FreeSpriteTiles
-	jp Jump_00_1f2d
+	jp DrawObject.l1f2d
 
 ; 2 x (dy,dx) signed sprite offsets
 KongLetterOffsets:
@@ -5976,7 +5960,8 @@ DrawCollectibles:
 	ld [wSpriteAttributes], a
 ENDC
 
-Func_00_2095:
+; draw all 20 collectible slots
+DrawAllCollectibles:
 	ld hl, wCollectibles
 	ld e, $14
 .l209a:
@@ -6021,7 +6006,7 @@ DrawCollectible:
 	add hl, de
 	ld a, h
 	and a, a
-	jr nz, Jump_00_211b
+	jr nz, .l211b
 	ld a, l
 	sub a, $20
 	ld e, a
@@ -6032,14 +6017,13 @@ DrawCollectible:
 	add hl, bc
 	ld a, h
 	and a, a
-	jr nz, Jump_00_211b
+	jr nz, .l211b
 	ld a, l
 	sub a, $28
 	ld d, a
 	cp a, $a8
-	jr nc, Jump_00_211b
-
-Jump_00_20e3:
+	jr nc, .l211b
+.l20e3:
 	ld hl, wCollectibleTile
 	ld b, [hl]
 	inc l
@@ -6047,9 +6031,9 @@ Jump_00_20e3:
 	ld a, [wC5EC]
 	cp a, $01
 IF !_JP
-	jr z, Jump_00_211e
+	jr z, DrawCollectibleStar
 ELIF _JP
-	jr z, Jump_00_2106_jp
+	jr z, DrawObjectsUsePalette6
 	ld a, $06
 	or a, c
 	ld c, a
@@ -6057,7 +6041,7 @@ ENDC
 	ld hl, wOamOffset
 	ld l, [hl]
 	inc l
-	jr z, Jump_00_211b
+	jr z, .l211b
 	dec l
 	ld h, $c0
 	ld a, d
@@ -6080,33 +6064,34 @@ ENDC
 	ld [wOamOffset], a
 	xor a, a
 	ld [hl], a
-	jr Jump_00_211b
+	jr .l211b
 .l2116:
 	ld a, $ff
 	ld [wOamOffset], a
-
-Jump_00_211b:
+.l211b:
 	pop hl
 	pop de
 	ret
 IF _JP
 
-Jump_00_2106_jp:
+; sets $DED0 to OBJ palette 6 before the shared drawing code
+DrawObjectsUsePalette6:
 	ld a, $06
 	ld [wSpriteAttributes], a
 ENDC
 
-Jump_00_211e:
+DrawCollectibleStar:
 	ld hl, $7800
 	ld a, [wDE9E]
 	bit 3, a
-	jr z, .l212a
+	jr z, DrawCollectibleStarOffsets
 	ld h, $7c
-.l212a:
+
+DrawCollectibleStarOffsets:
 	ld bc, StarOffsets
 	ld a, $02
 	call DrawMetasprite
-	jr Jump_00_211b
+	jr DrawCollectible.l211b
 
 ; 2 x (dy,dx) signed sprite offsets
 StarOffsets:
@@ -6137,7 +6122,7 @@ FlyCollectedBanana:
 	jr nc, .l2155
 	ld a, e
 	cp a, $a0
-	jr c, Jump_00_20e3
+	jr c, DrawCollectible.l20e3
 .l2155:
 	ld a, l
 	sub a, $03
@@ -6170,14 +6155,14 @@ AddBanana:
 	ld hl, hFFAA
 	ld a, [hl]
 	inc a
-	jr z, Jump_00_211b
+	jr z, DrawCollectible.l211b
 	ld [hl], a
-	jr Jump_00_211b
+	jr DrawCollectible.l211b
 .l218a:
 	add a, $01
 	daa
 	ld [hl], a
-	jr Jump_00_211b
+	jr DrawCollectible.l211b
 IF !_JP
 
 ; unreferenced $f0,$fc
@@ -6409,7 +6394,7 @@ SpawnMapObject:
 	push af
 	ld a, $10
 	ld [$2000], a
-	ld hl, Data_10_4009
+	ld hl, LevelSpriteSetPointersPtr
 	ld a, [hl+]
 	ld l, [hl]
 	ld h, a
@@ -7340,7 +7325,7 @@ MoveObjectWithCollision:
 	bit 0, a
 	jr z, .l27f2
 	call CheckObjectFloor
-	jp nc, Jump_00_290f
+	jp nc, MovePlayerWithCollision.l290f
 	pop hl
 	ld l, a
 	push hl
@@ -7397,7 +7382,7 @@ MoveObjectWithCollision:
 	set 0, e
 	ld a, e
 	ld [wCollisionFlags], a
-	jp Jump_00_29a3
+	jp MovePlayerWithCollision.l29a3
 .l27f2:
 	ld a, [wTileAttributes]
 	bit 6, a
@@ -7405,7 +7390,7 @@ MoveObjectWithCollision:
 	xor a, a
 	ld [wCollisionFlags], a
 	ld [wSlopeType], a
-	jp Jump_00_29a3
+	jp MovePlayerWithCollision.l29a3
 .l2803:
 	ld a, [wMoveX]
 	and a, a
@@ -7437,7 +7422,7 @@ ENDC
 	ld a, [hl+]
 	and a, $f8
 	ld [wCollisionFlags], a
-	jp Jump_00_29a3
+	jp MovePlayerWithCollision.l29a3
 
 ; same for the player, with platform and ceiling handling
 MovePlayerWithCollision:
@@ -7470,7 +7455,7 @@ MovePlayerWithCollision:
 	ld b, h
 	ld c, l
 	call CheckPlayerFloor
-	jp nc, Jump_00_292c
+	jp nc, .l292c
 	pop hl
 	ld l, a
 	push hl
@@ -7522,7 +7507,7 @@ MovePlayerWithCollision:
 	set 0, e
 	ld a, e
 	ld [wCollisionFlags], a
-	jp Jump_00_29a3
+	jp .l29a3
 .l28bc:
 	pop hl
 	ld h, $00
@@ -7542,11 +7527,11 @@ MovePlayerWithCollision:
 	jr c, .l28e3
 	ld a, b
 	and a, $60
-	jr z, Jump_00_2934
+	jr z, .l2934
 	ld a, b
 	set 2, a
 	ld [wTileAttributes], a
-	jp Jump_00_2934
+	jp .l2934
 .l28e3:
 	pop hl
 	ld l, a
@@ -7567,14 +7552,13 @@ MovePlayerWithCollision:
 	set 0, e
 	ld a, e
 	ld [wCollisionFlags], a
-	jp Jump_00_29a3
+	jp .l29a3
 .l2905:
 	xor a, a
 	ld [wSlopeType], a
 	ld [wCollisionFlags], a
-	jp Jump_00_29a3
-
-Jump_00_290f:
+	jp .l29a3
+.l290f:
 	ld a, [wSlopeType]
 	srl e
 	rra
@@ -7589,14 +7573,12 @@ Jump_00_290f:
 	rrca
 	and a, $7c
 	ld [wCollisionFlags], a
-	jp Jump_00_29a3
-
-Jump_00_292c:
+	jp .l29a3
+.l292c:
 	ld a, [wTileAttributes]
 	res 2, a
 	ld [wTileAttributes], a
-
-Jump_00_2934:
+.l2934:
 	ld a, [wSlopeType]
 	srl e
 	rra
@@ -7613,12 +7595,12 @@ Jump_00_2934:
 	ld [wCollisionFlags], a
 	ld a, [wPlatformTimer]
 	and a, a
-	jr z, Jump_00_29a3
+	jr z, .l29a3
 	pop hl
 	pop bc
 	pop de
 	bit 7, l
-	jr nz, Jump_00_29a6
+	jr nz, .l29a6
 	push hl
 	ld h, $c1
 	ld a, [wPlatformSlot]
@@ -7660,14 +7642,12 @@ Jump_00_2934:
 	ld [wOnPlatform], a
 	pop hl
 	ld a, h
-	jr Jump_00_29b1
-
-Jump_00_29a3:
+	jr .l29b1
+.l29a3:
 	pop hl
 	pop bc
 	pop de
-
-Jump_00_29a6:
+.l29a6:
 	ld a, h
 	ld h, $00
 	bit 7, l
@@ -7677,8 +7657,7 @@ Jump_00_29a6:
 	add hl, de
 	ld d, h
 	ld e, l
-
-Jump_00_29b1:
+.l29b1:
 	ld h, $00
 	ld l, a
 	bit 7, a
@@ -7765,7 +7744,7 @@ CheckPlayerFloor:
 	jr nz, .l2a26
 .l2a2a:
 	pop hl
-	ld bc, wDF7D
+	ld bc, wCastIndex
 	push bc
 	ld a, [bc]
 	and a, $7f
@@ -8046,7 +8025,7 @@ UseFlatFloor:
 	pop hl
 	ld l, $00
 	push hl
-	jp Jump_00_29a3
+	jp MovePlayerWithCollision.l29a3
 
 ; bc,de position -> bc=map cell, hl=collision property table; a=0 ok, 1 side, 2 below, 3 above
 GetCollisionCell:
@@ -8447,7 +8426,7 @@ IF !_JP
 ELIF _JP
 	ld a, $05
 	ld [$2000], a
-	call Func_05_406b_JP
+	call BuildMapDrawRoutines_JP
 ENDC
 	ld a, $05
 	ld [$2000], a
@@ -8478,7 +8457,7 @@ ENDC
 IF !_JP
 	call FetchMapRow
 ELIF _JP
-	call Func_00_3bd2_JP
+	call FetchMapRowTilesGBC
 ENDC
 	call PatchRowDrawRoutine
 	call wRowDrawCode
@@ -8487,9 +8466,9 @@ IF _JP
 	pop de
 	push de
 	push bc
-	call Func_00_3bf1_JP
+	call FetchMapRowAttributes
 	call PatchRowDrawRoutine
-	ld hl, wDC83_JP
+	ld hl, wRowDrawSource
 	ld a, $a9
 	ld [hl+], a
 	ld a, $df
@@ -8499,7 +8478,7 @@ IF _JP
 	call wRowDrawCode
 	ld a, $00
 	ldh [rVBK], a
-	ld hl, wDC83_JP
+	ld hl, wRowDrawSource
 	ld a, $d8
 	ld [hl+], a
 	ld a, $db
@@ -8940,7 +8919,7 @@ LoadStage:
 	ld [wInBonusStage], a
 	ld a, $10
 	ld [$2000], a
-	ld hl, Data_10_400d
+	ld hl, BonusHeaderPointersPtr
 .l307e:
 	ld a, [hl+]
 	ld l, [hl]
@@ -8965,12 +8944,12 @@ LoadStage:
 IF _ENGLISH
 	ld hl, TilesetTileAnimType
 ELIF _JPPROTO
-	ld hl, TilesetTileAnimType_2
+	ld hl, MetatileSetAnimTypes
 ELIF _JP
 	push af
-	call Func_00_3b78_JP
+	call LoadTilesetColorPointers
 	pop af
-	ld hl, TilesetTileAnimType_2
+	ld hl, MetatileSetAnimTypes
 ENDC
 	ld c, a
 	ld b, $00
@@ -8993,7 +8972,7 @@ ENDC
 IF _ENGLISH
 	ld hl, TilesetObjectY
 ELIF _JAPANESE
-	ld hl, TilesetObjectY_2
+	ld hl, TilesetObjectYOffsets
 ENDC
 	ld e, b
 	ld d, $00
@@ -9004,7 +8983,7 @@ IF !_JP
 	ldh a, [hFFA6]
 	add a, $06
 ELIF _JP
-	ld hl, wDBFB_JP
+	ld hl, wLevelBGPalettePtr
 	ld a, [hl+]
 	ld c, a
 	ld a, [hl+]
@@ -9018,7 +8997,7 @@ ELIF _JP
 	ld a, [hl]
 	ld l, c
 	ld h, b
-	call Func_00_3b9d_JP
+	call SetBGPalettePointer
 ENDC
 	pop hl
 	ld a, $10
@@ -9066,19 +9045,19 @@ ENDC
 	ld a, $1f
 	ld [$2000], a
 IF _ENGLISH
-	ld bc, $4bd4
+	ld bc, WaterSurfaceTileSgb
 	ldh a, [hPlainGameBoy]
 	and a, a
 	jr z, .l312f
 	ld bc, WaterSurfaceTileDmg
 ELIF _JPPROTO
-	ld bc, $4bd4
+	ld bc, BubbleTile_SGB
 	ldh a, [hPlainGameBoy]
 	and a, a
 	jr z, .l312f
-	ld bc, WaterSurfaceTileDmg_2
+	ld bc, BubbleTile_DMG
 ELIF _JP
-	ld bc, WaterSurfaceTileDmg_2
+	ld bc, BubbleTile_DMG
 ENDC
 .l312f:
 	ld hl, $8e10
@@ -9171,7 +9150,7 @@ ENDC
 IF _ENGLISH
 	ld bc, StarTiles
 ELIF _JAPANESE
-	ld bc, StarTiles_2
+	ld bc, BonusStarTiles
 ENDC
 	ld hl, $8780
 	ld d, $08
@@ -9180,11 +9159,7 @@ ENDC
 LoadBananaTiles:
 	ld a, $1f
 	ld [$2000], a
-IF _ENGLISH
 	ld bc, BananaTiles
-ELIF _JAPANESE
-	ld bc, BananaTiles_2
-ENDC
 	ld hl, $8780
 	ld d, $08
 	jp CopyTiles
@@ -9205,7 +9180,7 @@ LoadBonusRules:
 	ld b, $00
 	ld a, $10
 	ld [$2000], a
-	ld hl, Data_10_400d
+	ld hl, BonusHeaderPointersPtr
 	ld a, [hl+]
 	ld l, [hl]
 	ld h, a
@@ -9250,7 +9225,7 @@ LoadObjectLayout:
 	ld a, [wInBonusStage]
 	and a, a
 	jr z, .l322a
-	ld hl, Data_10_400f
+	ld hl, BonusObjectLayoutPointersPtr
 .l322a:
 	ld a, [hl+]
 	ld l, [hl]
@@ -9307,7 +9282,7 @@ LoadObjectLayout:
 ; decompresses the map, builds row pointers (C600), object list (SRAM A400) and page index (DB80)
 LoadMap:
 	push af
-	ld hl, Data_10_4003
+	ld hl, LevelMapPointersPtr
 	ld a, [hl+]
 	ld l, [hl]
 	ld h, a
@@ -9446,7 +9421,7 @@ LoadMetatilePointers:
 	add a, b
 	ld c, a
 	ld b, $00
-	ld hl, Data_10_4007
+	ld hl, LevelMetatilePointersPtr
 	ld a, [hl+]
 	ld l, [hl]
 	ld h, a
@@ -9476,7 +9451,7 @@ LoadMetatilePointers:
 ; decompresses tileset a to $9000
 LoadTileset:
 	push af
-	ld hl, Data_10_4005
+	ld hl, LevelTilesetPointersPtr
 	ld a, [hl+]
 	ld l, [hl]
 	ld h, a
@@ -9545,9 +9520,9 @@ ELIF _JP
 	call PatchMapDrawRoutine
 	ld hl, wDE9E
 	bit 0, [hl]
-	ld hl, wDC83_JP
+	ld hl, wRowDrawSource
 	jr nz, .l3263_jp
-	ld hl, wDD84_JP
+	ld hl, wColumnDrawSource
 .l3263_jp:
 	ld a, $a9
 	ld [hl+], a
@@ -9560,9 +9535,9 @@ ELIF _JP
 	ldh [rVBK], a
 	ld hl, wDE9E
 	bit 0, [hl]
-	ld hl, wDC83_JP
+	ld hl, wRowDrawSource
 	jr nz, .l3281_jp
-	ld hl, wDD84_JP
+	ld hl, wColumnDrawSource
 .l3281_jp:
 	ld a, $d8
 	ld [hl+], a
@@ -9583,7 +9558,7 @@ IF !_JP
 ELIF _JP
 	ld a, $05
 	ld [$2000], a
-	call Func_05_4001_JP
+	call RestoreMapDrawRoutine_JP
 ENDC
 	ret
 
@@ -9915,9 +9890,9 @@ FlushAtHudLine:
 	dec a
 	ld b, a
 IF !_JP
-	jr Jump_00_355c
+	jr FlushAtHudLineScrolled.l355c
 ELIF _JP
-	jr Jump_00_355e
+	jr FlushAtHudLineScrolled.l355e
 ENDC
 
 ; same, and clears SCX for the window area
@@ -9935,12 +9910,12 @@ ELIF _JP
 ENDC
 	cp a, b
 IF !_JP
-	jr c, Jump_00_355c
+	jr c, .l355c
 .l3552:
 	push bc
 	pop bc
 ELIF _JP
-	jr c, Jump_00_355e
+	jr c, .l355e
 ENDC
 .l3554:
 	call RunCatchUpFrame
@@ -9948,13 +9923,11 @@ ENDC
 	call WaitForScanline
 	inc b
 IF !_JP
-
-Jump_00_355c:
+.l355c:
 	push bc
 	pop bc
 ENDC
-
-Jump_00_355e:
+.l355e:
 	call WaitForScanline
 	xor a, a
 	ldh [rSCX], a
@@ -10127,7 +10100,7 @@ StatInterruptHandler:
 IF !_JP
 	jr nz, StatWaterLine
 ELIF _JP
-	jr nz, Jump_00_3504_jp
+	jr nz, StatWaterLine_GBC
 ENDC
 	ld hl, rLCDC
 	res 1, [hl]
@@ -10135,8 +10108,7 @@ IF !_JP
 	ldh a, [hHudPalette]
 	ldh [rBGP], a
 ENDC
-
-Jump_00_361d:
+.l361d:
 	pop hl
 	pop af
 	reti
@@ -10147,10 +10119,11 @@ StatWaterLine:
 	push bc
 ELIF _JP
 
-Jump_00_3504_jp:
+; waits for HBlank, then writes one BG colour below the water line in levels $19 and $22
+StatWaterLine_GBC:
 	ldh a, [rSTAT]
 	and a, $03
-	jr nz, Jump_00_3504_jp
+	jr nz, StatWaterLine_GBC
 	ldh a, [hFFA6]
 	cp a, $19
 	jr nz, .l351e_jp
@@ -10160,7 +10133,7 @@ Jump_00_3504_jp:
 	ldh [rBCPD], a
 	ld a, $5d
 	ldh [rBCPD], a
-	jr .l3621
+	jr StatWaterLineDone
 .l351e_jp:
 	ld a, $82
 	ldh [rBCPS], a
@@ -10169,7 +10142,9 @@ Jump_00_3504_jp:
 	ld a, $00
 	ldh [rBCPD], a
 ENDC
-.l3621:
+
+; switch the LYC interrupt from the water line to the status bar
+StatWaterLineDone:
 	xor a, a
 	ldh [hWaterLineActive], a
 	ldh a, [hHudLine]
@@ -10183,7 +10158,7 @@ IF !_JP
 	call SetBGP
 	pop bc
 ENDC
-	jr Jump_00_361d
+	jr StatInterruptHandler.l361d
 
 DisableStatInterrupt:
 	ld hl, rIF
@@ -10231,7 +10206,7 @@ ELIF _JPPROTO
 	ld b, $03
 	call SendSGBPalette
 	ld b, $01
-	jp Jump_00_3701
+	jp SendSgbPaletteAndAttributes.l3701
 ELIF _JP
 	jp RestoreBankReturn
 ENDC
@@ -10252,7 +10227,7 @@ ELIF _JPPROTO
 	ld [$2000], a
 	call SendSGBPalette
 	ld b, $02
-	jr Jump_00_3701
+	jr SendSgbPaletteAndAttributes.l3701
 ELIF _JP
 	jr RestoreBankReturn
 ENDC
@@ -10344,8 +10319,7 @@ IF !_JP
 SendSgbPaletteAndAttributes:
 	call SendSGBPalette
 	ld b, $00
-
-Jump_00_3701:
+.l3701:
 	call SendSGBAttributes
 ENDC
 
@@ -10389,7 +10363,7 @@ LoadLetterTiles:
 IF _ENGLISH
 	ld bc, LetterTiles
 ELIF _JAPANESE
-	ld bc, LetterTiles_2
+	ld bc, FontLetters
 ENDC
 	ld de, $00cf
 
@@ -10413,7 +10387,11 @@ LoadDigitTiles:
 	push af
 	ld a, $1f
 	ld [$2000], a
-	ld bc, $4d94
+IF _ENGLISH
+	ld bc, DigitTiles
+ELIF _JAPANESE
+	ld bc, FontDigits
+ENDC
 	ld de, $004f
 	jr CopyFontTiles
 
@@ -10423,7 +10401,11 @@ LoadPunctuationTiles:
 	push af
 	ld a, $1f
 	ld [$2000], a
-	ld bc, $4e34
+IF _ENGLISH
+	ld bc, PunctuationTiles
+ELIF _JAPANESE
+	ld bc, FontPunctuation
+ENDC
 	ld de, $0077
 	jr CopyFontTiles
 
@@ -10674,7 +10656,7 @@ ReadNextDemoPair:
 IF !_JP
 	ld hl, hDemoPointer
 ELIF _JP
-	ld hl, hFFE1_JP
+	ld hl, hDemoInputPtr_JP
 ENDC
 	ld a, [hl+]
 	ld d, a
@@ -10877,12 +10859,13 @@ ENDC
 	ret
 IF _JP
 
-Func_00_37ea_JP:
+; fills the sprite palettes with white, then falls into EnableLCD
+EnableLCD_BlankOBJPalettes:
 	ld a, [$4000]
 	push af
 	ld a, $06
 	ld [$2000], a
-	call Func_06_7f39_JP
+	call BlankSpritePalettes
 	pop af
 	ld [$2000], a
 ENDC
@@ -10913,15 +10896,16 @@ FadeToWhite:
 	jr nz, .l39be
 ELIF _JP
 
-Func_00_3800_JP:
+; waits for LY $91, then fills all OBJ and BG palettes with white; replaces the monochrome FadeToWhite
+BlankPalettesGBC:
 	ld b, $91
 	call WaitForScanline
 	ld a, [$4000]
 	push af
 	ld a, $06
 	ld [$2000], a
-	call Func_06_7f39_JP
-	call Func_00_3ba7_JP
+	call BlankSpritePalettes
+	call LoadWhiteBGPalettes
 	pop af
 	ld [$2000], a
 ENDC
@@ -10974,8 +10958,7 @@ UnusedByte3a09:
 ; l=sound; channel block $DB00
 PlaySfxChannel1:
 	ld b, $db
-
-Jump_00_3a0c:
+.l3a0c:
 	ld a, [$4000]
 	push af
 	ld a, $01
@@ -10995,17 +10978,17 @@ Jump_00_3a0c:
 ; channel block $DC00
 PlaySfxChannel2:
 	ld b, $dc
-	jr Jump_00_3a0c
+	jr PlaySfxChannel1.l3a0c
 
 ; channel block $DD00
 PlaySfxChannel3:
 	ld b, $dd
-	jr Jump_00_3a0c
+	jr PlaySfxChannel1.l3a0c
 
 ; channel block $DE00
 PlaySfxChannel4:
 	ld b, $de
-	jr Jump_00_3a0c
+	jr PlaySfxChannel1.l3a0c
 
 ; sound off and clears the 4 channel blocks
 SilenceSound:
@@ -11308,8 +11291,7 @@ ReadTilemapDelta:
 DecompressMap:
 	ld [$2000], a
 	ld c, $f0
-
-Jump_00_3bc9:
+.l3bc9:
 	call ReadNibble
 	cp a, $0c
 	jr nc, .l3c2a
@@ -11321,7 +11303,7 @@ Jump_00_3bc9:
 	jr z, .l3be0
 	jr nc, .l3bfd
 	ld [hl+], a
-	jr Jump_00_3bc9
+	jr .l3bc9
 .l3be0:
 	call ReadNibble
 	ld b, a
@@ -11338,7 +11320,7 @@ Jump_00_3bc9:
 	inc a
 	dec b
 	jr nz, .l3bf6
-	jr Jump_00_3bc9
+	jr .l3bc9
 .l3bfd:
 	call ReadNibble
 	ld b, a
@@ -11362,7 +11344,7 @@ Jump_00_3bc9:
 	ld [hl+], a
 	dec b
 	jr nz, .l3c1d
-	jr Jump_00_3bc9
+	jr .l3bc9
 .l3c2a:
 	sub a, $0d
 	jr nc, .l3c79
@@ -11411,7 +11393,7 @@ Jump_00_3bc9:
 	dec b
 	jr nz, .l3c6f
 	pop de
-	jp Jump_00_3bc9
+	jp .l3bc9
 .l3c79:
 	jr nz, .l3c9a
 	call ReadNibble
@@ -11435,7 +11417,7 @@ Jump_00_3bc9:
 	jr .l3cab
 .l3c9a:
 	dec a
-	jr nz, Jump_00_3cbf
+	jr nz, WriteSharedNibbleRun.l3cbf
 	call ReadNibble
 	cp a, $0e
 	ret z
@@ -11445,7 +11427,7 @@ Jump_00_3bc9:
 	add a, $04
 .l3cab:
 	call WriteSharedNibbleRun
-	jp Jump_00_3bc9
+	jp .l3bc9
 
 ; b bytes with a common high nibble
 WriteSharedNibbleRun:
@@ -11460,8 +11442,7 @@ WriteSharedNibbleRun:
 	dec b
 	jr nz, .l3cb3
 	ret
-
-Jump_00_3cbf:
+.l3cbf:
 	call ReadNibble
 	ld b, a
 	swap b
@@ -11487,7 +11468,7 @@ Jump_00_3cbf:
 	ld [hl+], a
 	dec b
 	jr nz, .l3ce6
-	jp Jump_00_3bc9
+	jp DecompressMap.l3bc9
 
 ; next nibble, high first
 ReadNibble:
@@ -11516,7 +11497,8 @@ Padding_00:
 	baserom $000e
 ELIF _JP
 
-Func_00_3b41_JP:
+; c = sprite id: OBJ palette number from SpritePaletteTable to $DED0
+SetSpritePaletteById:
 	ld a, $06
 	ld hl, $7ea0
 	ld [$2000], a
@@ -11526,7 +11508,8 @@ Func_00_3b41_JP:
 	ld [wSpriteAttributes], a
 	ret
 
-Func_00_3b51_JP:
+; a:bc = uncompressed map (width, height, bytes), hl = tilemap address; caller selects VRAM bank 1
+CopyAttributeMap:
 	ld e, a
 	ld a, [$4000]
 	push af
@@ -11559,7 +11542,8 @@ Func_00_3b51_JP:
 	ld [$2000], a
 	ret
 
-Func_00_3b78_JP:
+; a = tileset: far pointers of its attribute table ($DBF8) and BG palettes ($DBFB)
+LoadTilesetColorPointers:
 	add a, a
 	ld b, a
 	add a, a
@@ -11571,7 +11555,7 @@ Func_00_3b78_JP:
 	ld l, [hl]
 	ld h, a
 	add hl, bc
-	ld bc, wDBF8_JP
+	ld bc, wAttributeTablePtr
 	ld a, [hl+]
 	ld [bc], a
 	inc bc
@@ -11580,7 +11564,7 @@ Func_00_3b78_JP:
 	inc bc
 	ld a, [hl+]
 	ld [bc], a
-	ld bc, wDBFB_JP
+	ld bc, wLevelBGPalettePtr
 	ld a, [hl+]
 	ld [bc], a
 	inc bc
@@ -11591,8 +11575,9 @@ Func_00_3b78_JP:
 	ld [bc], a
 	ret
 
-Func_00_3b9d_JP:
-	ld bc, wDFA4_JP
+; a:hl = BG palettes to show when the screen fades in; blanks the palettes meanwhile
+SetBGPalettePointer:
+	ld bc, wBGPaletteBank
 	ld [bc], a
 	dec bc
 	ld a, h
@@ -11601,13 +11586,15 @@ Func_00_3b9d_JP:
 	ld a, l
 	ld [bc], a
 
-Func_00_3ba7_JP:
+; loads the all-white palette block 21:5c3b
+LoadWhiteBGPalettes:
 	ld a, $21
 	ld hl, $5c3b
-	jr Jump_00_3bb8_jp
+	jr LoadBGPalettes
 
-Func_00_3bae_JP:
-	ld bc, wDFA2_JP
+; loads the palettes at the pointer in $DFA2
+LoadBGPalettesFromPointer:
+	ld bc, wBGPalettePtr
 	ld a, [bc]
 	ld l, a
 	inc bc
@@ -11616,7 +11603,8 @@ Func_00_3bae_JP:
 	inc bc
 	ld a, [bc]
 
-Jump_00_3bb8_jp:
+; a:hl = 64 bytes (8 palettes) to BCPD
+LoadBGPalettes:
 	ld b, a
 	ld a, [$4000]
 	push af
@@ -11634,45 +11622,48 @@ Jump_00_3bb8_jp:
 	ld [$2000], a
 	ret
 
-Func_00_3bd2_JP:
-	call Func_00_3c10_JP
-	ld bc, wDBD8_JP
+; tile numbers of one map row to the strip buffer $DBD8
+FetchMapRowTilesGBC:
+	call SetupMapRowFetch
+	ld bc, wTileStripBuffer
 	add a, c
 	ld c, a
 	ld e, $07
-	ld a, [wDBD2_JP]
+	ld a, [wMetatileBank_JP]
 	ld [$2000], a
 .l3be2_jp:
 	ld a, [hl+]
 	and a, $7f
 	push hl
 	ld hl, wMetatilePlanes
-	call Func_00_3c2f_JP
+	call ExpandMetatileRow
 	pop hl
 	dec e
 	jr nz, .l3be2_jp
 	ret
 
-Func_00_3bf1_JP:
-	call Func_00_3c10_JP
-	ld bc, wDFA9_JP
+; attributes of one map row to the strip buffer $DFA9
+FetchMapRowAttributes:
+	call SetupMapRowFetch
+	ld bc, wAttributeStripBuffer
 	add a, c
 	ld c, a
 	ld e, $07
-	ld a, [wDBFA_JP]
+	ld a, [wAttributeTableBank]
 	ld [$2000], a
 .l3c01_jp:
 	ld a, [hl+]
 	and a, $7f
 	push hl
-	ld hl, wDBF8_JP
-	call Func_00_3c2f_JP
+	ld hl, wAttributeTablePtr
+	call ExpandMetatileRow
 	pop hl
 	dec e
 	jr nz, .l3c01_jp
 	ret
 
-Func_00_3c10_JP:
+; map cell address and row inside the metatile
+SetupMapRowFetch:
 	push bc
 	push de
 	ld a, e
@@ -11695,7 +11686,8 @@ Func_00_3c10_JP:
 	cpl
 	ret
 
-Func_00_3c2f_JP:
+; 4 bytes of one metatile row, planes $100 apart
+ExpandMetatileRow:
 	add a, [hl]
 	inc l
 	ld h, [hl]
@@ -11721,20 +11713,21 @@ Func_00_3c2f_JP:
 	inc c
 	ret
 
-Jump_00_3c47_jp:
-	call Func_00_3c97_JP
-	ld bc, wDBD8_JP
+; tile numbers of one map column to $DBD8
+FetchMapColumnTilesGBC:
+	call SetupMapColumnFetch
+	ld bc, wTileStripBuffer
 	add a, c
 	ld c, a
 	ld e, $06
-	ld a, [wDBD2_JP]
+	ld a, [wMetatileBank_JP]
 	ld [$2000], a
 .l3c57_jp:
 	ld a, [hl]
 	and a, $7f
 	push hl
 	ld hl, wMetatilePlanes
-	call Func_00_3cb4_JP
+	call ExpandMetatileColumn
 	pop hl
 	ld a, [wLevelWidth]
 	add a, l
@@ -11746,20 +11739,21 @@ Jump_00_3c47_jp:
 	jr nz, .l3c57_jp
 	ret
 
-Func_00_3c6f_JP:
-	call Func_00_3c97_JP
-	ld bc, wDFA9_JP
+; attributes of one map column to $DFA9
+FetchMapColumnAttributes:
+	call SetupMapColumnFetch
+	ld bc, wAttributeStripBuffer
 	add a, c
 	ld c, a
 	ld e, $06
-	ld a, [wDBFA_JP]
+	ld a, [wAttributeTableBank]
 	ld [$2000], a
 .l3c7f_jp:
 	ld a, [hl]
 	and a, $7f
 	push hl
-	ld hl, wDBF8_JP
-	call Func_00_3cb4_JP
+	ld hl, wAttributeTablePtr
+	call ExpandMetatileColumn
 	pop hl
 	ld a, [wLevelWidth]
 	add a, l
@@ -11771,7 +11765,8 @@ Func_00_3c6f_JP:
 	jr nz, .l3c7f_jp
 	ret
 
-Func_00_3c97_JP:
+; map cell address and column inside the metatile
+SetupMapColumnFetch:
 	push bc
 	push de
 	ld a, e
@@ -11792,7 +11787,8 @@ Func_00_3c97_JP:
 	cpl
 	ret
 
-Func_00_3cb4_JP:
+; 4 bytes of one metatile column, planes $400 apart
+ExpandMetatileColumn:
 	add a, [hl]
 	inc l
 	ld h, [hl]
@@ -11830,23 +11826,26 @@ Func_00_3cb4_JP:
 	inc c
 	ret
 
-Jump_00_3cd8_jp:
+; column tiles, then column attributes
+FetchMapColumnGBC:
 	push bc
 	push de
-	call Func_00_3c6f_JP
+	call FetchMapColumnAttributes
 	pop de
 	pop bc
-	jp Jump_00_3c47_jp
+	jp FetchMapColumnTilesGBC
 
-Jump_00_3ce2_jp:
+; row tiles, then row attributes
+FetchMapRowGBC:
 	push bc
 	push de
-	call Func_00_3bf1_JP
+	call FetchMapRowAttributes
 	pop de
 	pop bc
-	jp Func_00_3bd2_JP
+	jp FetchMapRowTilesGBC
 
-Padding_00:
+; zero fill up to the Huffman tables
+Bank00Padding3cec:
 	baserom $0014
 ENDC
 

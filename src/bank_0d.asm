@@ -1,32 +1,466 @@
 SECTION "Bank 0d", ROMX[$4000], BANK[$0d]
 	db BANK(@)
 
-SpriteFrames_48:
-	baserom $02ff
+Sprite_Kiddy48:
+	db 3 ; frames
+	sprite_frame 7, Tiles_Kiddy48_0
+	sprite_frame 7, Tiles_Kiddy48_1
+	sprite_frame 8, Tiles_Kiddy48_2
+	db -30, -13,  16, -3,  -16, 11,  16, -3,  -16, 11,  16, -3
+	db 0, 8
+	db -14, -18,  0, 8,  -3, 4,  16, 4,  -16, 4,  3, 6
+	db 10, 8
+	db -13, -18,  -1, 8,  0, 8,  0, 8,  -16, -13,  23, 21
+	db 6, 8,  -29, -21
 
-SpriteFrames_49:
-	baserom $0820
+SpritePadding_0d:
+	baserom $0009
 
-SpriteFrames_4A:
-	baserom $02e0
+Tiles_Kiddy48_0:
+	baserom $00e0
 
-SpriteFrames_4B:
-	baserom $0b40
+Tiles_Kiddy48_1:
+	baserom $00e0
 
-SpriteFrames_4E:
-	baserom $0800
+Tiles_Kiddy48_2:
+	baserom $0100
 
-SpriteFrames_6A:
-	baserom $0760
+Sprite_Kiddy49:
+	db 8 ; frames
+	sprite_frame 8, Tiles_Kiddy49_0
+	sprite_frame 7, Tiles_Kiddy49_1
+	sprite_frame 7, Tiles_Kiddy49_2
+	sprite_frame 8, Tiles_Kiddy49_3
+	sprite_frame 7, Tiles_Kiddy49_4
+	sprite_frame 7, Tiles_Kiddy49_5
+	sprite_frame 8, Tiles_Kiddy49_6
+	sprite_frame 8, Tiles_Kiddy49_7
+	db -32, -15,  16, 0,  13, 3,  -32, 5,  16, 0,  16, 3
+	db -39, 2,  26, 1
+	db -32, -16,  16, 0,  16, 2,  -31, 6,  16, 0,  16, -2
+	db -31, 8
+	db -21, -22,  -13, 5,  16, 3,  -14, 5,  16, 3,  14, -2
+	db -21, 7
+	db -29, -18,  -14, 3,  16, 5,  16, 0,  -32, 3,  17, 5
+	db 16, -1,  -3, -11
+	db -29, -16,  16, 2,  -23, 4,  15, 2,  16, 2,  -32, 4
+	db 26, 3
+	db -33, -16,  16, 2,  16, 0,  -31, 6,  16, 0,  16, 0
+	db -36, 6
+	db -34, -18,  16, 1,  16, 0,  -31, 7,  16, 1,  16, 0
+	db -27, 7,  0, 4
+	db -38, -16,  16, -2,  16, 2,  -16, 5,  16, -2,  -32, 5
+	db 16, 5,  -20, 5
 
-SpriteFrames_47:
-	baserom $0880
+SpritePadding_0d_2:
+	baserom $000f
 
-SpriteFrames_13:
-	baserom $0280
+Tiles_Kiddy49_0:
+	baserom $0100
 
-SpriteFrames_19:
-	baserom $0120
+Tiles_Kiddy49_1:
+	baserom $00e0
 
-SpriteFrames_14:
+Tiles_Kiddy49_2:
+	baserom $00e0
+
+Tiles_Kiddy49_3:
+	baserom $0100
+
+Tiles_Kiddy49_4:
+	baserom $00e0
+
+Tiles_Kiddy49_5:
+	baserom $00e0
+
+Tiles_Kiddy49_6:
+	baserom $0100
+
+Tiles_Kiddy49_7:
+	baserom $0100
+
+Sprite_Kiddy4A:
+	db 3 ; frames
+	sprite_frame 7, Tiles_Kiddy4A_0
+	sprite_frame 7, Tiles_Kiddy4A_1
+	sprite_frame 7, Tiles_Kiddy4A_2
+	db -33, -16,  16, -1,  -22, 8,  16, 0,  16, 0,  -38, 7
+	db 31, -1
+	db -34, -16,  16, 0,  -21, 8,  16, 0,  16, 0,  -38, 6
+	db 26, 0
+	db -26, -11,  21, 6,  -32, -2,  16, -1,  15, 4,  -32, 5
+	db 16, -1
+
+SpritePadding_0d_3:
+	baserom $000c
+
+Tiles_Kiddy4A_0:
+	baserom $00e0
+
+Tiles_Kiddy4A_1:
+	baserom $00e0
+
+Tiles_Kiddy4A_2:
+	baserom $00e0
+
+Sprite_Kiddy4B:
+	db 13 ; frames
+	sprite_frame 7, Tiles_Kiddy4B_0
+	sprite_frame 6, Tiles_Kiddy4B_1
+	sprite_frame 6, Tiles_Kiddy4B_2
+	sprite_frame 6, Tiles_Kiddy4B_3
+	sprite_frame 6, Tiles_Kiddy4B_4
+	sprite_frame 6, Tiles_Kiddy4B_5
+	sprite_frame 6, Tiles_Kiddy4B_6
+	sprite_frame 6, Tiles_Kiddy4B_7
+	sprite_frame 6, Tiles_Kiddy4B_8
+	sprite_frame 7, Tiles_Kiddy4B_9
+	sprite_frame 7, Tiles_Kiddy4B_10
+	sprite_frame 7, Tiles_Kiddy4B_11
+	sprite_frame 7, Tiles_Kiddy4B_12
+	db -26, -13,  16, 2,  -16, 6,  16, 1,  -29, 5,  16, 2
+	db 4, 5
+	db -29, -11,  16, -1,  -16, 9,  16, -1,  -7, 9,  7, -1
+	db -21, -12,  0, 8,  16, -5,  -16, 13,  16, -5,  -4, 8
+	db -19, -13,  16, 0,  -18, 8,  16, -3,  -16, 11,  16, -3
+	db -21, -14,  13, -1,  -13, 9,  16, -1,  -16, 9,  16, -1
+	db -19, -14,  3, -1,  -3, 9,  16, -2,  -16, 10,  16, -2
+	db -22, -15,  16, 2,  -16, 6,  16, 2,  -16, 6,  8, 2
+	db -31, -10,  16, -3,  -10, 8,  16, 0,  -12, 8,  16, 0
+	db -26, -11,  12, -1,  -12, 9,  16, -6,  -12, 14,  12, -6
+	db -6, -13,  -15, 2,  16, 0,  -16, 8,  16, 0,  -26, 7
+	db 16, 1
+	db -8, -10,  0, 8,  -16, -7,  16, 15,  -16, -7,  7, 11
+	db -7, -3
+	db -6, -13,  -15, 2,  16, 0,  -16, 8,  16, 0,  -26, 7
+	db 16, 1
+	db -21, -13,  16, 0,  -18, 8,  16, -4,  -25, 12,  16, -4
+	db -3, 6
+
+SpritePadding_0d_4:
+	baserom $0012
+
+Tiles_Kiddy4B_0:
+	baserom $00e0
+
+Tiles_Kiddy4B_1:
+	baserom $00c0
+
+Tiles_Kiddy4B_2:
+	baserom $00c0
+
+Tiles_Kiddy4B_3:
+	baserom $00c0
+
+Tiles_Kiddy4B_4:
+	baserom $00c0
+
+Tiles_Kiddy4B_5:
+	baserom $00c0
+
+Tiles_Kiddy4B_6:
+	baserom $00c0
+
+Tiles_Kiddy4B_7:
+	baserom $00c0
+
+Tiles_Kiddy4B_8:
+	baserom $00c0
+
+Tiles_Kiddy4B_9:
+	baserom $00e0
+
+Tiles_Kiddy4B_10:
+	baserom $00e0
+
+Tiles_Kiddy4B_11:
+	baserom $00e0
+
+Tiles_Kiddy4B_12:
+	baserom $00e0
+
+Sprite_Kiddy4E:
+	db 8 ; frames
+	sprite_frame 7, Tiles_Kiddy4E_0
+	sprite_frame 8, Tiles_Kiddy4E_1
+	sprite_frame 8, Tiles_Kiddy4E_2
+	sprite_frame 7, Tiles_Kiddy4E_3
+	sprite_frame 7, Tiles_Kiddy4E_4
+	sprite_frame 7, Tiles_Kiddy4E_5
+	sprite_frame 8, Tiles_Kiddy4E_6
+	sprite_frame 7, Tiles_Kiddy4E_7
+	db -33, -12,  16, -4,  -16, 10,  16, -2,  -19, 10,  19, -2
+	db 0, 8
+	db -30, -13,  16, 0,  -21, 8,  16, -3,  16, -2,  -34, 13
+	db 20, -3,  -7, 8
+	db -30, -14,  16, 0,  -20, 8,  16, 0,  16, 1,  -34, 7
+	db 19, 0,  3, 6
+	db -29, -14,  16, 0,  -20, 8,  16, 0,  -19, 8,  19, 0
+	db 3, 6
+	db -13, -17,  -16, 4,  12, 4,  -16, 3,  16, 5,  -18, 3
+	db 19, 5
+	db -29, -14,  16, 0,  -19, 8,  16, 0,  -20, 8,  16, 0
+	db 7, 6
+	db -30, -13,  16, 0,  -21, 8,  16, 0,  16, -2,  -33, 10
+	db 19, -3,  0, 8
+	db -29, -13,  16, 1,  -20, 6,  16, 1,  -19, 7,  19, 1
+	db 3, 5
+
+SpritePadding_0d_5:
+	baserom $0011
+
+Tiles_Kiddy4E_0:
+	baserom $00e0
+
+Tiles_Kiddy4E_1:
+	baserom $0100
+
+Tiles_Kiddy4E_2:
+	baserom $0100
+
+Tiles_Kiddy4E_3:
+	baserom $00e0
+
+Tiles_Kiddy4E_4:
+	baserom $00e0
+
+Tiles_Kiddy4E_5:
+	baserom $00e0
+
+Tiles_Kiddy4E_6:
+	baserom $0100
+
+Tiles_Kiddy4E_7:
+	baserom $00e0
+
+Sprite_WoodenBarrel:
+	db 9 ; frames
+	sprite_frame 6, Tiles_WoodenBarrel_0
+	sprite_frame 6, Tiles_WoodenBarrel_1
+	sprite_frame 6, Tiles_WoodenBarrel_2
+	sprite_frame 6, Tiles_WoodenBarrel_3
+	sprite_frame 6, Tiles_WoodenBarrel_4
+	sprite_frame 6, Tiles_WoodenBarrel_5
+	sprite_frame 6, Tiles_WoodenBarrel_6
+	sprite_frame 6, Tiles_WoodenBarrel_7
+	sprite_frame 6, Tiles_WoodenBarrel_8
+	db -25, -11,  16, 0,  -17, 8,  16, 0,  -15, 8,  16, 0
+	db -26, -11,  16, 0,  -16, 8,  16, 0,  -15, 8,  16, 0
+	db -23, -11,  16, 0,  -22, 8,  16, 0,  -10, 8,  16, 0
+	db -32, -11,  16, 0,  -6, 8,  16, 0,  -26, 8,  16, 0
+	db -31, -11,  16, 0,  -9, 8,  16, 0,  -23, 8,  16, 0
+	db -25, -11,  16, 0,  -16, 8,  16, 0,  -14, 8,  16, 0
+	db -24, -11,  16, 0,  -17, 8,  16, 0,  -13, 8,  16, 0
+	db -24, -11,  16, 0,  -16, 8,  16, 0,  -14, 8,  16, 0
+	db -24, -11,  16, 0,  -16, 8,  16, 0,  -14, 8,  16, 0
+
+SpritePadding_0d_6:
+	baserom $0018
+
+Tiles_WoodenBarrel_0:
+	baserom $00c0
+
+Tiles_WoodenBarrel_1:
+	baserom $00c0
+
+Tiles_WoodenBarrel_2:
+	baserom $00c0
+
+Tiles_WoodenBarrel_3:
+	baserom $00c0
+
+Tiles_WoodenBarrel_4:
+	baserom $00c0
+
+Tiles_WoodenBarrel_5:
+	baserom $00c0
+
+Tiles_WoodenBarrel_6:
+	baserom $00c0
+
+Tiles_WoodenBarrel_7:
+	baserom $00c0
+
+Tiles_WoodenBarrel_8:
+	baserom $00c0
+
+Sprite_Kiddy47:
+	db 8 ; frames
+	sprite_frame 8, Tiles_Kiddy47_0
+	sprite_frame 8, Tiles_Kiddy47_1
+	sprite_frame 8, Tiles_Kiddy47_2
+	sprite_frame 8, Tiles_Kiddy47_3
+	sprite_frame 7, Tiles_Kiddy47_4
+	sprite_frame 8, Tiles_Kiddy47_5
+	sprite_frame 8, Tiles_Kiddy47_6
+	sprite_frame 8, Tiles_Kiddy47_7
+	db -28, -11,  16, -3,  -16, 11,  16, -3,  -16, 11,  16, -3
+	db -6, 7,  0, 8
+	db -32, -11,  16, -3,  -16, 11,  16, -3,  -16, 11,  16, -3
+	db 0, 8,  12, 3
+	db -17, -15,  -14, 7,  16, 1,  0, 8,  -16, -1,  16, 9
+	db 11, 2,  -27, -5
+	db -31, -11,  16, -4,  0, 8,  -16, 4,  16, 4,  -16, 4
+	db 16, 4,  -10, 2
+	db -16, -16,  -6, 6,  -9, 8,  16, -1,  -16, 9,  16, -1
+	db 0, 8
+	db -16, -17,  -6, 7,  16, 0,  -21, 8,  16, 0,  -14, 8
+	db 16, 0,  -4, 5
+	db -16, -17,  -5, 8,  16, 0,  -20, 8,  16, 0,  -14, 8
+	db 16, 0,  -1, 8
+	db -29, -13,  16, 0,  -16, 8,  16, 0,  -25, 6,  15, 2
+	db 4, 5,  6, 8
+
+SpritePadding_0d_7:
+	baserom $0009
+
+Tiles_Kiddy47_0:
+	baserom $0100
+
+Tiles_Kiddy47_1:
+	baserom $0100
+
+Tiles_Kiddy47_2:
+	baserom $0100
+
+Tiles_Kiddy47_3:
+	baserom $0100
+
+Tiles_Kiddy47_4:
+	baserom $00e0
+
+Tiles_Kiddy47_5:
+	baserom $0100
+
+Tiles_Kiddy47_6:
+	baserom $0100
+
+Tiles_Kiddy47_7:
+	baserom $0100
+
+Sprite_Minky:
+	db 5 ; frames
+	sprite_frame 4, Tiles_Minky_0
+	sprite_frame 3, Tiles_Minky_1
+	sprite_frame 3, Tiles_Minky_2
+	sprite_frame 4, Tiles_Minky_3
+	sprite_frame 4, Tiles_Minky_4
+	db -13, 0,  16, 0,  -9, 8,  4, 5
+	db -13, 0,  16, 0,  -12, 5
+	db -13, 0,  16, 0,  -9, 4
+	db -13, 0,  16, 0,  -9, 8,  -5, 5
+	db -13, 0,  16, 0,  -9, 8,  -5, 5
+
+SpritePadding_0d_8:
+	baserom $000c
+
+Tiles_Minky_0:
+	baserom $0080
+
+Tiles_Minky_1:
+	baserom $0060
+
+Tiles_Minky_2:
+	baserom $0060
+
+Tiles_Minky_3:
+	baserom $0080
+
+Tiles_Minky_4:
+	baserom $0080
+
+Sprite_VerticalMover:
+	db 1 ; frames
+	sprite_frame 8, Tiles_VerticalMover_0
+	db -19, -8,  16, 0,  16, 1,  -32, 7,  16, 0,  16, -1
+	db -29, 3,  16, 0
+
+SpritePadding_0d_9:
+	baserom $000c
+
+Tiles_VerticalMover_0:
+	baserom $0100
+
+Sprite_Lemguin:
+	db 13 ; frames
+	sprite_frame 4, Tiles_Lemguin_0
+	sprite_frame 5, Tiles_Lemguin_1
+	sprite_frame 5, Tiles_Lemguin_2
+	sprite_frame 6, Tiles_Lemguin_3
+	sprite_frame 6, Tiles_Lemguin_4
+	sprite_frame 6, Tiles_Lemguin_5
+	sprite_frame 5, Tiles_Lemguin_6
+	sprite_frame 5, Tiles_Lemguin_7
+	sprite_frame 5, Tiles_Lemguin_8
+	sprite_frame 6, Tiles_Lemguin_9
+	sprite_frame 5, Tiles_Lemguin_10
+	sprite_frame 6, Tiles_Lemguin_11
+	sprite_frame 7, Tiles_Lemguin_12
+	db -18, -9,  16, 0,  -20, 7,  16, -2
+	db -12, -16,  -2, 7,  0, 8,  0, 8,  -10, 3
+	db -20, -16,  6, 8,  -1, 8,  4, 8,  3, 4
+	db -17, -14,  2, 8,  0, 8,  16, -3,  -14, 6,  6, 8
+	db -14, -13,  -1, 8,  16, 3,  -16, 5,  9, 3,  2, 7
+	db -16, -10,  0, 8,  16, -1,  -16, 9,  16, -1,  0, 6
+	db -18, -15,  3, 8,  1, 8,  4, 8,  7, 4
+	db -18, -15,  3, 8,  1, 8,  4, 8,  6, 3
+	db -18, -15,  3, 8,  0, 8,  5, 8,  6, 4
+	db -8, -15,  -7, 8,  16, 0,  -13, 8,  -2, 8,  10, 3
+	db -17, -5,  11, -7,  -3, 15,  8, -7,  -9, 15
+	db -14, -8,  14, -5,  -8, 13,  10, -5,  -14, 8,  -1, 8
+	db -8, -11,  12, 1,  -16, 4,  14, 4,  -16, 4,  16, 4
+	db -16, 4
+
+SpritePadding_0d_10:
+	baserom $000a
+
+Tiles_Lemguin_0:
+	baserom $0080
+
+Tiles_Lemguin_1:
+	baserom $00a0
+
+Tiles_Lemguin_2:
+	baserom $00a0
+
+Tiles_Lemguin_3:
+	baserom $00c0
+
+Tiles_Lemguin_4:
+	baserom $00c0
+
+Tiles_Lemguin_5:
+	baserom $00c0
+
+Tiles_Lemguin_6:
+	baserom $00a0
+
+Tiles_Lemguin_7:
+	baserom $00a0
+
+Tiles_Lemguin_8:
+	baserom $00a0
+
+Tiles_Lemguin_9:
+	baserom $00c0
+
+Tiles_Lemguin_10:
+	baserom $00a0
+
+Tiles_Lemguin_11:
+	baserom $00c0
+
+Tiles_Lemguin_12:
+	baserom $00e0
+
+Tiles_BaronKRoolenstein_5:
+	baserom $0160
+IF !_JP
+
+Padding_0d:
 	baserom_rest
+ELIF _JP
+
+Padding_0d:
+	ds 64, $00
+ENDC

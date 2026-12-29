@@ -2,30 +2,39 @@ IF _JP
 
 SECTION "Bank 20", ROMX[$4000], BANK[$20]
 
-GBCMetatiles_Stilt:
+; BG attributes per metatile: 16 planes (row*4+column) spaced $100 apart, interleaved with the other tilesets of the same $1000 block; length given is up to the next label
+GBCBlockAttributes_Stilt:
 	baserom $007f
 
-GBCMetatiles_Tree:
+; BG attributes per metatile: 16 planes (row*4+column) spaced $100 apart, interleaved with the other tilesets of the same $1000 block; length given is up to the next label
+GBCBlockAttributes_Tree:
 	baserom $0f81
 
-GBCMetatiles_River:
+; BG attributes per metatile: 16 planes (row*4+column) spaced $100 apart, interleaved with the other tilesets of the same $1000 block; length given is up to the next label
+GBCBlockAttributes_River:
 	baserom $006a
 
-GBCMetatiles_Jungle:
+; BG attributes per metatile: 16 planes (row*4+column) spaced $100 apart, interleaved with the other tilesets of the same $1000 block; length given is up to the next label
+GBCBlockAttributes_Jungle:
 	baserom $0f96
 
-GBCMetatiles_Falls:
+; BG attributes per metatile: 16 planes (row*4+column) spaced $100 apart, interleaved with the other tilesets of the same $1000 block; length given is up to the next label
+GBCBlockAttributes_Falls:
 	baserom $004c
 
-GBCMetatiles_Cliff:
+; BG attributes per metatile: 16 planes (row*4+column) spaced $100 apart, interleaved with the other tilesets of the same $1000 block; length given is up to the next label
+GBCBlockAttributes_Cliff:
 	baserom $004f
 
-GBCMetatiles_Cave:
+; BG attributes per metatile: 16 planes (row*4+column) spaced $100 apart, interleaved with the other tilesets of the same $1000 block; length given is up to the next label
+GBCBlockAttributes_Cave:
 	baserom $0f65
 
-GBCMetatiles_Mill:
+; BG attributes per metatile: 16 planes (row*4+column) spaced $100 apart, interleaved with the other tilesets of the same $1000 block; length given is up to the next label
+GBCBlockAttributes_Mill:
 	baserom $006d
 
-GBCMetatiles_Snow:
+; BG attributes per metatile: 16 planes (row*4+column) spaced $100 apart, interleaved with the other tilesets of the same $1000 block; length given is up to the next label
+GBCBlockAttributes_Snow:
 	baserom_rest
 ENDC

@@ -15,23 +15,23 @@ LevelMasterTable:
 	dwbe LevelHeaderPointers_2
 ENDC
 
-Data_10_4003:
+LevelMapPointersPtr:
 	dwbe LevelMapPointers
 
-Data_10_4005:
+LevelTilesetPointersPtr:
 	dwbe LevelTilesetPointers
 
-Data_10_4007:
+LevelMetatilePointersPtr:
 	dwbe LevelMetatilePointers
 
-Data_10_4009:
+LevelSpriteSetPointersPtr:
 	dwbe LevelSpriteSetPointers
 	dwbe LevelObjectLayoutPointers
 
-Data_10_400d:
+BonusHeaderPointersPtr:
 	dwbe BonusHeaderPointers
 
-Data_10_400f:
+BonusObjectLayoutPointersPtr:
 	dwbe BonusObjectLayoutPointers
 IF !_JP
 
@@ -604,14 +604,10 @@ StageHeader_FordKnocks_Bonus1:
 	db $44, $02, $02, $00, $f3, $07, $ff ; map, tileset, objects, flags, music, water row, particles
 	db $02, $15, $02 ; stage type, time limit (BCD), item count (BCD)
 	db $02, $06, $02, $07 ; start X/Y, Y below which the player dies
-IF !_JP
 
 ; 2 surplus bytes $01,$60 at the end of a 16-byte stage header; never read (see notes)
 StageHeader_FordKnocks_Bonus1_Extra:
 	baserom $0002
-ELIF _JP
-	baserom $0002
-ENDC
 
 StageHeader_FordKnocks_Bonus2:
 	db $45, $02, $02, $00, $f3, $09, $ff ; map, tileset, objects, flags, music, water row, particles
@@ -621,14 +617,10 @@ ELIF _PROTO
 	db $02, $15, $05 ; stage type, time limit (BCD), item count (BCD)
 ENDC
 	db $02, $02, $02, $04 ; start X/Y, Y below which the player dies
-IF _US || _REVA || _JPPROTO
 
 ; 2 surplus bytes $01,$00 at the end of a 16-byte stage header; never read (see notes)
 StageHeader_FordKnocks_Bonus2_Extra:
 	baserom $0002
-ELIF _PROTO || _JP
-	baserom $0002
-ENDC
 
 StageHeader_JettyJitters_Bonus1:
 	db $46, $02, $02, $00, $f3, $07, $ff ; map, tileset, objects, flags, music, water row, particles
@@ -1127,31 +1119,32 @@ LevelMetatilePointers:
 	farptr MetatileProps_Tube
 IF _JP
 
+; 12 tilesets x (attribute table pointer LE, bank, palette pointer LE, bank)
 LevelPalettePointers:
-	farptr_le GBCMetatiles_Mill
-	farptr_le GBCMetatileAttrs_Mill
-	farptr_le GBCMetatiles_Snow
-	farptr_le GBCMetatileAttrs_Snow
-	farptr_le GBCMetatiles_Stilt
-	farptr_le GBCMetatileAttrs_Stilt
-	farptr_le GBCMetatiles_River
-	farptr_le GBCMetatileAttrs_River
-	farptr_le GBCMetatiles_Coral
-	farptr_le GBCMetatileAttrs_Coral
-	farptr_le GBCMetatiles_Tree
-	farptr_le GBCMetatileAttrs_Tree
-	farptr_le GBCMetatiles_Cliff
-	farptr_le GBCMetatileAttrs_Cliff
-	farptr_le GBCMetatiles_Falls
-	farptr_le GBCMetatileAttrs_Falls
-	farptr_le GBCMetatiles_Cave
-	farptr_le GBCMetatileAttrs_Cave
-	farptr_le GBCMetatiles_Jungle
-	farptr_le GBCMetatileAttrs_Jungle
-	farptr_le GBCMetatiles_Machine
-	farptr_le GBCMetatileAttrs_Machine
-	farptr_le GBCMetatiles_Tube
-	farptr_le GBCMetatileAttrs_Tube
+	farptr_le GBCBlockAttributes_Mill
+	farptr_le GBCPalettes_Mill
+	farptr_le GBCBlockAttributes_Snow
+	farptr_le GBCPalettes_Snow
+	farptr_le GBCBlockAttributes_Stilt
+	farptr_le GBCPalettes_Stilt
+	farptr_le GBCBlockAttributes_River
+	farptr_le GBCPalettes_River
+	farptr_le GBCBlockAttributes_Coral
+	farptr_le GBCPalettes_Coral
+	farptr_le GBCBlockAttributes_Tree
+	farptr_le GBCPalettes_Tree
+	farptr_le GBCBlockAttributes_Cliff
+	farptr_le GBCPalettes_Cliff
+	farptr_le GBCBlockAttributes_Falls
+	farptr_le GBCPalettes_Falls
+	farptr_le GBCBlockAttributes_Cave
+	farptr_le GBCPalettes_Cave
+	farptr_le GBCBlockAttributes_Jungle
+	farptr_le GBCPalettes_Jungle
+	farptr_le GBCBlockAttributes_Machine
+	farptr_le GBCPalettes_Machine
+	farptr_le GBCBlockAttributes_Tube
+	farptr_le GBCPalettes_Tube
 ENDC
 
 LevelSpriteSetPointers:
@@ -1523,6 +1516,6 @@ ELIF _JP
 Map_UglyDucting:
 	baserom $046f
 
-Padding_10_2:
+Padding_10:
 	ds 393, $00
 ENDC

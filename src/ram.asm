@@ -66,8 +66,8 @@ DEF wParticleType            EQU $c5c0 ; falling particles from the level header
 ELIF _JAPANESE
 DEF wParticleType            EQU $c5c1 ; falling particles from the level header: 0 snow, 1 leaves, $FF none (reused by the card game)
 ENDC
-DEF wC5C0_JPProto            EQU $c5c0
-DEF wC5C0_JP                 EQU $c5c0
+DEF wTextPrintState_JPProto  EQU $c5c0
+DEF wTextPrintState_JP       EQU $c5c0
 IF _ENGLISH
 DEF wParticleRise            EQU $c5c1 ; cleared every frame in levels; nonzero would allow the unused floating state (card game: end timer)
 ELIF _JAPANESE
@@ -259,9 +259,9 @@ ELIF _JAPANESE
 DEF wC5FB                    EQU $c5fc
 ENDC
 IF _ENGLISH
-DEF wC5FC                    EQU $c5fc
+DEF wKegRebounded            EQU $c5fc ; 1 after a steel keg has bounced off one wall; a second wall ends it
 ELIF _JAPANESE
-DEF wC5FC                    EQU $c5fd
+DEF wKegRebounded            EQU $c5fd ; 1 after a steel keg has bounced off one wall; a second wall ends it
 ENDC
 IF _ENGLISH
 DEF wTimeAttackAllBeaten     EQU $c5fe ; 1 = show the congratulations once
@@ -274,8 +274,8 @@ DEF wC620                    EQU $c620
 DEF wC630                    EQU $c630
 DEF wC640                    EQU $c640
 DEF wC650                    EQU $c650
-DEF wC660_JPProto            EQU $c660
-DEF wC660_JP                 EQU $c660
+DEF wDialogueRows_JPProto    EQU $c660
+DEF wDialogueRows_JP         EQU $c660
 DEF wC6A0                    EQU $c6a0
 DEF wMapSaveCopy             EQU $cf00 ; copy of SRAM $a300-$a34f used by the map
 DEF wCF0D                    EQU $cf0d
@@ -284,13 +284,13 @@ DEF wCF1C                    EQU $cf1c
 DEF wCF44                    EQU $cf44
 DEF wD000                    EQU $d000
 DEF wTitleInputRing          EQU $d100 ; 256-byte ring of title-screen presses
-DEF wD100_JP                 EQU $d100
-DEF wD200_JPProto            EQU $d200
-DEF wD200_JP                 EQU $d200
-DEF wD240_JPProto            EQU $d240
-DEF wD240_JP                 EQU $d240
-DEF wD280_JPProto            EQU $d280
-DEF wD280_JP                 EQU $d280
+DEF wTitleInputLog           EQU $d100
+DEF wTextGlyphTiles_JPProto  EQU $d200
+DEF wTextGlyphTiles_JP       EQU $d200
+DEF wTextTimeDigits_JPProto  EQU $d240
+DEF wTextTimeDigits_JP       EQU $d240
+DEF wTextCoinDigits_JPProto  EQU $d280
+DEF wTextCoinDigits_JP       EQU $d280
 DEF wMusicTempoPhase         EQU $daf6 ; tempo accumulator
 DEF wMusicTempo              EQU $daf7 ; added to the phase every update
 DEF wMusicTickFlag           EQU $daf8 ; bit 7 = phase overflowed, one music tick this update
@@ -300,21 +300,21 @@ DEF wSoundCh1SfxActive       EQU $db39 ; non-zero (2*id-1) while a sound effect 
 DEF wMapObjectIndex          EQU $db80 ; per map page ($C6xx up): index of its first entry in the SRAM list at $A400
 DEF wMetatilePlanes          EQU $dbd0 ; metatile tile table: address lo, hi
 DEF wMetatileBank            EQU $dbd2
-DEF wDBD2_JP                 EQU $dbd2
+DEF wMetatileBank_JP         EQU $dbd2
 DEF wMapStrip                EQU $dbd8 ; expanded tiles of the strip to draw
-DEF wDBD8_JP                 EQU $dbd8
-DEF wDBF8_JP                 EQU $dbf8
-DEF wDBFA_JP                 EQU $dbfa
-DEF wDBFB_JP                 EQU $dbfb
+DEF wTileStripBuffer         EQU $dbd8
+DEF wAttributeTablePtr       EQU $dbf8
+DEF wAttributeTableBank      EQU $dbfa
+DEF wLevelBGPalettePtr       EQU $dbfb
 DEF wDC00                    EQU $dc00
 DEF wRowDrawCode             EQU $dc80 ; generated code
-DEF wDC83_JP                 EQU $dc83
+DEF wRowDrawSource           EQU $dc83
 DEF wDC86                    EQU $dc86
 DEF wDC87                    EQU $dc87
 DEF wDC88                    EQU $dc88
 DEF wDD00                    EQU $dd00
 DEF wColumnDrawCode          EQU $dd80 ; generated code
-DEF wDD84_JP                 EQU $dd84
+DEF wColumnDrawSource        EQU $dd84
 DEF wDD87                    EQU $dd87
 DEF wDD88                    EQU $dd88
 DEF wDD89                    EQU $dd89
@@ -475,7 +475,7 @@ DEF wBlockCollision          EQU $df77 ; bank and BE pointer of the block collis
 DEF wInBonusStage            EQU $df7a ; 1 when the loaded header is a bonus stage header
 DEF wWaterRow                EQU $df7b ; header +5, $FF = no water
 DEF wCollisionColumn         EQU $df7c ; 5 map cells copied for the floor check
-DEF wDF7D                    EQU $df7d
+DEF wCastIndex               EQU $df7d ; line of the ending cast list; index into CastScripts
 DEF wTextPtr                 EQU $df7e ; big-endian, DF7E-DF7F
 DEF wDF7F                    EQU $df7f
 DEF wTextReady               EQU $df80 ; 1 = next script text may be drawn
@@ -486,7 +486,7 @@ DEF wDF86                    EQU $df86
 DEF wMapPathPtr              EQU $df87 ; big-endian
 DEF wMapLinkPtr              EQU $df89 ; big-endian
 DEF wShopScriptPtr           EQU $df8b ; big-endian, DF8B-DF8C
-DEF wBossVar1                EQU $df8c ; boss-specific: Lurchin homing speed, Kaos hits taken, Arich path toggle; map sea timer
+DEF wBossShotSpeed           EQU $df8c ; Barbos fight: homing speed (shared scratch)
 DEF wBossVulnerable          EQU $df8d ; K. Rool and Bleak: 1 while a barrel hit counts; Barbos: frames without a Lurchin
 DEF wMenuState8E             EQU $df8e ; cleared by SetupMenuScreen
 DEF wInputFreeze             EQU $df8f ; frames the pad is ignored
@@ -506,9 +506,9 @@ DEF wLevelWind               EQU $df9c ; wind in levels $1B-$1D, chosen by playe
 DEF wScreenFlashes           EQU $df9d ; remaining screen flashes (Ugly Ducting and Haunted Hollows)
 DEF wUnusedPlayerCounter     EQU $df9f ; incremented on every player update, never read
 DEF wDFA1                    EQU $dfa1
-DEF wDFA2_JP                 EQU $dfa2
-DEF wDFA4_JP                 EQU $dfa4
-DEF wDFA9_JP                 EQU $dfa9
+DEF wBGPalettePtr            EQU $dfa2
+DEF wBGPaletteBank           EQU $dfa4
+DEF wAttributeStripBuffer    EQU $dfa9
 DEF wDFFF                    EQU $dfff
 DEF hFF80                    EQU $ff80
 DEF hTransferCursor          EQU $ffa0 ; low byte of the next entry in the transfer queue
@@ -659,7 +659,7 @@ DEF hDemoActive              EQU $ffe1
 ELIF _JP
 DEF hDemoActive              EQU $ffe0
 ENDC
-DEF hFFE1_JP                 EQU $ffe1
+DEF hDemoInputPtr_JP         EQU $ffe1
 DEF hDemoPointer             EQU $ffe2 ; 2 bytes, big-endian, bank $14
 IF !_JP
 DEF hDemoFrames              EQU $ffe4 ; frames left in this pair

@@ -79,7 +79,7 @@ def main():
     table = "\n".join(rows)
     overall = fmt(pct(res["us"]))  # headline: US v1.0, not skewed by the empty banks of the 1 MB ROM
     with open(f"{ROOT}/PROGRESS.md", "w") as f:
-        f.write(f"# Progress\n\n**{overall}** of the US/EU v1.0 ROM is disassembled or identified.\n\n{table}\n\n"
+        f.write(f"# Progress\n\n**{overall}** of the US/EU v1.0 ROM is identified: every byte counted here is either source or a named block of data.\n\n{table}\n\n"
                 "Byte counts, measured by `make progress`.\n\n"
                 "- **Written in source**: code, tables, scripts and other data spelled out in `src/`. In the Japanese\n"
                 "  GBC ROM this includes nearly half a megabyte of empty space.\n"

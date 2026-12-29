@@ -10,7 +10,7 @@ StartSongEntry:
 
 ; Bank 1 entry 2: jump to UpdateSound (called by 00:39d6)
 UpdateSoundEntry:
-	jp UpdateSound_2
+	jp UpdateSoundEngine
 	jp SoundInit
 
 ; Start a sound effect on channel page B ($DB-$DE); A = 2*id-1 (0 stops); reads SfxPointers, sets speed then loads instrument
@@ -374,7 +374,7 @@ StartSongChannelLoop:
 	ret
 
 ; Per-update driver: advance tempo, run music and SFX for 4 channels, flush register shadows to the APU
-UpdateSound_2:
+UpdateSoundEngine:
 	ld hl, wMusicTempo
 	ld a, [hl-]
 	add a, [hl]
@@ -497,8 +497,7 @@ CallHL:
 ; $80 = rest, $81-$FF = note
 MusicNoteOrRest:
 	jr z, PlayMusicRest
-
-Jump_01_4257:
+.l4257:
 	ld l, $21
 	ld [hl], e
 	inc l
@@ -1297,7 +1296,7 @@ SoundCmd_RepeatNote:
 	ld [hl-], a
 	ld a, [hl+]
 	pop bc
-	jp Jump_01_4257
+	jp MusicNoteOrRest.l4257
 
 ; Music command $3d (args: -): volume pair $48; not used by any song
 SoundCmd_AlternateVolumes48:
@@ -4157,6 +4156,7 @@ Bank01Garbage:
 	baserom_rest
 ELIF _JP
 
-Bank01Garbage_2:
+; zero fill
+Bank01Padding:
 	ds 462, $00
 ENDC

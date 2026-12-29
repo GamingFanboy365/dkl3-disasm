@@ -96,7 +96,7 @@ TrophyTiles:
 IF _ENGLISH
 
 ; bit-packed tilemap (00:3ab0): width, height, LSB-first bitstream, 20x18; Sheepy Shop (02:6ecb)
-SheepyShopTilemap_2:
+SheepyShopTilemap:
 	baserom $00b3
 
 ; unused end of bank: leftover non-zero bytes that differ between the US release and the US prototype
@@ -108,6 +108,6 @@ Padding_1c:
 	baserom_rest
 ELIF _JP
 
-Padding_1c_2:
+Padding_1c:
 	ds 77, $00
 ENDC

@@ -1,36 +1,48 @@
 IF _JP
 
 SECTION "Bank 23", ROMX[$4000], BANK[$23]
+
+; bank number byte
+BankNumber23:
 	db BANK(@)
 
-Data_23_4001_JP:
+; 128 2bpp tiles
+TitleTiles1_GBC:
 	baserom $0800
 
-Data_23_4801_JP:
+; 128 2bpp tiles
+TitleTiles2_GBC:
 	baserom $0800
 
-UncompressedMapLoadedAt23:
+; 32x32 tile map with size bytes
+TitleTilemap_GBC:
 	baserom $0402
 
-UncompressedMapLoadedAt23_2:
+; 32x32 attribute map with size bytes
+TitleAttributeMap_GBC:
 	baserom $0402
 
-Data_23_5805_JP:
+; 8 BG palettes
+TitlePalettes_GBC:
 	db $00, $00, $16, $01, $3f, $02, $3f, $4b, $00, $00, $1f, $14, $3f, $02, $df, $03
 	db $00, $00, $a0, $36, $3f, $02, $ff, $7f, $00, $00, $0d, $18, $1f, $70, $df, $71
 	db $00, $00, $e0, $48, $3f, $02, $60, $7e, $00, $00, $16, $01, $3f, $02, $60, $7e
 	db $00, $00, $16, $01, $3f, $02, $df, $71, $00, $00, $16, $01, $3f, $02, $ff, $7f
 
-Data_23_5845_JP:
+; 128 2bpp tiles
+LockoutTiles1:
 	baserom $0800
 
-Data_23_6045_JP:
+; 128 2bpp tiles
+LockoutTiles2:
 	baserom $0800
 
-UncompressedMapLoadedAt23_3:
+; 32x32 tile map with size bytes
+LockoutTilemap:
 	baserom $0402
 
-Jump_23_6c47_jp:
+; monochrome Game Boy lock-out: "this cartridge is for Game Boy Color only"; loops forever
+ShowGBCOnlyScreen:
 	ld b, $91
 .l6c49_jp:
 	ldh a, [rLY]
@@ -91,18 +103,18 @@ Jump_23_6c47_jp:
 	xor a, a
 	ldh [rSCX], a
 	ldh [rSCY], a
-	ld bc, Data_23_5845_JP
+	ld bc, LockoutTiles1
 	ld hl, $8800
 	ld d, $80
 	call CopyTilesLong
-	ld bc, Data_23_6045_JP
+	ld bc, LockoutTiles2
 	ld hl, $9000
 	ld d, $80
 	call CopyTilesLong
 	ld a, $23
-	ld bc, UncompressedMapLoadedAt23_3
+	ld bc, LockoutTilemap
 	ld hl, $9800
-	call Func_00_3b51_JP
+	call CopyAttributeMap
 	ld a, $e4
 	ldh [rBGP], a
 	ld hl, rLCDC
@@ -115,7 +127,8 @@ Jump_23_6c47_jp:
 	call UpdateSound
 	jr .l6ce1_jp
 
-Func_23_6ceb_JP:
+; title screen with cheat input and attract demos (US 05:4052)
+TitleScreen_GBC:
 	ld hl, rLCDC
 	set 0, [hl]
 	res 1, [hl]
@@ -128,11 +141,11 @@ Func_23_6ceb_JP:
 	ld [hShopNoSkip], a
 	ld a, $ff
 	ld [wDEA1], a
-	ld bc, Data_23_4001_JP
+	ld bc, TitleTiles1_GBC
 	ld hl, $8800
 	ld d, $80
 	call CopyTilesLong
-	ld bc, Data_23_4801_JP
+	ld bc, TitleTiles2_GBC
 	ld hl, $9000
 	ld d, $80
 	call CopyTilesLong
@@ -141,28 +154,28 @@ Func_23_6ceb_JP:
 	ld d, $14
 	call ClearMemory8
 	ld a, $23
-	ld bc, UncompressedMapLoadedAt23
+	ld bc, TitleTilemap_GBC
 	ld hl, $9800
-	call Func_00_3b51_JP
+	call CopyAttributeMap
 	ld a, $01
 	ldh [rVBK], a
 	call ClearTilemaps
 	ld a, $23
-	ld bc, UncompressedMapLoadedAt23_2
+	ld bc, TitleAttributeMap_GBC
 	ld hl, $9800
-	call Func_00_3b51_JP
+	call CopyAttributeMap
 	xor a, a
 	ldh [rVBK], a
 	ld a, $23
-	ld hl, Data_23_5805_JP
-	call Func_00_3b9d_JP
+	ld hl, TitlePalettes_GBC
+	call SetBGPalettePointer
 	call SetSgbTitle
 	call BlankPalettes
 	ld hl, rLCDC
 	set 1, [hl]
 	res 2, [hl]
 	res 5, [hl]
-	call Func_00_37ea_JP
+	call EnableLCD_BlankOBJPalettes
 	ld a, $1a
 	ld [wTemp], a
 	ld a, $02
@@ -172,7 +185,7 @@ Func_23_6ceb_JP:
 	call WaitForScanline
 	call UpdateFadeIn
 	call ReadJoypad
-	call Func_23_6e32_JP
+	call RecordTitleInput_JP
 	call UpdateSound
 	call PlayQueuedSfx
 	ld b, $90
@@ -191,7 +204,7 @@ Func_23_6ceb_JP:
 	ld a, [wDEA2]
 	and a, $0b
 	jr z, .l6d6d_jp
-	call Func_00_3800_JP
+	call BlankPalettesGBC
 	di
 	call DisableVBlankInterrupt
 	call DisableStatInterrupt
@@ -203,7 +216,7 @@ Func_23_6ceb_JP:
 	jp UnusedLcdOff
 .l6dba_jp:
 	call SilenceSound
-	call Func_00_3800_JP
+	call BlankPalettesGBC
 	ld hl, rLCDC
 	res 1, [hl]
 	set 2, [hl]
@@ -224,7 +237,7 @@ Func_23_6ceb_JP:
 	and a, $03
 	inc [hl]
 	ld e, a
-	ld hl, Data_23_6e26_JP
+	ld hl, TitleDemoLevels_JP
 	add a, l
 	ld l, a
 	ld a, h
@@ -234,7 +247,7 @@ Func_23_6ceb_JP:
 	ld [hFFA6], a
 	ld a, e
 	sla a
-	ld hl, Data_23_6e2a_JP
+	ld hl, TitleDemoInputs_JP
 	add a, l
 	ld l, a
 	ld a, h
@@ -243,7 +256,7 @@ Func_23_6ceb_JP:
 	ld a, [hl+]
 	ld e, [hl]
 	ld d, a
-	ld hl, hFFE1_JP
+	ld hl, hDemoInputPtr_JP
 	ld a, d
 	ld [hl+], a
 	ld [hl], e
@@ -255,15 +268,18 @@ Func_23_6ceb_JP:
 	ld [wDE9E], a
 	ld [wGfxPhase], a
 	call FarPlayLevel
-	jp Func_23_6ceb_JP
+	jp TitleScreen_GBC
 
-Data_23_6e26_JP:
+; 4 level ids: Jetty Jitters, Rickety Rapids, Whiplash Dash, Deep Reef Grief
+TitleDemoLevels_JP:
 	db $0e, $17, $23, $02
 
-Data_23_6e2a_JP:
+; 4 big-endian pointers into bank $14: 7014 7134 7361 7405
+TitleDemoInputs_JP:
 	db $70, $14, $71, $34, $73, $61, $74, $05
 
-Func_23_6e32_JP:
+; logs d-pad presses to $D100; compares the cheat codes when Right is pressed
+RecordTitleInput_JP:
 	ld a, [wDEA2]
 	and a, a
 	ret z
@@ -274,7 +290,7 @@ Func_23_6e32_JP:
 	and a, a
 	ret z
 	ld b, a
-	ld hl, wD100_JP
+	ld hl, wTitleInputLog
 	ld a, [hShopNoSkip]
 	ld l, a
 	inc a
@@ -282,14 +298,15 @@ Func_23_6e32_JP:
 	ld [hl], b
 	ret
 .l6e4f_jp:
-	ld hl, wD100_JP
-	ld bc, Data_23_6e86_JP
-	call Func_23_6e61_JP
-	ld bc, Data_23_6e8c_JP
-	call Func_23_6e61_JP
-	ld bc, Data_23_6e92_JP
+	ld hl, wTitleInputLog
+	ld bc, CheatCode_CardGame
+	call CheckCheatCode_JP
+	ld bc, CheatCode_FiftyLives
+	call CheckCheatCode_JP
+	ld bc, CheatCode_UnlockLevels
 
-Func_23_6e61_JP:
+; compares the last presses with one code; on a match sets its flag and plays a sound
+CheckCheatCode_JP:
 	ld a, [bc]
 	inc bc
 	ld d, a
@@ -319,12 +336,23 @@ Func_23_6e61_JP:
 	ld [wSfxRequest1], a
 	ret
 
-Data_23_6e86_JP:
+; count, presses, flag
+CheatCode_CardGame:
 	baserom $0006
 
-Data_23_6e8c_JP:
+; count, presses, flag
+CheatCode_FiftyLives:
 	baserom $0006
 
-Data_23_6e92_JP:
-	baserom_rest
+; count, presses, flag
+CheatCode_UnlockLevels:
+	baserom $0008
+
+; 08 04 08 02 04 08 02 05, also after the US codes; unread
+UnusedCheatBytes:
+	baserom $0008
+
+; zero fill
+Bank23Padding:
+	ds 4446, $00
 ENDC

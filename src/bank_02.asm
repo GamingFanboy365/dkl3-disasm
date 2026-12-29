@@ -824,13 +824,12 @@ EllieState_Walk:
 	ld a, [hl]
 	swap a
 	and a, $0f
-	jr z, Jump_02_4516
+	jr z, .l4516
 	ld l, $13
 	ld a, $84
 	ld [hl], a
 	ret
-
-Jump_02_4516:
+.l4516:
 	ld hl, wPlayerFlags
 	bit 1, [hl]
 	jr z, .l4523
@@ -1308,7 +1307,7 @@ ClampSpeedSquitter:
 SquitterState_Walk:
 	ld hl, wPlayerFlags
 	res 0, [hl]
-	jp Jump_02_4516
+	jp EllieState_Walk.l4516
 
 ; states: Squitter $00
 SquitterState_Idle:
@@ -1894,7 +1893,7 @@ KiddySquitterState_Fall:
 	ld hl, wPlayerFacing
 	ld a, [wForwardInput]
 	bit 5, a
-	jr z, Jump_02_4b45
+	jr z, UnusedKiddyFallBoost.l4b45
 	ld a, [hl]
 	inc a
 	and a, $01
@@ -1911,11 +1910,10 @@ UnusedKiddyFallBoost:
 	ld a, [wForwardInput]
 	and a, $12
 	cp a, $12
-	jr nz, Jump_02_4b45
+	jr nz, .l4b45
 	ld a, $2d
 	jp SetPlayerForwardSpeed
-
-Jump_02_4b45:
+.l4b45:
 	ld a, [wForwardInput]
 	bit 4, a
 	jr z, .l4b51
@@ -2113,8 +2111,6 @@ KiddyAnim_Defeated_Loop:
 	frame 13, 6
 	frame 14, 6
 	frame 14, 6
-
-Anim_02_4c11:
 	frame 15, 6
 	frame 15, 6
 	panim_setloop $0c
@@ -2974,7 +2970,7 @@ DixieEllieState_Fall:
 	ld hl, wPlayerFacing
 	ld a, [wForwardInput]
 	bit 5, a
-	jr z, Jump_02_50d8
+	jr z, UnusedDixieFallBoost.l50d8
 	ld a, [hl]
 	inc a
 	and a, $01
@@ -2989,11 +2985,10 @@ UnusedDixieFallBoost:
 	ld a, [wForwardInput]
 	and a, $12
 	cp a, $12
-	jr nz, Jump_02_50d8
+	jr nz, .l50d8
 	ld a, $28
 	jp SetPlayerForwardSpeed
-
-Jump_02_50d8:
+.l50d8:
 	ld a, [wForwardInput]
 	bit 4, a
 	jr z, .l50e4
@@ -4119,12 +4114,11 @@ KongState_CarryJump:
 	ld hl, wDF11
 	ld a, [hl]
 	cp a, $0a
-	jr nc, Jump_02_56fe
+	jr nc, .l56fe
 	ld a, $9d
 	ld hl, wDF13
 	ld [hl], a
-
-Jump_02_56fe:
+.l56fe:
 	ld hl, wDF13
 	ld a, [wForwardInput]
 	bit 1, a
@@ -4171,7 +4165,7 @@ DixieAnim_CarryJump:
 
 ; jumps into CarryJump after its apex test; states: Kiddy $1d, Dixie $1d
 KongState_CarryFall:
-	jr Jump_02_56fe
+	jr KongState_CarryJump.l56fe
 
 ; player animation script; states: Dixie $1d
 DixieAnim_CarryFall:
@@ -4592,24 +4586,24 @@ DixieAnim_Updraft:
 	panim_sprite $14
 	frame 0, 6
 
-Anim_02_595d:
+DixieAnim_Updraft_Loop:
 	frame 1, 6
 	frame 2, 6
 	frame 3, 6
 	frame 4, 6
-	panim_jump Anim_02_595d
+	panim_jump DixieAnim_Updraft_Loop
 
 ; player animation script; states: Kiddy $2d
 KiddyAnim_Updraft:
 	panim_sprite $14
 	frame 5, 6
 
-Anim_02_5967:
+KiddyAnim_Updraft_Loop:
 	frame 6, 6
 	frame 7, 6
 	frame 8, 6
 	frame 9, 6
-	panim_jump Anim_02_5967
+	panim_jump KiddyAnim_Updraft_Loop
 
 ; UNREFERENCED in all 5 builds: b/d = X/Y reach, c = state; an object of class 2-7, $0e, $0f (or $0c with its +$1f bit 1 set) in front within reach sets that player state and returns carry
 UnusedFindTargetInRange:
@@ -4962,27 +4956,27 @@ Bank02Pad5b59:
 	db $6f
 ELIF _REVA
 
-Bank02Pad5b59_2:
+Bank02Pad5b59:
 	db $5d
 ELIF _PROTO
 
-Bank02Pad5b59_3:
+Bank02Pad5b59:
 	db $79, $22
 ELIF _JPPROTO
 
-Bank02Pad5b59_4:
+Bank02Pad5b59:
 	db $7f
 
-Func_02_5b5a_JPProto:
+WorldMapMain_2:
 	ld hl, rLCDC
 	set 0, [hl]
 	res 1, [hl]
 ELIF _JP
 
-Bank02Pad5b59_5:
+Bank02Pad5b59:
 	db $00
 
-Func_02_5b5a_JPProto:
+WorldMapMain_2:
 	ld hl, rLCDC
 	set 0, [hl]
 	res 1, [hl]
@@ -4996,11 +4990,11 @@ IF _ENGLISH
 ELIF _JPPROTO
 	ld [wDE9E], a
 	inc a
-	ld [wC5C0_JPProto], a
+	ld [wTextPrintState_JPProto], a
 ELIF _JP
 	ld [wDE9E], a
 	inc a
-	ld [wC5C0_JP], a
+	ld [wTextPrintState_JP], a
 ENDC
 	call UpdateWorldCompletionFlags
 	ld hl, sWorkSave
@@ -5096,7 +5090,7 @@ ENDC
 IF !_JP
 	call EnableLCD
 ELIF _JP
-	call Func_00_37ea_JP
+	call EnableLCD_BlankOBJPalettes
 ENDC
 	ld a, $1e
 	ld [wLevelEndTimer], a
@@ -5131,7 +5125,7 @@ WorldMapLoop_2:
 IF _ENGLISH
 	call DrawMapNodeName
 ELIF _JAPANESE
-	call Func_02_5f7a
+	call DrawMapNodeName_2
 ENDC
 	call UpdateScreenTilesOnly
 IF _ENGLISH
@@ -5153,7 +5147,7 @@ ENDC
 	and a, $7f
 	ld [bc], a
 IF _JP
-	call Func_00_3800_JP
+	call BlankPalettesGBC
 ENDC
 	di
 	call DisableVBlankInterrupt
@@ -5237,7 +5231,7 @@ ENDC
 IF _ENGLISH
 	jp c, WorldMapMain
 ELIF _JAPANESE
-	jp c, Func_02_5b5a_JPProto
+	jp c, WorldMapMain_2
 ENDC
 .l5d01:
 	ldh a, [hFFA6]
@@ -5272,7 +5266,7 @@ IF _ENGLISH
 	jp WorldMapMain
 ELIF _JAPANESE
 .l5d2a:
-	jp Func_02_5b5a_JPProto
+	jp WorldMapMain_2
 ENDC
 .l5d2d:
 	ret
@@ -5548,10 +5542,10 @@ ENDC
 	ld a, $01
 IF _JPPROTO
 .l5e9f_jpproto:
-	ld [wC5C0_JPProto], a
+	ld [wTextPrintState_JPProto], a
 ELIF _JP
 .l5e9f_jpproto:
-	ld [wC5C0_JP], a
+	ld [wTextPrintState_JP], a
 ENDC
 .l5e99:
 	ld [wMapMoving], a
@@ -5730,7 +5724,8 @@ DrawMapNodeName:
 	call ClearMemory8
 ENDC
 
-Func_02_5f7a:
+; text for the name of the selected map node
+DrawMapNodeName_2:
 	ld a, [wMapNameTable]
 	ld h, a
 	ld a, [wDF97]
@@ -5755,7 +5750,7 @@ ELIF _JAPANESE
 	ld c, [hl]
 	ld d, $df
 	ld hl, $9c00
-	call Func_00_051f_JPProto
+	call FarDrawWholeText_Bank2_JP
 ENDC
 	ld a, [wMapNodeTable]
 	ld h, a
@@ -5841,13 +5836,7 @@ LoadMapGraphics:
 	add a, b
 	ld c, a
 	ld b, $00
-IF _US || _PROTO
 	ld hl, MapGraphicsTable
-ELIF _REVA
-	ld hl, MapGraphicsTable_2
-ELIF _JAPANESE
-	ld hl, Data_02_613c_JPProto
-ENDC
 	add hl, bc
 	push hl
 	ld a, [hl+]
@@ -5872,12 +5861,8 @@ ENDC
 	call DecompressTilemap
 IF _US
 	ld hl, MapAutoWalkTinCanValley
-ELIF _REVA
-	ld hl, Data_02_6240_RevA
-ELIF _PROTO
-	ld hl, Data_02_62a3_Proto
-ELIF _JPPROTO
-	ld hl, Data_02_6245_JPProto
+ELIF _REVA || _PROTO || _JPPROTO
+	ld hl, MapAutoWalkTinCanValley_2
 ELIF _JP
 	ldh a, [hFFAE]
 	add a, a
@@ -5886,7 +5871,7 @@ ELIF _JP
 	add a, b
 	ld c, a
 	ld b, $00
-	ld hl, Data_02_616f_JP
+	ld hl, MapColorTable
 	add hl, bc
 	push hl
 	ld a, $01
@@ -5903,7 +5888,7 @@ ELIF _JP
 	ld b, a
 	ld a, [hl]
 	ld hl, $9800
-	call Func_00_3b51_JP
+	call CopyAttributeMap
 	xor a, a
 	ldh [rVBK], a
 	pop hl
@@ -5917,7 +5902,7 @@ ELIF _JP
 	ld a, [hl]
 	ld l, c
 	ld h, b
-	call Func_00_3b9d_JP
+	call SetBGPalettePointer
 	ld hl, $5efc
 ENDC
 	ld a, [wMenuState8E]
@@ -5957,15 +5942,7 @@ UpdateWorldCompletionFlags:
 	ld [wTemp2], a
 .l607d:
 	push af
-IF _US || _REVA
 	ld hl, MapNodeTables
-ELIF _PROTO
-	ld hl, MapNodeTables_2
-ELIF _JPPROTO
-	ld hl, MapNodeTables_3
-ELIF _JP
-	ld hl, MapNodeTables_4
-ENDC
 	sla a
 	add a, l
 	jr nc, .l6087
@@ -6047,7 +6024,7 @@ InitWorldMap:
 	ldh [rWY], a
 	xor a, a
 	ld [wShopScriptPtr], a
-	ld [wBossVar1], a
+	ld [wBossShotSpeed], a
 	ld [wBossVulnerable], a
 	ld [wMapPathReversed], a
 	ldh [hFFA6], a
@@ -6057,66 +6034,24 @@ InitWorldMap:
 	sla a
 	ld d, $00
 	ld e, a
-IF _US || _REVA
 	ld hl, MapNodeCoordTables
-ELIF _PROTO
-	ld hl, MapNodeCoordTables_2
-ELIF _JPPROTO
-	ld hl, MapNodeCoordTables_3
-ELIF _JP
-	ld hl, MapNodeCoordTables_4
-ENDC
 	ld bc, wMapCoordTable
 	call CopyMapTablePtr
-IF _US || _REVA
 	ld hl, MapAutoWalkTables
-ELIF _PROTO
-	ld hl, MapAutoWalkTables_2
-ELIF _JPPROTO
-	ld hl, MapAutoWalkTables_3
-ELIF _JP
-	ld hl, MapAutoWalkTables_4
-ENDC
 	call CopyMapTablePtr
-IF _US || _REVA
+IF _ENGLISH
 	ld hl, MapLinkTables
-ELIF _PROTO
-	ld hl, MapLinkTables_2
 ELIF _JPPROTO
-	ld hl, Data_02_6166_JPProto
+	ld hl, MapLinkTables_JPProto
 ELIF _JP
-	ld hl, Data_02_6199_JP
+	ld hl, MapLinkTables_JP
 ENDC
 	call CopyMapTablePtr
-IF _US || _REVA
 	ld hl, MapNameTables
-ELIF _PROTO
-	ld hl, MapNameTables_2
-ELIF _JPPROTO
-	ld hl, MapNameTables_3
-ELIF _JP
-	ld hl, MapNameTables_4
-ENDC
 	call CopyMapTablePtr
-IF _US || _REVA
 	ld hl, MapPathTables
-ELIF _PROTO
-	ld hl, MapPathTables_2
-ELIF _JPPROTO
-	ld hl, MapPathTables_3
-ELIF _JP
-	ld hl, MapPathTables_4
-ENDC
 	call CopyMapTablePtr
-IF _US || _REVA
 	ld hl, MapNodeTables
-ELIF _PROTO
-	ld hl, MapNodeTables_2
-ELIF _JPPROTO
-	ld hl, MapNodeTables_3
-ELIF _JP
-	ld hl, MapNodeTables_4
-ENDC
 
 ; [bc] = word hl[de]
 CopyMapTablePtr:
@@ -6141,7 +6076,7 @@ MapLinkTables:
 	db $61, $81, $61, $a5, $61, $c9, $61, $ed, $62, $11, $62, $35, $62, $59
 ELIF _REVA
 
-MapGraphicsTable_2:
+MapGraphicsTable:
 	db $1b, $40, $00, $1b, $71, $f5, $1b, $4a, $bc, $1b, $73, $60, $1b, $54, $e1, $1b
 	db $75, $1e, $1b, $5e, $b8, $1b, $76, $d5, $1b, $67, $82, $1b, $78, $7a, $1c, $51
 	db $d1, $14, $40, $01, $1c, $5f, $87, $1b, $7c, $b8
@@ -6157,30 +6092,33 @@ MapGraphicsTable:
 	db $75, $1e, $1b, $5e, $b8, $1b, $76, $d5, $1b, $67, $82, $1b, $78, $7a, $1c, $51
 	db $d0, $14, $40, $01, $1c, $5f, $86, $1b, $7c, $af
 
-MapLinkTables_2:
+MapLinkTables:
 	db $61, $6b, $61, $8f, $61, $b3, $61, $d7, $61, $fb, $62, $1f, $62, $43
 ELIF _JPPROTO
 
-Data_02_613c_JPProto:
+MapGraphicsTable:
 	db $1b, $40, $00, $1b, $71, $f4, $1b, $4a, $bb, $1b, $73, $5f, $1b, $54, $e0, $1b
 	db $75, $1d, $1b, $5e, $b7, $1b, $76, $d4, $1b, $67, $81, $1b, $78, $79, $1c, $51
 	db $d1, $14, $40, $01, $1c, $61, $05, $1b, $7c, $b7
 
-Data_02_6166_JPProto:
+; US 02:6173
+MapLinkTables_JPProto:
 	db $61, $74, $61, $98, $61, $bc, $61, $e0, $62, $04, $62, $28, $62, $4c
 ELIF _JP
 
-Data_02_613c_JPProto:
+MapGraphicsTable:
 	db $1b, $40, $00, $1b, $71, $f4, $1b, $4a, $bb, $1b, $73, $5f, $1b, $54, $e0, $1b
 	db $75, $1d, $1b, $5e, $b7, $1b, $76, $d4, $1b, $67, $81, $1b, $78, $79, $1c, $51
 	db $d1, $14, $40, $01, $1c, $61, $05, $1b, $7c, $b7
 
-Data_02_616f_JP:
+; 7 maps x (attribute map pointer LE, bank $22, palette pointer LE, bank $21)
+MapColorTable:
 	db $cd, $65, $22, $fb, $58, $21, $8b, $63, $22, $bb, $58, $21, $49, $61, $22, $7b
 	db $58, $21, $07, $5f, $22, $3b, $58, $21, $c5, $5c, $22, $fb, $57, $21, $c1, $58
 	db $22, $7b, $57, $21, $bd, $72, $22, $3b, $5b, $21
 
-Data_02_6199_JP:
+; US 02:6173
+MapLinkTables_JP:
 	db $61, $a7, $61, $cb, $61, $ef, $62, $13, $62, $37, $62, $5b, $62, $7f
 ENDC
 
@@ -6222,10 +6160,10 @@ MapLinksLostWorld:
 	db $00, $ff, $ff, $00
 ELIF _REVA
 
-MapLinksLostWorld_2:
+MapLinksLostWorld:
 	db $00, $01, $00, $01, $ff, $00, $ff, $01, $00, $01, $ff
 
-Data_02_6240_RevA:
+MapAutoWalkTinCanValley_2:
 	db $01, $ff, $00, $00, $01, $00, $00, $ff, $01, $01, $00, $ff, $01, $01, $ff, $00
 	db $00, $01, $ff, $01, $ff, $00, $ff, $ff, $00
 ELIF _JPPROTO
@@ -6235,7 +6173,7 @@ MapLinksLostWorld:
 	db $00, $01, $00, $01, $ff, $00, $ff, $01, $00, $01, $ff, $01, $ff, $00, $00, $01
 	db $00, $00, $ff, $01, $01, $00, $ff, $01, $01, $ff, $00, $00, $01
 
-Data_02_6245_JPProto:
+MapAutoWalkTinCanValley_2:
 	db $ff, $01, $ff, $00, $ff, $ff, $00
 ENDC
 
@@ -6250,15 +6188,15 @@ MapAutoWalkTables:
 	db $62, $7f, $62, $88, $62, $91, $62, $9a, $62, $a3, $62, $ac, $62, $b5
 ELIF _PROTO
 
-MapAutoWalkTables_2:
+MapAutoWalkTables:
 	db $62, $69, $62, $72, $62, $7b, $62, $84, $62, $8d, $62, $96, $62, $9f
 ELIF _JPPROTO
 
-MapAutoWalkTables_3:
+MapAutoWalkTables:
 	db $62, $72, $62, $7b, $62, $84, $62, $8d, $62, $96, $62, $9f, $62, $a8
 ELIF _JP
 
-MapAutoWalkTables_4:
+MapAutoWalkTables:
 	db $62, $a5, $62, $ae, $62, $b7, $62, $c0, $62, $c9, $62, $d2, $62, $db
 ENDC
 
@@ -6296,13 +6234,13 @@ MapNodeCoordTables:
 	db $62, $c9, $62, $db, $62, $ed, $62, $ff, $63, $11, $63, $23, $63, $35
 ELIF _PROTO
 
-MapAutoWalkOverworld_2:
+MapAutoWalkOverworld:
 	db $40, $40, $10, $10
 
-Data_02_62a3_Proto:
+MapAutoWalkTinCanValley_2:
 	db $80, $00
 
-MapNodeCoordTables_2:
+MapNodeCoordTables:
 	db $62, $b3, $62, $c5, $62, $d7, $62, $e9, $62, $fb, $63, $0d, $63, $1f
 ELIF _JPPROTO
 
@@ -6310,7 +6248,7 @@ ELIF _JPPROTO
 MapAutoWalkOverworld:
 	db $40, $40, $10, $10, $80, $00
 
-MapNodeCoordTables_3:
+MapNodeCoordTables:
 	db $62, $bc, $62, $ce, $62, $e0, $62, $f2, $63, $04, $63, $16, $63, $28
 ELIF _JP
 
@@ -6318,7 +6256,7 @@ ELIF _JP
 MapAutoWalkOverworld:
 	db $40, $40, $10, $10, $80, $00
 
-MapNodeCoordTables_4:
+MapNodeCoordTables:
 	db $62, $ef, $63, $01, $63, $13, $63, $25, $63, $37, $63, $49, $63, $5b
 ENDC
 
@@ -6362,15 +6300,15 @@ MapNodeTables:
 	db $63, $4f, $63, $59, $63, $63, $63, $6d, $63, $77, $63, $81, $63, $8b
 ELIF _PROTO
 
-MapNodeTables_2:
+MapNodeTables:
 	db $63, $39, $63, $43, $63, $4d, $63, $57, $63, $61, $63, $6b, $63, $75
 ELIF _JPPROTO
 
-MapNodeTables_3:
+MapNodeTables:
 	db $63, $42, $63, $4c, $63, $56, $63, $60, $63, $6a, $63, $74, $63, $7e
 ELIF _JP
 
-MapNodeTables_4:
+MapNodeTables:
 	db $63, $75, $63, $7f, $63, $89, $63, $93, $63, $9d, $63, $a7, $63, $b1
 ENDC
 
@@ -6413,19 +6351,29 @@ MapPathsCapeCodswallop:
 	db $64, $6a
 ELIF _PROTO
 
-MapPathTables_2:
+MapPathTables:
 	db $63, $8a, $64, $5a, $65, $71, $66, $0b, $66, $af, $67, $5d, $68, $01, $63, $a2
 	db $63, $b2, $63, $cc, $63, $e1, $63, $fb, $64, $0b, $64, $20, $64, $3a, $64, $54
 ELIF _JPPROTO
 
-MapPathTables_3:
-	db $63, $93, $64, $63, $65, $7a, $66, $14, $66, $b8, $67, $66, $68, $0a, $63, $ab
-	db $63, $bb, $63, $d5, $63, $ea, $64, $04, $64, $14, $64, $29, $64, $43, $64, $5d
+; as US 02:6392; 7 big-endian pointers to path list tables, index hWorld (6 = overworld)
+MapPathTables:
+	db $63, $93, $64, $63, $65, $7a, $66, $14, $66, $b8, $67, $66, $68, $0a
+
+; as US 02:63a0; 9 pointers; path n leads from node n to n+1, the bytes before it are walked backwards
+MapPathsCapeCodswallop:
+	db $63, $ab, $63, $bb, $63, $d5, $63, $ea, $64, $04, $64, $14, $64, $29, $64, $43
+	db $64, $5d
 ELIF _JP
 
-MapPathTables_4:
-	db $63, $c6, $64, $96, $65, $ad, $66, $47, $66, $eb, $67, $99, $68, $3d, $63, $de
-	db $63, $ee, $64, $08, $64, $1d, $64, $37, $64, $47, $64, $5c, $64, $76, $64, $90
+; as US 02:6392; 7 big-endian pointers to path list tables, index hWorld (6 = overworld)
+MapPathTables:
+	db $63, $c6, $64, $96, $65, $ad, $66, $47, $66, $eb, $67, $99, $68, $3d
+
+; as US 02:63a0; 9 pointers; path n leads from node n to n+1, the bytes before it are walked backwards
+MapPathsCapeCodswallop:
+	db $63, $de, $63, $ee, $64, $08, $64, $1d, $64, $37, $64, $47, $64, $5c, $64, $76
+	db $64, $90
 ENDC
 
 ; segment list in front of node 0; not reachable because node 0 has no link of -1
@@ -6483,17 +6431,19 @@ MapPathsPrimatePlains:
 	db $65, $80
 ELIF _PROTO
 
-MapPathsPrimatePlains_2:
+MapPathsPrimatePlains:
 	db $64, $72, $64, $8c, $64, $b0, $64, $de, $64, $e4, $64, $fe, $65, $3b, $65, $5f
 	db $65, $6a
 ELIF _JPPROTO
 
-MapPathsPrimatePlains_3:
+; as US 02:6470; 9 pointers; path n leads from node n to n+1, the bytes before it are walked backwards
+MapPathsPrimatePlains:
 	db $64, $7b, $64, $95, $64, $b9, $64, $e7, $64, $ed, $65, $07, $65, $44, $65, $68
 	db $65, $73
 ELIF _JP
 
-MapPathsPrimatePlains_4:
+; as US 02:6470; 9 pointers; path n leads from node n to n+1, the bytes before it are walked backwards
+MapPathsPrimatePlains:
 	db $64, $ae, $64, $c8, $64, $ec, $65, $1a, $65, $20, $65, $3a, $65, $77, $65, $9b
 	db $65, $a6
 ENDC
@@ -6559,17 +6509,19 @@ MapPathsBlackforestPlateau:
 	db $66, $1a
 ELIF _PROTO
 
-MapPathsBlackforestPlateau_2:
+MapPathsBlackforestPlateau:
 	db $65, $89, $65, $99, $65, $a9, $65, $b4, $65, $c9, $65, $d9, $65, $ee, $65, $f9
 	db $66, $04
 ELIF _JPPROTO
 
-MapPathsBlackforestPlateau_3:
+; as US 02:6587; 9 pointers; path n leads from node n to n+1, the bytes before it are walked backwards
+MapPathsBlackforestPlateau:
 	db $65, $92, $65, $a2, $65, $b2, $65, $bd, $65, $d2, $65, $e2, $65, $f7, $66, $02
 	db $66, $0d
 ELIF _JP
 
-MapPathsBlackforestPlateau_4:
+; as US 02:6587; 9 pointers; path n leads from node n to n+1, the bytes before it are walked backwards
+MapPathsBlackforestPlateau:
 	db $65, $c5, $65, $d5, $65, $e5, $65, $f0, $66, $05, $66, $15, $66, $2a, $66, $35
 	db $66, $40
 ENDC
@@ -6624,17 +6576,19 @@ MapPathsGreatApeLakes:
 	db $66, $be
 ELIF _PROTO
 
-MapPathsGreatApeLakes_2:
+MapPathsGreatApeLakes:
 	db $66, $23, $66, $47, $66, $4d, $66, $5d, $66, $6d, $66, $87, $66, $92, $66, $a2
 	db $66, $a8
 ELIF _JPPROTO
 
-MapPathsGreatApeLakes_3:
+; as US 02:6621; 9 pointers; path n leads from node n to n+1, the bytes before it are walked backwards
+MapPathsGreatApeLakes:
 	db $66, $2c, $66, $50, $66, $56, $66, $66, $66, $76, $66, $90, $66, $9b, $66, $ab
 	db $66, $b1
 ELIF _JP
 
-MapPathsGreatApeLakes_4:
+; as US 02:6621; 9 pointers; path n leads from node n to n+1, the bytes before it are walked backwards
+MapPathsGreatApeLakes:
 	db $66, $5f, $66, $83, $66, $89, $66, $99, $66, $a9, $66, $c3, $66, $ce, $66, $de
 	db $66, $e4
 ENDC
@@ -6691,17 +6645,19 @@ MapPathsTinCanValley:
 	db $67, $6c
 ELIF _PROTO
 
-MapPathsTinCanValley_2:
+MapPathsTinCanValley:
 	db $66, $c7, $66, $d7, $66, $e2, $67, $01, $67, $0c, $67, $26, $67, $36, $67, $4b
 	db $67, $56
 ELIF _JPPROTO
 
-MapPathsTinCanValley_3:
+; as US 02:66c5; 9 pointers; path n leads from node n to n+1, the bytes before it are walked backwards
+MapPathsTinCanValley:
 	db $66, $d0, $66, $e0, $66, $eb, $67, $0a, $67, $15, $67, $2f, $67, $3f, $67, $54
 	db $67, $5f
 ELIF _JP
 
-MapPathsTinCanValley_4:
+; as US 02:66c5; 9 pointers; path n leads from node n to n+1, the bytes before it are walked backwards
+MapPathsTinCanValley:
 	db $67, $03, $67, $13, $67, $1e, $67, $3d, $67, $48, $67, $62, $67, $72, $67, $87
 	db $67, $92
 ENDC
@@ -6759,17 +6715,19 @@ MapPathsLostWorld:
 	db $68, $10
 ELIF _PROTO
 
-MapPathsLostWorld_2:
+MapPathsLostWorld:
 	db $67, $75, $67, $80, $67, $95, $67, $a5, $67, $b0, $67, $c0, $67, $cb, $67, $d6
 	db $67, $fa
 ELIF _JPPROTO
 
-MapPathsLostWorld_3:
+; as US 02:6773; 9 pointers; path n leads from node n to n+1, the bytes before it are walked backwards
+MapPathsLostWorld:
 	db $67, $7e, $67, $89, $67, $9e, $67, $ae, $67, $b9, $67, $c9, $67, $d4, $67, $df
 	db $68, $03
 ELIF _JP
 
-MapPathsLostWorld_4:
+; as US 02:6773; 9 pointers; path n leads from node n to n+1, the bytes before it are walked backwards
+MapPathsLostWorld:
 	db $67, $b1, $67, $bc, $67, $d1, $67, $e1, $67, $ec, $67, $fc, $68, $07, $68, $12
 	db $68, $36
 ENDC
@@ -6827,15 +6785,17 @@ MapPathsOverworld:
 	db $68, $29, $68, $5c, $68, $71, $68, $7c, $68, $96, $68, $a1
 ELIF _PROTO
 
-MapPathsOverworld_2:
+MapPathsOverworld:
 	db $68, $13, $68, $46, $68, $5b, $68, $66, $68, $80, $68, $8b
 ELIF _JPPROTO
 
-MapPathsOverworld_3:
+; as US 02:6817; 6 pointers; path n leads from node n to n+1, the bytes before it are walked backwards
+MapPathsOverworld:
 	db $68, $1c, $68, $4f, $68, $64, $68, $6f, $68, $89, $68, $94
 ELIF _JP
 
-MapPathsOverworld_4:
+; as US 02:6817; 6 pointers; path n leads from node n to n+1, the bytes before it are walked backwards
+MapPathsOverworld:
 	db $68, $4f, $68, $82, $68, $97, $68, $a2, $68, $bc, $68, $c7
 ENDC
 
@@ -7144,7 +7104,7 @@ Name_TheLostWorld:
 	db "   WORLD", $ff
 ELIF _PROTO
 
-MapNameTables_2:
+MapNameTables:
 	db $68, $a0, $68, $b2, $68, $c4, $68, $d6, $68, $e8, $68, $fa, $69, $0c
 
 ; 60 big-endian pointers, 9 per world and 6 for the overworld
@@ -7412,88 +7372,80 @@ Name_TheLostWorld:
 	db "   WORLD", $ff
 ELIF _JPPROTO
 
-MapNameTables_3:
-	db $68, $a9, $68, $bb, $68, $cd, $68, $df, $68, $f1, $69, $03, $69, $15, $58, $2b
-	db $58, $3c, $58, $15, $58, $4b, $58, $5e, $58, $04, $58, $70, $58, $7e, $58, $8f
-	db $58, $ac, $58, $b9, $58, $ce, $58, $15, $58, $df, $58, $04, $58, $fa, $59, $0d
-	db $59, $28, $59, $43, $59, $56, $59, $6b, $58, $04, $59, $80, $58, $15, $59, $95
-	db $59, $a6, $59, $bf, $59, $d4, $59, $e9, $59, $fc, $58, $15, $58, $04, $5a, $09
-	db $5a, $26, $5a, $3b, $5a, $54, $5a, $71, $5a, $8a, $5a, $a5, $5a, $ba, $58, $04
-	db $58, $15, $5a, $cd, $5a, $e4, $5a, $fb, $5b, $12, $5b, $25, $5b, $3e, $5b, $5b
-	db $58, $15, $58, $04, $5b, $6e, $5b, $7e, $5b, $91, $5b, $b0, $5b, $c7, $5b, $dc
-	db $5b, $ef, $5c, $02, $5c, $15
+; as US 02:68a8; 7 big-endian pointers to level name tables, index hWorld (6 = overworld)
+MapNameTables:
+	db $68, $a9, $68, $bb, $68, $cd, $68, $df, $68, $f1, $69, $03, $69, $15
+
+; 60 big-endian pointers to names in bank 1f, same order as US
+LevelNamePointers:
+	db $58, $2b, $58, $3c, $58, $15, $58, $4b, $58, $5e, $58, $04, $58, $70, $58, $7e
+	db $58, $8f, $58, $ac, $58, $b9, $58, $ce, $58, $15, $58, $df, $58, $04, $58, $fa
+	db $59, $0d, $59, $28, $59, $43, $59, $56, $59, $6b, $58, $04, $59, $80, $58, $15
+	db $59, $95, $59, $a6, $59, $bf, $59, $d4, $59, $e9, $59, $fc, $58, $15, $58, $04
+	db $5a, $09, $5a, $26, $5a, $3b, $5a, $54, $5a, $71, $5a, $8a, $5a, $a5, $5a, $ba
+	db $58, $04, $58, $15, $5a, $cd, $5a, $e4, $5a, $fb, $5b, $12, $5b, $25, $5b, $3e
+	db $5b, $5b, $58, $15, $58, $04, $5b, $6e, $5b, $7e, $5b, $91, $5b, $b0, $5b, $c7
+	db $5b, $dc, $5b, $ef, $5c, $02, $5c, $15
 ELIF _JP
 
-MapNameTables_4:
-	db $68, $dc, $68, $ee, $69, $00, $69, $12, $69, $24, $69, $36, $69, $48, $58, $2b
-	db $58, $3c, $58, $15, $58, $4b, $58, $5e, $58, $04, $58, $70, $58, $7e, $58, $8f
-	db $58, $ac, $58, $b9, $58, $ce, $58, $15, $58, $df, $58, $04, $58, $fa, $59, $0d
-	db $59, $28, $59, $43, $59, $56, $59, $6b, $58, $04, $59, $80, $58, $15, $59, $95
-	db $59, $a6, $59, $bf, $59, $d4, $59, $e9, $59, $fc, $58, $15, $58, $04, $5a, $09
-	db $5a, $26, $5a, $3b, $5a, $54, $5a, $71, $5a, $8a, $5a, $a5, $5a, $ba, $58, $04
-	db $58, $15, $5a, $cd, $5a, $e4, $5a, $fb, $5b, $12, $5b, $25, $5b, $3e, $5b, $5b
-	db $58, $15, $58, $04, $5b, $6e, $5b, $7e, $5b, $91, $5b, $b0, $5b, $c7, $5b, $dc
-	db $5b, $ef, $5c, $02, $5c, $15
+; as US 02:68a8; 7 big-endian pointers to level name tables, index hWorld (6 = overworld)
+MapNameTables:
+	db $68, $dc, $68, $ee, $69, $00, $69, $12, $69, $24, $69, $36, $69, $48
+
+; 60 big-endian pointers to names in bank 1f, same order as US
+LevelNamePointers:
+	db $58, $2b, $58, $3c, $58, $15, $58, $4b, $58, $5e, $58, $04, $58, $70, $58, $7e
+	db $58, $8f, $58, $ac, $58, $b9, $58, $ce, $58, $15, $58, $df, $58, $04, $58, $fa
+	db $59, $0d, $59, $28, $59, $43, $59, $56, $59, $6b, $58, $04, $59, $80, $58, $15
+	db $59, $95, $59, $a6, $59, $bf, $59, $d4, $59, $e9, $59, $fc, $58, $15, $58, $04
+	db $5a, $09, $5a, $26, $5a, $3b, $5a, $54, $5a, $71, $5a, $8a, $5a, $a5, $5a, $ba
+	db $58, $04, $58, $15, $5a, $cd, $5a, $e4, $5a, $fb, $5b, $12, $5b, $25, $5b, $3e
+	db $5b, $5b, $58, $15, $58, $04, $5b, $6e, $5b, $7e, $5b, $91, $5b, $b0, $5b, $c7
+	db $5b, $dc, $5b, $ef, $5c, $02, $5c, $15
 ENDC
 
 ; Wrinkly scene: SAVE / LEAVE menu
 WrinklyRefugeMain:
 	xor a, a
 	ldh [hShopNoSkip], a
-IF _US || _REVA
 	ld bc, WrinklyScript_Welcome
-	jr Jump_02_6cf0
+IF _ENGLISH
+	jr WrinklyRefugeStart
+ELIF _JAPANESE
+	jr WrinklyRefugeStart_2
+ENDC
 
 ; same scene, speech after saving
 WrinklyRefugeAfterSave:
 	ld bc, WrinklyScript_Saved
-ELIF _PROTO
-	ld bc, WrinklyScript_Welcome_2
-	jr Jump_02_6cf0
-
-; same scene, speech after saving
-WrinklyRefugeAfterSave:
-	ld bc, Data_02_7b76_Proto
-ELIF _JPPROTO
-	ld bc, Data_02_7198_JPProto
-	jr Jump_02_692e_jpproto
-
-; same scene, speech after saving
-WrinklyRefugeAfterSave:
-	ld bc, Data_02_71a3_JPProto
-ELIF _JP
-	ld bc, Data_02_7209_JP
-	jr Jump_02_692e_jpproto
-
-; same scene, speech after saving
-WrinklyRefugeAfterSave:
-	ld bc, Data_02_7214_JP
-ENDC
 	ld a, $01
 IF _ENGLISH
 
-Jump_02_6cf0:
+; shared start of the refuge scene
+WrinklyRefugeStart:
 	ld [wDE81], a
 ELIF _JPPROTO
 
-Jump_02_692e_jpproto:
+WrinklyRefugeStart_2:
 	ld [wDE81], a
 	ld a, $32
 	ld [wParticleSpawnX], a
 	xor a, a
 
-Jump_02_6cf0:
-	ld [wC5C0_JPProto], a
+; shared start of the refuge scene
+WrinklyRefugeStart:
+	ld [wTextPrintState_JPProto], a
 ELIF _JP
 
-Jump_02_692e_jpproto:
+WrinklyRefugeStart_2:
 	ld [wDE81], a
 	ld a, $32
 	ld [wParticleSpawnX], a
 	xor a, a
 
-Jump_02_6cf0:
-	ld [wC5C0_JP], a
+; shared start of the refuge scene
+WrinklyRefugeStart:
+	ld [wTextPrintState_JP], a
 ENDC
 	ld hl, wShopScriptPtr
 	ld [hl], b
@@ -7534,14 +7486,14 @@ IF _JP
 	ldh [rVBK], a
 	call ClearTilemaps
 	ld a, $22
-	ld bc, Data_02_6abb_JP
+	ld bc, AttributeMap_WrinklyRefuge
 	ld hl, $9800
-	call Func_00_3b51_JP
+	call CopyAttributeMap
 	xor a, a
 	ldh [rVBK], a
 	ld a, $21
 	ld hl, $59bb
-	call Func_00_3b9d_JP
+	call SetBGPalettePointer
 ENDC
 	ld a, $c2
 	ld [wCollisionColumn], a
@@ -7568,14 +7520,15 @@ IF _ENGLISH
 ELIF _JAPANESE
 	call SetHudHeight
 	call SetupMenuScreen
-	call Func_02_6a58_JPProto
+	call LoadMapCursorTile_JP
 ENDC
 	ld a, [wDE81]
 	and a, a
-	jr z, .l6d80
+	jr z, WrinklyRefugeSetup
 	ld a, $28
 	ld [wDF06], a
-.l6d80:
+
+WrinklyRefugeSetup:
 	call ClearSceneObjects
 	call InitTileTransfers
 	call ClearSpriteTileQueue
@@ -7588,7 +7541,7 @@ ENDC
 IF !_JP
 	call EnableLCD
 ELIF _JP
-	call Func_00_37ea_JP
+	call EnableLCD_BlankOBJPalettes
 ENDC
 
 WrinklyRefugeLoop:
@@ -7604,7 +7557,7 @@ WrinklyRefugeLoop:
 IF _ENGLISH
 	call RunShopScript
 ELIF _JAPANESE
-	call Func_02_6c30_JPProto
+	call RunShopScript_2
 	ld hl, wTextPtr
 	ld a, [hl+]
 	ld l, [hl]
@@ -7616,7 +7569,7 @@ ELIF _JAPANESE
 	ld a, [wCollisionColumn]
 	ld d, a
 	ld hl, $99e0
-	call Func_00_0500_JPProto
+	call FarTypeTextChar_JP
 ENDC
 	call UpdateMenuScreen
 	call UpdateFadeIn
@@ -7634,7 +7587,7 @@ ENDC
 	and a, a
 	jr z, WrinklyRefugeLoop
 IF _JP
-	call Func_00_3800_JP
+	call BlankPalettesGBC
 ENDC
 	di
 	call DisableVBlankInterrupt
@@ -7669,29 +7622,18 @@ ResetSceneScroll:
 	ldh [hFFE9], a
 	ld [wPlayerFreezeTimer], a
 	ret
-IF _JPPROTO
+IF _JAPANESE
 
-Func_02_6a58_JPProto:
-	ld bc, Data_02_6a63_JPProto
+; copies the 16-byte arrow tile to $8ff0
+LoadMapCursorTile_JP:
+	ld bc, MapCursorTile_JP
 	ld hl, $8ff0
 	ld d, $01
 	jp CopyTiles
 
-Data_02_6a63_JPProto:
+; 1 tile, arrow
+MapCursorTile_JP:
 	db $60, $00, $70, $20, $78, $30, $7c, $38, $7c, $38, $78, $30, $70, $20, $60, $00
-ELIF _JP
-
-Func_02_6a58_JPProto:
-	ld bc, Data_02_6ab2_JP
-	ld hl, $8ff0
-	ld d, $01
-	jp CopyTiles
-
-Data_02_6ab2_JP:
-	db $60, $00, $70, $20, $78, $30, $7c, $38, $7c
-
-Data_02_6abb_JP:
-	db $38, $78, $30, $70, $20, $60, $00
 ENDC
 
 ; runs the won or lost script after the card game
@@ -7700,39 +7642,23 @@ SheepyShopAfterCards:
 	ld [wDE81], a
 	ldh [hShopNoSkip], a
 	ld hl, wShopScriptPtr
-IF _US || _REVA
 	ld bc, ShopScript_CardsLost
-ELIF _PROTO
-	ld bc, Data_02_7ab3_Proto
-ELIF _JPPROTO
-	ld bc, Data_02_7157_JPProto
-ELIF _JP
-	ld bc, Data_02_71c8_JP
-ENDC
 	ld a, [wCardGameWon]
 	and a, a
 	jr z, .l6e27
 	ld a, $8a
 	ld [wStripColumn], a
-IF _US || _REVA
 	ld bc, ShopScript_CardsWon
-ELIF _PROTO
-	ld bc, Data_02_7aa1_Proto
-ELIF _JPPROTO
-	ld bc, Data_02_7145_JPProto
-ELIF _JP
-	ld bc, Data_02_71b6_JP
-ENDC
 .l6e27:
 	ld [hl], b
 	inc hl
 	ld [hl], c
 IF _US || _REVA
-	jr Jump_02_6e87
+	jr SheepyShopSetup
 ELIF _PROTO
-	jp Jump_02_6e87
+	jp SheepyShopSetup
 ELIF _JAPANESE
-	jr Jump_02_6aee_jpproto
+	jr SheepyShopSetup_2
 ENDC
 
 ; Bear shop; picks the script from the shop flags at $a316+world and the bonus coin count
@@ -7757,15 +7683,7 @@ SheepyShopMain:
 .l6e4c:
 	xor a, a
 	ld [wDE81], a
-IF _US || _REVA
 	ld bc, ShopScript_PlayAgain
-ELIF _PROTO
-	ld bc, Data_02_7ab7_Proto
-ELIF _JPPROTO
-	ld bc, Data_02_715b_JPProto
-ELIF _JP
-	ld bc, Data_02_71cc_JP
-ENDC
 	ldh a, [hFFAE]
 	ld e, a
 	ld d, $00
@@ -7776,15 +7694,7 @@ ENDC
 	ld a, [hl]
 	and a, $01
 	jr nz, .l6e7d
-IF _US || _REVA
 	ld bc, ShopScript_NotEnoughBonusCoins
-ELIF _PROTO
-	ld bc, ShopScript_NotEnoughBonusCoins_2
-ELIF _JPPROTO
-	ld bc, Data_02_70f2_JPProto
-ELIF _JP
-	ld bc, Data_02_7163_JP
-ENDC
 	ld de, BonusCoinRequirements
 	ldh a, [hFFAE]
 	add a, e
@@ -7797,15 +7707,7 @@ ENDC
 	ldh a, [hFFB4]
 	cp a, d
 	jr c, .l6e7d
-IF _US || _REVA
 	ld bc, ShopScript_OfferCards
-ELIF _PROTO
-	ld bc, Data_02_7a72_Proto
-ELIF _JPPROTO
-	ld bc, Data_02_7116_JPProto
-ELIF _JP
-	ld bc, Data_02_7187_JP
-ENDC
 .l6e7d:
 	xor a, a
 	ld [$0000], a
@@ -7815,21 +7717,21 @@ ENDC
 	ld [hl], c
 IF _JPPROTO
 
-Jump_02_6aee_jpproto:
+SheepyShopSetup_2:
 	ld a, $32
 	ld [wParticleSpawnX], a
 	xor a, a
-	ld [wC5C0_JPProto], a
+	ld [wTextPrintState_JPProto], a
 ELIF _JP
 
-Jump_02_6aee_jpproto:
+SheepyShopSetup_2:
 	ld a, $32
 	ld [wParticleSpawnX], a
 	xor a, a
-	ld [wC5C0_JP], a
+	ld [wTextPrintState_JP], a
 ENDC
 
-Jump_02_6e87:
+SheepyShopSetup:
 	ld hl, rLCDC
 	set 0, [hl]
 	res 1, [hl]
@@ -7859,11 +7761,10 @@ Jump_02_6e87:
 	call DecompressTiles
 IF _ENGLISH
 	ld a, $1c
-	ld bc, SheepyShopTilemap_2
 ELIF _JAPANESE
 	ld a, $14
-	ld bc, SheepyShopTilemap
 ENDC
+	ld bc, SheepyShopTilemap
 	ld hl, $9800
 	call DecompressTilemap
 IF _JP
@@ -7871,14 +7772,14 @@ IF _JP
 	ldh [rVBK], a
 	call ClearTilemaps
 	ld a, $22
-	ld bc, Anim_02_4c11
+	ld bc, AttributeMap_SheepyShop
 	ld hl, $9800
-	call Func_00_3b51_JP
+	call CopyAttributeMap
 	xor a, a
 	ldh [rVBK], a
 	ld a, $21
 	ld hl, $54fb
-	call Func_00_3b9d_JP
+	call SetBGPalettePointer
 ENDC
 	ld a, $b4
 	ld [wCollisionColumn], a
@@ -7905,14 +7806,15 @@ IF _ENGLISH
 ELIF _JAPANESE
 	call SetHudHeight
 	call SetupMenuScreen
-	call Func_02_6a58_JPProto
+	call LoadMapCursorTile_JP
 ENDC
 	ld a, [wDE81]
 	and a, a
-	jr z, .l6f11
+	jr z, SheepyShopScene
 	ld a, $28
 	ld [wDF06], a
-.l6f11:
+
+SheepyShopScene:
 	call ClearSceneObjects
 	call InitTileTransfers
 	call ClearSpriteTileQueue
@@ -7926,7 +7828,7 @@ ENDC
 IF !_JP
 	call EnableLCD
 ELIF _JP
-	call Func_00_37ea_JP
+	call EnableLCD_BlankOBJPalettes
 ENDC
 
 SheepyShopLoop:
@@ -7943,7 +7845,7 @@ SheepyShopLoop:
 IF _ENGLISH
 	call RunShopScript
 ELIF _JAPANESE
-	call Func_02_6c30_JPProto
+	call RunShopScript_2
 	ld hl, wTextPtr
 	ld a, [hl+]
 	ld l, [hl]
@@ -7955,7 +7857,7 @@ ELIF _JAPANESE
 	ld a, [wCollisionColumn]
 	ld d, a
 	ld hl, $99e0
-	call Func_00_0500_JPProto
+	call FarTypeTextChar_JP
 ENDC
 	call UpdateMenuScreen
 	call UpdateFadeIn
@@ -7973,7 +7875,7 @@ ENDC
 	and a, a
 	jr z, SheepyShopLoop
 IF _JP
-	call Func_00_3800_JP
+	call BlankPalettesGBC
 ENDC
 	di
 	call DisableVBlankInterrupt
@@ -8013,7 +7915,7 @@ ENDC
 	jp SheepyShopAfterCards
 IF _JAPANESE
 
-Data_02_6c1e_JPProto:
+BonusCoinRequirements_2:
 	db $a0, $80, $20, $10, $30, $20, $40, $50, $60, $00, $70, $70
 ENDC
 
@@ -8022,16 +7924,16 @@ BonusCoinRequirements:
 	db $08, $21, $32, $45, $60, $77
 IF _JPPROTO
 
-Func_02_6c30_JPProto:
-	ld a, [wC5C0_JPProto]
+RunShopScript_2:
+	ld a, [wTextPrintState_JPProto]
 	and a, a
 	jr z, RunShopScript
 	xor a, a
 	ld [wClimbingOntoRope], a
 ELIF _JP
 
-Func_02_6c30_JPProto:
-	ld a, [wC5C0_JP]
+RunShopScript_2:
+	ld a, [wTextPrintState_JP]
 	and a, a
 	jr z, RunShopScript
 	xor a, a
@@ -8104,22 +8006,24 @@ IF _ENGLISH
 ELIF _JPPROTO
 	ret
 .l6c85_jpproto:
-	ld hl, wD280_JPProto
-	ld de, Data_02_6c1e_JPProto
+	ld hl, wTextCoinDigits_JPProto
+	ld de, BonusCoinRequirements_2
 ELIF _JP
 	ret
 .l6c85_jpproto:
-	ld hl, wD280_JP
-	ld de, Data_02_6c1e_JPProto
+	ld hl, wTextCoinDigits_JP
+	ld de, BonusCoinRequirements_2
 ENDC
 	ldh a, [hFFAE]
 IF _JAPANESE
 	add a, a
 ENDC
 	add a, e
-	jr nc, .l700c
+	jr nc, DrawBonusCoinRequirement
 	inc d
-.l700c:
+
+; two BCD digits from BonusCoinRequirements
+DrawBonusCoinRequirement:
 	ld e, a
 	ld a, [de]
 IF _ENGLISH
@@ -8134,36 +8038,18 @@ IF _ENGLISH
 	ld [hl+], a
 	call UpdateSound
 ELIF _JAPANESE
-	call Func_02_6c9f_JPProto
+	call CopyTextDigitTile_JP
 	inc de
 	ld a, [de]
-	call Func_02_6c9f_JPProto
+	call CopyTextDigitTile_JP
 ENDC
 	jp ShopWaitText
-IF _JPPROTO
+IF _JAPANESE
 
-Func_02_6c9f_JPProto:
+; copies digit tile de+a (a = digit*16) to the text glyph buffer at hl
+CopyTextDigitTile_JP:
 	push de
-	ld de, Padding_02
-	add a, e
-	ld e, a
-	jr nc, .l6ca8_jpproto
-	inc d
-.l6ca8_jpproto:
-	ld c, $10
-.l6caa_jpproto:
-	ld a, [de]
-	inc de
-	ld [hl+], a
-	dec c
-	jr nz, .l6caa_jpproto
-	pop de
-	ret
-ELIF _JP
-
-Func_02_6c9f_JPProto:
-	push de
-	ld de, Data_02_7635_JP
+	ld de, TextDigitTiles
 	add a, e
 	ld e, a
 	jr nc, .l6ca8_jpproto
@@ -8231,20 +8117,10 @@ ShopOp_CheckRecord:
 	ld [hl+], a
 	dec e
 	jp nz, .l707a
-IF _JPPROTO
+IF _JAPANESE
 	push de
 	push hl
-	ld de, Data_02_7082_JPProto
-	ld hl, wTextPtr
-	ld [hl], d
-	inc hl
-	ld [hl], e
-	pop hl
-	pop de
-ELIF _JP
-	push de
-	push hl
-	ld de, Data_02_70f3_JP
+	ld de, TextCardsRecordRecord
 	ld hl, wTextPtr
 	ld [hl], d
 	inc hl
@@ -8292,17 +8168,17 @@ IF _ENGLISH
 ELIF _JPPROTO
 	jp DrawShopText
 .l6d4b_jpproto:
-	ld hl, wD240_JPProto
+	ld hl, wTextTimeDigits_JPProto
 ELIF _JP
 	jp DrawShopText
 .l6d4b_jpproto:
-	ld hl, wD240_JP
+	ld hl, wTextTimeDigits_JP
 ENDC
 	ld a, [wCameraLookahead]
 	push af
 IF _JAPANESE
 	and a, $f0
-	call Func_02_6c9f_JPProto
+	call CopyTextDigitTile_JP
 	pop af
 ENDC
 	swap a
@@ -8317,7 +8193,7 @@ IF _ENGLISH
 	call UpdateSound
 ELIF _JAPANESE
 	and a, $f0
-	call Func_02_6c9f_JPProto
+	call CopyTextDigitTile_JP
 ENDC
 	jp ShopWaitText
 
@@ -8437,10 +8313,8 @@ ShopOp_Teleport:
 	jr nz, .l7195
 IF _ENGLISH
 	ld hl, TextTeleportBroken
-ELIF _JPPROTO
-	ld hl, Data_02_70db_JPProto
-ELIF _JP
-	ld hl, Data_02_714c_JP
+ELIF _JAPANESE
+	ld hl, TextTeleportBrokenRecord
 ENDC
 	ld bc, wTextPtr
 	ld a, h
@@ -8567,7 +8441,7 @@ ELIF _JPPROTO
 
 ; timer or button press advances by 3; pressing Left leaves the shop
 ShopWaitText:
-	ld a, [wC5C0_JPProto]
+	ld a, [wTextPrintState_JPProto]
 	and a, a
 	ret nz
 	ld a, [wDE9E]
@@ -8575,7 +8449,7 @@ ELIF _JP
 
 ; timer or button press advances by 3; pressing Left leaves the shop
 ShopWaitText:
-	ld a, [wC5C0_JP]
+	ld a, [wTextPrintState_JP]
 	and a, a
 	ret nz
 	ld a, [wDE9E]
@@ -8754,7 +8628,7 @@ ShopChoiceCannotAfford:
 	inc hl
 	inc hl
 	inc hl
-	jr Jump_02_7336
+	jr ShopChoiceDone.l7336
 
 ; script += 1 for YES, += 8 for NO
 ShopChoiceDone:
@@ -8765,7 +8639,7 @@ ShopChoiceDone:
 	inc hl
 	ld a, [wClockFrames]
 	and a, a
-	jr z, Jump_02_7336
+	jr z, .l7336
 	inc hl
 	inc hl
 	inc hl
@@ -8773,8 +8647,7 @@ ShopChoiceDone:
 	inc hl
 	inc hl
 	inc hl
-
-Jump_02_7336:
+.l7336:
 	ld a, h
 	ld c, l
 	ld hl, wShopScriptPtr
@@ -8796,11 +8669,11 @@ IF _ENGLISH
 ELIF _JPPROTO
 	ld [wTextReady], a
 	inc a
-	ld [wC5C0_JPProto], a
+	ld [wTextPrintState_JPProto], a
 ELIF _JP
 	ld [wTextReady], a
 	inc a
-	ld [wC5C0_JP], a
+	ld [wTextPrintState_JP], a
 ENDC
 	ld hl, wMapRowPointers
 	ld d, $0c
@@ -8848,7 +8721,8 @@ ELIF _JAPANESE
 	ret
 ENDC
 
-Func_02_73a9:
+; bare ret
+EmptyRoutine02:
 	ret
 
 ; spawns object $15 and forces a redraw
@@ -8890,7 +8764,11 @@ ENDC
 	ld b, $00
 	sla c
 	rl b
-	ld hl, $474c
+IF _ENGLISH
+	ld hl, HudDigitTiles
+ELIF _JAPANESE
+	ld hl, HudDigits8x16
+ENDC
 	add hl, bc
 	ld bc, $8e80
 	ld d, $1f
@@ -8906,7 +8784,11 @@ ENDC
 	ld b, $00
 	sla c
 	rl b
-	ld hl, $474c
+IF _ENGLISH
+	ld hl, HudDigitTiles
+ELIF _JAPANESE
+	ld hl, HudDigits8x16
+ENDC
 	add hl, bc
 	ld bc, $8ea0
 	ld d, $1f
@@ -9350,7 +9232,7 @@ TextCheatCode:
 	db "ENTER THIS: UUDL"
 	db $52, $ff
 
-HintTextPointers_2:
+HintTextPointers:
 	db $75, $c1, $75, $f6, $76, $29, $76, $5e, $76, $92, $76, $c1, $76, $f2, $77, $22
 	db $77, $53, $77, $88, $77, $bd, $77, $eb
 
@@ -9441,7 +9323,7 @@ HintHauntedHollows:
 	db ",", $ff, "LOOK ABOVE", $ff, "KRU"
 	db "SHA'S HEAD.", $ff
 
-BearGreetingPointers_2:
+BearGreetingPointers:
 	db $78, $1f, $78, $5a, $78, $1f, $78, $5a
 
 ; text, 3 line(s): "IF IT ISN'T MY BIG / BAD KONG PALS! / GREAT TO SEE YOU!"
@@ -9508,7 +9390,7 @@ TextMenuYesNo:
 	db $01, $20, $20, $61, $59, $45, $53, $20, $20, $20, $20, $20, $20, $4e, $4f, $20
 	db $ff
 
-NoCreditPointers_2:
+NoCreditPointers:
 	db $79, $b6, $79, $ee, $79, $b6, $79, $ee
 
 ; text, 3 line(s): "SORRY CHIMPS, / YOUR CREDIT WON'T / STRETCH THAT FAR."
@@ -9535,29 +9417,29 @@ TextPopInAgain:
 	db "YOU'RE PASSING B"
 	db $59, $2e, $2e, $2e, $ff
 
-ShopScript_NotEnoughBonusCoins_2:
+ShopScript_NotEnoughBonusCoins:
 	db $00, $78, $17, $01, $78, $8f, $02, $79, $9d, $80, $03, $75, $a9, $06, $00, $79
 	db $ae, $0a, $01, $78, $c7, $02, $79, $9d, $81, $05, $79, $03, $06, $00, $79, $ae
 	db $0b, $79, $74, $04
 
-Data_02_7a72_Proto:
+ShopScript_OfferCards:
 	db $01, $74, $14, $02, $79, $9d, $82, $03, $75, $a9, $06, $01, $74, $4b, $01, $78
 	db $8f, $02, $79, $9d, $80, $03, $75, $a9, $06, $00, $79, $ae, $0a, $01, $78, $c7
 	db $02, $79, $9d, $81, $05, $79, $03, $06, $00, $79, $ae, $01, $7a, $26, $04
 
-Data_02_7aa1_Proto:
+ShopScript_CardsWon:
 	db $01, $74, $e8, $07, $08, $75, $23, $09, $75, $49, $07, $01, $75, $6e, $01, $7a
 	db $26, $04
 
-Data_02_7ab3_Proto:
+ShopScript_CardsLost:
 	db $01, $74, $85, $07
 
-Data_02_7ab7_Proto:
+ShopScript_PlayAgain:
 	db $01, $74, $ad, $02, $79, $9d, $83, $03, $75, $a9, $06, $00, $79, $ae, $01, $78
 	db $8f, $02, $79, $9d, $80, $03, $75, $a9, $06, $00, $79, $ae, $0a, $01, $78, $c7
 	db $02, $79, $9d, $81, $05, $79, $03, $06, $00, $79, $ae, $01, $7a, $26, $04
 
-Data_02_7ae6_Proto:
+EndingScript:
 	db $01, $7a, $f1, $01, $7b, $2e, $07, $01, $7b, $2e, $04
 
 ; text, 3 line(s): "I DON'T BELIEVE IT, / YOU PESKY KONGS HAVE / BEATEN ME AGAIN..."
@@ -9578,10 +9460,10 @@ TextKRoolWatches:
 	db "BEAT THE TIME TR"
 	db "IAL.", $ff
 
-WrinklyScript_Welcome_2:
+WrinklyScript_Welcome:
 	db $00, $7b, $8e, $02, $7b, $7a, $84, $05, $79, $03, $06
 
-Data_02_7b76_Proto:
+WrinklyScript_Saved:
 	db $01, $7c, $09, $04
 
 ; text, 1 line(s): "aSAVE     LEAVE"
@@ -9589,7 +9471,7 @@ TextMenuSaveLeave:
 	db $01, $20, $20, $61, $53, $41, $56, $45, $20, $20, $20, $20, $20, $4c, $45, $41
 	db "VE ", $ff
 
-WrinklyGreetingPointers_2:
+WrinklyGreetingPointers:
 	db $7b, $96, $7b, $cf, $7b, $96, $7b, $cf
 
 ; text, 3 line(s): "WHY, IF IT ISN'T / DONKEY - OR IS IT / FUNKY? NO, DIDDY!"
@@ -9617,102 +9499,406 @@ TextWrinklySaved:
 	db $2e, $ff
 ELIF _JPPROTO
 
-Data_02_7070_JPProto:
-	db $03, $5c, $26, $03, $5c, $5f, $03, $5c, $96, $03, $5c, $be, $03, $5d, $05, $02
-	db $5d, $4e
+; line count, big-endian pointer into bank 1f
+TextPlayCardsRecord:
+	db $03, $5c, $26
 
-Data_02_7082_JPProto:
-	db $02, $5d, $72, $03, $5d, $9e, $70, $a0, $70, $a3, $70, $a6, $70, $a9, $70, $ac
-	db $70, $af, $70, $b2, $70, $b5, $70, $b8, $70, $bb, $70, $be, $70, $c1, $03, $5d
-	db $dd, $03, $5e, $0c, $03, $5e, $3d, $03, $5e, $5e, $03, $5e, $95, $03, $5e, $bc
-	db $03, $5e, $eb, $03, $5f, $16, $03, $5f, $4f, $03, $5f, $7e, $03, $5f, $b1, $03
-	db $5f, $ee, $70, $cc, $70, $cf, $70, $cc, $70, $cf, $03, $60, $29, $03, $60, $5b
-	db $03, $60, $96, $03, $60, $e3, $03, $61, $1b
+; line count, big-endian pointer into bank 1f
+TextKeepingTightGripRecord:
+	db $03, $5c, $5f
 
-Data_02_70db_JPProto:
-	db $03, $61, $55, $02, $61, $98, $01, $61, $be, $70, $ec, $70, $ec, $70, $ec, $70
-	db $ec, $03, $61, $d9, $02, $62, $0f
+; line count, big-endian pointer into bank 1f
+TextCardsLostRecord:
+	db $03, $5c, $96
 
-Data_02_70f2_JPProto:
+; line count, big-endian pointer into bank 1f
+TextPlayAgainRecord:
+	db $03, $5c, $be
+
+; line count, big-endian pointer into bank 1f
+TextCardsWonRecord:
+	db $03, $5d, $05
+
+; line count, big-endian pointer into bank 1f
+TextCardsTimeRecord:
+	db $02, $5d, $4e
+
+; line count, big-endian pointer into bank 1f
+TextCardsRecordRecord:
+	db $02, $5d, $72
+
+; line count, big-endian pointer into bank 1f
+TextCheatCodeRecord:
+	db $03, $5d, $9e
+
+; 12 big-endian pointers, 2 per world
+HintTextPointers:
+	db $70, $a0, $70, $a3, $70, $a6, $70, $a9, $70, $ac, $70, $af, $70, $b2, $70, $b5
+	db $70, $b8, $70, $bb, $70, $be, $70, $c1
+
+; line count, big-endian pointer into bank 1f
+HintTotalRekoilRecord:
+	db $03, $5d, $dd
+
+; line count, big-endian pointer into bank 1f
+HintKocoChannelRecord:
+	db $03, $5e, $0c
+
+; line count, big-endian pointer into bank 1f
+HintCoralQuarrelRecord:
+	db $03, $5e, $3d
+
+; line count, big-endian pointer into bank 1f
+HintMillerInstinctRecord:
+	db $03, $5e, $5e
+
+; line count, big-endian pointer into bank 1f
+HintTundraBlundaRecord:
+	db $03, $5e, $95
+
+; line count, big-endian pointer into bank 1f
+HintSurfaceTensionRecord:
+	db $03, $5e, $bc
+
+; line count, big-endian pointer into bank 1f
+HintDeepReefGriefRecord:
+	db $03, $5e, $eb
+
+; line count, big-endian pointer into bank 1f
+HintKarbineKaosRecord:
+	db $03, $5f, $16
+
+; line count, big-endian pointer into bank 1f
+HintRicketyRapidsRecord:
+	db $03, $5f, $4f
+
+; line count, big-endian pointer into bank 1f
+HintClifftopCrittersRecord:
+	db $03, $5f, $7e
+
+; line count, big-endian pointer into bank 1f
+HintWhiplashDashRecord:
+	db $03, $5f, $b1
+
+; line count, big-endian pointer into bank 1f
+HintHauntedHollowsRecord:
+	db $03, $5f, $ee
+
+; 4 big-endian pointers
+BearGreetingPointers:
+	db $70, $cc, $70, $cf, $70, $cc, $70, $cf
+
+; line count, big-endian pointer into bank 1f
+TextBearGreeting1Record:
+	db $03, $60, $29
+
+; line count, big-endian pointer into bank 1f
+TextBearGreeting2Record:
+	db $03, $60, $5b
+
+; line count, big-endian pointer into bank 1f
+TextSellHintRecord:
+	db $03, $60, $96
+
+; line count, big-endian pointer into bank 1f
+TextSellTeleportRecord:
+	db $03, $60, $e3
+
+; line count, big-endian pointer into bank 1f
+TextTeleportGoRecord:
+	db $03, $61, $1b
+
+; line count, big-endian pointer into bank 1f
+TextTeleportBrokenRecord:
+	db $03, $61, $55
+
+; line count, big-endian pointer into bank 1f
+TextNeedBonusCoinsRecord:
+	db $02, $61, $98
+
+; line count, big-endian pointer into bank 1f
+TextMenuYesNoRecord:
+	db $01, $61, $be
+
+; 4 big-endian pointers, all to the same record
+NoCreditPointers:
+	db $70, $ec, $70, $ec, $70, $ec, $70, $ec
+
+; line count, big-endian pointer into bank 1f
+TextNoCreditRecord:
+	db $03, $61, $d9
+
+; line count, big-endian pointer into bank 1f
+TextPopInAgainRecord:
+	db $02, $62, $0f
+
+; shop script
+ShopScript_NotEnoughBonusCoins:
 	db $00, $70, $c4, $01, $70, $d2, $02, $70, $e1, $80, $03, $70, $88, $06, $00, $70
 	db $e4, $0a, $01, $70, $d5, $02, $70, $e1, $81, $05, $70, $d8, $06, $00, $70, $e4
 	db $0b, $70, $de, $04
 
-Data_02_7116_JPProto:
+; shop script
+ShopScript_OfferCards:
 	db $01, $70, $70, $02, $70, $e1, $82, $03, $70, $88, $06, $01, $70, $73, $01, $70
 	db $d2, $02, $70, $e1, $80, $03, $70, $88, $06, $00, $70, $e4, $0a, $01, $70, $d5
 	db $02, $70, $e1, $81, $05, $70, $d8, $06, $00, $70, $e4, $01, $70, $ef, $04
 
-Data_02_7145_JPProto:
+; shop script
+ShopScript_CardsWon:
 	db $01, $70, $7c, $07, $08, $70, $7f, $09, $70, $82, $07, $01, $70, $85, $01, $70
 	db $ef, $04
 
-Data_02_7157_JPProto:
+; shop script
+ShopScript_CardsLost:
 	db $01, $70, $76, $07
 
-Data_02_715b_JPProto:
+; shop script
+ShopScript_PlayAgain:
 	db $01, $70, $79, $02, $70, $e1, $83, $03, $70, $88, $06, $00, $70, $e4, $01, $70
 	db $d2, $02, $70, $e1, $80, $03, $70, $88, $06, $00, $70, $e4, $0a, $01, $70, $d5
 	db $02, $70, $e1, $81, $05, $70, $d8, $06, $00, $70, $e4, $01, $70, $ef, $04
 
-Data_02_718a_JPProto:
-	db $01, $71, $92, $07, $01, $71, $95, $04, $03, $62, $3b, $03, $62, $76
+; shop script
+EndingScript:
+	db $01, $71, $92, $07, $01, $71, $95, $04
 
-Data_02_7198_JPProto:
+; line count, big-endian pointer into bank 1f
+TextKRoolBeatenRecord:
+	db $03, $62, $3b
+
+; line count, big-endian pointer into bank 1f
+TextKRoolWatchesRecord:
+	db $03, $62, $76
+
+; shop script
+WrinklyScript_Welcome:
 	db $00, $71, $aa, $02, $71, $a7, $84, $05, $70, $d8, $06
 
-Data_02_71a3_JPProto:
-	db $01, $71, $b8, $04, $01, $62, $b0, $71, $b2, $71, $b5, $71, $b2, $71, $b5, $03
-	db $62, $cc, $03, $62, $cc, $02, $63, $0f
+; shop script
+WrinklyScript_Saved:
+	db $01, $71, $b8, $04
+
+; line count, big-endian pointer into bank 1f
+TextMenuSaveLeaveRecord:
+	db $01, $62, $b0
+
+; 4 big-endian pointers to 2 records
+WrinklyGreetingPointers:
+	db $71, $b2, $71, $b5, $71, $b2, $71, $b5
+
+; line count, big-endian pointer into bank 1f
+TextWrinklyGreeting1Record:
+	db $03, $62, $cc
+
+; line count, big-endian pointer into bank 1f
+TextWrinklyGreeting2Record:
+	db $03, $62, $cc
+
+; line count, big-endian pointer into bank 1f
+TextWrinklySavedRecord:
+	db $02, $63, $0f
 ELIF _JP
 
-Data_02_7070_JPProto:
-	db $03, $5c, $26, $03, $5c, $5f, $03, $5c, $96, $03, $5c, $be, $03, $5d, $05, $02
-	db $5d, $4e
+; line count, big-endian pointer into bank 1f
+TextPlayCardsRecord:
+	db $03, $5c, $26
 
-Data_02_70f3_JP:
-	db $02, $5d, $72, $03, $5d, $9e, $71, $11, $71, $14, $71, $17, $71, $1a, $71, $1d
-	db $71, $20, $71, $23, $71, $26, $71, $29, $71, $2c, $71, $2f, $71, $32, $03, $5d
-	db $dd, $03, $5e, $0c, $03, $5e, $3d, $03, $5e, $5e, $03, $5e, $95, $03, $5e, $bc
-	db $03, $5e, $e9, $03, $5f, $14, $03, $5f, $49, $03, $5f, $78, $03, $5f, $ab, $03
-	db $5f, $da, $71, $3d, $71, $40, $71, $3d, $71, $40, $03, $60, $15, $03, $60, $47
-	db $03, $60, $82, $03, $60, $cf, $03, $61, $03
+; line count, big-endian pointer into bank 1f
+TextKeepingTightGripRecord:
+	db $03, $5c, $5f
 
-Data_02_714c_JP:
-	db $03, $61, $3d, $02, $61, $80, $01, $61, $a6, $71, $5d, $71, $5d, $71, $5d, $71
-	db $5d, $03, $61, $c1, $02, $61, $f7
+; line count, big-endian pointer into bank 1f
+TextCardsLostRecord:
+	db $03, $5c, $96
 
-Data_02_7163_JP:
+; line count, big-endian pointer into bank 1f
+TextPlayAgainRecord:
+	db $03, $5c, $be
+
+; line count, big-endian pointer into bank 1f
+TextCardsWonRecord:
+	db $03, $5d, $05
+
+; line count, big-endian pointer into bank 1f
+TextCardsTimeRecord:
+	db $02, $5d, $4e
+
+; line count, big-endian pointer into bank 1f
+TextCardsRecordRecord:
+	db $02, $5d, $72
+
+; line count, big-endian pointer into bank 1f
+TextCheatCodeRecord:
+	db $03, $5d, $9e
+
+; 12 big-endian pointers, 2 per world
+HintTextPointers:
+	db $71, $11, $71, $14, $71, $17, $71, $1a, $71, $1d, $71, $20, $71, $23, $71, $26
+	db $71, $29, $71, $2c, $71, $2f, $71, $32
+
+; line count, big-endian pointer into bank 1f
+HintTotalRekoilRecord:
+	db $03, $5d, $dd
+
+; line count, big-endian pointer into bank 1f
+HintKocoChannelRecord:
+	db $03, $5e, $0c
+
+; line count, big-endian pointer into bank 1f
+HintCoralQuarrelRecord:
+	db $03, $5e, $3d
+
+; line count, big-endian pointer into bank 1f
+HintMillerInstinctRecord:
+	db $03, $5e, $5e
+
+; line count, big-endian pointer into bank 1f
+HintTundraBlundaRecord:
+	db $03, $5e, $95
+
+; line count, big-endian pointer into bank 1f
+HintSurfaceTensionRecord:
+	db $03, $5e, $bc
+
+; line count, big-endian pointer into bank 1f
+HintDeepReefGriefRecord:
+	db $03, $5e, $e9
+
+; line count, big-endian pointer into bank 1f
+HintKarbineKaosRecord:
+	db $03, $5f, $14
+
+; line count, big-endian pointer into bank 1f
+HintRicketyRapidsRecord:
+	db $03, $5f, $49
+
+; line count, big-endian pointer into bank 1f
+HintClifftopCrittersRecord:
+	db $03, $5f, $78
+
+; line count, big-endian pointer into bank 1f
+HintWhiplashDashRecord:
+	db $03, $5f, $ab
+
+; line count, big-endian pointer into bank 1f
+HintHauntedHollowsRecord:
+	db $03, $5f, $da
+
+; 4 big-endian pointers
+BearGreetingPointers:
+	db $71, $3d, $71, $40, $71, $3d, $71, $40
+
+; line count, big-endian pointer into bank 1f
+TextBearGreeting1Record:
+	db $03, $60, $15
+
+; line count, big-endian pointer into bank 1f
+TextBearGreeting2Record:
+	db $03, $60, $47
+
+; line count, big-endian pointer into bank 1f
+TextSellHintRecord:
+	db $03, $60, $82
+
+; line count, big-endian pointer into bank 1f
+TextSellTeleportRecord:
+	db $03, $60, $cf
+
+; line count, big-endian pointer into bank 1f
+TextTeleportGoRecord:
+	db $03, $61, $03
+
+; line count, big-endian pointer into bank 1f
+TextTeleportBrokenRecord:
+	db $03, $61, $3d
+
+; line count, big-endian pointer into bank 1f
+TextNeedBonusCoinsRecord:
+	db $02, $61, $80
+
+; line count, big-endian pointer into bank 1f
+TextMenuYesNoRecord:
+	db $01, $61, $a6
+
+; 4 big-endian pointers, all to the same record
+NoCreditPointers:
+	db $71, $5d, $71, $5d, $71, $5d, $71, $5d
+
+; line count, big-endian pointer into bank 1f
+TextNoCreditRecord:
+	db $03, $61, $c1
+
+; line count, big-endian pointer into bank 1f
+TextPopInAgainRecord:
+	db $02, $61, $f7
+
+; shop script
+ShopScript_NotEnoughBonusCoins:
 	db $00, $71, $35, $01, $71, $43, $02, $71, $52, $80, $03, $70, $f9, $06, $00, $71
 	db $55, $0a, $01, $71, $46, $02, $71, $52, $81, $05, $71, $49, $06, $00, $71, $55
 	db $0b, $71, $4f, $04
 
-Data_02_7187_JP:
+; shop script
+ShopScript_OfferCards:
 	db $01, $70, $e1, $02, $71, $52, $82, $03, $70, $f9, $06, $01, $70, $e4, $01, $71
 	db $43, $02, $71, $52, $80, $03, $70, $f9, $06, $00, $71, $55, $0a, $01, $71, $46
 	db $02, $71, $52, $81, $05, $71, $49, $06, $00, $71, $55, $01, $71, $60, $04
 
-Data_02_71b6_JP:
+; shop script
+ShopScript_CardsWon:
 	db $01, $70, $ed, $07, $08, $70, $f0, $09, $70, $f3, $07, $01, $70, $f6, $01, $71
 	db $60, $04
 
-Data_02_71c8_JP:
+; shop script
+ShopScript_CardsLost:
 	db $01, $70, $e7, $07
 
-Data_02_71cc_JP:
+; shop script
+ShopScript_PlayAgain:
 	db $01, $70, $ea, $02, $71, $52, $83, $03, $70, $f9, $06, $00, $71, $55, $01, $71
 	db $43, $02, $71, $52, $80, $03, $70, $f9, $06, $00, $71, $55, $0a, $01, $71, $46
 	db $02, $71, $52, $81, $05, $71, $49, $06, $00, $71, $55, $01, $71, $60, $04
 
-Data_02_71fb_JP:
-	db $01, $72, $03, $07, $01, $72, $06, $04, $03, $62, $23, $03, $62, $5e
+; shop script
+EndingScript:
+	db $01, $72, $03, $07, $01, $72, $06, $04
 
-Data_02_7209_JP:
+; line count, big-endian pointer into bank 1f
+TextKRoolBeatenRecord:
+	db $03, $62, $23
+
+; line count, big-endian pointer into bank 1f
+TextKRoolWatchesRecord:
+	db $03, $62, $5e
+
+; shop script
+WrinklyScript_Welcome:
 	db $00, $72, $1b, $02, $72, $18, $84, $05, $71, $49, $06
 
-Data_02_7214_JP:
-	db $01, $72, $29, $04, $01, $62, $98, $72, $23, $72, $26, $72, $23, $72, $26, $03
-	db $62, $b4, $03, $62, $b4, $02, $62, $f7
+; shop script
+WrinklyScript_Saved:
+	db $01, $72, $29, $04
+
+; line count, big-endian pointer into bank 1f
+TextMenuSaveLeaveRecord:
+	db $01, $62, $98
+
+; 4 big-endian pointers to 2 records
+WrinklyGreetingPointers:
+	db $72, $23, $72, $26, $72, $23, $72, $26
+
+; line count, big-endian pointer into bank 1f
+TextWrinklyGreeting1Record:
+	db $03, $62, $b4
+
+; line count, big-endian pointer into bank 1f
+TextWrinklyGreeting2Record:
+	db $03, $62, $b4
+
+; line count, big-endian pointer into bank 1f
+TextWrinklySavedRecord:
+	db $02, $62, $f7
 ENDC
 
 ; saves with hWorld = 4 without opening the save screen
@@ -9777,14 +9963,14 @@ ELIF _JP
 	ldh [rVBK], a
 	call ClearTilemaps
 	ld a, $22
-	ld bc, $5306
+	ld bc, AttributeMap_FileSelect
 	ld hl, $9800
-	call Func_00_3b51_JP
+	call CopyAttributeMap
 	xor a, a
 	ldh [rVBK], a
 	ld a, $21
 	ld hl, $563b
-	call Func_00_3b9d_JP
+	call SetBGPalettePointer
 ENDC
 	call FarPrintFileSlots
 	ld b, $00
@@ -9808,7 +9994,7 @@ ENDC
 IF !_JP
 	call EnableLCD
 ELIF _JP
-	call Func_00_37ea_JP
+	call EnableLCD_BlankOBJPalettes
 ENDC
 	ld a, $03
 	call PlayMusic
@@ -9842,16 +10028,12 @@ FileSelectLoop:
 	ld a, [wLevelBottomLo]
 	cp a, $01
 	jr nz, .l7d39
-IF _ENGLISH
+IF !_JP
 	call FadeOutScene
-	call FarSetupLostWorldFile
-ELIF _JPPROTO
-	call FadeOutScene
-	call Func_00_04e0_JPProto
 ELIF _JP
-	call Func_02_7344_JP
-	call Func_00_04e0_JPProto
+	call FadeOutScene_GBC
 ENDC
+	call FarSetupLostWorldFile
 	inc b
 	call nz, EraseSaveFile
 	xor a, a
@@ -9861,8 +10043,9 @@ ENDC
 	call LoadSaveFile
 IF _JP
 
-Func_02_7344_JP:
-	call Func_00_3800_JP
+; blanks the palettes, then falls into FadeOutScene
+FadeOutScene_GBC:
+	call BlankPalettesGBC
 ENDC
 
 FadeOutScene:
@@ -10194,27 +10377,19 @@ IF _JPPROTO
 	ld a, $01
 	ld [wParticleSpawnX], a
 	xor a, a
-	ld [wC5C0_JPProto], a
+	ld [wTextPrintState_JPProto], a
 ELIF _JP
 	ld a, $01
 	ld [wParticleSpawnX], a
 	xor a, a
-	ld [wC5C0_JP], a
+	ld [wTextPrintState_JP], a
 ENDC
 	ld a, $12
 	ldh [hFFB6], a
 	call SaveGameAfterKRool
 	xor a, a
 	ld [wScreenFlashes], a
-IF _US || _REVA
 	ld bc, EndingScript
-ELIF _PROTO
-	ld bc, Data_02_7ae6_Proto
-ELIF _JPPROTO
-	ld bc, Data_02_718a_JPProto
-ELIF _JP
-	ld bc, Data_02_71fb_JP
-ENDC
 	ld hl, wShopScriptPtr
 	ld [hl], b
 	inc hl
@@ -10274,14 +10449,14 @@ IF _JP
 	ldh [rVBK], a
 	call ClearTilemaps
 	ld a, $22
-	ld bc, CharacterStateTables
+	ld bc, AttributeMap_KRoolFarewell
 	ld hl, $9800
-	call Func_00_3b51_JP
+	call CopyAttributeMap
 	xor a, a
 	ldh [rVBK], a
 	ld a, $21
 	ld hl, $52fb
-	call Func_00_3b9d_JP
+	call SetBGPalettePointer
 ENDC
 	ld a, $cc
 	ld [wCollisionColumn], a
@@ -10320,7 +10495,7 @@ ENDC
 IF !_JP
 	call EnableLCD
 ELIF _JP
-	call Func_00_37ea_JP
+	call EnableLCD_BlankOBJPalettes
 ENDC
 
 KRoolFarewellLoop:
@@ -10335,7 +10510,7 @@ KRoolFarewellLoop:
 IF _ENGLISH
 	call RunShopScript
 ELIF _JAPANESE
-	call Func_02_6c30_JPProto
+	call RunShopScript_2
 	ld hl, wTextPtr
 	ld a, [hl+]
 	ld l, [hl]
@@ -10347,7 +10522,7 @@ ELIF _JAPANESE
 	ld a, [wCollisionColumn]
 	ld d, a
 	ld hl, $99e0
-	call Func_00_0500_JPProto
+	call FarTypeTextChar_JP
 ENDC
 	call UpdateScreenWithObjects
 	call UpdateFadeIn
@@ -10365,7 +10540,7 @@ ENDC
 	and a, a
 	jr z, KRoolFarewellLoop
 IF _JP
-	call Func_00_3800_JP
+	call BlankPalettesGBC
 ENDC
 	di
 	call DisableVBlankInterrupt
@@ -10392,12 +10567,26 @@ IF _US || _REVA
 ; last byte of the bank, unused
 Bank02Pad7fff:
 	baserom_rest
-ELIF _PROTO || _JPPROTO
+ELIF _PROTO
 
 Padding_02:
 	baserom_rest
+ELIF _JPPROTO
+
+; 11 uncompressed 2bpp tiles: digits 0-9 and a blank
+TextDigitTiles:
+	baserom $00b0
+
+; unused end of the bank, leftover bytes
+Bank02Padding:
+	baserom_rest
 ELIF _JP
 
-Data_02_7635_JP:
-	baserom_rest
+; 11 uncompressed 2bpp tiles: digits 0-9 and a blank
+TextDigitTiles:
+	baserom $00b0
+
+; zero fill
+Bank02Padding:
+	ds 2331, $00
 ENDC

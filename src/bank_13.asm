@@ -66,6 +66,6 @@ Tiles_Tree:
 Tiles_Tube:
 	baserom $0840
 
-Padding_13_2:
+Padding_13:
 	ds 124, $00
 ENDC

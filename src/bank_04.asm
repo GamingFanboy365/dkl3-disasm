@@ -1414,12 +1414,9 @@ CopyAttributeMapLoop:
 SGBAttributeMapPointers:
 	baserom $0002
 
-Data_04_4748_RevA:
-	baserom $0005
-
 ; 20x18 cells x 2 bits, left to right, high bits first (title screen)
 SGBAttributeMap_Title:
-	baserom $0055
+	baserom $005a
 
 ; compressed (00:3a55 format, tile count 0=256 then prefix-coded bytes): 4096 bytes = 128 SNES 4bpp tiles, plus 1 spare byte
 SGBBorderTiles0:
@@ -1433,7 +1430,8 @@ SGBBorderTiles1:
 SGBBorderMap:
 	baserom $05c5
 
-Data_04_65c0_RevA:
+; unused end of bank: leftover non-zero bytes that differ between builds
+Bank04Garbage:
 	baserom_rest
 ELIF _JPPROTO
 
@@ -2133,12 +2131,9 @@ CopyAttributeMapLoop:
 SGBAttributeMapPointers:
 	baserom $0002
 
-Data_04_4748_RevA:
-	baserom $0005
-
 ; 20x18 cells x 2 bits, left to right, high bits first (title screen)
 SGBAttributeMap_Title:
-	baserom $0055
+	baserom $005a
 
 ; compressed (00:3a55 format, tile count 0=256 then prefix-coded bytes): 4096 bytes = 128 SNES 4bpp tiles, plus 1 spare byte
 SGBBorderTiles0:
@@ -2152,10 +2147,12 @@ SGBBorderTiles1:
 SGBBorderMap:
 	baserom $05c5
 
-Data_04_65c0_RevA:
+; unused end of bank: leftover non-zero bytes that differ between builds
+Bank04Garbage:
 	baserom_rest
 ELIF _JP
 
-Bank04Number_2:
+; all zero; the Super Game Boy bank was removed, bank number byte included
+Bank04Empty:
 	ds 16384, $00
 ENDC

@@ -5,7 +5,7 @@ Bank05Number:
 	db BANK(@)
 IF _JPPROTO
 
-Jump_05_4001_jpproto:
+UnlockTimeAttack:
 	ld a, $31
 	call GetTimeAttackSaveHL
 	ld a, $0a
@@ -24,10 +24,11 @@ Jump_05_4001_jpproto:
 	ret
 ELIF _JP
 
-Func_05_4001_JP:
+; undoes the wrap patch of the column routine (US 00:2e89, moved to bank 5)
+RestoreMapDrawRoutine_JP:
 	ld hl, wDE9E
 	bit 0, [hl]
-	jp nz, Jump_05_403c_jp
+	jp nz, RestoreRowDrawRoutine_JP
 	ld a, [wStripRow]
 	ld b, a
 	ld a, $20
@@ -42,7 +43,7 @@ Func_05_4001_JP:
 	ld c, a
 	ld b, $00
 	add hl, bc
-	ld bc, Data_05_402f_JP
+	ld bc, ColumnDrawStep_JP
 	ld a, [bc]
 	inc bc
 	ld [hl+], a
@@ -57,13 +58,16 @@ Func_05_4001_JP:
 	ld [hl+], a
 	ret
 
-Data_05_402f_JP:
+; template: ld a,[bc] / inc c / ld [hl],a / add hl,de
+ColumnDrawStep_JP:
 	db $0a, $0c, $77, $19
 
-Data_05_4033_JP:
+; template: ld de,$0020 / ld bc,$dbd8 / ld hl,0
+ColumnDrawHeader_JP:
 	db $11, $20, $00, $01, $d8, $db, $21, $00, $00
 
-Jump_05_403c_jp:
+; row half (US 00:2f05)
+RestoreRowDrawRoutine_JP:
 	ld a, [wStripColumn]
 	ld b, a
 	ld a, $20
@@ -79,7 +83,7 @@ Jump_05_403c_jp:
 	ld c, a
 	ld b, $00
 	add hl, bc
-	ld bc, Data_05_4060_JP
+	ld bc, RowDrawStep_JP
 	ld a, [bc]
 	inc bc
 	ld [hl+], a
@@ -91,15 +95,18 @@ Jump_05_403c_jp:
 	ld [hl+], a
 	ret
 
-Data_05_4060_JP:
+; template: ld a,[bc] / inc c / ld [hl+],a
+RowDrawStep_JP:
 	db $0a, $0c, $22
 
-Data_05_4063_JP:
+; template: ld e,$e0 / ld bc,$dbd8 / ld hl,0
+RowDrawHeader_JP:
 	db $1e, $e0, $01, $d8, $db, $21, $00, $00
 
-Func_05_406b_JP:
+; writes the unrolled row ($DC80, 23 tiles) and column ($DD80, 19 tiles) copy code (US 00:2f34)
+BuildMapDrawRoutines_JP:
 	ld hl, wRowDrawCode
-	ld bc, Data_05_4063_JP
+	ld bc, RowDrawHeader_JP
 	ld e, $08
 .l4073_jp:
 	ld a, [bc]
@@ -109,7 +116,7 @@ Func_05_406b_JP:
 	jr nz, .l4073_jp
 	ld e, $17
 .l407b_jp:
-	ld bc, Data_05_4060_JP
+	ld bc, RowDrawStep_JP
 	ld a, [bc]
 	inc bc
 	ld [hl+], a
@@ -123,7 +130,7 @@ Func_05_406b_JP:
 	ld a, $c9
 	ld [hl+], a
 	ld hl, wColumnDrawCode
-	ld bc, Data_05_4033_JP
+	ld bc, ColumnDrawHeader_JP
 	ld e, $09
 .l4094_jp:
 	ld a, [bc]
@@ -133,7 +140,7 @@ Func_05_406b_JP:
 	jr nz, .l4094_jp
 	ld e, $13
 .l409c_jp:
-	ld bc, Data_05_402f_JP
+	ld bc, ColumnDrawStep_JP
 	ld a, [bc]
 	inc bc
 	ld [hl+], a
@@ -151,7 +158,7 @@ Func_05_406b_JP:
 	ld [hl+], a
 	ret
 
-Jump_05_4001_jpproto:
+UnlockTimeAttack:
 	ld a, $31
 	call GetTimeAttackSaveHL
 	ld a, $0a
@@ -178,11 +185,7 @@ HandleGameCompletion:
 	call FarRunEndingScene
 	xor a, a
 	ld [wGameBeaten], a
-IF _ENGLISH
 	jp UnlockTimeAttack
-ELIF _JAPANESE
-	jp Jump_05_4001_jpproto
-ENDC
 
 ; level $28: overworld scene, cast roll (a=1), staff roll (a=0), then world 6 node 4
 RunDuelEnding:
@@ -195,8 +198,8 @@ IF _ENGLISH
 	ld a, $00
 	call RunCreditsRoll
 ELIF _JAPANESE
-	call Func_05_41de_JPProto
-	call Func_05_4053_JPProto
+	call RunCastRoll_JP
+	call RunStaffRoll_JP
 ENDC
 	xor a, a
 	ld [wGameBeaten], a
@@ -209,7 +212,8 @@ ENDC
 IF _JPPROTO
 	ret
 
-Func_05_4053_JPProto:
+; credits: staff roll (one routine with a parameter in the English builds)
+RunStaffRoll_JP:
 	ld hl, rLCDC
 	set 0, [hl]
 	res 1, [hl]
@@ -224,7 +228,7 @@ Func_05_4053_JPProto:
 	xor a, a
 	ld [wScreenFlashes], a
 	ld [wClockFrames], a
-	ld [wDF7D], a
+	ld [wCastIndex], a
 	ld [wShopDone], a
 	ld [wCollisionColumn], a
 	call SetSgbMenu
@@ -270,7 +274,7 @@ Func_05_4053_JPProto:
 	call ClearMemory8
 	xor a, a
 	ld [wTextTimer], a
-	ld bc, Data_05_4370_JPProto
+	ld bc, StaffCreditsText_JP
 	ld hl, wTextPtr
 	ld [hl], b
 	inc hl
@@ -297,7 +301,7 @@ Func_05_4053_JPProto:
 	ldh [rSCY], a
 	call ClearOamBuffer
 	call UpdateSound
-	call Func_05_417d_JPProto
+	call StaffCreditsNextLine_JP
 	call FarRunObjects
 	call UpdateScreenWithObjects
 	ld a, [wCollisionColumn]
@@ -358,7 +362,8 @@ Func_05_4053_JPProto:
 	call UpdateFadeIn
 	jp .l40e8_jpproto
 
-Func_05_417d_JPProto:
+; waits the line delay, then draws the next staff record
+StaffCreditsNextLine_JP:
 	ld hl, wTextTimer
 	ld a, [hl]
 	and a, a
@@ -380,7 +385,7 @@ Func_05_417d_JPProto:
 	jr nz, .l41a9_jpproto
 	ld a, $3c
 	ld [wScreenFlashes], a
-	call Func_05_41c3_JPProto
+	call StaffCreditsSetDelay_JP
 	xor a, a
 	ld [wCollisionColumn], a
 	ld [wClockFrames], a
@@ -402,7 +407,8 @@ Func_05_417d_JPProto:
 	ld h, d
 	ld l, e
 
-Func_05_41c3_JPProto:
+; delay = (n+1)*8-1 frames; stores the text pointer
+StaffCreditsSetDelay_JP:
 	ld a, [hl+]
 	inc a
 	and a, a
@@ -422,7 +428,8 @@ Func_05_41c3_JPProto:
 	ld [wClockFrames], a
 	ret
 
-Func_05_41de_JPProto:
+; credits: castr roll (one routine with a parameter in the English builds)
+RunCastRoll_JP:
 	ld hl, rLCDC
 	set 0, [hl]
 	res 1, [hl]
@@ -430,11 +437,11 @@ Func_05_41de_JPProto:
 	ldh [rSCX], a
 	ldh [rSCY], a
 	call ClearTilemaps
-	call Func_00_04d6_JPProto
+	call FarLoadKanaFont_JP
 	xor a, a
 	ld [wScreenFlashes], a
 	ld [wClockFrames], a
-	ld [wDF7D], a
+	ld [wCastIndex], a
 	ld [wShopDone], a
 	ld [wCollisionColumn], a
 	call SetSgbMenu
@@ -484,7 +491,7 @@ Func_05_41de_JPProto:
 	call ClearMemory8
 	xor a, a
 	ld [wTextTimer], a
-	ld bc, Data_05_46d6_JPProto
+	ld bc, CastCreditsText_JP
 	ld hl, wTextPtr
 	ld [hl], b
 	inc hl
@@ -511,7 +518,7 @@ Func_05_41de_JPProto:
 	ldh [rSCY], a
 	call ClearOamBuffer
 	call UpdateSound
-	call Func_05_430a_JPProto
+	call CastCreditsNextLine_JP
 	call FarRunObjects
 	call UpdateScreenWithObjects
 	ld a, [wCollisionColumn]
@@ -572,7 +579,8 @@ Func_05_41de_JPProto:
 	call UpdateFadeIn
 	jp .l4275_jpproto
 
-Func_05_430a_JPProto:
+; waits the line delay, then draws the next cast record (tile = character code + 1)
+CastCreditsNextLine_JP:
 	ld hl, wTextTimer
 	ld a, [hl]
 	and a, a
@@ -594,7 +602,7 @@ Func_05_430a_JPProto:
 	jr nz, .l4336_jpproto
 	ld a, $3c
 	ld [wScreenFlashes], a
-	call Func_05_4355_JPProto
+	call CastCreditsSetDelay_JP
 	xor a, a
 	ld [wCollisionColumn], a
 	ld [wClockFrames], a
@@ -623,7 +631,8 @@ Func_05_430a_JPProto:
 	ld h, d
 	ld l, e
 
-Func_05_4355_JPProto:
+; same as StaffCreditsSetDelay for the cast roll
+CastCreditsSetDelay_JP:
 	ld a, [hl+]
 	inc a
 	and a, a
@@ -643,7 +652,8 @@ Func_05_4355_JPProto:
 	ld [wClockFrames], a
 	ret
 
-Data_05_4370_JPProto:
+; records: delay, column, ASCII, $ff; $fe pause 60 frames; includes the JAPANESE TRANSLATION section
+StaffCreditsText_JP:
 	db $02, $20, $ff, $00, $02, $47, $41, $4d, $45, $20, $44, $45, $56, $45, $4c, $4f
 	db "PMENT", $ff
 	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d
@@ -660,8 +670,6 @@ Data_05_4370_JPProto:
 	db $03, $02, $4d, $55, $53, $49, $43, $20, $41, $4e, $44, $20, $53, $4f, $55, $4e
 	db $44, $ff
 	db $00, $02, $2d, $2d
-
-Data_05_442c_JPProto:
 	db $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $ff, $01, $02
 	db "E.FISCHER", $ff
 	db $03, $02, $47, $41, $4d, $45, $20, $53, $54, $4f, $52, $59, $ff
@@ -671,8 +679,6 @@ Data_05_442c_JPProto:
 	db $4b, $ff
 	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d
 	db $2d, $ff, $01, $02, $4d, $2e, $50, $45, $4e, $4e, $59, $ff, $00, $02
-
-Data_05_449c_JPProto:
 	db "G.JONES", $ff
 	db $00, $02, $4a, $2e, $57, $49, $4c, $4c, $49, $41, $4d, $53, $ff
 	db $00, $02, $44, $2e, $57, $4f, $4e, $47, $ff
@@ -683,16 +689,12 @@ Data_05_449c_JPProto:
 	db $00, $02, $53, $2e, $4f, $53, $42, $4f, $52, $4e, $45, $ff
 	db $00, $02, $54, $2e, $42, $45, $43, $48, $54, $45, $4c, $ff
 	db $00, $02, $4b, $2e, $42, $55, $43, $48
-
-Data_05_450c_JPProto:
 	db "ANAN", $ff
 	db $00, $02, $43, $2e, $4e, $45, $45, $44, $48, $41, $4d, $ff
 	db $00, $02, $42, $2e, $53, $4d, $49, $54, $48, $ff
 	db $00, $02, $44, $2e, $42, $52, $49, $44, $47, $48, $41, $4d, $ff
 	db $00, $02, $52, $2e, $4a, $4f, $48, $4e, $53, $4f, $4e, $ff
 	db $00, $02, $54, $2e, $48, $45, $52, $54, $5a, $4f, $47, $ff
-
-Data_05_454c_JPProto:
 	db $00, $02, $43, $2e, $44, $4f, $4c, $41, $4e, $ff
 	db $00, $02, $4d, $2e, $46, $4f, $52, $52, $45, $53, $54, $ff
 	db $00, $02, $53, $2e, $48, $4f, $53, $49, $45, $52, $ff
@@ -727,7 +729,8 @@ Data_05_454c_JPProto:
 	db $11, $05, $54, $48, $45, $20, $45, $4e, $44, $20, $3f, $ff
 	db $14, $ff
 
-Data_05_46d6_JPProto:
+; same records with Japanese character codes
+CastCreditsText_JP:
 	db $02, $47, $74, $4d, $53, $ff
 	db $00, $02, $ff, $14, $02, $2a, $27, $01, $22, $11, $25, $ff, $00, $02, $ff, $14
 	db $02, $4d, $d0, $76, $48, $ff
@@ -741,8 +744,6 @@ Data_05_46d6_JPProto:
 	db $0a, $fe, $0a, $02, $6b, $76, $52, $71, $76, $69, $76, $68, $ff
 	db $0a, $fe, $0a, $02, $48, $5c, $76, $4c, $74, $ff
 	db $0a, $fe, $0a, $02, $48, $50, $74
-
-Data_05_474c_JPProto:
 	db $46, $ff
 	db $0a, $fe, $0a, $02, $69, $45, $60, $52, $71, $69, $4d, $ff
 	db $0a, $fe, $0a, $02, $5b, $5a, $76, $50, $ff
@@ -769,7 +770,8 @@ Data_05_474c_JPProto:
 ELIF _JP
 	ret
 
-Func_05_4053_JPProto:
+; credits: staff roll (one routine with a parameter in the English builds)
+RunStaffRoll_JP:
 	ld hl, rLCDC
 	set 0, [hl]
 	res 1, [hl]
@@ -784,7 +786,7 @@ Func_05_4053_JPProto:
 	ldh [rVBK], a
 	ld a, $21
 	ld hl, $5bfb
-	call Func_00_3b9d_JP
+	call SetBGPalettePointer
 	ld hl, $9100
 	call LoadLetterTiles
 	ld hl, $9340
@@ -792,7 +794,7 @@ Func_05_4053_JPProto:
 	xor a, a
 	ld [wScreenFlashes], a
 	ld [wClockFrames], a
-	ld [wDF7D], a
+	ld [wCastIndex], a
 	ld [wShopDone], a
 	ld [wCollisionColumn], a
 	call SetSgbMenu
@@ -832,13 +834,13 @@ Func_05_4053_JPProto:
 	ld [wBlankTimer], a
 	ld a, $47
 	ldh [rLCDC], a
-	call Func_00_37ea_JP
+	call EnableLCD_BlankOBJPalettes
 	ld hl, wParticles
 	ld d, $04
 	call ClearMemory8
 	xor a, a
 	ld [wTextTimer], a
-	ld bc, Data_05_4370_JPProto
+	ld bc, StaffCreditsText_JP
 	ld hl, wTextPtr
 	ld [hl], b
 	inc hl
@@ -865,7 +867,7 @@ Func_05_4053_JPProto:
 	ldh [rSCY], a
 	call ClearOamBuffer
 	call UpdateSound
-	call Func_05_417d_JPProto
+	call StaffCreditsNextLine_JP
 	call FarRunObjects
 	call UpdateScreenWithObjects
 	ld a, [wCollisionColumn]
@@ -914,7 +916,7 @@ Func_05_4053_JPProto:
 	ld a, [wShopDone]
 	and a, a
 	jr z, .l40e8_jpproto
-	call Func_00_3800_JP
+	call BlankPalettesGBC
 	call SilenceSound
 	jp UnusedLcdOff
 .l416b_jpproto:
@@ -925,7 +927,8 @@ Func_05_4053_JPProto:
 	call UpdateFadeIn
 	jp .l40e8_jpproto
 
-Func_05_417d_JPProto:
+; waits the line delay, then draws the next staff record
+StaffCreditsNextLine_JP:
 	ld hl, wTextTimer
 	ld a, [hl]
 	and a, a
@@ -947,7 +950,7 @@ Func_05_417d_JPProto:
 	jr nz, .l41a9_jpproto
 	ld a, $3c
 	ld [wScreenFlashes], a
-	call Func_05_41c3_JPProto
+	call StaffCreditsSetDelay_JP
 	xor a, a
 	ld [wCollisionColumn], a
 	ld [wClockFrames], a
@@ -969,7 +972,8 @@ Func_05_417d_JPProto:
 	ld h, d
 	ld l, e
 
-Func_05_41c3_JPProto:
+; delay = (n+1)*8-1 frames; stores the text pointer
+StaffCreditsSetDelay_JP:
 	ld a, [hl+]
 	inc a
 	and a, a
@@ -989,7 +993,8 @@ Func_05_41c3_JPProto:
 	ld [wClockFrames], a
 	ret
 
-Func_05_41de_JPProto:
+; credits: castr roll (one routine with a parameter in the English builds)
+RunCastRoll_JP:
 	ld hl, rLCDC
 	set 0, [hl]
 	res 1, [hl]
@@ -1004,12 +1009,12 @@ Func_05_41de_JPProto:
 	ldh [rVBK], a
 	ld a, $21
 	ld hl, $5bfb
-	call Func_00_3b9d_JP
-	call Func_00_04d6_JPProto
+	call SetBGPalettePointer
+	call FarLoadKanaFont_JP
 	xor a, a
 	ld [wScreenFlashes], a
 	ld [wClockFrames], a
-	ld [wDF7D], a
+	ld [wCastIndex], a
 	ld [wShopDone], a
 	ld [wCollisionColumn], a
 	call SetSgbMenu
@@ -1053,13 +1058,13 @@ Func_05_41de_JPProto:
 	ld [wBlankTimer], a
 	ld a, $47
 	ldh [rLCDC], a
-	call Func_00_37ea_JP
+	call EnableLCD_BlankOBJPalettes
 	ld hl, wParticles
 	ld d, $04
 	call ClearMemory8
 	xor a, a
 	ld [wTextTimer], a
-	ld bc, Data_05_46d6_JPProto
+	ld bc, CastCreditsText_JP
 	ld hl, wTextPtr
 	ld [hl], b
 	inc hl
@@ -1086,7 +1091,7 @@ Func_05_41de_JPProto:
 	ldh [rSCY], a
 	call ClearOamBuffer
 	call UpdateSound
-	call Func_05_430a_JPProto
+	call CastCreditsNextLine_JP
 	call FarRunObjects
 	call UpdateScreenWithObjects
 	ld a, [wCollisionColumn]
@@ -1135,7 +1140,7 @@ Func_05_41de_JPProto:
 	ld a, [wShopDone]
 	and a, a
 	jr z, .l4275_jpproto
-	call Func_00_3800_JP
+	call BlankPalettesGBC
 	call SilenceSound
 	jp UnusedLcdOff
 .l42f8_jpproto:
@@ -1146,7 +1151,8 @@ Func_05_41de_JPProto:
 	call UpdateFadeIn
 	jp .l4275_jpproto
 
-Func_05_430a_JPProto:
+; waits the line delay, then draws the next cast record (tile = character code + 1)
+CastCreditsNextLine_JP:
 	ld hl, wTextTimer
 	ld a, [hl]
 	and a, a
@@ -1168,7 +1174,7 @@ Func_05_430a_JPProto:
 	jr nz, .l4336_jpproto
 	ld a, $3c
 	ld [wScreenFlashes], a
-	call Func_05_4355_JPProto
+	call CastCreditsSetDelay_JP
 	xor a, a
 	ld [wCollisionColumn], a
 	ld [wClockFrames], a
@@ -1197,7 +1203,8 @@ Func_05_430a_JPProto:
 	ld h, d
 	ld l, e
 
-Func_05_4355_JPProto:
+; same as StaffCreditsSetDelay for the cast roll
+CastCreditsSetDelay_JP:
 	ld a, [hl+]
 	inc a
 	and a, a
@@ -1217,7 +1224,8 @@ Func_05_4355_JPProto:
 	ld [wClockFrames], a
 	ret
 
-Data_05_4370_JPProto:
+; records: delay, column, ASCII, $ff; $fe pause 60 frames; includes the JAPANESE TRANSLATION section
+StaffCreditsText_JP:
 	db $02, $20, $ff, $00, $02, $47, $41, $4d, $45, $20, $44, $45, $56, $45, $4c, $4f
 	db "PMENT", $ff
 	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d
@@ -1225,8 +1233,6 @@ Data_05_4370_JPProto:
 	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $ff, $01, $02, $49
 	db ".MANDERS", $ff
 	db $03, $02, $47, $41, $4d, $45, $20, $44, $45, $53, $49
-
-Data_05_449c_JP:
 	db "GNERS", $ff
 	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d
 	db $ff, $01, $02, $47, $2e, $52, $49, $43, $48, $41, $52, $44, $53, $ff, $00, $02
@@ -1238,15 +1244,11 @@ Data_05_449c_JP:
 	db $44, $ff
 	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d
 	db $2d, $ff
-
-Data_05_450c_JP:
 	db $01, $02, $45, $2e, $46, $49, $53, $43, $48, $45, $52, $ff
 	db $03, $02, $47, $41, $4d, $45, $20, $53, $54, $4f, $52, $59, $ff
 	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $ff, $01, $02, $4c
 	db ".LOVEDAY", $ff
 	db $03, $02, $54, $45, $53, $54, $49, $4e, $47, $20, $52, $41, $52, $45
-
-Data_05_454c_JP:
 	db " UK", $ff
 	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d
 	db $2d, $ff, $01, $02, $4d, $2e, $50, $45, $4e, $4e, $59, $ff, $00, $02, $47, $2e
@@ -1265,8 +1267,6 @@ Data_05_454c_JP:
 	db $00, $02, $44, $2e, $42, $52, $49, $44, $47, $48, $41, $4d, $ff
 	db $00, $02, $52, $2e, $4a, $4f, $48, $4e, $53, $4f, $4e, $ff
 	db $00, $02, $54, $2e, $48, $45, $52, $54, $5a, $4f, $47, $ff
-
-Data_05_454c_JPProto:
 	db $00, $02, $43, $2e, $44, $4f, $4c, $41, $4e, $ff
 	db $00, $02, $4d, $2e, $46, $4f, $52, $52, $45, $53, $54, $ff
 	db $00, $02, $53, $2e, $48, $4f, $53, $49, $45, $52, $ff
@@ -1292,8 +1292,6 @@ Data_05_454c_JPProto:
 	db "H.YAMAGAMI", $ff
 	db $00, $02, $4b, $2e, $4e, $49, $53, $48, $49, $4d, $55, $52, $41, $ff
 	db $00, $02
-
-Data_05_474c_JP:
 	db "E.KOBAYASHI", $ff
 	db $00, $02, $53, $55, $50, $45, $52, $20, $4d, $41, $52, $49, $4f, $20, $43, $4c
 	db "UB", $ff
@@ -1304,7 +1302,8 @@ Data_05_474c_JP:
 	db $11, $05, $54, $48, $45, $20, $45, $4e, $44, $20, $3f, $ff
 	db $14, $ff
 
-Data_05_46d6_JPProto:
+; same records with Japanese character codes
+CastCreditsText_JP:
 	db $02, $47, $74, $4d, $53, $ff
 	db $00, $02, $ff, $14, $02, $2a, $27, $01, $22, $11, $25, $ff, $00, $02, $ff, $14
 	db $02, $4d, $d0, $76, $48, $ff
@@ -1342,7 +1341,8 @@ Data_05_46d6_JPProto:
 	db $0a, $fe, $0a, $ff
 ENDC
 
-Func_05_4033:
+; bare ret
+EmptyRoutine05:
 	ret
 
 ; hl -> X.be, Y.be; returns d/e = position relative to the camera minus $28/$20
@@ -1705,7 +1705,7 @@ StartTitleDemo:
 	ldh [hFFA6], a
 	ld a, e
 	sla a
-	ld hl, DemoRecordingPointers_2
+	ld hl, DemoRecordingPointers
 	add a, l
 	ld l, a
 	ld a, h
@@ -1732,7 +1732,7 @@ StartTitleDemo:
 DemoLevels:
 	db $0e, $17, $23, $02
 
-DemoRecordingPointers_2:
+DemoRecordingPointers:
 	db $73, $59, $74, $79, $76, $a6, $77, $4a
 
 ; stores every d-pad/Select press in the $D100 ring; Right alone submits the code
@@ -1924,7 +1924,7 @@ StartTitleDemo:
 	ldh [hFFA6], a
 	ld a, e
 	sla a
-	ld hl, Data_05_496c_JPProto
+	ld hl, TitleDemoInputs_JPProto
 	add a, l
 	ld l, a
 	ld a, h
@@ -1951,7 +1951,8 @@ StartTitleDemo:
 DemoLevels:
 	db $0e, $17, $23, $02
 
-Data_05_496c_JPProto:
+; US 05:4161; prototype only, the final build has its table at 23:6e2a
+TitleDemoInputs_JPProto:
 	db $73, $5d, $74, $7d, $76, $aa, $77, $4e
 
 ; stores every d-pad/Select press in the $D100 ring; Right alone submits the code
@@ -1981,7 +1982,7 @@ CheckAllCheatCodes:
 	call CheckCheatCode
 	ld bc, CheatCode_FiftyLives
 	call CheckCheatCode
-	ld bc, Data_05_49cf_JPProto
+	ld bc, CheatCode_UnlockLevels_JPProto
 
 ; bc -> count, presses, flag; on a match with the last presses ORs the flag into hCheatFlags and plays sound 4
 CheckCheatCode:
@@ -2022,7 +2023,8 @@ CheatCode_CardGame:
 CheatCode_FiftyLives:
 	db $04, $08, $08, $04, $02, $02
 
-Data_05_49cf_JPProto:
+; US 05:41c4
+CheatCode_UnlockLevels_JPProto:
 	db $06, $04, $08, $02, $02, $08, $04, $04, $08, $04, $08, $02, $04, $08, $02, $05
 ENDC
 
@@ -2125,7 +2127,7 @@ TickFrameCounters:
 HandleControlLock:
 	ld a, [wLevelEndTimer]
 	and a, a
-	jr nz, .l4277
+	jr nz, HandleControlLock_Frozen
 ELIF _JPPROTO
 	ret
 
@@ -2133,7 +2135,7 @@ ELIF _JPPROTO
 TickFrameCounters:
 	ld a, [wLevelEndTimer]
 	and a, a
-	jr nz, .l4277
+	jr nz, HandleControlLock_Frozen
 ELIF _JP
 	ret
 
@@ -2141,21 +2143,23 @@ ELIF _JP
 HandleControlLock:
 	ld a, [wLevelEndTimer]
 	and a, a
-	jr nz, .l4277
+	jr nz, HandleControlLock_Frozen
 ENDC
 	ld a, [wPlayerLeaving]
 	cp a, $02
-	jr nz, .l427e
-.l4277:
+	jr nz, HandleControlLock_CheckInput
+
+HandleControlLock_Frozen:
 	xor a, a
 	ld [wDEA1], a
 	ld [wDEA2], a
-.l427e:
+
+HandleControlLock_CheckInput:
 	ld hl, wInputFreeze
 	ld a, [hl]
 	and a, a
 IF _ENGLISH
-	jp z, .l429a
+	jp z, HandleControlLock_Done
 ELIF _JAPANESE
 	jp z, .l4a93_jpproto
 ENDC
@@ -2168,7 +2172,7 @@ ENDC
 	ld [hl], a
 	and a, a
 IF _ENGLISH
-	jp nz, .l429a
+	jp nz, HandleControlLock_Done
 ELIF _JAPANESE
 	jp nz, .l4a93_jpproto
 ENDC
@@ -2178,7 +2182,7 @@ IF _JAPANESE
 .l4a93_jpproto:
 	ret
 
-Func_05_4a94_JPProto:
+TickFrameCounters_2:
 	ld a, [wGfxPhase]
 	and a, a
 	jr nz, .l4aa1_jpproto
@@ -2190,17 +2194,18 @@ Func_05_4a94_JPProto:
 	ld hl, wDE9E
 	inc [hl]
 ENDC
-.l429a:
+
+HandleControlLock_Done:
 	ret
 
 ; does object l (thrown/launched) overlap object de? e advances to the next slot
 CheckProjectileHit:
 	ld a, e
 	cp a, l
-	jp z, Jump_05_43d6
+	jp z, ApplyProjectileHit.l43d6
 	ld a, [de]
 	inc a
-	jp z, Jump_05_43d6
+	jp z, ApplyProjectileHit.l43d6
 	push bc
 	push de
 	push bc
@@ -2224,7 +2229,7 @@ CheckProjectileHit:
 	ld de, hObjectDistances
 	add a, e
 	ld e, a
-	jp Jump_05_43db
+	jp ApplyProjectileHit.l43db
 
 ; marks victim and projectile when object l hits object de, by object kind
 ApplyProjectileHit:
@@ -2236,7 +2241,7 @@ ApplyProjectileHit:
 	ld a, [de]
 	dec e
 	bit 4, a
-	jp nz, Jump_05_43d4
+	jp nz, .l43d4
 	push de
 	ld a, e
 	and a, $e0
@@ -2312,7 +2317,7 @@ ApplyProjectileHit:
 	set 3, [hl]
 .l4344:
 	pop hl
-	jp Jump_05_43d4
+	jp .l43d4
 .l4348:
 	ldh a, [hFFA6]
 	and a, $7f
@@ -2349,7 +2354,7 @@ ApplyProjectileHit:
 	ld e, a
 	ld a, [de]
 	bit 1, a
-	jr z, Jump_05_43d4
+	jr z, .l43d4
 	ld a, e
 	add a, $f7
 	ld e, a
@@ -2362,7 +2367,7 @@ ApplyProjectileHit:
 	ld e, a
 	ld a, [de]
 	cp a, $39
-	jr nz, Jump_05_43d4
+	jr nz, .l43d4
 	ld a, e
 	add a, $f8
 	ld e, a
@@ -2371,7 +2376,7 @@ ApplyProjectileHit:
 	set 0, a
 	set 3, a
 	ld [de], a
-	jr Jump_05_43d4
+	jr .l43d4
 .l43a1:
 	cp a, $09
 	jr nz, .l43b4
@@ -2380,7 +2385,7 @@ ApplyProjectileHit:
 	ld e, a
 	ld a, [de]
 	cp a, $29
-	jr nz, Jump_05_43d4
+	jr nz, .l43d4
 	ld a, e
 	add a, $f8
 	ld e, a
@@ -2389,9 +2394,9 @@ ApplyProjectileHit:
 	cp a, $0e
 	jr z, .l43c0
 	sub a, $02
-	jr c, Jump_05_43d4
+	jr c, .l43d4
 	cp a, $06
-	jr nc, Jump_05_43d4
+	jr nc, .l43d4
 .l43c0:
 	inc e
 	ld a, [de]
@@ -2406,18 +2411,15 @@ ApplyProjectileHit:
 	ld a, $1a
 	ld [wSfxRequest2], a
 	pop hl
-
-Jump_05_43d4:
+.l43d4:
 	pop de
 	pop bc
-
-Jump_05_43d6:
+.l43d6:
 	ld a, e
 	add a, $20
 	ld e, a
 	ret
-
-Jump_05_43db:
+.l43db:
 	ld a, [wTemp]
 	bit 0, a
 	jr nz, .l43fa
@@ -2425,7 +2427,7 @@ Jump_05_43db:
 	sub a, b
 	add a, $09
 	cp a, $12
-	jr nc, Jump_05_43d4
+	jr nc, .l43d4
 	inc de
 	ld a, [de]
 	sub a, c
@@ -2434,7 +2436,7 @@ Jump_05_43db:
 	add a, [hl]
 	pop hl
 	cp a, $19
-	jr nc, Jump_05_43d4
+	jr nc, .l43d4
 	jp ApplyProjectileHit
 .l43fa:
 	ld a, [wDF00]
@@ -2454,13 +2456,13 @@ Jump_05_43db:
 .l4410:
 	add a, $05
 	cp a, $12
-	jr nc, Jump_05_43d4
+	jr nc, .l43d4
 	inc de
 	ld a, [de]
 	sub a, c
 	add a, $0f
 	cp a, $1b
-	jr nc, Jump_05_43d4
+	jr nc, .l43d4
 	jp ApplyProjectileHit
 .l4422:
 	ld a, [wPlayerFacing]
@@ -2477,13 +2479,13 @@ Jump_05_43db:
 .l4431:
 	add a, $0a
 	cp a, $1b
-	jr nc, Jump_05_43d4
+	jr nc, .l43d4
 	inc de
 	ld a, [de]
 	sub a, c
 	add a, $11
 	cp a, $1c
-	jp nc, Jump_05_43d4
+	jp nc, .l43d4
 	jp ApplyProjectileHit
 
 ; clears per-stage player and stage variables before play, then sets WX/WY
@@ -2605,11 +2607,9 @@ UpdateItemCounterPopup:
 	sla e
 	rl d
 IF _ENGLISH
-	ld hl, $474c
-ELIF _JPPROTO
-	ld hl, Data_05_474c_JPProto
-ELIF _JP
-	ld hl, Data_05_474c_JP
+	ld hl, HudDigitTiles
+ELIF _JAPANESE
+	ld hl, HudDigits8x16
 ENDC
 	add hl, de
 	ld d, $1f
@@ -2630,11 +2630,9 @@ ENDC
 	sla e
 	rl d
 IF _ENGLISH
-	ld hl, $474c
-ELIF _JPPROTO
-	ld hl, Data_05_474c_JPProto
-ELIF _JP
-	ld hl, Data_05_474c_JP
+	ld hl, HudDigitTiles
+ELIF _JAPANESE
+	ld hl, HudDigits8x16
 ENDC
 	add hl, de
 	ld d, $1f
@@ -2773,7 +2771,11 @@ DrawTimerDigit:
 	jp z, .l4611
 	swap a
 	push hl
-	ld bc, $4d94
+IF _ENGLISH
+	ld bc, DigitTiles
+ELIF _JAPANESE
+	ld bc, FontDigits
+ENDC
 	add a, c
 	ld c, a
 	ld a, b
@@ -2859,7 +2861,7 @@ UpdatePartnerIcon:
 	sla c
 	rl b
 IF _US || _REVA
-	ld hl, Jump_05_49b4
+	ld hl, AwardExtraLife.l49b4
 ELIF _PROTO || _JPPROTO || _JP
 	ld hl, $49b4
 ENDC
@@ -2868,17 +2870,10 @@ ENDC
 	ld bc, $8e20
 	ld e, $04
 	jp QueueTileTransfer
-IF _US || _REVA
 
 ; partner icon used when hHits bit 0 is clear
 DrawEmptyPartnerIcon:
-	ld hl, Data_05_4b74
-ELIF _PROTO || _JPPROTO || _JP
-
-; partner icon used when hHits bit 0 is clear
-DrawEmptyPartnerIcon:
-	ld hl, $4b74
-ENDC
+	ld hl, HudBlankIconTiles
 	ld d, $1f
 	ld bc, $8e20
 	ld e, $04
@@ -2902,7 +2897,7 @@ AnimateLevelTiles:
 	ldh a, [hTileAnimType]
 	and a, a
 	ret z
-	ld hl, Data_05_46e9
+	ld hl, TileAnimationTable
 	add a, a
 	ld c, a
 	ld b, $00
@@ -2912,7 +2907,8 @@ AnimateLevelTiles:
 	ld h, a
 	jp hl
 
-Data_05_46e9:
+; indexed by tile animation type; type 0 never gets here
+TileAnimationTable:
 	dwbe AnimateSurfaceTiles_Unused
 	dwbe AnimateWaterfallTiles
 	dwbe AnimateRopeTiles
@@ -2941,13 +2937,7 @@ AnimateRopeTiles:
 	and a, $30
 	ld c, a
 	ld b, $00
-IF _ENGLISH
-	ld hl, $450c
-ELIF _JPPROTO
-	ld hl, Data_05_450c_JPProto
-ELIF _JP
-	ld hl, Data_05_450c_JP
-ENDC
+	ld hl, JungleRopeAnimTiles
 	add hl, bc
 	ld d, $1f
 	ld bc, $9320
@@ -2972,20 +2962,10 @@ AnimateWaterfallTiles:
 	ld c, a
 	ld b, $00
 	pop af
-IF !_JPPROTO
-	ld hl, $442c
-ELIF _JPPROTO
-	ld hl, Data_05_442c_JPProto
-ENDC
+	ld hl, WaterfallAnimTilesA
 	bit 3, a
 	jr nz, .l474a
-IF _ENGLISH
-	ld hl, $449c
-ELIF _JPPROTO
-	ld hl, Data_05_449c_JPProto
-ELIF _JP
-	ld hl, Data_05_449c_JP
-ENDC
+	ld hl, WaterfallAnimTilesB
 .l474a:
 	add hl, bc
 	ld d, $1f
@@ -3007,13 +2987,7 @@ AnimateSurfaceTiles_Unused:
 	ld c, $40
 .l4769:
 	ld b, $00
-IF _ENGLISH
-	ld hl, $454c
-ELIF _JPPROTO
-	ld hl, Data_05_454c_JPProto
-ELIF _JP
-	ld hl, Data_05_454c_JP
-ENDC
+	ld hl, UnusedAnimTiles_8D70
 	add hl, bc
 	ld d, $1f
 	ld bc, $8d70
@@ -3182,7 +3156,8 @@ UpdateBonusTimer:
 	ld [wSpriteAttributes], a
 ENDC
 
-Func_05_47f8:
+; count the bonus stage timer down once every 64 frames; at zero the stage is failed
+CountDownBonusTimer:
 	ldh a, [hBonusEndTimer]
 	and a, a
 	ret nz
@@ -3266,11 +3241,9 @@ ENDC
 	sla e
 	rl d
 IF _ENGLISH
-	ld hl, $474c
-ELIF _JPPROTO
-	ld hl, Data_05_474c_JPProto
-ELIF _JP
-	ld hl, Data_05_474c_JP
+	ld hl, HudDigitTiles
+ELIF _JAPANESE
+	ld hl, HudDigits8x16
 ENDC
 	add hl, de
 	ld d, $1f
@@ -3291,11 +3264,9 @@ ENDC
 	sla e
 	rl d
 IF _ENGLISH
-	ld hl, $474c
-ELIF _JPPROTO
-	ld hl, Data_05_474c_JPProto
-ELIF _JP
-	ld hl, Data_05_474c_JP
+	ld hl, HudDigitTiles
+ELIF _JAPANESE
+	ld hl, HudDigits8x16
 ENDC
 	add hl, de
 	ld d, $1f
@@ -3374,11 +3345,11 @@ AnimateKongComplete:
 	ld d, [hl]
 	ld a, [wKongLetterTimer]
 	and a, a
-	jp nz, Jump_05_49b4
+	jp nz, AwardExtraLife.l49b4
 	ld a, d
 	and a, $0f
 	cp a, $0f
-	jp nz, Jump_05_49b4
+	jp nz, AwardExtraLife.l49b4
 	bit 4, d
 	jr nz, .l4911
 	set 4, [hl]
@@ -3502,8 +3473,7 @@ AwardExtraLife:
 	ld a, $0e
 	ld [wSfxRequest2], a
 	ret
-
-Jump_05_49b4:
+.l49b4:
 	res 4, [hl]
 	ld a, [wDE9E]
 	and a, $01
@@ -3667,8 +3637,7 @@ HandlePause:
 	ld a, $09
 	ld [wSfxRequest2], a
 	call PlayQueuedSfx
-
-Jump_05_4aa4:
+.l4aa4:
 	call UpdateSound
 	call ReadJoypad
 	ld b, $00
@@ -3682,10 +3651,9 @@ ENDC
 	ld a, [wDEA2]
 	bit 2, a
 	jr nz, PauseSelectPressed
-
-Jump_05_4abb:
+.l4abb:
 	bit 3, a
-	jr z, Jump_05_4aa4
+	jr z, .l4aa4
 	ld a, $09
 	ld [wSfxRequest2], a
 	ret
@@ -3706,7 +3674,7 @@ PauseSelectPressed:
 	ld hl, wDEA1
 	ldh a, [hFFE9]
 	bit 0, a
-	jr z, Jump_05_4abb
+	jr z, HandlePause.l4abb
 	ld a, $01
 	ld [wExitLevel], a
 	ld a, [wStageCleared]
@@ -3738,7 +3706,7 @@ OldColumnTables1_Unused:
 	db $4b, $08, $4b, $34, $4b, $34, $ff
 ELIF _PROTO
 
-OldColumnTables1_Unused_2:
+OldColumnTables1_Unused:
 	db $4a, $ef, $4b, $1b, $4b, $1b, $ff
 ELIF _JPPROTO
 	db $53, $13, $53, $3f, $53, $3f, $ff
@@ -3756,13 +3724,11 @@ OldColumnTables2_Unused:
 	db $30, $01, $33, $00, $35, $01, $38, $00, $3e, $01, $4e, $00, $53, $01, $55, $00
 	db $62, $01, $63, $00, $65, $01, $66, $00, $68, $01, $6b, $00, $6d, $01, $71, $00
 	db $7b, $01, $83, $00, $8d, $01, $90, $00, $94, $01, $99, $00
-
-Data_05_4b74:
 	db $9c, $01, $a7, $00
 ELIF _PROTO
 	db $03, $dc, $00, $e9, $03, $ec, $00, $fa, $03, $ff, $00, $14, $00, $ff, $00
 
-OldColumnTables2_Unused_2:
+OldColumnTables2_Unused:
 	db $4b, $25, $4b, $25, $4b, $25, $03, $00, $11, $01, $18, $00, $24, $01, $2e, $00
 	db $30, $01, $33, $00, $35, $01, $38, $00, $3e, $01, $4e, $00, $53, $01, $55, $00
 	db $62, $01, $63, $00, $65, $01, $66, $00, $68, $01, $6b, $00, $6d, $01, $71, $00
@@ -3800,14 +3766,12 @@ UpdateRopeSpeed:
 	sla a
 	ld c, a
 	ld b, $00
-IF _US || _REVA
+IF _ENGLISH
 	ld hl, RopeSpeedPointers_Bonus
-ELIF _PROTO
-	ld hl, Data_05_4bc1_Proto
 ELIF _JPPROTO
-	ld hl, Data_05_53e5_JPProto
+	ld hl, RopeSpeedPointers_Bonus_JPProto
 ELIF _JP
-	ld hl, Data_05_537b_JP
+	ld hl, RopeSpeedPointers_Bonus_JP
 ENDC
 	jp .l4ba8
 .l4b9c:
@@ -3816,14 +3780,12 @@ ENDC
 	sla a
 	ld c, a
 	ld b, $00
-IF _US || _REVA
+IF _ENGLISH
 	ld hl, RopeSpeedPointers
-ELIF _PROTO
-	ld hl, RopeSpeedPointers_2
 ELIF _JPPROTO
-	ld hl, Data_05_53df_JPProto
+	ld hl, RopeSpeedPointers_JPProto
 ELIF _JP
-	ld hl, Data_05_5375_JP
+	ld hl, RopeSpeedPointers_JP
 ENDC
 .l4ba8:
 	add hl, bc
@@ -3869,27 +3831,29 @@ RopeSpeedPointers_Bonus:
 	db $4b, $fc, $4c, $00, $4c, $02, $4c, $04, $4c, $06, $4c, $08
 ELIF _PROTO
 
-RopeSpeedPointers_2:
+RopeSpeedPointers:
 	db $4b, $cd, $4b, $d3, $4b, $dd
 
-Data_05_4bc1_Proto:
+RopeSpeedPointers_Bonus:
 	db $4b, $e3, $4b
-
-Data_05_4bc4_Proto:
 	db $e7, $4b, $e9, $4b, $eb, $4b, $ed, $4b, $ef
 ELIF _JPPROTO
 
-Data_05_53df_JPProto:
+; US 05:4bd4
+RopeSpeedPointers_JPProto:
 	db $53, $f1, $53, $f7, $54, $01
 
-Data_05_53e5_JPProto:
+; US 05:4bda
+RopeSpeedPointers_Bonus_JPProto:
 	db $54, $07, $54, $0b, $54, $0d, $54, $0f, $54, $11, $54, $13
 ELIF _JP
 
-Data_05_5375_JP:
+; US 05:4bd4
+RopeSpeedPointers_JP:
 	db $53, $87, $53, $8d, $53, $97
 
-Data_05_537b_JP:
+; US 05:4bda
+RopeSpeedPointers_Bonus_JP:
 	db $53, $9d, $53, $a1, $53, $a3, $53, $a5, $53, $a7, $53, $a9
 ENDC
 
@@ -4024,15 +3988,11 @@ UpdateWeather:
 	and a, $ff
 	jr nz, .l4ce6
 	ld d, $1f
-	ld hl, $4bb4
+	ld hl, WeatherTile_Snow
 	ld a, [wParticleType]
 	and a, a
 	jr z, .l4cde
-IF !_PROTO
-	ld hl, $4bc4
-ELIF _PROTO
-	ld hl, Data_05_4bc4_Proto
-ENDC
+	ld hl, WeatherTile_Rain
 .l4cde:
 	ld bc, $8e00
 	ld e, $01
@@ -4540,9 +4500,9 @@ HandlePlayerCollision:
 	jp UpdatePlayerAirFlags
 .l4f8e:
 	cp a, $0a
-	jp z, Jump_05_5075
+	jp z, BounceOffEnemy.l5075
 	cp a, $0b
-	jp z, Jump_05_50aa
+	jp z, BounceOffEnemy.l50aa
 	bit 6, c
 	jp z, .l4fb2
 	ld a, $1a
@@ -4660,8 +4620,7 @@ BounceOffEnemy:
 	ld a, $1a
 	ld [wSfxRequest2], a
 	jp UpdatePlayerAirFlags
-
-Jump_05_5075:
+.l5075:
 	xor a, a
 	ld l, $0e
 	ld [hl+], a
@@ -4696,8 +4655,7 @@ Jump_05_5075:
 	ld a, $0a
 	ld [bc], a
 	jp UpdatePlayerAirFlags
-
-Jump_05_50aa:
+.l50aa:
 	ld l, $00
 	ld a, [hl]
 	and a, $fe
@@ -5175,7 +5133,7 @@ ScrollMapEdge:
 IF !_JP
 	jp FetchMapColumn
 ELIF _JP
-	jp Jump_00_3cd8_jp
+	jp FetchMapColumnGBC
 ENDC
 .l53b3:
 	and a, a
@@ -5203,7 +5161,7 @@ ENDC
 IF !_JP
 	jp FetchMapColumn
 ELIF _JP
-	jp Jump_00_3cd8_jp
+	jp FetchMapColumnGBC
 ENDC
 .l53d7:
 	ld a, [wDE8B]
@@ -5240,7 +5198,7 @@ ENDC
 IF !_JP
 	jp FetchMapRow
 ELIF _JP
-	jp Jump_00_3ce2_jp
+	jp FetchMapRowGBC
 ENDC
 .l540b:
 	and a, a
@@ -5268,7 +5226,7 @@ ENDC
 IF !_JP
 	jp FetchMapRow
 ELIF _JP
-	jp Jump_00_3ce2_jp
+	jp FetchMapRowGBC
 ENDC
 
 ; follows the player with look-ahead, at most 4-5 px per frame, clamped to the map
@@ -5825,32 +5783,32 @@ IF _JPPROTO
 	ld bc, $9862
 	ld a, $02
 	ld [wTemp], a
-	call Func_00_0513_JPProto
+	call FarDrawTextBlock_Bank5_JP
 ELIF _JP
 	ld a, $01
 	ldh [rVBK], a
 	call ClearTilemaps
 	ld a, $22
-	ld bc, $5615
+	ld bc, AttributeMap_TimeAttackMenu
 	ld hl, $9800
-	call Func_00_3b51_JP
+	call CopyAttributeMap
 	xor a, a
 	ldh [rVBK], a
 	ld a, $21
 	ld hl, $56fb
-	call Func_00_3b9d_JP
+	call SetBGPalettePointer
 	ld hl, $64e4
 	ld de, $9300
 	ld bc, $9862
 	ld a, $02
 	ld [wTemp], a
-	call Func_00_0513_JPProto
+	call FarDrawTextBlock_Bank5_JP
 ENDC
 	call SetSgbMenu
 IF _ENGLISH
 	call DrawTimeAttackMenu
 ELIF _JAPANESE
-	call Func_05_58a3
+	call DrawTimeAttackBestTimes
 ENDC
 	call BeginTimeAttack
 	call BlankPalettes
@@ -5861,7 +5819,7 @@ ENDC
 IF !_JP
 	call EnableLCD
 ELIF _JP
-	call Func_00_37ea_JP
+	call EnableLCD_BlankOBJPalettes
 ENDC
 	ld a, $02
 	call PlayMusic
@@ -5883,7 +5841,7 @@ ENDC
 	and a, a
 	jp z, TimeAttackMenuLoop
 IF _JP
-	call Func_00_3800_JP
+	call BlankPalettesGBC
 ENDC
 	di
 	call DisableVBlankInterrupt
@@ -5941,7 +5899,7 @@ ELIF _JP
 
 ; plays the course, then shows the congratulations once when all 12 are beaten
 TimeAttackPlayCourse:
-	call Func_00_0237
+	call PlayLevelMain
 ENDC
 	ld a, [wTimeAttackAllBeaten]
 	and a, a
@@ -6041,7 +5999,8 @@ DrawTimeAttackMenu:
 	jp nz, .l5888
 ENDC
 
-Func_05_58a3:
+; draw the 12 best times
+DrawTimeAttackBestTimes:
 	ld a, $00
 	call GetTimeAttackSaveBC
 	ld hl, $986c
@@ -6195,7 +6154,8 @@ ValidateTimeAttackSaves:
 	ld d, a
 	push de
 
-Func_05_59db:
+; check the Time Attack block of all three files
+ValidateAllTimeAttackSaves:
 	ld bc, sA350
 	call SetTimeAttackSavePtr
 	call ValidateTimeAttackSave
@@ -6216,7 +6176,8 @@ SetTimeAttackSavePtr:
 ELIF _PROTO
 	ret
 
-Func_05_59db:
+; check the Time Attack block of all three files
+ValidateAllTimeAttackSaves:
 	ld bc, sA350
 	call SetTimeAttackSavePtr
 	call ValidateTimeAttackSave
@@ -6335,24 +6296,25 @@ UnlockTimeAttack:
 	ld [$0000], a
 ELIF _JAPANESE
 
-Func_05_61c9_JPProto:
+ValidateTimeAttackSaves:
 	ld hl, wTimeAttackSavePtr
 	ld a, [hl+]
 	ld e, [hl]
 	ld d, a
 	push de
 	ld bc, sA350
-	call Func_05_61ec_JPProto
+	call SetTimeAttackSavePtr_JP
 	call ValidateTimeAttackSave
 	ld bc, sA383
-	call Func_05_61ec_JPProto
+	call SetTimeAttackSavePtr_JP
 	call ValidateTimeAttackSave
 	ld bc, sA3B6
-	call Func_05_61ec_JPProto
+	call SetTimeAttackSavePtr_JP
 	call ValidateTimeAttackSave
 	pop bc
 
-Func_05_61ec_JPProto:
+; US 05:59f7 (both Japanese builds)
+SetTimeAttackSavePtr_JP:
 	ld hl, wTimeAttackSavePtr
 	ld [hl], b
 	inc l
@@ -6402,7 +6364,7 @@ SaveTimeAttackResult:
 	ld [wScrollX], a
 	cp a, c
 	jp z, .l5af6
-	jp nc, Jump_05_5b71
+	jp nc, StoreTimeAttackRecord.l5b71
 	jp StoreTimeAttackRecord
 .l5af6:
 	inc hl
@@ -6415,7 +6377,7 @@ SaveTimeAttackResult:
 	ld [wDE81], a
 	cp a, c
 	jp z, .l5b10
-	jp nc, Jump_05_5b71
+	jp nc, StoreTimeAttackRecord.l5b71
 	jp StoreTimeAttackRecord
 .l5b10:
 	inc hl
@@ -6430,7 +6392,7 @@ ELIF _REVA || _JPPROTO || _JP
 	ld a, [wScrollY]
 ENDC
 	cp a, c
-	jp nc, Jump_05_5b71
+	jp nc, StoreTimeAttackRecord.l5b71
 
 ; writes the time, counts beaten courses, requests the congratulations at 12
 StoreTimeAttackRecord:
@@ -6485,8 +6447,7 @@ StoreTimeAttackRecord:
 	ld [$0000], a
 	call SaveTimeAttackChecksum
 	push hl
-
-Jump_05_5b71:
+.l5b71:
 	pop hl
 
 ; exchanges the H:M:S clock with wSavedClock
@@ -6578,26 +6539,26 @@ ELIF _JPPROTO
 	ld bc, $99e2
 	ld a, $02
 	ld [wTemp], a
-	call Func_00_0513_JPProto
+	call FarDrawTextBlock_Bank5_JP
 ELIF _JP
 	ld a, $01
 	ldh [rVBK], a
 	call ClearTilemaps
 	ld a, $22
-	ld bc, $5470
+	ld bc, AttributeMap_TimeAttackComplete
 	ld hl, $9824
-	call Func_00_3b51_JP
+	call CopyAttributeMap
 	xor a, a
 	ldh [rVBK], a
 	ld a, $21
 	ld hl, $567b
-	call Func_00_3b9d_JP
+	call SetBGPalettePointer
 	ld hl, $64c3
 	ld de, $9600
 	ld bc, $99e2
 	ld a, $02
 	ld [wTemp], a
-	call Func_00_0513_JPProto
+	call FarDrawTextBlock_Bank5_JP
 ENDC
 	call SetupMenuScreen
 	call BlankPalettes
@@ -6606,7 +6567,7 @@ ENDC
 IF !_JP
 	call EnableLCD
 ELIF _JP
-	call Func_00_37ea_JP
+	call EnableLCD_BlankOBJPalettes
 ENDC
 	ld a, $1d
 	call PlayMusic
@@ -6640,7 +6601,7 @@ ENDC
 IF !_JP
 	call FadeToWhite
 ELIF _JP
-	call Func_00_3800_JP
+	call BlankPalettesGBC
 ENDC
 	call SilenceSound
 IF _US || _REVA
@@ -6837,14 +6798,14 @@ ELIF _JP
 	ldh [rVBK], a
 	call ClearTilemaps
 	ld a, $22
-	ld bc, $75c5
+	ld bc, AttributeMap_CardGame
 	ld hl, $9800
-	call Func_00_3b51_JP
+	call CopyAttributeMap
 	xor a, a
 	ldh [rVBK], a
 	ld a, $21
 	ld hl, $5bbb
-	call Func_00_3b9d_JP
+	call SetBGPalettePointer
 ENDC
 	call hFF80
 	call SetSgbMenu
@@ -6880,7 +6841,7 @@ ENDC
 IF !_JP
 	call EnableLCD
 ELIF _JP
-	call Func_00_37ea_JP
+	call EnableLCD_BlankOBJPalettes
 ENDC
 	xor a, a
 	ld [wDEA1], a
@@ -7569,10 +7530,10 @@ ENDC
 	ldh [rWY], a
 IF _JPPROTO
 	ld a, $01
-	ld [wC5C0_JPProto], a
+	ld [wTextPrintState_JPProto], a
 ELIF _JP
 	ld a, $01
-	ld [wC5C0_JP], a
+	ld [wTextPrintState_JP], a
 ENDC
 	ld a, $07
 	ldh [rWX], a
@@ -7584,7 +7545,7 @@ IF _ENGLISH
 ENDC
 	ld a, [wC5EC]
 	cp a, $02
-	jr nz, .l623f
+	jr nz, BonusStageIntroScreen_Type1
 	ld de, $9000
 	ld hl, BashTheBaddiesTiles
 	ld a, $1c
@@ -7596,29 +7557,30 @@ ENDC
 	call DecompressTilemap
 IF _ENGLISH
 	ld de, Text_BashTheBaddies
-	jr .l6280
+	jr BonusStageIntroScreen_Type0.l6280
 ELIF _JPPROTO
 	ld bc, $6531
-	jr .l6986_jpproto
+	jr BonusStageIntroScreen_Type0.l6986_jpproto
 ELIF _JP
 	ld a, $01
 	ldh [rVBK], a
 	call ClearTilemaps
 	ld a, $22
-	ld bc, $4ebd
+	ld bc, AttributeMap_BashTheBaddies
 	ld hl, $9822
-	call Func_00_3b51_JP
+	call CopyAttributeMap
 	xor a, a
 	ldh [rVBK], a
 	ld a, $21
 	ld hl, $557b
-	call Func_00_3b9d_JP
+	call SetBGPalettePointer
 	ld bc, $654a
-	jr .l6986_jpproto
+	jr BonusStageIntroScreen_Type0.l6986_jpproto
 ENDC
-.l623f:
+
+BonusStageIntroScreen_Type1:
 	cp a, $01
-	jr nz, .l6261
+	jr nz, BonusStageIntroScreen_Type0
 	ld de, $9000
 	ld hl, CollectTheStarsTiles
 	ld a, $14
@@ -7630,27 +7592,28 @@ ENDC
 	call DecompressTilemap
 IF _ENGLISH
 	ld de, Text_CollectTheStars
-	jr .l6280
+	jr BonusStageIntroScreen_Type0.l6280
 ELIF _JPPROTO
 	ld bc, $654c
-	jr .l6986_jpproto
+	jr BonusStageIntroScreen_Type0.l6986_jpproto
 ELIF _JP
 	ld a, $01
 	ldh [rVBK], a
 	call ClearTilemaps
 	ld a, $22
-	ld bc, $5532
+	ld bc, AttributeMap_CollectTheStars
 	ld hl, $9823
-	call Func_00_3b51_JP
+	call CopyAttributeMap
 	xor a, a
 	ldh [rVBK], a
 	ld a, $21
 	ld hl, $56bb
-	call Func_00_3b9d_JP
+	call SetBGPalettePointer
 	ld bc, $6565
-	jr .l6986_jpproto
+	jr BonusStageIntroScreen_Type0.l6986_jpproto
 ENDC
-.l6261:
+
+BonusStageIntroScreen_Type0:
 	cp a, $00
 	ret nz
 	ld de, $9000
@@ -7676,14 +7639,14 @@ ELIF _JP
 	ldh [rVBK], a
 	call ClearTilemaps
 	ld a, $22
-	ld bc, Data_05_74ff_JP
+	ld bc, AttributeMap_FindTheToken
 	ld hl, $9823
-	call Func_00_3b51_JP
+	call CopyAttributeMap
 	xor a, a
 	ldh [rVBK], a
 	ld a, $21
 	ld hl, $5b7b
-	call Func_00_3b9d_JP
+	call SetBGPalettePointer
 	ld bc, $657a
 .l6986_jpproto:
 	push bc
@@ -7693,30 +7656,30 @@ ENDC
 IF _ENGLISH
 	call ConvertText
 ELIF _JPPROTO
-	call Func_00_0524_JPProto
+	call FarDrawWholeText_Bank5_JP
 	pop bc
 	ld d, $a0
 	ld hl, $9a01
-	call Func_00_0524_JPProto
+	call FarDrawWholeText_Bank5_JP
 	ld hl, $9a04
 	ld bc, wMapRowPointers
 	ld d, $04
 	call CopyTiles
-	ld bc, wD200_JPProto
+	ld bc, wTextGlyphTiles_JPProto
 	ld hl, $8a00
 	ld d, $0d
 	call CopyTiles
 ELIF _JP
-	call Func_00_0524_JPProto
+	call FarDrawWholeText_Bank5_JP
 	pop bc
 	ld d, $a0
 	ld hl, $9a01
-	call Func_00_0524_JPProto
+	call FarDrawWholeText_Bank5_JP
 	ld hl, $9a04
 	ld bc, wMapRowPointers
 	ld d, $04
 	call CopyTiles
-	ld bc, wD200_JP
+	ld bc, wTextGlyphTiles_JP
 	ld hl, $8a00
 	ld d, $0d
 	call CopyTiles
@@ -7727,7 +7690,7 @@ ENDC
 IF !_JP
 	call EnableLCD
 ELIF _JP
-	call Func_00_37ea_JP
+	call EnableLCD_BlankOBJPalettes
 ENDC
 	ld a, $06
 	call PlayMusic
@@ -7794,7 +7757,7 @@ ELIF _JPPROTO
 	xor a, a
 	jp DisableLCD
 ELIF _JP
-	call Func_00_3800_JP
+	call BlankPalettesGBC
 	jp UnusedLcdOff
 ENDC
 
@@ -7833,7 +7796,7 @@ ELIF _JPPROTO
 	ld bc, $98c3
 	ld a, $03
 	ld [wTemp], a
-	call Func_00_0513_JPProto
+	call FarDrawTextBlock_Bank5_JP
 	call SetupMenuScreen
 ELIF _JP
 	ld a, $01
@@ -7846,7 +7809,7 @@ ELIF _JP
 	ld bc, $98c3
 	ld a, $03
 	ld [wTemp], a
-	call Func_00_0513_JPProto
+	call FarDrawTextBlock_Bank5_JP
 	call SetupMenuScreen
 ENDC
 	ld hl, rLCDC
@@ -7855,7 +7818,7 @@ ENDC
 IF !_JP
 	call EnableLCD
 ELIF _JP
-	call Func_00_37ea_JP
+	call EnableLCD_BlankOBJPalettes
 ENDC
 	ld a, $00
 	call PlayMusic
@@ -7876,7 +7839,7 @@ ENDC
 .l638e:
 	push bc
 IF _JP
-	call Func_00_3800_JP
+	call BlankPalettesGBC
 ENDC
 	di
 	call DisableVBlankInterrupt
@@ -7964,7 +7927,7 @@ IF _US
 ; per-world map tile animation, a table of seven routines
 AnimateWorldMap:
 	ldh a, [hFFAE]
-	ld hl, Data_05_6428
+	ld hl, MapAnimationTable
 	add a, a
 	ld c, a
 	ld b, $00
@@ -7974,7 +7937,8 @@ AnimateWorldMap:
 	ld h, a
 	jp hl
 
-Data_05_6428:
+; one routine per world
+MapAnimationTable:
 	dwbe AnimateMapWorld0
 	dwbe AnimateMapWorld1
 	dwbe AnimateMapWorld2
@@ -8003,7 +7967,7 @@ AnimateMapWorld0:
 	sla a
 	ld b, $00
 	ld c, a
-	ld hl, $4f24
+	ld hl, MapAnimTiles_World0A
 	add hl, bc
 	ld d, $1f
 	ld bc, $9290
@@ -8040,7 +8004,7 @@ AnimateMapWorld0:
 	ld c, $20
 .l64a6:
 	ld b, $00
-	ld hl, $5174
+	ld hl, MapAnimTiles_World0B
 	add hl, bc
 	ld bc, $9390
 	ld e, $01
@@ -8070,7 +8034,7 @@ AnimateMapWorld1:
 	ld c, $40
 .l64de:
 	ld b, $00
-	ld hl, $51b4
+	ld hl, MapAnimTiles_World1A
 	add hl, bc
 	ld bc, $9490
 	ld e, $02
@@ -8102,7 +8066,7 @@ AnimateMapWorld1:
 	sla a
 	ld b, $00
 	ld c, a
-	ld hl, $5274
+	ld hl, MapAnimTiles_World1B
 	add hl, bc
 	ld d, $1f
 	ld bc, $9400
@@ -8135,7 +8099,7 @@ AnimateMapWorld1:
 	ld c, $20
 .l6560:
 	ld b, $00
-	ld hl, $5304
+	ld hl, MapAnimTiles_World1C
 	add hl, bc
 	ld bc, $88e0
 	ld e, $02
@@ -8160,7 +8124,7 @@ AnimateMapWorld2:
 	ld c, $30
 .l6590:
 	ld b, $00
-	ld hl, $5344
+	ld hl, MapAnimTiles_World2
 	add hl, bc
 	ld bc, $9410
 	ld e, $02
@@ -8225,7 +8189,7 @@ AnimateMapWorld4:
 
 ; five sea tiles at $9010, 4 frames, 12 ticks each
 AnimateMapSea:
-	ld hl, wBossVar1
+	ld hl, wBossShotSpeed
 	ld a, [hl]
 	inc a
 	cp a, $0c
@@ -8238,7 +8202,7 @@ AnimateMapSea:
 	ld [hl+], a
 	ld a, [hl]
 	and a, $03
-	ld hl, $5034
+	ld hl, MapAnimTiles_Water
 	ld b, $00
 	ld c, $50
 .l6634:
@@ -8276,7 +8240,7 @@ AnimateMapThreeFrame:
 	sla a
 	ld b, $00
 	ld c, a
-	ld hl, $53a4
+	ld hl, MapAnimTiles_SharedC
 	add hl, bc
 	ld d, $1f
 	pop bc
@@ -8305,7 +8269,7 @@ AnimateMapFlicker:
 	ld c, $20
 .l6699:
 	ld b, $00
-	ld hl, $5234
+	ld hl, MapAnimTiles_SharedB
 	add hl, bc
 	pop bc
 	ld e, $02
@@ -8328,7 +8292,7 @@ AnimateMapBlink:
 	ld c, $40
 .l66be:
 	ld b, $00
-	ld hl, $4fb4
+	ld hl, MapAnimTiles_SharedA
 	add hl, bc
 	pop bc
 	ld e, $02
@@ -8353,7 +8317,7 @@ AnimateMapTwoFrame:
 	ld c, $30
 .l66e7:
 	ld b, $00
-	ld hl, $46ec
+	ld hl, MapAnimTiles_SharedD
 	add hl, bc
 	pop bc
 	ld e, $01
@@ -8385,7 +8349,7 @@ RunCreditsRoll:
 	xor a, a
 	ld [wScreenFlashes], a
 	ld [wClockFrames], a
-	ld [wDF7D], a
+	ld [wCastIndex], a
 	ld [wShopDone], a
 	ld [wCollisionColumn], a
 	call SetSgbMenu
@@ -8654,7 +8618,7 @@ ELIF _REVA
 ; per-world map tile animation, a table of seven routines
 AnimateWorldMap:
 	ldh a, [hFFAE]
-	ld hl, Data_05_6428
+	ld hl, MapAnimationTable
 	add a, a
 	ld c, a
 	ld b, $00
@@ -8664,7 +8628,8 @@ AnimateWorldMap:
 	ld h, a
 	jp hl
 
-Data_05_6428:
+; one routine per world
+MapAnimationTable:
 	dwbe AnimateMapWorld0
 	dwbe AnimateMapWorld1
 	dwbe AnimateMapWorld2
@@ -8693,7 +8658,7 @@ AnimateMapWorld0:
 	sla a
 	ld b, $00
 	ld c, a
-	ld hl, $4f24
+	ld hl, MapAnimTiles_World0A
 	add hl, bc
 	ld d, $1f
 	ld bc, $9290
@@ -8730,7 +8695,7 @@ AnimateMapWorld0:
 	ld c, $20
 .l64a6:
 	ld b, $00
-	ld hl, $5174
+	ld hl, MapAnimTiles_World0B
 	add hl, bc
 	ld bc, $9390
 	ld e, $01
@@ -8760,7 +8725,7 @@ AnimateMapWorld1:
 	ld c, $40
 .l64de:
 	ld b, $00
-	ld hl, $51b4
+	ld hl, MapAnimTiles_World1A
 	add hl, bc
 	ld bc, $9490
 	ld e, $02
@@ -8792,7 +8757,7 @@ AnimateMapWorld1:
 	sla a
 	ld b, $00
 	ld c, a
-	ld hl, $5274
+	ld hl, MapAnimTiles_World1B
 	add hl, bc
 	ld d, $1f
 	ld bc, $9400
@@ -8825,7 +8790,7 @@ AnimateMapWorld1:
 	ld c, $20
 .l6560:
 	ld b, $00
-	ld hl, $5304
+	ld hl, MapAnimTiles_World1C
 	add hl, bc
 	ld bc, $88e0
 	ld e, $02
@@ -8850,7 +8815,7 @@ AnimateMapWorld2:
 	ld c, $30
 .l6590:
 	ld b, $00
-	ld hl, $5344
+	ld hl, MapAnimTiles_World2
 	add hl, bc
 	ld bc, $9410
 	ld e, $02
@@ -8915,7 +8880,7 @@ AnimateMapWorld4:
 
 ; five sea tiles at $9010, 4 frames, 12 ticks each
 AnimateMapSea:
-	ld hl, wBossVar1
+	ld hl, wBossShotSpeed
 	ld a, [hl]
 	inc a
 	cp a, $0c
@@ -8928,7 +8893,7 @@ AnimateMapSea:
 	ld [hl+], a
 	ld a, [hl]
 	and a, $03
-	ld hl, $5034
+	ld hl, MapAnimTiles_Water
 	ld b, $00
 	ld c, $50
 .l6634:
@@ -8966,7 +8931,7 @@ AnimateMapThreeFrame:
 	sla a
 	ld b, $00
 	ld c, a
-	ld hl, $53a4
+	ld hl, MapAnimTiles_SharedC
 	add hl, bc
 	ld d, $1f
 	pop bc
@@ -8995,7 +8960,7 @@ AnimateMapFlicker:
 	ld c, $20
 .l6699:
 	ld b, $00
-	ld hl, $5234
+	ld hl, MapAnimTiles_SharedB
 	add hl, bc
 	pop bc
 	ld e, $02
@@ -9018,7 +8983,7 @@ AnimateMapBlink:
 	ld c, $40
 .l66be:
 	ld b, $00
-	ld hl, $4fb4
+	ld hl, MapAnimTiles_SharedA
 	add hl, bc
 	pop bc
 	ld e, $02
@@ -9043,7 +9008,7 @@ AnimateMapTwoFrame:
 	ld c, $30
 .l66e7:
 	ld b, $00
-	ld hl, $46ec
+	ld hl, MapAnimTiles_SharedD
 	add hl, bc
 	pop bc
 	ld e, $01
@@ -9075,7 +9040,7 @@ RunCreditsRoll:
 	xor a, a
 	ld [wScreenFlashes], a
 	ld [wClockFrames], a
-	ld [wDF7D], a
+	ld [wCastIndex], a
 	ld [wShopDone], a
 	ld [wCollisionColumn], a
 	call SetSgbMenu
@@ -9344,7 +9309,7 @@ ELIF _PROTO
 ; per-world map tile animation, a table of seven routines
 AnimateWorldMap:
 	ldh a, [hFFAE]
-	ld hl, Data_05_6428
+	ld hl, MapAnimationTable
 	add a, a
 	ld c, a
 	ld b, $00
@@ -9354,7 +9319,8 @@ AnimateWorldMap:
 	ld h, a
 	jp hl
 
-Data_05_6428:
+; one routine per world
+MapAnimationTable:
 	dwbe AnimateMapWorld0
 	dwbe AnimateMapWorld1
 	dwbe AnimateMapWorld2
@@ -9383,7 +9349,7 @@ AnimateMapWorld0:
 	sla a
 	ld b, $00
 	ld c, a
-	ld hl, $4f24
+	ld hl, MapAnimTiles_World0A
 	add hl, bc
 	ld d, $1f
 	ld bc, $9290
@@ -9420,7 +9386,7 @@ AnimateMapWorld0:
 	ld c, $20
 .l64a6:
 	ld b, $00
-	ld hl, $5174
+	ld hl, MapAnimTiles_World0B
 	add hl, bc
 	ld bc, $9390
 	ld e, $01
@@ -9450,7 +9416,7 @@ AnimateMapWorld1:
 	ld c, $40
 .l64de:
 	ld b, $00
-	ld hl, $51b4
+	ld hl, MapAnimTiles_World1A
 	add hl, bc
 	ld bc, $9490
 	ld e, $02
@@ -9482,7 +9448,7 @@ AnimateMapWorld1:
 	sla a
 	ld b, $00
 	ld c, a
-	ld hl, $5274
+	ld hl, MapAnimTiles_World1B
 	add hl, bc
 	ld d, $1f
 	ld bc, $9400
@@ -9515,7 +9481,7 @@ AnimateMapWorld1:
 	ld c, $20
 .l6560:
 	ld b, $00
-	ld hl, $5304
+	ld hl, MapAnimTiles_World1C
 	add hl, bc
 	ld bc, $88e0
 	ld e, $02
@@ -9540,7 +9506,7 @@ AnimateMapWorld2:
 	ld c, $30
 .l6590:
 	ld b, $00
-	ld hl, $5344
+	ld hl, MapAnimTiles_World2
 	add hl, bc
 	ld bc, $9410
 	ld e, $02
@@ -9605,7 +9571,7 @@ AnimateMapWorld4:
 
 ; five sea tiles at $9010, 4 frames, 12 ticks each
 AnimateMapSea:
-	ld hl, wBossVar1
+	ld hl, wBossShotSpeed
 	ld a, [hl]
 	inc a
 	cp a, $0c
@@ -9618,7 +9584,7 @@ AnimateMapSea:
 	ld [hl+], a
 	ld a, [hl]
 	and a, $03
-	ld hl, $5034
+	ld hl, MapAnimTiles_Water
 	ld b, $00
 	ld c, $50
 .l6634:
@@ -9656,7 +9622,7 @@ AnimateMapThreeFrame:
 	sla a
 	ld b, $00
 	ld c, a
-	ld hl, $53a4
+	ld hl, MapAnimTiles_SharedC
 	add hl, bc
 	ld d, $1f
 	pop bc
@@ -9685,7 +9651,7 @@ AnimateMapFlicker:
 	ld c, $20
 .l6699:
 	ld b, $00
-	ld hl, $5234
+	ld hl, MapAnimTiles_SharedB
 	add hl, bc
 	pop bc
 	ld e, $02
@@ -9708,7 +9674,7 @@ AnimateMapBlink:
 	ld c, $40
 .l66be:
 	ld b, $00
-	ld hl, $4fb4
+	ld hl, MapAnimTiles_SharedA
 	add hl, bc
 	pop bc
 	ld e, $02
@@ -9733,7 +9699,7 @@ AnimateMapTwoFrame:
 	ld c, $30
 .l66e7:
 	ld b, $00
-	ld hl, $46ec
+	ld hl, MapAnimTiles_SharedD
 	add hl, bc
 	pop bc
 	ld e, $01
@@ -9765,7 +9731,7 @@ RunCreditsRoll:
 	xor a, a
 	ld [wScreenFlashes], a
 	ld [wClockFrames], a
-	ld [wDF7D], a
+	ld [wCastIndex], a
 	ld [wShopDone], a
 	ld [wCollisionColumn], a
 	call SetSgbMenu
@@ -10056,18 +10022,14 @@ KRoolInit:
 	call BossSetScript
 	ld c, $05
 	call SetObjectCollisionType
-IF _ENGLISH
 	ld bc, KRoolIdleAnim
-ELIF _JAPANESE
-	ld bc, Data_05_6f8f_JPProto
-ENDC
 	jp SetObjectAnimation
 
 ; object $52
 KRoolUpdate:
 	ld h, d
 	ld l, e
-	ld de, Data_05_6dbd
+	ld de, KRoolStateTable
 	push hl
 	call BossRunState
 	pop hl
@@ -10080,7 +10042,8 @@ KRoolUpdate:
 	res 0, [hl]
 	ret
 
-Data_05_6dbd:
+; 10 big-endian code pointers
+KRoolStateTable:
 	dwbe KRoolWait
 	dwbe BossScriptJump
 	dwbe KRoolDash
@@ -10191,14 +10154,12 @@ KRoolPrepareShot:
 	ld [hl], e
 	ld a, $0f
 	ld [hl], a
-IF _US || _REVA
+IF _ENGLISH
 	ld bc, KRoolFireAnim
-ELIF _PROTO
-	ld bc, Data_05_725b_Proto
 ELIF _JPPROTO
-	ld bc, Data_05_6fcf_JPProto
+	ld bc, KRoolFireAnim_JPProto
 ELIF _JP
-	ld bc, Data_05_6f49_JP
+	ld bc, KRoolFireAnim_JP
 ENDC
 	call SetObjectAnimation
 	ld a, l
@@ -10250,14 +10211,12 @@ KRoolHurt:
 	ld [hl], e
 	ld a, $1a
 	ld [wSfxRequest1], a
-IF _US || _REVA
+IF _ENGLISH
 	ld bc, KRoolHurtAnim
-ELIF _PROTO
-	ld bc, Data_05_7247_Proto
 ELIF _JPPROTO
-	ld bc, Data_05_6fbb_JPProto
+	ld bc, KRoolHurtAnim_JPProto
 ELIF _JP
-	ld bc, Data_05_6f35_JP
+	ld bc, KRoolHurtAnim_JP
 ENDC
 	jp SetObjectAnimation
 
@@ -10309,14 +10268,12 @@ KRoolBounceAway:
 	ld a, b
 	ld [hl+], a
 	ld a, $46
-IF _US || _REVA
+IF _ENGLISH
 	ld bc, KRoolBounceAnim
-ELIF _PROTO
-	ld bc, KRoolBounceAnim_2
 ELIF _JPPROTO
-	ld bc, Data_05_6fa0_JPProto
+	ld bc, KRoolBounceAnim_JPProto
 ELIF _JP
-	ld bc, Data_05_6f1a_JP
+	ld bc, KRoolBounceAnim_JP
 ENDC
 	jp SetObjectAnimation
 
@@ -10373,14 +10330,12 @@ KRoolDash:
 	ld l, a
 	ld a, $0f
 	ld [hl], a
-IF _US || _REVA
+IF _ENGLISH
 	ld bc, KRoolTurnAnim
-ELIF _PROTO
-	ld bc, Data_05_7253_Proto
 ELIF _JPPROTO
-	ld bc, Data_05_6fc7_JPProto
+	ld bc, KRoolTurnAnim_JPProto
 ELIF _JP
-	ld bc, Data_05_6f41_JP
+	ld bc, KRoolTurnAnim_JP
 ENDC
 	jp SetObjectAnimation
 .l6f1a:
@@ -10496,26 +10451,22 @@ KRoolCheckHit:
 	ld a, [wBossVulnerable]
 	and a, a
 	ret z
-IF _US || _REVA
+IF _ENGLISH
 	ld de, KRoolDuelPhaseScripts
-ELIF _PROTO
-	ld de, KRoolDuelPhaseScripts_2
 ELIF _JPPROTO
-	ld de, Data_05_6d51_JPProto
+	ld de, KRoolDuelPhaseScripts_JPProto
 ELIF _JP
-	ld de, Data_05_6ccb_JP
+	ld de, KRoolDuelPhaseScripts_JP
 ENDC
 	ldh a, [hFFA6]
 	cp a, $28
 	jr z, .l6fc5
-IF _US || _REVA
+IF _ENGLISH
 	ld de, KRoolLastStandPhaseScripts
-ELIF _PROTO
-	ld de, Data_05_6fe7_Proto
 ELIF _JPPROTO
-	ld de, Data_05_6d5b_JPProto
+	ld de, KRoolLastStandPhaseScripts_JPProto
 ELIF _JP
-	ld de, Data_05_6cd5_JP
+	ld de, KRoolLastStandPhaseScripts_JP
 ENDC
 .l6fc5:
 	ld a, l
@@ -10568,24 +10519,28 @@ KRoolLastStandPhaseScripts:
 	db $70, $1a, $70, $4c, $70, $8e, $70, $f4, $71, $3e
 ELIF _PROTO
 
-KRoolDuelPhaseScripts_2:
+KRoolDuelPhaseScripts:
 	db $71, $39, $71, $5b, $71, $9b, $71, $c3, $72, $0d
 
-Data_05_6fe7_Proto:
+KRoolLastStandPhaseScripts:
 	db $6f, $f1, $70, $23, $70, $65, $70, $cb, $71, $15
 ELIF _JPPROTO
 
-Data_05_6d51_JPProto:
+; US 05:7006
+KRoolDuelPhaseScripts_JPProto:
 	db $6e, $ad, $6e, $cf, $6f, $0f, $6f, $37, $6f, $81
 
-Data_05_6d5b_JPProto:
+; US 05:7010
+KRoolLastStandPhaseScripts_JPProto:
 	db $6d, $65, $6d, $97, $6d, $d9, $6e, $3f, $6e, $89
 ELIF _JP
 
-Data_05_6ccb_JP:
+; US 05:7006
+KRoolDuelPhaseScripts_JP:
 	db $6e, $27, $6e, $49, $6e, $89, $6e, $b1, $6e, $fb
 
-Data_05_6cd5_JP:
+; US 05:7010
+KRoolLastStandPhaseScripts_JP:
 	db $6c, $df, $6d, $11, $6d, $53, $6d, $b9, $6e, $03
 ENDC
 
@@ -10668,17 +10623,17 @@ KRoolIdleAnim:
 	db $81, $69, $03, $07, $0b, $0f, $0f, $0f, $0f, $0f, $0f, $0b, $07, $03, $80, $72
 	db $1b
 
-KRoolBounceAnim_2:
+KRoolBounceAnim:
 	db $84, $08, $13, $17, $13, $17, $13, $17, $13, $17, $13, $16, $83, $72, $2e, $82
 	db $00, $00, $91, $00, $97, $00, $85, $8f, $80, $72, $1b
 
-Data_05_7247_Proto:
+KRoolHurtAnim:
 	db $84, $03, $13, $17, $83, $72, $49, $85, $8f, $80, $72, $1b
 
-Data_05_7253_Proto:
+KRoolTurnAnim:
 	db $11, $15, $90, $15, $11, $80, $72, $1b
 
-Data_05_725b_Proto:
+KRoolFireAnim:
 	db $1b, $80, $72, $1b, $03, $07, $0b, $0f, $80, $72, $63
 
 ; knocked-away sequence shaped like BleakDefeatAnim; no reference
@@ -10686,40 +10641,48 @@ KRoolAnim2_Unused:
 	db $97, $bd, $91, $dd, $17, $82, $ec, $0a, $17, $17, $17, $17, $95
 ELIF _JPPROTO
 
-Data_05_6f8f_JPProto:
+KRoolIdleAnim:
 	db $81, $69, $03, $07, $0b, $0f, $0f, $0f, $0f, $0f, $0f, $0b, $07, $03, $80, $6f
 	db $8f
 
-Data_05_6fa0_JPProto:
+; US 05:7255
+KRoolBounceAnim_JPProto:
 	db $84, $08, $13, $17, $13, $17, $13, $17, $13, $17, $13, $16, $83, $6f, $a2, $82
 	db $00, $00, $91, $00, $97, $00, $85, $8f, $80, $6f, $8f
 
-Data_05_6fbb_JPProto:
+; US 05:7270
+KRoolHurtAnim_JPProto:
 	db $84, $03, $13, $17, $83, $6f, $bd, $85, $8f, $80, $6f, $8f
 
-Data_05_6fc7_JPProto:
+; US 05:727c
+KRoolTurnAnim_JPProto:
 	db $11, $15, $90, $15, $11, $80, $6f, $8f
 
-Data_05_6fcf_JPProto:
+; US 05:7284
+KRoolFireAnim_JPProto:
 	db $1b, $80, $6f, $8f, $03, $07, $0b, $0f, $80, $6f, $d7, $97, $bd, $91, $dd, $17
 	db $82, $ec, $0a, $17, $17, $17, $17, $95
 ELIF _JP
 
-Data_05_6f8f_JPProto:
+KRoolIdleAnim:
 	db $81, $69, $03, $07, $0b, $0f, $0f, $0f, $0f, $0f, $0f, $0b, $07, $03, $80, $6f
 	db $09
 
-Data_05_6f1a_JP:
+; US 05:7255
+KRoolBounceAnim_JP:
 	db $84, $08, $13, $17, $13, $17, $13, $17, $13, $17, $13, $16, $83, $6f, $1c, $82
 	db $00, $00, $91, $00, $97, $00, $85, $8f, $80, $6f, $09
 
-Data_05_6f35_JP:
+; US 05:7270
+KRoolHurtAnim_JP:
 	db $84, $03, $13, $17, $83, $6f, $37, $85, $8f, $80, $6f, $09
 
-Data_05_6f41_JP:
+; US 05:727c
+KRoolTurnAnim_JP:
 	db $11, $15, $90, $15, $11, $80, $6f, $09
 
-Data_05_6f49_JP:
+; US 05:7284
+KRoolFireAnim_JP:
 	db $1b, $80, $6f, $09, $03, $07, $0b, $0f, $80, $6f, $51, $97, $bd, $91, $dd, $17
 	db $82, $ec, $0a, $17, $17, $17, $17, $95
 ENDC
@@ -10733,7 +10696,7 @@ BleakInit:
 	set 0, [hl]
 	set 1, [hl]
 	xor a, a
-	ld [wBossVar1], a
+	ld [wBossShotSpeed], a
 	ld [wBossVulnerable], a
 	ld [wMapAutoWalkTable], a
 	ld bc, BleakScript
@@ -10747,7 +10710,7 @@ BleakInit:
 BleakUpdate:
 	ld h, d
 	ld l, e
-	ld de, Data_05_72d6
+	ld de, BleakStateTable
 	push hl
 	call BossRunState
 	pop hl
@@ -10760,7 +10723,8 @@ BleakUpdate:
 	res 0, [hl]
 	ret
 
-Data_05_72d6:
+; 8 big-endian code pointers
+BleakStateTable:
 	dwbe BleakWait
 	dwbe BleakAim
 	dwbe BleakThrow
@@ -10840,15 +10804,7 @@ BleakHurt:
 	ld [hl], e
 	ld a, $1a
 	ld [wSfxRequest1], a
-IF _US || _REVA
 	ld bc, BleakHurtAnim
-ELIF _PROTO
-	ld bc, BleakHurtAnim_2
-ELIF _JPPROTO
-	ld bc, BleakHurtAnim_3
-ELIF _JP
-	ld bc, BleakHurtAnim_4
-ENDC
 	jp SetObjectAnimation
 
 ; state 3
@@ -10895,14 +10851,12 @@ BleakJump:
 .l737a:
 	res 4, e
 	ld [hl], e
-IF _US || _REVA
+IF _ENGLISH
 	ld bc, BleakJumpAnim
-ELIF _PROTO
-	ld bc, Data_05_757a_Proto
 ELIF _JPPROTO
-	ld bc, Data_05_72ee_JPProto
+	ld bc, BleakJumpAnim_JPProto
 ELIF _JP
-	ld bc, Data_05_7268_JP
+	ld bc, BleakJumpAnim_JP
 ENDC
 	jp SetObjectAnimation
 
@@ -11029,15 +10983,7 @@ BleakCheckHit:
 	inc a
 	ld [wMapAutoWalkTable], a
 	sla a
-IF _US || _REVA
 	ld de, BleakPhaseScripts
-ELIF _PROTO
-	ld de, BleakPhaseScripts_2
-ELIF _JPPROTO
-	ld de, BleakPhaseScripts_3
-ELIF _JP
-	ld de, BleakPhaseScripts_4
-ENDC
 	add a, e
 	ld e, a
 	ld a, d
@@ -11070,15 +11016,15 @@ BleakPhaseScripts:
 	db $74, $7c, $74, $ac, $74, $f4, $75, $3e, $75, $96
 ELIF _PROTO
 
-BleakPhaseScripts_2:
+BleakPhaseScripts:
 	db $74, $53, $74, $83, $74, $cb, $75, $15, $75, $6d
 ELIF _JPPROTO
 
-BleakPhaseScripts_3:
+BleakPhaseScripts:
 	db $71, $c7, $71, $f7, $72, $3f, $72, $89, $72, $e1
 ELIF _JP
 
-BleakPhaseScripts_4:
+BleakPhaseScripts:
 	db $71, $41, $71, $71, $71, $b9, $72, $03, $72, $5b
 ENDC
 
@@ -11117,24 +11063,26 @@ BleakJumpAnim:
 	db $97, $d8, $82, $00, $28, $80, $75, $98
 ELIF _PROTO
 
-BleakHurtAnim_2:
+BleakHurtAnim:
 	db $17, $17, $85, $8f, $80, $75, $6f
 
-Data_05_757a_Proto:
+BleakJumpAnim:
 	db $97, $d8, $82, $00, $28, $80, $75, $6f
 ELIF _JPPROTO
 
-BleakHurtAnim_3:
+BleakHurtAnim:
 	db $17, $17, $85, $8f, $80, $72, $e3
 
-Data_05_72ee_JPProto:
+; US 05:75a3
+BleakJumpAnim_JPProto:
 	db $97, $d8, $82, $00, $28, $80, $72, $e3
 ELIF _JP
 
-BleakHurtAnim_4:
+BleakHurtAnim:
 	db $17, $17, $85, $8f, $80, $72, $5d
 
-Data_05_7268_JP:
+; US 05:75a3
+BleakJumpAnim_JP:
 	db $97, $d8, $82, $00, $28, $80, $72, $5d
 ENDC
 
@@ -11148,27 +11096,19 @@ KaosInit:
 	ld l, e
 	xor a, a
 	ld [wShopScriptPtr], a
-	ld [wBossVar1], a
+	ld [wBossShotSpeed], a
 	ld bc, KaosScript
 	call BossSetScript
 	ld c, $03
 	call SetObjectCollisionType
-IF _US || _REVA
 	ld bc, KaosIdleAnim
-ELIF _PROTO
-	ld bc, KaosIdleAnim_2
-ELIF _JPPROTO
-	ld bc, KaosIdleAnim_3
-ELIF _JP
-	ld bc, KaosIdleAnim_4
-ENDC
 	jp SetObjectAnimation
 
 ; object $4D
 KaosUpdate:
 	ld h, d
 	ld l, e
-	ld de, Data_05_75e8
+	ld de, KaosStateTable
 	push hl
 	call BossRunState
 	pop hl
@@ -11181,7 +11121,8 @@ KaosUpdate:
 	res 0, [hl]
 	ret
 
-Data_05_75e8:
+; 8 big-endian code pointers
+KaosStateTable:
 	dwbe KaosWait
 	dwbe KaosFireFromCenter
 	dwbe KaosFireFromSide
@@ -11323,15 +11264,7 @@ KaosDefeat:
 	set 1, [hl]
 	ld c, $00
 	call SetObjectCollisionType
-IF _US || _REVA
 	ld bc, KaosDefeatAnim
-ELIF _PROTO
-	ld bc, KaosDefeatAnim_2
-ELIF _JPPROTO
-	ld bc, KaosDefeatAnim_3
-ELIF _JP
-	ld bc, KaosDefeatAnim_4
-ENDC
 	call SetObjectAnimation
 	jp BossDefeated
 
@@ -11374,22 +11307,20 @@ KaosCheckHit:
 	ret z
 	bit 1, [hl]
 	ret z
-	ld a, [wBossVar1]
+	ld a, [wBossShotSpeed]
 IF _JP
 	cp a, $03
 	ret nc
 ENDC
 	inc a
-	ld [wBossVar1], a
+	ld [wBossShotSpeed], a
 	sla a
-IF _US || _REVA
+IF _ENGLISH
 	ld de, KaosPhaseScripts
-ELIF _PROTO
-	ld de, Data_05_7704_Proto
 ELIF _JPPROTO
-	ld de, Data_05_7478_JPProto
+	ld de, KaosPhaseScripts_JPProto
 ELIF _JP
-	ld de, Data_05_73f5_JP
+	ld de, KaosPhaseScripts_JP
 ENDC
 	add a, e
 	ld e, a
@@ -11430,15 +11361,17 @@ KaosPhaseScripts:
 	db $77, $f6, $78, $1e, $78, $46, $78, $6c
 ELIF _PROTO
 
-Data_05_7704_Proto:
+KaosPhaseScripts:
 	db $77, $cd, $77, $f5, $78, $1d, $78, $43
 ELIF _JPPROTO
 
-Data_05_7478_JPProto:
+; US 05:772d
+KaosPhaseScripts_JPProto:
 	db $75, $41, $75, $69, $75, $91, $75, $b7
 ELIF _JP
 
-Data_05_73f5_JP:
+; US 05:772d
+KaosPhaseScripts_JP:
 	db $74, $be, $74, $e6, $75, $0e, $75, $34
 ENDC
 
@@ -11469,15 +11402,7 @@ KaosPatrolPathA:
 	ld [wShopScriptPtr], a
 	ld c, $05
 	call SetObjectCollisionType
-IF _US || _REVA
 	ld bc, KaosIdleAnim
-ELIF _PROTO
-	ld bc, KaosIdleAnim_2
-ELIF _JPPROTO
-	ld bc, KaosIdleAnim_3
-ELIF _JP
-	ld bc, KaosIdleAnim_4
-ENDC
 	call SetObjectAnimation
 	ld bc, KaosPathA
 	ld de, KaosPathA
@@ -11544,15 +11469,7 @@ KaosPatrolPathB:
 	ld [hl], e
 	ld c, $05
 	call SetObjectCollisionType
-IF _US || _REVA
 	ld bc, KaosIdleAnim
-ELIF _PROTO
-	ld bc, KaosIdleAnim_2
-ELIF _JPPROTO
-	ld bc, KaosIdleAnim_3
-ELIF _JP
-	ld bc, KaosIdleAnim_4
-ENDC
 	call SetObjectAnimation
 	ld a, $01
 	ld [wShopScriptPtr], a
@@ -11570,20 +11487,10 @@ KaosScript:
 	db $00, $10, $02, $00, $02, $01, $01, $00, $00, $40, $02, $00, $02, $01, $00, $10
 	db $01, $01, $00, $40, $05, $00, $06, $d8, $00, $64, $04, $00, $00, $28, $01, $00
 	db $01, $01, $00, $14, $05, $00, $00, $0a, $02, $00, $02, $01, $00, $10, $01, $01
-IF !_JP
 	db $00, $40, $02, $00, $02, $01, $00, $10, $01, $00, $00, $40, $05, $00, $06, $da
 	db $00, $64, $04, $00, $00, $28, $01, $00, $01, $01, $00, $14, $05, $00, $02, $00
 	db $02, $01, $00, $10, $01, $01, $00, $1e, $02, $00, $02, $01, $00, $10, $01, $00
 	db $00, $28, $05, $00, $06, $de, $00, $64, $04, $00, $00, $28, $07, $00, $03, $00
-ELIF _JP
-	db $00
-
-Data_05_74ff_JP:
-	db $40, $02, $00, $02, $01, $00, $10, $01, $00, $00, $40, $05, $00, $06, $da, $00
-	db $64, $04, $00, $00, $28, $01, $00, $01, $01, $00, $14, $05, $00, $02, $00, $02
-	db $01, $00, $10, $01, $01, $00, $1e, $02, $00, $02, $01, $00, $10, $01, $00, $00
-	db $28, $05, $00, $06, $de, $00, $64, $04, $00, $00, $28, $07, $00, $03, $00
-ENDC
 
 ; animation script: holds frame 0
 KaosFireAnim:
@@ -11595,15 +11502,15 @@ KaosIdleAnim:
 	db $81, $64, $01, $05, $09, $80, $78, $7a
 ELIF _PROTO
 
-KaosIdleAnim_2:
+KaosIdleAnim:
 	db $81, $64, $01, $05, $09, $80, $78, $51
 ELIF _JPPROTO
 
-KaosIdleAnim_3:
+KaosIdleAnim:
 	db $81, $64, $01, $05, $09, $80, $75, $c5
 ELIF _JP
 
-KaosIdleAnim_4:
+KaosIdleAnim:
 	db $81, $64, $01, $05, $09, $80, $75, $42
 ENDC
 
@@ -11627,15 +11534,15 @@ KaosDefeatAnim:
 	db $81, $64, $82, $00, $0a, $84, $08, $9c, $03, $9c, $03, $83, $78, $aa, $96
 ELIF _PROTO
 
-KaosDefeatAnim_2:
+KaosDefeatAnim:
 	db $81, $64, $82, $00, $0a, $84, $08, $9c, $03, $9c, $03, $83, $78, $81, $96
 ELIF _JPPROTO
 
-KaosDefeatAnim_3:
+KaosDefeatAnim:
 	db $81, $64, $82, $00, $0a, $84, $08, $9c, $03, $9c, $03, $83, $75, $f5, $96
 ELIF _JP
 
-KaosDefeatAnim_4:
+KaosDefeatAnim:
 	db $81, $64, $82, $00, $0a, $84, $08, $9c, $03, $9c, $03, $83, $75, $72, $96
 ENDC
 
@@ -11644,19 +11551,19 @@ BarbosInit:
 	ld h, d
 	ld l, e
 	ld a, $01
-	ld [wBossVar1], a
-	ld bc, Anim_05_7a33
+	ld [wBossShotSpeed], a
+	ld bc, BarbosScript
 	call BossSetScript
 	ld c, $05
 	call SetObjectCollisionType
-	ld bc, Anim_05_7a61
+	ld bc, BarbosIdleAnim
 	jp SetObjectAnimation
 
 ; object $3C
 BarbosUpdate:
 	ld h, d
 	ld l, e
-	ld de, Data_05_78db
+	ld de, BarbosStateTable
 	push hl
 	call BossRunState
 	pop hl
@@ -11666,7 +11573,8 @@ BarbosUpdate:
 	res 0, [hl]
 	ret
 
-Data_05_78db:
+; 6 big-endian code pointers
+BarbosStateTable:
 	dwbe BarbosWait
 	dwbe BarbosSpin
 	dwbe BarbosDefeat
@@ -11708,7 +11616,7 @@ BarbosSpin:
 	ld [hl], e
 	ld c, $05
 	call SetObjectCollisionType
-	ld bc, Anim_05_7a65
+	ld bc, BarbosSpinAnim
 	jp SetObjectAnimation
 
 ; state 3
@@ -11720,7 +11628,7 @@ BarbosHurt:
 	ld [hl], e
 	ld a, $1a
 	ld [wSfxRequest1], a
-	ld bc, Anim_05_7a80
+	ld bc, BarbosHurtAnim
 	jp SetObjectAnimation
 
 ; state 2
@@ -11735,7 +11643,7 @@ BarbosDefeat:
 	ld l, a
 	ld c, $00
 	call SetObjectCollisionType
-	ld bc, Anim_05_7a98
+	ld bc, BarbosDefeatAnim
 	call SetObjectAnimation
 	jp BossDefeated
 
@@ -11766,10 +11674,10 @@ BarbosLurchinPhase:
 	dec bc
 	ld a, d
 	ld [bc], a
-	ld a, [wBossVar1]
+	ld a, [wBossShotSpeed]
 	ld b, $04
 	sub a, b
-	ld [wBossVar1], a
+	ld [wBossShotSpeed], a
 	ld a, $0f
 	ld [hl], a
 	ret
@@ -11797,10 +11705,10 @@ BarbosLurchinPhase:
 .l7990:
 	res 4, e
 	ld [hl], e
-	ld a, [wBossVar1]
+	ld a, [wBossShotSpeed]
 	ld b, $04
 	add a, b
-	ld [wBossVar1], a
+	ld [wBossShotSpeed], a
 	ld a, $ff
 	ld [wShopScriptPtr], a
 	ld a, l
@@ -11899,7 +11807,8 @@ BossDefeated:
 	ld a, $15
 	jp SpawnObject
 
-Anim_05_7a33:
+; boss script of (state, parameter) pairs, not an animation, although it is written with frame macros here
+BarbosScript:
 	frame 0, 3
 	frame 2, 5
 	frame 0, 4
@@ -11947,16 +11856,18 @@ Anim_05_7a33:
 	frame 0, 5
 	frame 0, 3
 
-Anim_05_7a61:
+; animation script (sprite $1E)
+BarbosIdleAnim:
 	anim_sprite $1e
 	frame 0, 3
 	anim_end
 
-Anim_05_7a65:
+; animation script
+BarbosSpinAnim:
 	anim_sprite $1e
 	anim_setloop $03
 
-Anim_05_7a69:
+BarbosSpinAnim_Loop:
 	frame 0, 6
 	frame 1, 6
 	frame 2, 6
@@ -11971,15 +11882,16 @@ Anim_05_7a69:
 	frame 3, 6
 	frame 2, 6
 	frame 1, 6
-	anim_loop Anim_05_7a69
+	anim_loop BarbosSpinAnim_Loop
 	frame 0, 6
 	anim_state $8f
-	anim_jump Anim_05_7a61
+	anim_jump BarbosIdleAnim
 
-Anim_05_7a80:
+; animation script
+BarbosHurtAnim:
 	anim_setloop $03
 
-Anim_05_7a82:
+BarbosHurtAnim_Loop:
 	frame 0, 3
 	frame 1, 3
 	frame 2, 3
@@ -11994,11 +11906,12 @@ Anim_05_7a82:
 	frame 3, 3
 	frame 2, 3
 	frame 1, 3
-	anim_loop Anim_05_7a82
+	anim_loop BarbosHurtAnim_Loop
 	anim_state $8f
-	anim_jump Anim_05_7a61
+	anim_jump BarbosIdleAnim
 
-Anim_05_7a98:
+; animation script
+BarbosDefeatAnim:
 	anim_sprite $1e
 	anim_velocity $0a, $00
 	frame 1, 5
@@ -12010,9 +11923,9 @@ Anim_05_7a98:
 	frame 7, 5
 	anim_setloop $05
 
-Anim_05_7aa6:
+BarbosDefeatAnim_Loop:
 	anim_wait $03
-	anim_loop Anim_05_7aa6
+	anim_loop BarbosDefeatAnim_Loop
 	anim_despawn
 
 ; object $4B
@@ -12020,7 +11933,7 @@ ArichInit:
 	ld h, d
 	ld l, e
 	ld a, $00
-	ld [wBossVar1], a
+	ld [wBossShotSpeed], a
 	ld bc, ArichScript
 	call BossSetScript
 	ld c, $00
@@ -12032,7 +11945,7 @@ ArichInit:
 ArichUpdate:
 	ld h, d
 	ld l, e
-	ld de, Data_05_7ad5
+	ld de, ArichStateTable
 	push hl
 	call BossRunState
 	pop hl
@@ -12042,7 +11955,8 @@ ArichUpdate:
 	res 0, [hl]
 	ret
 
-Data_05_7ad5:
+; 7 big-endian code pointers
+ArichStateTable:
 	dwbe ArichWait
 	dwbe ArichReturn
 	dwbe ArichDefeat
@@ -12087,15 +12001,7 @@ ArichBounceAway:
 	ld a, $46
 	ld c, $05
 	call SetObjectCollisionType
-IF _US || _REVA
 	ld bc, ArichHurtAnim
-ELIF _PROTO
-	ld bc, ArichHurtAnim_2
-ELIF _JPPROTO
-	ld bc, ArichHurtAnim_3
-ELIF _JP
-	ld bc, ArichHurtAnim_4
-ENDC
 	jp SetObjectAnimation
 
 ; state 0
@@ -12157,15 +12063,7 @@ ArichReturn:
 	ld a, [bc]
 	cp a, $01
 	jr nz, .l7b6d
-IF _US || _REVA
 	ld bc, ArichReturnAnim
-ELIF _PROTO
-	ld bc, ArichReturnAnim_2
-ELIF _JPPROTO
-	ld bc, ArichReturnAnim_3
-ELIF _JP
-	ld bc, ArichReturnAnim_4
-ENDC
 	call SetObjectAnimation
 .l7b6d:
 	ld bc, ArichReturnPath
@@ -12217,15 +12115,7 @@ ArichSwoop:
 	ld [hl], a
 	ld c, $00
 	call SetObjectCollisionType
-IF _US || _REVA
 	ld bc, ArichHurtAnim
-ELIF _PROTO
-	ld bc, ArichHurtAnim_2
-ELIF _JPPROTO
-	ld bc, ArichHurtAnim_3
-ELIF _JP
-	ld bc, ArichHurtAnim_4
-ENDC
 	call SetObjectAnimation
 	ret
 .l7bba:
@@ -12249,10 +12139,10 @@ ENDC
 	call SetObjectCollisionType
 	ld bc, ArichSwoopPathA
 	ld de, ArichSwoopPathA
-	ld a, [wBossVar1]
+	ld a, [wBossShotSpeed]
 	cpl
 	and a, $01
-	ld [wBossVar1], a
+	ld [wBossShotSpeed], a
 	jr z, .l7be4
 	ld bc, ArichSwoopPathB
 	ld de, ArichSwoopPathB
@@ -12280,15 +12170,7 @@ ArichDefeat:
 	res 0, [hl]
 	ld c, $00
 	call SetObjectCollisionType
-IF _US || _REVA
 	ld bc, ArichDefeatAnim
-ELIF _PROTO
-	ld bc, ArichDefeatAnim_2
-ELIF _JPPROTO
-	ld bc, ArichDefeatAnim_3
-ELIF _JP
-	ld bc, ArichDefeatAnim_4
-ENDC
 	call SetObjectAnimation
 	jp BossDefeated
 
@@ -12300,15 +12182,7 @@ ArichSpit:
 	res 4, e
 	ld [hl], e
 	push bc
-IF _US || _REVA
 	ld bc, ArichSpitAnim
-ELIF _PROTO
-	ld bc, ArichSpitAnim_2
-ELIF _JPPROTO
-	ld bc, ArichSpitAnim_3
-ELIF _JP
-	ld bc, ArichSpitAnim_4
-ENDC
 	call SetObjectAnimation
 	pop bc
 	inc c
@@ -12403,48 +12277,48 @@ ArichDefeatAnim:
 	db $82, $00, $32, $84, $05, $00, $04, $08, $83, $7d, $25, $96
 ELIF _PROTO
 
-ArichSpitAnim_2:
+ArichSpitAnim:
 	db $03, $07, $0b, $07, $03, $85, $8f, $80, $7c, $bf
 
-ArichReturnAnim_2:
+ArichReturnAnim:
 	db $84, $03, $02, $0c, $06, $0c, $0a, $0c, $06, $0c, $83, $7c, $cf, $00, $80, $7c
 	db $bf
 
-ArichHurtAnim_2:
+ArichHurtAnim:
 	db $84, $08, $02, $06, $0a, $06, $02, $06, $0a, $06, $83, $7c, $e0, $82, $00, $00
 	db $91, $00, $97, $00, $85, $8f, $80, $7c, $bf
 
-ArichDefeatAnim_2:
+ArichDefeatAnim:
 	db $82, $00, $32, $84, $05, $00, $04, $08, $83, $7c, $fc, $96
 ELIF _JPPROTO
 
-ArichSpitAnim_3:
+ArichSpitAnim:
 	db $03, $07, $0b, $07, $03, $85, $8f, $80, $7a, $33
 
-ArichReturnAnim_3:
+ArichReturnAnim:
 	db $84, $03, $02, $0c, $06, $0c, $0a, $0c, $06, $0c, $83, $7a, $43, $00, $80, $7a
 	db $33
 
-ArichHurtAnim_3:
+ArichHurtAnim:
 	db $84, $08, $02, $06, $0a, $06, $02, $06, $0a, $06, $83, $7a, $54, $82, $00, $00
 	db $91, $00, $97, $00, $85, $8f, $80, $7a, $33
 
-ArichDefeatAnim_3:
+ArichDefeatAnim:
 	db $82, $00, $32, $84, $05, $00, $04, $08, $83, $7a, $70, $96
 ELIF _JP
 
-ArichSpitAnim_4:
+ArichSpitAnim:
 	db $03, $07, $0b, $07, $03, $85, $8f, $80, $79, $b0
 
-ArichReturnAnim_4:
+ArichReturnAnim:
 	db $84, $03, $02, $0c, $06, $0c, $0a, $0c, $06, $0c, $83, $79, $c0, $00, $80, $79
 	db $b0
 
-ArichHurtAnim_4:
+ArichHurtAnim:
 	db $84, $08, $02, $06, $0a, $06, $02, $06, $0a, $06, $83, $79, $d1, $82, $00, $00
 	db $91, $00, $97, $00, $85, $8f, $80, $79, $b0
 
-ArichDefeatAnim_4:
+ArichDefeatAnim:
 	db $82, $00, $32, $84, $05, $00, $04, $08, $83, $79, $ed, $96
 ENDC
 
@@ -12817,13 +12691,22 @@ SetObjectCollisionType:
 	or a, b
 	ld [hl], a
 	ret
-IF !_JP
+IF _ENGLISH
 
 ; unused tail of the bank: memory residue, no structure and no reference
+Bank05Padding_2:
+	baserom_rest
+ELIF _JPPROTO
+
 Bank05Padding:
+	baserom $0001
+
+; unused tail of the bank: memory residue, no structure and no reference
+Bank05Padding_2:
 	baserom_rest
 ELIF _JP
 
-Bank05Padding_2:
+; zero fill
+Bank05Padding:
 	ds 1115, $00
 ENDC
