@@ -1,0 +1,96 @@
+[[File:DKL3 Bazuka.png|thumb|left|The drawings of Bazuka in the game]]
+'''Bazuka''' is a Kremling with a huge cannon on its shoulder that shoots barrels. The level [[Bazuka Bombard]] is named after it.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bazuka
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| Cannot be beaten; the barrels it shoots can
+|-
+| First level
+| [[Karbine Kaos]]
+|-
+| Appears in
+| 5 levels, 3 bonus stages
+|}
+
+== Behavior ==
+
+A Bazuka stands in one place, always facing the same way, and fires a barrel about every one and a half seconds. The barrel flies in a straight line at a fair speed until it hits something. There is no way to change its aim or its kind of barrel.
+
+The Bazuka itself does not hurt. A Kong can even stand on the cannon, but the recoil of the next shot throws them off.
+
+== How to get past ==
+
+Jumps, rolls, thrown [[Barrel|barrels]] and animal friends have no effect on a Bazuka. Only the barrels it fires are dangerous. Jump over them, or jump on them: that breaks the barrel. Rolling into one hurts. A thrown barrel also breaks them. Then get past the Bazuka between two shots.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! World
+! Number
+|-
+| [[Karbine Kaos]]
+| [[Great Ape Lakes]]
+| 3
+|-
+| [[Tropical Tightropes]]
+| [[Tin Can Valley]]
+| 2
+|-
+| [[Bazuka Bombard]]
+| [[Tin Can Valley]]
+| 3
+|-
+| [[Kuchuka Karnage]]
+| [[The Lost World]]
+| 4
+|-
+| [[Barrel Boulevard]]
+| [[The Lost World]]
+| 4
+|}
+
+=== Bonus stages ===
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Jungle Jeopardy]], bonus stage 2
+| 2
+|-
+| [[Kuchuka Karnage]], bonus stage 1
+| 1
+|-
+| [[Kuchuka Karnage]], bonus stage 2
+| 4
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| バズーカ
+| Bazooka
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Bazuka (technical)]]
+
+[[Category:Enemies]]

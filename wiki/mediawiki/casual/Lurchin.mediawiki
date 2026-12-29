@@ -1,0 +1,110 @@
+[[File:DKL3 Lurchin.png|thumb|left|The drawings of Lurchin in the game]]
+'''Lurchin''' is a sea urchin with long spines. Its round shell opens into two halves and closes again without pause. The boss [[Barbos]] sends out Lurchins as well.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Lurchin
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| Enguarde's stab while it is open, a thrown barrel, or a shot from an animal friend
+|-
+| First level
+| [[Seabed Shanty]]
+|-
+| Appears in
+| 9 levels, 3 bonus stages
+|}
+
+== Behavior ==
+
+Most Lurchins drift slowly up and down over two or four blocks; some stay in one place. The shell opens and closes in a fixed rhythm, about once a second, and is open for half of that time.
+
+== How to beat it ==
+
+While the shell is closed, nothing but a thrown or shot object beats a Lurchin, and [[Enguarde]] is hurt when stabbing it. While the two halves are apart, a stab works. Kongs swimming on their own should wait until there is enough room to pass.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! World
+! Number
+|-
+| [[Seabed Shanty]]
+| [[Cape Codswallop]]
+| 18
+|-
+| [[Ford Knocks]]
+| [[Cape Codswallop]]
+| 9
+|-
+| [[Coral Quarrel]]
+| [[Primate Plains]]
+| 26
+|-
+| [[Jetty Jitters]]
+| [[Primate Plains]]
+| 12
+|-
+| [[Riverbank Riot]]
+| [[Primate Plains]]
+| 10
+|-
+| [[Surface Tension]]
+| [[Blackforest Plateau]]
+| 1
+|-
+| [[Deep Reef Grief]]
+| [[Great Ape Lakes]]
+| 40
+|-
+| [[Ugly Ducting]]
+| [[Tin Can Valley]]
+| 14
+|-
+| [[Haunted Hollows]]
+| [[The Lost World]]
+| 10
+|}
+
+=== Bonus stages ===
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Coral Quarrel]], bonus stage 1
+| 8
+|-
+| [[Coral Quarrel]], bonus stage 2
+| 1
+|-
+| [[Deep Reef Grief]], bonus stage 2
+| 6
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| リラーチ
+| Reads &quot;rirachi&quot;
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Lurchin (technical)]]
+
+[[Category:Enemies]]

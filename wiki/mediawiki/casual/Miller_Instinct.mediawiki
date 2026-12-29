@@ -1,0 +1,103 @@
+[[File:DKL3 Miller Instinct.png|thumb|left|The whole level with its enemies and items]]
+'''Miller Instinct''' is the sixth and last regular level of [[Primate Plains]] in ''[[Donkey Kong Land III]]''. It is a narrow, very tall mill, and most of it is a flight with [[Squawks]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Miller Instinct
+!
+|-
+| World
+| [[Primate Plains]]
+|-
+| Setting
+| Mill
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| No
+|-
+| Animal friends
+| [[Squawks]]
+|-
+| Next level
+| [[Bleak Magic]]
+|}
+
+== Overview ==
+
+The Kongs start at the bottom left and climb a few floors on foot. An [[Animal Barrel]] then turns them into Squawks, and the way goes up through shafts and corridors guarded by 27 [[Buzz|Buzzes]]. [[Re-Koil|Re-Koils]] and [[Bristles]] are on the floors between them. Next to the [[Star Barrel]] there is a second barrel with Squawks for Kongs who arrive without Squawks.
+
+After the Star Barrel, the shafts open into a large room with several levels, linked by a shaft in the middle and more at the sides. At the top of the middle shaft, one corridor leads left and one leads right. [[No Animal Sign|No Animal Signs]] in both turn Squawks back into the Kongs. The left corridor is the way on: from there the last floors are climbed on foot and with [[Moving Platform|moving platforms]] to the [[Goal Flag|goal flag]] at the top left.
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| Above the sloping bridge near the start
+|-
+| O
+| At the edge of a small shaft in the first flight
+|-
+| N
+| In the large room, near the bottom right corner
+|-
+| G
+| On the top floor, above the bridge between the Bristles
+|}
+
+=== DK Coin ===
+
+[[Koin]] is on the ledge just below the first Animal Barrel, so go there before taking Squawks. The [[Steel Keg]] stands at the left wall next to the Animal Barrel. Koin has to be hit from behind.
+
+=== Bear Coins ===
+
+* In the large room, on the left side, one level above the bottom
+
+== Bonus stages ==
+
+# '''Collect the Stars!''' (30 seconds) From Koin, move right to the edge of the ledge and jump right. The [[Bonus Barrel]] is invisible and hangs at the wall, just above the [[Barrel Cannon]] that shoots up to Koin. In the stage, collect all 36 stars on the ledges and along four [[Rope|ropes]].
+# '''Find the Token!''' (20 seconds) At the top of the middle shaft of the large room, go right. The Bonus Barrel is at the end of that corridor, past the No Animal Sign. In the stage, the player turns six Barrel Cannons to shoot the Kongs from one to the next, up to the [[Bonus Coin]] at the top right.
+
+== Bear's hint ==
+
+[[Bear]] sells this hint in the [[Sheepy Shop]] of Primate Plains:
+
+<blockquote>Miller Instinct, move away to the right from Koin.
+</blockquote>
+It describes the way to the first bonus stage.
+
+== Enemies ==
+
+* [[Bristles]] (8)
+* [[Buzz]] (27)
+* [[Koin]] (1)
+* [[Re-Koil]] (5)
+* [[Sneek]] (6)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| スコークスのすいしゃごや
+| Squawks's Water Mill
+|}
+
+== See also ==
+
+* [[Miller Instinct (technical)]]
+
+[[Category:Levels]]
+[[Category:Primate Plains]]

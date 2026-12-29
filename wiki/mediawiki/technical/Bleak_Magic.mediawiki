@@ -1,0 +1,105 @@
+'''Bleak Magic''' is stage <code>$25</code> in the code of ''Donkey Kong Land III''. This page lists what the ROM stores about it. For a description of the level, see [[Bleak Magic]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bleak Magic
+!
+|-
+| World
+| [[Primate Plains (technical)|Primate Plains]], map point 9
+|-
+| Level ID
+| <code>$25</code>
+|-
+| Header
+| <code>LevelHeader_BleakMagic</code>, <code>10:40fb</code>
+|-
+| Map
+| <code>Map_BleakMagic</code>, <code>1a:7d9d</code>
+|-
+| Size
+| 7 x 9 blocks (224 x 288 pixels)
+|-
+| Tileset
+| <code>Snow</code>
+|-
+| Song
+| <code>$1B</code>, <code>SONG_BOSS</code>
+|-
+| Flags
+| <code>$09</code>
+|-
+| Water line
+| none
+|-
+| Start
+| (4,6)
+|-
+| Deadly depth
+| <code>$0140</code> pixels
+|}
+
+Positions are blocks of 32 x 32 pixels, counted from the top left corner, starting at (0,0). All data is for US v1.0.
+
+== Boss and enemies ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Bleak
+| style="text-align: right;"| 1
+| (1,6)
+|}
+
+== Differences between versions ==
+
+* The map and its objects are the same in all five builds.
+* The Japanese name is ゆきのかいじん ブリーク (&quot;Snow Phantom, Bleak&quot;).
+
+{| class="wikitable"
+|-
+! Build
+! Header
+! Map
+|-
+| US v1.0
+| <code>10:40fb</code>
+| <code>1a:7d9d</code>
+|-
+| US v1.1
+| <code>10:40fb</code>
+| <code>1a:7d9d</code>
+|-
+| English prototype
+| <code>10:40fb</code>
+| <code>1a:7da9</code>
+|-
+| Japanese prototype
+| <code>10:40fb</code>
+| <code>1a:7d9d</code>
+|-
+| Japanese release
+| <code>10:40fd</code>
+| <code>1a:7d9d</code>
+|}
+
+== Notes ==
+
+* Header flags <code>$09</code>: bit 0 makes the ground slippery, bit 3 makes the Kongs start facing left.
+
+== Pictures ==
+
+<code>python3 tools/extract_assets.py --only levels us</code> writes the map to <code>assets/us/levels/main/37_BleakMagic.png</code>.
+
+== See also ==
+
+* [[Bleak Magic]], the player's article
+* [[Level format (technical)|Level format]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Levels]]
+[[Category:Primate Plains]]

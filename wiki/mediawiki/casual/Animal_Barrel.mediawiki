@@ -1,0 +1,88 @@
+[[File:DKL3 Animal Barrel.png|thumb|left|The five pictures: Ellie, Squawks, Enguarde, Squitter and an unused snake]]
+An '''Animal Barrel''' turns the Kongs into one of the [[Animal Friends|animal friends]] in ''[[Donkey Kong Land III]]''. A dark picture on the barrel shows which one.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Animal Barrel
+!
+|-
+| Effect
+| Turns the Kongs into an animal
+|-
+| Number
+| 23 in levels, 5 in bonus stages
+|}
+
+== How it works ==
+
+A Kong touches the barrel, it shakes and breaks, and the player goes on as the animal. For a second after the change nothing can hurt the animal. If the player already is that animal and the second Kong is missing, the barrel brings the partner back.
+
+The change lasts until a [[No Animal Sign]].
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! Animal
+|-
+| [[Seabed Shanty]]
+| [[Enguarde]], [[Enguarde]] (bonus stage)
+|-
+| [[Ford Knocks]]
+| [[Enguarde]]
+|-
+| [[Koco Channel]]
+| [[Enguarde]] (bonus stage), [[Squitter]]
+|-
+| [[Barbos's Bastion]]
+| [[Enguarde]]
+|-
+| [[Coral Quarrel]]
+| [[Enguarde]]
+|-
+| [[Minky Mischief]]
+| [[Squawks]]
+|-
+| [[Miller Instinct]]
+| [[Squawks]]
+|-
+| [[Redwood Rampage]]
+| [[Squawks]]
+|-
+| [[Footloose Falls]]
+| [[Ellie]]
+|-
+| [[Deep Reef Grief]]
+| [[Enguarde]]
+|-
+| [[Karbine Kaos]]
+| [[Squitter]]
+|-
+| [[Rickety Rapids]]
+| [[Ellie]]
+|-
+| [[Ugly Ducting]]
+| [[Squawks]], [[Squawks]] (bonus stage)
+|-
+| [[Stalagmite Frights]]
+| [[Squitter]]
+|-
+| [[Kuchuka Karnage]]
+| [[Squawks]] (bonus stage)
+|-
+| [[Haunted Hollows]]
+| [[Squitter]] (bonus stage)
+|-
+| [[Rainforest Rumble]]
+| [[Ellie]], [[Squawks]]
+|-
+| [[Ghoulish Grotto]]
+| [[Squawks]]
+|}
+
+== See also ==
+
+* [[Animal Barrel (technical)]]
+
+[[Category:Barrels]]

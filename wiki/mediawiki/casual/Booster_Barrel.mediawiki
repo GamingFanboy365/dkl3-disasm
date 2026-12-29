@@ -1,0 +1,61 @@
+[[File:DKL3 Booster Barrel.png|thumb|left|The Booster Barrel with its flame]]
+The '''Booster Barrel''' is a barrel with a flame at the bottom that flies straight up like a rocket. In ''[[Donkey Kong Land III]]'' it is used mostly in the waterfall levels.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Booster Barrel
+!
+|-
+| Effect
+| Carries the player upward
+|-
+| Number
+| 35 in levels, 16 in bonus stages
+|}
+
+== How it works ==
+
+A Kong jumps into the barrel and it takes off. It rises until its fuel is used up, throws the Kong a little further up and falls away. The way up cannot be changed, but after the throw the Kong can move left and right in the air. How far a Booster Barrel goes depends on the barrel. The weakest ones lift a Kong by about one screen height, the strongest by more than two.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! style="text-align: right;"| In the level
+! style="text-align: right;"| Bonus stage 1
+! style="text-align: right;"| Bonus stage 2
+|-
+| [[Rocketeer Rally]]
+| style="text-align: right;"| 24
+| style="text-align: right;"| -
+| style="text-align: right;"| 6
+|-
+| [[Footloose Falls]]
+| style="text-align: right;"| 4
+| style="text-align: right;"| 1
+| style="text-align: right;"| 2
+|-
+| [[Rickety Rapids]]
+| style="text-align: right;"| 6
+| style="text-align: right;"| 2
+| style="text-align: right;"| 1
+|-
+| [[Stalagmite Frights]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Barrel Boulevard]]
+| style="text-align: right;"| -
+| style="text-align: right;"| 4
+| style="text-align: right;"| -
+|}
+
+The Japanese name of [[Rocketeer Rally]] is タルでたきのぼり, &quot;Up the Waterfall by Barrel&quot;.
+
+== See also ==
+
+* [[Booster Barrel (technical)]]
+
+[[Category:Barrels]]

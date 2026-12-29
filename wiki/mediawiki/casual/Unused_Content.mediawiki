@@ -1,0 +1,57 @@
+[[File:DKL3 Unused content.png|thumb|left|The rhinoceros that appears in no level]]
+'''Unused content''' is what is stored on the cartridge of ''[[Donkey Kong Land III]]'' but never appears in normal play. It hints at ideas that were given up during development.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Unused content
+!
+|-
+| Sprites
+| 8
+|-
+| Finished songs
+| 6
+|-
+| Numbered sound effects
+| 31
+|-
+| Moves
+| Floating on rising air
+|}
+
+== Characters and moves ==
+
+* '''Floating.''' Both Kongs still have a move for riding a stream of rising air. Dixie lies flat, and Up and Down change how fast she rises. No level contains such air.
+* '''A fifth animal friend.''' The game has room for one more playable [[Animal Friends|animal]]. A snake icon for the status bar and an [[Animal Barrel|animal barrel]] with a snake are left, but no moves or pictures of the animal. The series has a snake called Rattly, but this game does not give a name.
+* '''A second stab for [[Enguarde]]''' that reaches about twice as far.
+
+== Pictures ==
+
+* A rhinoceros walking or running. It is very likely Rambi, but nothing on the cartridge says so.
+* A parrot that is drawn differently from [[Squawks]]
+* A barrel marked TNT, tumbling
+* Six barrels with marks on them, such as a cross, a tick and an exclamation mark
+* A small figure with a long striped tail. Who it is cannot be told.
+* A small spinning coin with clock hands
+* An arrowhead, and some dust
+* A waving chequered flag
+* [[Koin]] being knocked over, and [[Ellie]] spraying water with a stretched trunk
+
+== Enemies ==
+
+A [[Koco]] that should swim up and down was started but never finished. It appears when it is put into a level by hand, but it does not move. A [[Booty Bird]] that carries nothing works, but no level has one.
+
+== Music and sound ==
+
+Six finished songs are never played. One is stored with the level music and runs for about 70 seconds before it repeats. The other five are kept in a block of their own. The comparison with the songs that are used found no match. Of the 41 numbered sound effects the game uses only ten. See [[Music]].
+
+== In the Japanese version ==
+
+''[[Donkey Kong GB: Dinky Kong & Dixie Kong|Donkey Kong GB]]'' still holds the title screen of its prototype, &quot;DONKEY KONG LAND 2&quot;, and even has colors for it. It also has color layouts for 16 pictures that are not on the cartridge. Some of them have the shape of pictures from a story sequence, but that is only a guess.
+
+== See also ==
+
+* [[Unused content (technical)]]
+* [[Version differences]]
+
+[[Category:Game]]

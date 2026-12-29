@@ -1,0 +1,164 @@
+'''Lurchin''' is an enemy object of ''[[Donkey Kong Land III]]''. For a description of the enemy in play, see [[Lurchin]]. How objects work in general is described in [[Object system (technical)|Object System]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Lurchin
+!
+|-
+| Object type
+| <code>OBJ_LURCHIN</code> (<code>$25</code>)
+|-
+| Sprite
+| <code>SPR_LURCHIN</code> (<code>$0D</code>)
+|-
+| Set up
+| <code>LurchinInit</code>, <code>03:584e</code>
+|-
+| Every frame
+| <code>LurchinUpdate</code>, <code>03:5863</code>
+|-
+| Hit type
+| <code>5</code> or <code>2</code>
+|}
+
+== How it works ==
+
+<code>LurchinUpdate</code> runs the shared vertical patrol and sets the hit type from the animation frame. The animation has 14 steps of 4 game frames, so one round takes 56 frames: frames 0 to 3 are closed, frames 4 to 7 open. Lurchins with speed move at 8/16 pixel per frame.
+
+Tested in the emulator with Enguarde: the stab beats a Lurchin at frames 4 to 7 and hurts Enguarde at frames 0 to 3.
+
+== Hit type ==
+
+<code>5</code> (always hurts) at frames 0 to 3, <code>2</code> (stab, jump, roll and spin beat it) at frames 4 to 7. The types are explained in [[Collision (technical)|Collision]].
+
+== Parameters ==
+
+Six bytes: facing, collision, top bound, bottom bound, speed up, speed down. Speeds are in 1/16 pixel per frame.
+
+{| class="wikitable"
+|-
+! Parameters after the facing
+! Meaning
+! Main levels
+! Bonus stages
+|-
+| <code>$00, $FF, $01, $F8, $08</code>
+| moves through 2 blocks of height at 8/16
+| 108
+| 6
+|-
+| <code>$00, $00, $00, $00, $00</code>
+| stays in place
+| 17
+| 9
+|-
+| <code>$00, $FE, $02, $F8, $08</code>
+| moves through 4 blocks of height at 8/16
+| 15
+| 0
+|}
+
+== Where it is used ==
+
+Counted from the level data of US v1.0: 140 in 9 main levels, 15 in 3 bonus stages.
+
+{| class="wikitable"
+|-
+! Level
+! Number
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| 18
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| 9
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| 26
+|-
+| [[Jetty Jitters (technical)|Jetty Jitters]]
+| 12
+|-
+| [[Riverbank Riot (technical)|Riverbank Riot]]
+| 10
+|-
+| [[Surface Tension (technical)|Surface Tension]]
+| 1
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| 40
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| 14
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| 10
+|}
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]], bonus stage 1
+| 8
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]], bonus stage 2
+| 1
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]], bonus stage 2
+| 6
+|}
+
+== Differences between the builds ==
+
+Placement, English prototype to v1.0: a Lurchin in Ford Knocks was moved, and the one at (35,39) in Haunted Hollows was removed.
+
+No difference in behavior between the five builds is known. From v1.0 on, all placements are the same in every build.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>LurchinInit</code>
+| <code>03:584e</code>
+| <code>03:584e</code>
+| <code>03:5853</code>
+| <code>03:584e</code>
+| <code>03:584e</code>
+|-
+| <code>LurchinUpdate</code>
+| <code>03:5863</code>
+| <code>03:5863</code>
+| <code>03:5868</code>
+| <code>03:5863</code>
+| <code>03:5863</code>
+|-
+| <code>LurchinAnim</code>
+| <code>03:5887</code>
+| <code>03:5887</code>
+| <code>03:588c</code>
+| <code>03:5887</code>
+| <code>03:5887</code>
+|-
+| <code>LurchinDefeatAnim</code>
+| <code>03:589c</code>
+| <code>03:589c</code>
+| <code>03:58a1</code>
+| <code>03:589c</code>
+| <code>03:589c</code>
+|}
+
+== See also ==
+
+* [[Lurchin]]
+* [[Collision (technical)|Collision]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Enemies]]

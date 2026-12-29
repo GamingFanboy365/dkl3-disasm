@@ -1,0 +1,137 @@
+[[File:DKL3 Bristles.png|thumb|left|The drawings of Bristles in the game]]
+'''Bristles''' is a hedgehog whose back is covered with sharp spines.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bristles
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| Rolling or spinning into it from the front, a thrown barrel, or a shot from an animal friend
+|-
+| First level
+| [[Liftshaft Lottery]]
+|-
+| Appears in
+| 20 levels
+|}
+
+== Behavior ==
+
+Bristles walks along the ground, a little slower than a [[Sneek]]. Most turn round only at a wall or an edge; some patrol a stretch of three blocks.
+
+== How to beat it ==
+
+Never jump on Bristles: the spines hurt even heavy [[Ellie]]. The face is the weak side. Use Kiddy's roll and Dixie's ponytail spin when Bristles is coming toward the Kongs. From behind, a roll or spin runs into the spines and hurts. A thrown [[Barrel|barrel]] works from either side.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! World
+! Number
+|-
+| [[Liftshaft Lottery]]
+| [[Cape Codswallop]]
+| 6
+|-
+| [[Minky Mischief]]
+| [[Primate Plains]]
+| 2
+|-
+| [[Riverbank Riot]]
+| [[Primate Plains]]
+| 6
+|-
+| [[Miller Instinct]]
+| [[Primate Plains]]
+| 8
+|-
+| [[Rocketeer Rally]]
+| [[Blackforest Plateau]]
+| 3
+|-
+| [[Surface Tension]]
+| [[Blackforest Plateau]]
+| 5
+|-
+| [[Redwood Rampage]]
+| [[Blackforest Plateau]]
+| 2
+|-
+| [[Jungle Jeopardy]]
+| [[Great Ape Lakes]]
+| 9
+|-
+| [[Footloose Falls]]
+| [[Great Ape Lakes]]
+| 5
+|-
+| [[Karbine Kaos]]
+| [[Great Ape Lakes]]
+| 2
+|-
+| [[Simian Shimmy]]
+| [[Great Ape Lakes]]
+| 3
+|-
+| [[Tropical Tightropes]]
+| [[Tin Can Valley]]
+| 1
+|-
+| [[Clifftop Critters]]
+| [[Tin Can Valley]]
+| 1
+|-
+| [[Bazuka Bombard]]
+| [[Tin Can Valley]]
+| 4
+|-
+| [[Stalagmite Frights]]
+| [[Tin Can Valley]]
+| 7
+|-
+| [[Kuchuka Karnage]]
+| [[The Lost World]]
+| 1
+|-
+| [[Haunted Hollows]]
+| [[The Lost World]]
+| 3
+|-
+| [[Rainforest Rumble]]
+| [[The Lost World]]
+| 5
+|-
+| [[Barrel Boulevard]]
+| [[The Lost World]]
+| 7
+|-
+| [[Ghoulish Grotto]]
+| [[The Lost World]]
+| 12
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| ブリッスルズ
+| Bristles
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Bristles (technical)]]
+
+[[Category:Enemies]]

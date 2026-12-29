@@ -1,0 +1,156 @@
+'''Skidda''' is an enemy object of ''[[Donkey Kong Land III]]''. For a description of the enemy in play, see [[Skidda]]. How objects work in general is described in [[Object system (technical)|Object System]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Skidda
+!
+|-
+| Object type
+| <code>OBJ_SKIDDA</code> (<code>$07</code>)
+|-
+| Sprite
+| <code>SPR_SKIDDA</code> (<code>$04</code>)
+|-
+| Set up
+| <code>SkiddaInit</code>, <code>03:447a</code>
+|-
+| Every frame
+| <code>SkiddaUpdate</code>, <code>03:4487</code>
+|-
+| Hit type
+| <code>2</code>
+|}
+
+== How it works ==
+
+<code>SkiddaUpdate</code> runs the shared horizontal patrol at 10/16 pixel per frame. Its defeat animation, <code>WalkerDefeatAnim</code>, is also used by [[Kobble (technical)|Kobble]].
+
+== Hit type ==
+
+<code>2</code>: hurts, unless a Kong jumps on it or rolls or spins into it. The types are explained in [[Collision (technical)|Collision]].
+
+== Parameters ==
+
+Four bytes: facing, mode, left bound, right bound. Bounds are blocks of 32 pixels relative to the block where the enemy starts.
+
+{| class="wikitable"
+|-
+! Parameters after the facing
+! Meaning
+! Main levels
+! Bonus stages
+|-
+| <code>$02, $FF, $00</code>
+| patrols from 1 block to the left to the starting block, and turns at walls and edges
+| 9
+| 0
+|-
+| <code>$02, $00, $01</code>
+| patrols from the starting block to 1 block to the right, and turns at walls and edges
+| 3
+| 4
+|-
+| <code>$03, $00, $00</code>
+| turns only at walls and edges
+| 4
+| 0
+|-
+| <code>$02, $FF, $01</code>
+| patrols from 1 block to the left to 1 block to the right, and turns at walls and edges
+| 4
+| 0
+|-
+| <code>$02, $FE, $01</code>
+| patrols from 2 blocks to the left to 1 block to the right, and turns at walls and edges
+| 1
+| 0
+|}
+
+== Where it is used ==
+
+Counted from the level data of US v1.0: 21 in 3 main levels, 4 in 2 bonus stages.
+
+{| class="wikitable"
+|-
+! Level
+! Number
+|-
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| 2
+|-
+| [[Polar Pitfalls (technical)|Polar Pitfalls]]
+| 11
+|-
+| [[Tundra Blunda (technical)|Tundra Blunda]]
+| 8
+|}
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Polar Pitfalls (technical)|Polar Pitfalls]], bonus stage 1
+| 1
+|-
+| [[Polar Pitfalls (technical)|Polar Pitfalls]], bonus stage 2
+| 3
+|}
+
+== Differences between the builds ==
+
+No difference in behavior between the five builds is known. From v1.0 on, all placements are the same in every build.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>SkiddaInit</code>
+| <code>03:447a</code>
+| <code>03:447a</code>
+| <code>03:447a</code>
+| <code>03:447a</code>
+| <code>03:447a</code>
+|-
+| <code>SkiddaUpdate</code>
+| <code>03:4487</code>
+| <code>03:4487</code>
+| <code>03:4487</code>
+| <code>03:4487</code>
+| <code>03:4487</code>
+|-
+| <code>SkiddaAnim</code>
+| <code>03:4495</code>
+| <code>03:4495</code>
+| <code>03:4495</code>
+| <code>03:4495</code>
+| <code>03:4495</code>
+|-
+| <code>SkiddaTurnAnim</code>
+| <code>03:44a3</code>
+| <code>03:44a3</code>
+| <code>03:44a3</code>
+| <code>03:44a3</code>
+| <code>03:44a3</code>
+|-
+| <code>WalkerDefeatAnim</code>
+| <code>03:44af</code>
+| <code>03:44af</code>
+| <code>03:44af</code>
+| <code>03:44af</code>
+| <code>03:44af</code>
+|}
+
+== See also ==
+
+* [[Skidda]]
+* [[Collision (technical)|Collision]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Enemies]]

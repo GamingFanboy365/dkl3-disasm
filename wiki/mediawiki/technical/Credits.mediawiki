@@ -1,0 +1,68 @@
+The '''credits''' are one scrolling routine that runs twice, once with the cast script and once with the staff script. The names are on the page [[Credits]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Credits
+!
+|-
+| Start after the last fight
+| <code>HandleGameCompletion</code>, <code>05:4001</code>
+|-
+| Routine
+| <code>RunCreditsRoll</code>, <code>05:6702</code>
+|-
+| Loop
+| <code>CreditsRollLoop</code>, <code>05:67b3</code>
+|-
+| Cast
+| <code>CastRollScript</code>, <code>05:6bac</code>
+|-
+| Staff
+| <code>StaffRollScript</code>, <code>05:68a9</code>
+|-
+| Song
+| <code>$1D</code>, <code>SONG_ENDING</code>
+|}
+
+== Script format ==
+
+A script is a list of records. The macros are in <code>include/data.inc</code>.
+
+{| class="wikitable"
+|-
+! Record
+! Bytes
+! Meaning
+|-
+| <code>credits_line</code>
+| column, ASCII text, <code>$FF</code>, delay
+| Print a line, then wait
+|-
+| <code>credits_actor</code>
+| <code>$FE</code>, delay
+| Pause and bring on the next character
+|-
+| <code>credits_end</code>
+| <code>$FF</code>
+| End of the roll
+|}
+
+A delay of n lasts 8n + 7 steps. The background scrolls up one pixel every other frame, and lines are written just outside the visible part.
+
+== Actors ==
+
+For the cast, <code>RunCreditsRoll</code> spawns object <code>$54</code> (<code>OBJ_CAST_MEMBER</code>). It changes its sprite each time a <code>credits_actor</code> record is read. The number of the current character is in <code>wCastIndex</code>. The staff roll runs without it. <code>LoadMusicData</code> copies the five [[Unused content (technical)|unused songs]] here too, but none of them is played.
+
+== Differences between versions ==
+
+* '''US v1.0 and the English prototype:''' the end of the first fade is tested with a stale flag at <code>05:6845</code>. The roll can be skipped. See [[Glitches (technical)|Glitches]].
+* '''English prototype:''' the cast script says <code>KROOL</code> instead of <code>K.ROOL</code>.
+* '''Japanese builds:''' two separate routines, <code>RunCastRoll_JP</code> (<code>05:41de</code> in the prototype, <code>05:429f</code> in the release) and <code>RunStaffRoll_JP</code> (<code>05:4053</code> and <code>05:4103</code>). The staff text, <code>StaffCreditsText_JP</code>, has the added section for the translation.
+
+== See also ==
+
+* [[Credits]]
+* [[Text format (technical)|Text format]]
+
+[[Category:Technical]]
+[[Category:Game]]

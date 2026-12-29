@@ -1,0 +1,188 @@
+The '''Booster Barrel''' is object type <code>$38</code>. For a description, see [[Booster Barrel]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Booster Barrel
+!
+|-
+| Object type
+| <code>$38</code>, <code>OBJTYPE_BOOSTER_BARREL</code>
+|-
+| Start routine
+| <code>BoosterBarrelInit</code>, <code>03:6250</code>
+|-
+| Update routine
+| <code>BoosterBarrelUpdate</code>, <code>03:626f</code>
+|-
+| Sprite
+| <code>$1B</code>, 4 frames
+|-
+| Parameter 0
+| fuel in frames
+|}
+
+== Flight ==
+
+With a player inside, the barrel rises at <code>-$28</code> (2.5 pixels per frame) and copies its position to the player in every frame. The fuel counts down by one per frame. At 0 the barrel stops, and as soon as its Y speed is 0 it is given a falling speed of <code>$32</code> and <code>LaunchPlayer</code> (<code>03:63bb</code>) sends the player up with a Y speed of <code>-$19</code>, a timer of <code>$0F</code> and no X speed. No code for steering was found.
+
+{| class="wikitable"
+|-
+! Fuel
+! style="text-align: right;"| Pixels
+! style="text-align: right;"| Number
+|-
+| 40
+| style="text-align: right;"| 100
+| style="text-align: right;"| 11
+|-
+| 50
+| style="text-align: right;"| 125
+| style="text-align: right;"| 26
+|-
+| 85
+| style="text-align: right;"| 212
+| style="text-align: right;"| 12
+|-
+| 110
+| style="text-align: right;"| 275
+| style="text-align: right;"| 2
+|}
+
+The heights are calculated from speed and fuel. In an emulator, with a barrel of 50 fuel placed by hand, the barrel rose 115 pixels and the player reached 173 pixels above the start. Holding Right had no effect in the barrel and moved the player after the launch.
+
+== Positions ==
+
+{| class="wikitable"
+|-
+! Level
+! Stage
+! style="text-align: right;"| Fuel
+! Position
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| level
+| style="text-align: right;"| 85
+| (16,8), (23,19), (2,35), (21,38), (11,53), (11,97)
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| level
+| style="text-align: right;"| 40
+| (18,12), (11,27), (23,27), (21,30), (19,41), (22,46), (6,87), (18,108)
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| level
+| style="text-align: right;"| 110
+| (4,15), (14,77)
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| level
+| style="text-align: right;"| 50
+| (18,23), (7,42), (15,58), (22,62), (6,68), (8,77), (18,83), (2,102)
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| bonus stage 2
+| style="text-align: right;"| 50
+| (6,7), (8,10), (10,13), (8,16), (6,19), (4,22)
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| level
+| style="text-align: right;"| 40
+| (26,34), (48,78)
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| level
+| style="text-align: right;"| 85
+| (42,59)
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| level
+| style="text-align: right;"| 50
+| (34,64)
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| bonus stage 1
+| style="text-align: right;"| 50
+| (12,15)
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| bonus stage 2
+| style="text-align: right;"| 50
+| (7,8), (5,16)
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| level
+| style="text-align: right;"| 85
+| (16,10), (60,17), (15,27), (6,50)
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| level
+| style="text-align: right;"| 50
+| (7,33)
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| level
+| style="text-align: right;"| 40
+| (64,40)
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| bonus stage 1
+| style="text-align: right;"| 50
+| (12,7), (3,11)
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| bonus stage 2
+| style="text-align: right;"| 50
+| (4,19)
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| level
+| style="text-align: right;"| 85
+| (22,19)
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| bonus stage 1
+| style="text-align: right;"| 50
+| (6,10), (9,10), (12,10), (15,10)
+|}
+
+== Differences between builds ==
+
+One Booster Barrel in the first bonus stage of Footloose Falls was replaced by a Barrel Cannon after the English prototype.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>BoosterBarrelInit</code>
+| <code>03:6250</code>
+| <code>03:6250</code>
+| <code>03:6250</code>
+| <code>03:6250</code>
+| <code>03:6250</code>
+|-
+| <code>BoosterBarrelUpdate</code>
+| <code>03:626f</code>
+| <code>03:626f</code>
+| <code>03:626f</code>
+| <code>03:626f</code>
+| <code>03:626f</code>
+|-
+| <code>LaunchPlayer</code>
+| <code>03:63bb</code>
+| <code>03:63bb</code>
+| <code>03:63bb</code>
+| <code>03:63bb</code>
+| <code>03:63bb</code>
+|}
+
+== See also ==
+
+* [[Booster Barrel]]
+
+[[Category:Technical]]
+[[Category:Barrels]]

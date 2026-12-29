@@ -1,0 +1,47 @@
+[[File:DKL3 Krazy Kaos.png|thumb|left|The arena with KAOS]]
+'''Krazy Kaos''' is the last stage of [[Great Ape Lakes]]. In it, the Kongs fight the machine [[KAOS]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Krazy Kaos
+!
+|-
+| World
+| [[Great Ape Lakes]]
+|-
+| Setting
+| Factory
+|-
+| Boss
+| [[KAOS]]
+|-
+| Next world
+| [[Tin Can Valley]]
+|}
+
+== Overview ==
+
+The fight takes place in a small, closed room of a factory. The floor is flat, with a wall on each side. KAOS waits in the middle of the room.
+
+There are no [[KONG Letters]], coins, [[DK Barrel|DK Barrels]] or bonus stages here. How to defeat the machine is described in the article on KAOS. After the victory the way to [[Tin Can Valley]] is open.
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| ふくしゅうのマシン カオス
+| Machine of Revenge, Kaos
+|}
+
+== See also ==
+
+* [[Krazy Kaos (technical)]]
+
+[[Category:Levels]]
+[[Category:Great Ape Lakes]]
+[[Category:Bosses]]

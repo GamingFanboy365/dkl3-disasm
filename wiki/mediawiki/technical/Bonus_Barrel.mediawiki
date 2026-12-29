@@ -1,0 +1,522 @@
+The '''Bonus Barrel''' is object type <code>$0A</code>. The [[Warp Barrel (technical)|Warp Barrel]] is the same object with another parameter. For a description, see [[Bonus Barrel]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bonus Barrel
+!
+|-
+| Object type
+| <code>$0A</code>, <code>OBJTYPE_BONUS_BARREL</code>
+|-
+| Start routine
+| <code>BonusBarrelInit</code>, <code>03:4675</code>
+|-
+| Update routine
+| <code>BonusBarrelUpdate</code>, <code>03:46ba</code>
+|-
+| Sprite
+| <code>$6D</code>, frame 0
+|-
+| Parameter 0
+| 0 first stage, 1 second stage, 2 warp room
+|-
+| Parameter 1
+| <code>$80</code> hidden, else 0
+|}
+
+== How it works ==
+
+On contact the barrel becomes visible, holds the player and stores parameter 0 as the exit code <code>wExitCode</code> and the character in <code>wCharacterBeforeBonus</code>. <code>EnterBonusStage</code> (<code>00:049c</code>) then reads the number of the stage from the level header, shows the instruction screen and loads the stage. <code>ReturnFromBonusStage</code> (<code>00:046f</code>) loads the level again and puts the player at start position 2 + parameter 0, which is one of the return positions in the header. The object is not created in Time Attack.
+
+== Positions ==
+
+{| class="wikitable"
+|-
+! Level
+! Stage
+! Barrel
+! Return position
+! Hidden
+|-
+| [[Red Wharf (technical)|Red Wharf]]
+| 1
+| (60,9)
+| (74,7)
+| -
+|-
+| [[Red Wharf (technical)|Red Wharf]]
+| 2
+| (130,2)
+| (132,7)
+| -
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| 1
+| (9,66)
+| (11,67)
+| -
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| 2
+| (49,68)
+| (51,67)
+| -
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| 1
+| (55,0)
+| (49,4)
+| -
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| 2
+| (115,9)
+| (124,2)
+| -
+|-
+| [[Total Rekoil (technical)|Total Rekoil]]
+| 1
+| (43,45)
+| (48,50)
+| yes
+|-
+| [[Total Rekoil (technical)|Total Rekoil]]
+| 2
+| (53,1)
+| (50,6)
+| -
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| 1
+| (70,3)
+| (71,3)
+| -
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| 2
+| (129,11)
+| (137,7)
+| -
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| 1
+| (27,46)
+| (26,48)
+| -
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| 2
+| (2,5)
+| (3,12)
+| -
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| 1
+| (27,60)
+| (28,59)
+| -
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| 2
+| (11,22)
+| (8,23)
+| -
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| 1
+| (28,39)
+| (27,36)
+| -
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| 2
+| (58,2)
+| (60,1)
+| -
+|-
+| [[Jetty Jitters (technical)|Jetty Jitters]]
+| 1
+| (149,0)
+| (151,3)
+| -
+|-
+| [[Jetty Jitters (technical)|Jetty Jitters]]
+| 2
+| (81,8)
+| (84,5)
+| -
+|-
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| 1
+| (234,1)
+| (234,4)
+| yes
+|-
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| 2
+| (201,7)
+| (198,5)
+| -
+|-
+| [[Riverbank Riot (technical)|Riverbank Riot]]
+| 1
+| (17,14)
+| (18,15)
+| -
+|-
+| [[Riverbank Riot (technical)|Riverbank Riot]]
+| 2
+| (143,15)
+| (144,15)
+| -
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| 1
+| (16,94)
+| (16,99)
+| yes
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| 2
+| (24,19)
+| (13,21)
+| -
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| 1
+| (23,91)
+| (24,92)
+| -
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| 2
+| (4,6)
+| (6,13)
+| -
+|-
+| [[Vertigo Verge (technical)|Vertigo Verge]]
+| 1
+| (10,34)
+| (13,34)
+| -
+|-
+| [[Vertigo Verge (technical)|Vertigo Verge]]
+| 2
+| (10,96)
+| (9,95)
+| -
+|-
+| [[Polar Pitfalls (technical)|Polar Pitfalls]]
+| 1
+| (85,10)
+| (87,6)
+| -
+|-
+| [[Polar Pitfalls (technical)|Polar Pitfalls]]
+| 2
+| (158,12)
+| (161,6)
+| -
+|-
+| [[Surface Tension (technical)|Surface Tension]]
+| 1
+| (2,3)
+| (2,6)
+| -
+|-
+| [[Surface Tension (technical)|Surface Tension]]
+| 2
+| (74,6)
+| (76,5)
+| yes
+|-
+| [[Tundra Blunda (technical)|Tundra Blunda]]
+| 1
+| (2,1)
+| (2,3)
+| yes
+|-
+| [[Tundra Blunda (technical)|Tundra Blunda]]
+| 2
+| (78,1)
+| (80,6)
+| yes
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| 1
+| (5,19)
+| (3,20)
+| -
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| 2
+| (41,24)
+| (40,25)
+| yes
+|-
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]]
+| 1
+| (53,8)
+| (61,7)
+| -
+|-
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]]
+| 2
+| (197,9)
+| (197,7)
+| -
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| 1
+| (6,52)
+| (24,51)
+| -
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| 2
+| (42,6)
+| (44,3)
+| -
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| 1
+| (35,4)
+| (34,2)
+| -
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| 2
+| (63,51)
+| (65,51)
+| -
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| 1
+| (66,3)
+| (65,6)
+| -
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| 2
+| (28,32)
+| (29,40)
+| -
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]]
+| 1
+| (35,16)
+| (35,18)
+| -
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]]
+| 2
+| (17,4)
+| (18,6)
+| -
+|-
+| [[Rockface Chase (technical)|Rockface Chase]]
+| 1
+| (14,35)
+| (10,37)
+| -
+|-
+| [[Rockface Chase (technical)|Rockface Chase]]
+| 2
+| (51,3)
+| (51,4)
+| -
+|-
+| [[Tropical Tightropes (technical)|Tropical Tightropes]]
+| 1
+| (75,10)
+| (90,6)
+| -
+|-
+| [[Tropical Tightropes (technical)|Tropical Tightropes]]
+| 2
+| (233,5)
+| (231,1)
+| -
+|-
+| [[Clifftop Critters (technical)|Clifftop Critters]]
+| 1
+| (5,26)
+| (9,22)
+| -
+|-
+| [[Clifftop Critters (technical)|Clifftop Critters]]
+| 2
+| (7,100)
+| (7,102)
+| -
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| 1
+| (43,36)
+| (50,33)
+| -
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| 2
+| (2,4)
+| (3,5)
+| -
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| 1
+| (11,43)
+| (8,48)
+| -
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| 2
+| (54,14)
+| (63,22)
+| -
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| 1
+| (3,43)
+| (4,43)
+| -
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| 2
+| (47,13)
+| (45,13)
+| -
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| 1
+| (64,3)
+| (63,6)
+| -
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| 2
+| (8,27)
+| (5,33)
+| -
+|-
+| [[Whiplash Dash (technical)|Whiplash Dash]]
+| 1
+| (193,4)
+| (190,4)
+| -
+|-
+| [[Whiplash Dash (technical)|Whiplash Dash]]
+| 2
+| (194,7)
+| (190,4)
+| -
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| 1
+| (73,35)
+| (76,31)
+| -
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| 2
+| (5,2)
+| (4,8)
+| -
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| 1
+| (31,48)
+| (30,49)
+| -
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| 2
+| (27,14)
+| (24,19)
+| -
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| 1
+| (209,6)
+| (212,3)
+| -
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| 2
+| (2,2)
+| (16,4)
+| -
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| 1
+| (41,20)
+| (51,23)
+| -
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| 2
+| (46,70)
+| (47,69)
+| -
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| 1
+| (29,35)
+| (27,34)
+| -
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| 2
+| (33,51)
+| (32,53)
+| -
+|}
+
+== Differences between builds ==
+
+After a failed stage the English prototype always changes the player back to the character that entered. v1.0 does this only for an animal. The barrels were moved in Simian Shimmy and Bazuka Bombard, among others.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>BonusBarrelInit</code>
+| <code>03:4675</code>
+| <code>03:4675</code>
+| <code>03:467f</code>
+| <code>03:4675</code>
+| <code>03:4675</code>
+|-
+| <code>BonusBarrelUpdate</code>
+| <code>03:46ba</code>
+| <code>03:46ba</code>
+| <code>03:46c4</code>
+| <code>03:46ba</code>
+| <code>03:46ba</code>
+|-
+| <code>EnterBonusStage</code>
+| <code>00:049c</code>
+| <code>00:049c</code>
+| <code>00:049c</code>
+| <code>00:0489</code>
+| <code>00:045c</code>
+|-
+| <code>ReturnFromBonusStage</code>
+| <code>00:046f</code>
+| <code>00:046f</code>
+| <code>00:046f</code>
+| <code>00:045c</code>
+| <code>00:042f</code>
+|}
+
+== See also ==
+
+* [[Bonus Barrel]]
+* [[Bonus stage format (technical)|Bonus Stage Format]]
+
+[[Category:Technical]]
+[[Category:Barrels]]

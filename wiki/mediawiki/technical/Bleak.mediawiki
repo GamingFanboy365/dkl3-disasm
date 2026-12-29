@@ -1,0 +1,240 @@
+'''Bleak''' is the boss object of [[Bleak Magic (technical)|Bleak Magic]] in ''[[Donkey Kong Land III]]''. For a description of the fight in play, see [[Bleak]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bleak
+!
+|-
+| Object number
+| <code>OBJ_BLEAK</code> (<code>$50</code>)
+|-
+| Sprite
+| <code>SPR_BLEAK</code> (<code>$68</code>)
+|-
+| Set up
+| <code>BleakInit</code>, <code>05:729c</code>
+|-
+| Every frame
+| <code>BleakUpdate</code>, <code>05:72c0</code>
+|-
+| Script
+| <code>BleakScript</code>, <code>05:747c</code>
+|-
+| Hits
+| 4
+|}
+
+== Script ==
+
+All bosses share one engine. <code>BossSetScript</code> (<code>05:7d2c</code>) starts a script, and <code>BossRunState</code> (<code>05:7d4c</code>) reads it two bytes at a time: a state and its parameter. When a state is finished, it writes <code>$0F</code> into the state field, and the next pair is read. Waiting times count every second frame.
+
+{| class="wikitable"
+|-
+! State
+! Routine
+! What it does
+|-
+| 0
+| <code>BleakWait</code>
+| waits for the number of steps in the parameter
+|-
+| 1
+| <code>BleakAim</code>
+| takes one of five poses
+|-
+| 2
+| <code>BleakThrow</code>
+| throws a snowball for the pose
+|-
+| 3
+| <code>BleakDefeat</code>
+| defeat
+|-
+| 4
+| <code>BleakSpawnBarrel</code>
+| makes a wooden barrel at (202,162), if there is none
+|-
+| 5
+| <code>BleakJump</code>
+| one hop; sets <code>wBossVulnerable</code>
+|-
+| 6
+| <code>BossScriptJump</code>
+| goes back to the start of the round
+|-
+| 7
+| <code>BleakHurt</code>
+| hurt animation
+|}
+
+== How it works ==
+
+Bleak has hit type <code>5</code>. <code>BleakCheckHit</code> counts a hit only while <code>wBossVulnerable</code> is 1, which <code>BleakJump</code> sets and the next aim clears. The number of hits is kept in <code>$DF92</code> and picks the next script from <code>BleakPhaseScripts</code>.
+
+=== Snowballs ===
+
+<code>BleakThrowTable</code> has the speeds for the five poses, in 1/16 pixel per frame. Gravity applies and the hit type is <code>5</code>. The snowball uses the fireball sprite.
+
+{| class="wikitable"
+|-
+! Pose
+! X
+! Y
+|-
+| 0
+| 5
+| -110
+|-
+| 1
+| 11
+| -105
+|-
+| 2
+| 23
+| -90
+|-
+| 3
+| 51
+| -68
+|-
+| 4
+| 72
+| -58
+|}
+
+=== Rounds ===
+
+{| class="wikitable"
+|-
+! Hits taken
+! Quick throws
+! Throws (pause 40)
+! Hops
+|-
+| 0
+| none
+| poses 0, 2, 3
+| 6
+|-
+| 1
+| poses 0, 1, 2 (pause 10)
+| poses 4, 3, 2, 1
+| 5
+|-
+| 2
+| poses 0, 1, 2
+| poses 0, 1, 2, 3, 4
+| 4
+|-
+| 3
+| poses 0, 1, 2
+| poses 0, 1, 2, 3, 4, 2, 1, 4
+| 3
+|}
+
+The quick throws belong to the hit and are not repeated when the round starts over.
+
+Tested in the emulator (US v1.0) with barrels thrown during the hops: the fourth hit ended the fight. The reward was a Bonus Coin with an empty save file and a Bear Coin with the flag set.
+
+At the end, <code>BossDefeated</code> (<code>05:79ee</code>) marks the stage as completed, starts song <code>$1A</code> and makes an <code>OBJ_COIN</code> at the place of the player: a Bonus Coin the first time, a Bear Coin if bit 6 of the save flags for this stage is already set.
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! Number
+! Sprite
+|-
+| <code>OBJ_BLEAK</code>
+| <code>$50</code>
+| <code>SPR_BLEAK</code>
+|-
+| <code>OBJ_BLEAK_SNOWBALL</code>
+| <code>$51</code>
+| <code>SPR_FIREBALL</code>
+|}
+
+== Where it is used ==
+
+One in [[Bleak Magic (technical)|Bleak Magic]]; no parameters are used.
+
+== Differences between the builds ==
+
+No difference in the fight is known. The Japanese builds have their own copies of the animation scripts.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>BleakInit</code>
+| <code>05:729c</code>
+| <code>05:729c</code>
+| <code>05:7273</code>
+| <code>05:6fe7</code>
+| <code>05:6f61</code>
+|-
+| <code>BleakUpdate</code>
+| <code>05:72c0</code>
+| <code>05:72c0</code>
+| <code>05:7297</code>
+| <code>05:700b</code>
+| <code>05:6f85</code>
+|-
+| <code>BleakStateTable</code>
+| <code>05:72d6</code>
+| <code>05:72d6</code>
+| <code>05:72ad</code>
+| <code>05:7021</code>
+| <code>05:6f9b</code>
+|-
+| <code>BleakCheckHit</code>
+| <code>05:7429</code>
+| <code>05:7429</code>
+| <code>05:7400</code>
+| <code>05:7174</code>
+| <code>05:70ee</code>
+|-
+| <code>BleakPhaseScripts</code>
+| <code>05:7472</code>
+| <code>05:7472</code>
+| <code>05:7449</code>
+| <code>05:71bd</code>
+| <code>05:7137</code>
+|-
+| <code>BleakScript</code>
+| <code>05:747c</code>
+| <code>05:747c</code>
+| <code>05:7453</code>
+| <code>05:71c7</code>
+| <code>05:7141</code>
+|-
+| <code>BleakThrowTable</code>
+| <code>05:73c2</code>
+| <code>05:73c2</code>
+| <code>05:7399</code>
+| <code>05:710d</code>
+| <code>05:7087</code>
+|-
+| <code>BleakSnowballInit</code>
+| <code>03:6ac6</code>
+| <code>03:6ac6</code>
+| <code>03:6ac6</code>
+| <code>03:6ac8</code>
+| <code>03:6ac8</code>
+|}
+
+== See also ==
+
+* [[Bleak]]
+* [[Bleak Magic (technical)]]
+* [[Enemies (technical)]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Bosses]]

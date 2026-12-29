@@ -1,0 +1,307 @@
+The ROM holds the '''music''' as 43 table entries of four channels each. This page lists all of them. How a channel is stored and played is on [[Sound engine (technical)|Sound engine]]; a list for players is on [[Music]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Music
+!
+|-
+| Start a song
+| <code>PlayMusic</code>, <code>00:39e7</code>, song number in A
+|-
+| Tempos
+| <code>SongTempos</code>, <code>01:4d71</code>, 1 byte each
+|-
+| Channels
+| <code>SongChannelPointers</code>, <code>01:4d9c</code>, 8 bytes each
+|-
+| Constants
+| <code>include/constants/songs.inc</code>
+|}
+
+== Which song a stage plays ==
+
+The fifth byte of a [[Level format (technical)|level header]] is the song number. When the same level is loaded again, <code>LoadStage</code> adds <code>$14</code> to it. The numbers <code>$1F</code> to <code>$2A</code> are the songs <code>$0B</code> to <code>$16</code> without their intro. All bonus headers hold <code>$F3</code>; plus <code>$14</code> this is <code>$07</code> in one byte, because <code>wMusicOffsetFlag</code> is always set there.
+
+The boss song <code>$1B</code> becomes <code>$2F</code>, which lies past the end of the tempo table. That is why boss music is slower on a second try. See [[Glitches (technical)|Glitches]].
+
+== Songs ==
+
+The songs have no names in the ROM. A tempo of t gives t/256 ticks per frame. The addresses are in bank <code>01</code>: pulse 1, pulse 2, wave, noise.
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Song
+! Used for
+! style="text-align: right;"| Tempo
+! Channels
+|-
+| style="text-align: right;"| <code>$00</code>
+| Silence
+| style="text-align: right;"| <code>$01</code>
+| <code>47e2</code> <code>47e2</code> <code>47e2</code> <code>47e2</code>
+|-
+| style="text-align: right;"| <code>$01</code>
+| Silence, never requested
+| style="text-align: right;"| <code>$01</code>
+| <code>47e2</code> <code>47e2</code> <code>47e2</code> <code>47e2</code>
+|-
+| style="text-align: right;"| <code>$02</code>
+| Title screen, Time Attack menu
+| style="text-align: right;"| <code>$A9</code>
+| <code>5a56</code> <code>5b66</code> <code>5b6e</code> <code>5c17</code>
+|-
+| style="text-align: right;"| <code>$03</code>
+| File select
+| style="text-align: right;"| <code>$C0</code>
+| <code>570f</code> <code>57a8</code> <code>57ea</code> <code>5856</code>
+|-
+| style="text-align: right;"| <code>$04</code>
+| World map
+| style="text-align: right;"| <code>$E0</code>
+| <code>5f6d</code> <code>5fe9</code> <code>603d</code> <code>6099</code>
+|-
+| style="text-align: right;"| <code>$05</code>
+| Bear's shop and K. Rool's farewell
+| style="text-align: right;"| <code>$A0</code>
+| <code>58cd</code> <code>5997</code> <code>59a4</code> <code>5a02</code>
+|-
+| style="text-align: right;"| <code>$06</code>
+| Picture before a bonus stage
+| style="text-align: right;"| <code>$AC</code>
+| <code>7ac4</code> <code>7af8</code> <code>7b26</code> <code>7b56</code>
+|-
+| style="text-align: right;"| <code>$07</code>
+| All bonus stages and warp rooms
+| style="text-align: right;"| <code>$CC</code>
+| <code>7b80</code> <code>7d08</code> <code>7d65</code> <code>7ddf</code>
+|-
+| style="text-align: right;"| <code>$08</code>
+| Jingle: bonus stage or card game won
+| style="text-align: right;"| <code>$96</code>
+| <code>6bec</code> <code>6c09</code> <code>6c1e</code> <code>6c3a</code>
+|-
+| style="text-align: right;"| <code>$09</code>
+| Jingle: bonus stage or card game lost
+| style="text-align: right;"| <code>$DE</code>
+| <code>6c65</code> <code>6c7f</code> <code>6c88</code> <code>6c9b</code>
+|-
+| style="text-align: right;"| <code>$0A</code>
+| Silence, never requested
+| style="text-align: right;"| <code>$7D</code>
+| <code>47e2</code> <code>47e2</code> <code>47e2</code> <code>47e2</code>
+|-
+| style="text-align: right;"| <code>$0B</code>
+| Red Wharf, Ford Knocks, Jetty Jitters
+| style="text-align: right;"| <code>$D5</code>
+| <code>4fe5</code> <code>4f1f</code> <code>514d</code> <code>5294</code>
+|-
+| style="text-align: right;"| <code>$0C</code>
+| Koco Channel, Riverbank Riot, Surface Tension
+| style="text-align: right;"| <code>$B0</code>
+| <code>5c65</code> <code>5da3</code> <code>5e0f</code> <code>5f2a</code>
+|-
+| style="text-align: right;"| <code>$0D</code>
+| Karbine Kaos, Bazuka Bombard, Kuchuka Karnage, Barrel Boulevard
+| style="text-align: right;"| <code>$92</code>
+| <code>61b9</code> <code>625a</code> <code>62b7</code> <code>6347</code>
+|-
+| style="text-align: right;"| <code>$0E</code>
+| Minky Mischief, Redwood Rampage, Simian Shimmy
+| style="text-align: right;"| <code>$B0</code>
+| <code>6406</code> <code>636a</code> <code>6459</code> <code>6479</code>
+|-
+| style="text-align: right;"| <code>$0F</code>
+| Vertigo Verge, Rockface Chase, Clifftop Critters
+| style="text-align: right;"| <code>$88</code>
+| <code>64ea</code> <code>6596</code> <code>65f5</code> <code>6687</code>
+|-
+| style="text-align: right;"| <code>$10</code>
+| Seabed Shanty, Coral Quarrel, Deep Reef Grief
+| style="text-align: right;"| <code>$A8</code>
+| <code>671b</code> <code>67bb</code> <code>6854</code> <code>68a2</code>
+|-
+| style="text-align: right;"| <code>$11</code>
+| Total Rekoil, Liftshaft Lottery, Miller Instinct
+| style="text-align: right;"| <code>$9D</code>
+| <code>52e0</code> <code>548f</code> <code>554b</code> <code>5614</code>
+|-
+| style="text-align: right;"| <code>$12</code>
+| Black Ice Blitz, Whiplash Dash
+| style="text-align: right;"| <code>$C0</code>
+| <code>68e8</code> <code>6a2f</code> <code>6a8b</code> <code>6aed</code>
+|-
+| style="text-align: right;"| <code>$13</code>
+| Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble
+| style="text-align: right;"| <code>$A0</code>
+| <code>710d</code> <code>7213</code> <code>72d0</code> <code>7369</code>
+|-
+| style="text-align: right;"| <code>$14</code>
+| Never requested
+| style="text-align: right;"| <code>$B0</code>
+| <code>73d0</code> <code>74be</code> <code>7500</code> <code>75be</code>
+|-
+| style="text-align: right;"| <code>$15</code>
+| Polar Pitfalls, Tundra Blunda, Rocketeer Rally, Footloose Falls, Rickety Rapids
+| style="text-align: right;"| <code>$D4</code>
+| <code>7645</code> <code>771a</code> <code>779a</code> <code>7855</code>
+|-
+| style="text-align: right;"| <code>$16</code>
+| Stalagmite Frights, Haunted Hollows, Ghoulish Grotto, Ugly Ducting
+| style="text-align: right;"| <code>$F0</code>
+| <code>78b9</code> <code>79f4</code> <code>7a38</code> <code>7a61</code>
+|-
+| style="text-align: right;"| <code>$17</code>
+| Silence, never requested
+| style="text-align: right;"| <code>$F0</code>
+| <code>47e2</code> <code>47e2</code> <code>47e2</code> <code>47e2</code>
+|-
+| style="text-align: right;"| <code>$18</code>
+| Silence, never requested
+| style="text-align: right;"| <code>$FA</code>
+| <code>47e2</code> <code>47e2</code> <code>47e2</code> <code>47e2</code>
+|-
+| style="text-align: right;"| <code>$19</code>
+| Jingle: life lost
+| style="text-align: right;"| <code>$FE</code>
+| <code>5646</code> <code>5677</code> <code>5693</code> <code>56bb</code>
+|-
+| style="text-align: right;"| <code>$1A</code>
+| Jingle: level finished, boss beaten
+| style="text-align: right;"| <code>$D8</code>
+| <code>6b5b</code> <code>6b89</code> <code>6b92</code> <code>6bc4</code>
+|-
+| style="text-align: right;"| <code>$1B</code>
+| The six boss stages
+| style="text-align: right;"| <code>$E8</code>
+| <code>6e4a</code> <code>6f51</code> <code>6f90</code> <code>703c</code>
+|-
+| style="text-align: right;"| <code>$1C</code>
+| Wrinkly Refuge
+| style="text-align: right;"| <code>$A5</code>
+| <code>610c</code> <code>613b</code> <code>616a</code> <code>61a8</code>
+|-
+| style="text-align: right;"| <code>$1D</code>
+| Credits, card game, Lost World gate, trophy screen
+| style="text-align: right;"| <code>$B0</code>
+| <code>6caf</code> <code>6d76</code> <code>6ddb</code> <code>6e33</code>
+|-
+| style="text-align: right;"| <code>$1E</code>
+| Game over
+| style="text-align: right;"| <code>$BC</code>
+| <code>6b0c</code> <code>6b46</code> <code>6b4e</code> <code>6b5a</code>
+|-
+| style="text-align: right;"| <code>$1F</code>
+| <code>$0B</code> without its intro
+| style="text-align: right;"| <code>$D5</code>
+| <code>4feb</code> <code>4f2b</code> <code>5159</code> <code>52a3</code>
+|-
+| style="text-align: right;"| <code>$20</code>
+| <code>$0C</code> without its intro
+| style="text-align: right;"| <code>$B0</code>
+| <code>5c69</code> <code>5da8</code> <code>5e17</code> <code>5f2a</code>
+|-
+| style="text-align: right;"| <code>$21</code>
+| <code>$0D</code> without its intro
+| style="text-align: right;"| <code>$92</code>
+| <code>61bd</code> <code>625d</code> <code>62c3</code> <code>6347</code>
+|-
+| style="text-align: right;"| <code>$22</code>
+| <code>$0E</code> without its intro
+| style="text-align: right;"| <code>$B0</code>
+| <code>6409</code> <code>636e</code> <code>6461</code> <code>647d</code>
+|-
+| style="text-align: right;"| <code>$23</code>
+| <code>$0F</code> without its intro
+| style="text-align: right;"| <code>$88</code>
+| <code>64ef</code> <code>659b</code> <code>6600</code> <code>668b</code>
+|-
+| style="text-align: right;"| <code>$24</code>
+| <code>$10</code> without its intro
+| style="text-align: right;"| <code>$A8</code>
+| <code>671f</code> <code>67c2</code> <code>6856</code> <code>68b6</code>
+|-
+| style="text-align: right;"| <code>$25</code>
+| <code>$11</code> without its intro
+| style="text-align: right;"| <code>$9D</code>
+| <code>52ea</code> <code>5499</code> <code>554f</code> <code>5614</code>
+|-
+| style="text-align: right;"| <code>$26</code>
+| <code>$12</code> without its intro
+| style="text-align: right;"| <code>$C0</code>
+| <code>68f6</code> <code>6a35</code> <code>6a91</code> <code>6b00</code>
+|-
+| style="text-align: right;"| <code>$27</code>
+| <code>$13</code> without its intro
+| style="text-align: right;"| <code>$A0</code>
+| <code>7115</code> <code>7215</code> <code>72d2</code> <code>736c</code>
+|-
+| style="text-align: right;"| <code>$28</code>
+| <code>$14</code> without its intro; never requested
+| style="text-align: right;"| <code>$B0</code>
+| <code>73d7</code> <code>74c3</code> <code>751e</code> <code>75c1</code>
+|-
+| style="text-align: right;"| <code>$29</code>
+| <code>$15</code> without its intro
+| style="text-align: right;"| <code>$D4</code>
+| <code>76b2</code> <code>7778</code> <code>77e1</code> <code>7858</code>
+|-
+| style="text-align: right;"| <code>$2A</code>
+| <code>$16</code> without its intro
+| style="text-align: right;"| <code>$F0</code>
+| <code>78c8</code> <code>7a10</code> <code>7a3b</code> <code>7a6d</code>
+|-
+| style="text-align: right;"| <code>$2F</code>
+| Boss stages from the second try on
+| style="text-align: right;"| <code>$E2</code>
+| <code>6e4a</code> <code>6f51</code> <code>6f90</code> <code>703c</code>
+|}
+
+Entries <code>$2B</code> to <code>$2E</code> have empty pointers and no tempo.
+
+== Unused songs ==
+
+{| class="wikitable"
+|-
+! Address
+! Copied to
+! Channels
+|-
+| <code>1c:4000</code>
+| <code>$D000</code>
+| <code>d000</code> <code>d13c</code> <code>d197</code> <code>d1f8</code>
+|-
+| <code>1c:4240</code>
+| <code>$D240</code>
+| <code>d240</code> <code>d2fe</code> <code>d379</code> <code>d40b</code>
+|-
+| <code>1c:4497</code>
+| <code>$D497</code>
+| <code>d497</code> <code>d517</code> <code>d59a</code> <code>d612</code>
+|-
+| <code>1c:4649</code>
+| <code>$D649</code>
+| <code>d649</code> <code>d741</code> <code>d7ce</code> <code>d82b</code>
+|-
+| <code>1c:4864</code>
+| <code>$D864</code>
+| <code>d864</code> <code>d8f4</code> <code>d962</code> <code>da07</code>
+|}
+
+<code>LoadMusicData</code> (<code>00:378a</code>) copies this block to <code>$D000</code> before boss fights, bonus stages, the credits and a few other screens. The pointers in it are made for that place. No table entry leads to them, and no tempo is stored. Song <code>$14</code> and its version <code>$28</code> are complete but never requested.
+
+== Differences between versions ==
+
+All five builds hold the same songs, tempos and pointers at the same addresses.
+
+== Listings ==
+
+<code>python3 tools/extract_assets.py --only sound us</code> writes every song as a text listing and as a MIDI file.
+
+== See also ==
+
+* [[Music]]
+* [[Sound engine (technical)|Sound engine]]
+* [[Unused content (technical)|Unused content]]
+
+[[Category:Technical]]
+[[Category:Game]]

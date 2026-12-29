@@ -1,0 +1,106 @@
+A '''metasprite''' is a picture made of several hardware sprites of 8 x 16 pixels. All characters, enemies and items are stored this way, frame by frame.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Metasprite format
+!
+|-
+| Table
+| <code>06:4001</code>, 137 entries (<code>$00</code>-<code>$88</code>)
+|-
+| Draw a frame
+| <code>DrawMetasprite</code>, <code>00:2192</code>
+|-
+| Load its tiles
+| <code>QueueSpriteFrame</code>, <code>00:2252</code>
+|-
+| Find its data
+| <code>GetSpriteFrameTable</code>, <code>00:2287</code>
+|-
+| Names
+| <code>include/constants/sprites.inc</code>
+|-
+| Python
+| <code>Rom.sprite</code> in <code>tools/dkl3/rom.py</code>
+|}
+
+== Table ==
+
+Three bytes per sprite: bank, address high, address low. Bank 0 marks an empty entry.
+
+== Sprite ==
+
+{| class="wikitable"
+|-
+! Part
+! Size
+! Contents
+|-
+| Count
+| 1
+| Number of frames
+|-
+| Frame list
+| 3 per frame
+| Number of pieces; tile word, high byte first
+|-
+| Positions
+| 2 per piece
+| Signed change of y, signed change of x; all frames one after another
+|}
+
+The tile word packs a bank and an address:
+
+* bank = word / <code>$800</code> (the upper five bits)
+* address = (word x <code>$20</code>) and <code>$FFFF</code>, which falls between <code>$4000</code> and <code>$7FFF</code>
+
+The tiles of a frame are not packed. They lie in one row, 32 bytes for each piece: the upper tile, then the lower one. That is why tiles always begin at a multiple of 32.
+
+Each pair of positions is relative to the '''piece before'''. The first one is relative to the anchor point of the object. For screen use the game adds the usual offsets of the hardware, 8 and 16.
+
+<syntaxhighlight lang="python">def sprite(rom, bank, address):
+    base = bank * 0x4000 - 0x4000
+    p = base + address
+    count = rom[p]
+    q = p + 1 + 3 * count
+    frames = []
+    for i in range(count):
+        size, high, low = rom[p + 1 + 3 * i:p + 4 + 3 * i]
+        word = high << 8 | low
+        tile = (word >> 11) * 0x4000 - 0x4000 + (word << 5 & 0xFFFF)
+        x = y = 0
+        pieces = []
+        for k in range(size):
+            y += (rom[q] ^ 128) - 128
+            x += (rom[q + 1] ^ 128) - 128
+            q += 2
+            pieces.append((x, y, rom[tile + 32 * k:tile + 32 * k + 32]))
+        frames.append(pieces)
+    return frames</syntaxhighlight>
+== Drawing ==
+
+<code>DrawMetasprite</code> writes one entry of the sprite list for each piece. If the object faces the other way, it starts 7 pixels further left, negates each change of x and sets the mirror bit. Color 0 is transparent.
+
+On the Game Boy the piece with the smaller x covers the others, and at the same x the earlier piece wins. On the Game Boy Color the order in the list alone decides.
+
+The tiles are copied to VRAM only when the frame changes. An object gets one, two or four units of ten tiles for this, see [[Object system (technical)|Object system]].
+
+== Hit boxes ==
+
+<code>SpriteHitboxes</code> (<code>1f:5404</code>) has two bytes per sprite, four nibbles: left, right, up, down. A nibble n reaches 2n + 1 pixels from the anchor point. See [[Collision (technical)|Collision]].
+
+== Tools ==
+
+<code>python3 tools/extract_assets.py --only sprites us</code> writes every frame as a picture and a <code>layout.json</code> with the positions. The folder <code>data/VERSION/sprites/</code> holds the tiles for editing.
+
+== Differences between versions ==
+
+The sprites are the same in all builds. In the Japanese release <code>SpritePaletteTable</code> (<code>06:7ea0</code>) gives each sprite one of eight color palettes, stored at <code>06:7e60</code>. Elsewhere all sprites use the first object palette, except Minky and the crumbling platform, which use the second.
+
+== See also ==
+
+* [[Object system (technical)|Object system]]
+* [[Color and palettes (technical)|Color and palettes]]
+
+[[Category:Technical]]
+[[Category:Formats]]

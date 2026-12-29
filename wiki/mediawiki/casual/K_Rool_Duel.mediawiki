@@ -1,0 +1,49 @@
+[[File:DKL3 K. Rool Duel.png|thumb|left|The arena]]
+'''K. Rool Duel''' is the boss stage of [[Tin Can Valley]] in ''[[Donkey Kong Land III]]''. The Kongs fight Baron K. Roolenstein, better known as King K. Rool.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! K. Rool Duel
+!
+|-
+| World
+| [[Tin Can Valley]]
+|-
+| Setting
+| Pipe chamber
+|-
+| Boss
+| [[Baron K. Roolenstein]]
+|-
+| Bonus stages
+| None
+|}
+
+== Arena ==
+
+The Kongs drop out of a pipe into a small closed room with a flat floor. K. Rool waits at the right side. There are no pits, items or other enemies in the room at the start. For the fight itself, see Baron K. Roolenstein.
+
+== After the fight ==
+
+Winning shows the ending and the [[Credits|credits]] and opens the way to [[The Lost World]] on the map. K. Rool only lets the Kongs in with 35 [[DK Coin|DK Coins]], though. The first win also gives a [[Bonus Coin]]; once it has been collected, a later win gives a [[Bear Coin]] instead.
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| たいけつ!!クルール
+| Showdown!! K. Rool
+|}
+
+== See also ==
+
+* [[Baron K. Roolenstein]]
+* [[K. Rool Duel (technical)]]
+
+[[Category:Levels]]
+[[Category:Tin Can Valley]]

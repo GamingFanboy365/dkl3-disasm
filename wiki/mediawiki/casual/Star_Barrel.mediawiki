@@ -1,0 +1,33 @@
+[[File:DKL3 Star Barrel.png|thumb|left|The Star Barrel turning]]
+A '''Star Barrel''' is the checkpoint in the middle of a level in ''[[Donkey Kong Land III]]''. It is covered with stars.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Star Barrel
+!
+|-
+| Effect
+| Checkpoint
+|-
+| Number
+| 36, one in each normal level
+|}
+
+== How it works ==
+
+A Kong touches the barrel and it breaks. From then on the Kongs start there after losing a life. They come out of a shaking barrel at that place.
+
+The game also remembers
+
+* the [[KONG Letters]] found before the barrel;
+* the [[Animal Friends|animal friend]], if the player was one when the barrel broke.
+
+The checkpoint is lost when the level is finished. Star Barrels do not appear in [[Time Attack]].
+
+[[Barbos|Boss]] levels and [[Bonus stage|bonus stages]] have no Star Barrel.
+
+== See also ==
+
+* [[Star Barrel (technical)]]
+
+[[Category:Barrels]]

@@ -1,0 +1,71 @@
+[[File:DKL3 Bazza.png|thumb|left|The drawings of Bazza in the game]]
+'''Bazza''' is a long, slim fish that shoots through the water in a straight line. It appears only in the three reef levels.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bazza
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| Enguarde's stab, a thrown barrel, or a shot from an animal friend
+|-
+| First level
+| [[Seabed Shanty]]
+|-
+| Appears in
+| 3 levels
+|}
+
+== Behavior ==
+
+Bazzas come out of the same spot again and again, one every one, two or four seconds depending on the place. Each one swims straight ahead at high speed and vanishes after a set distance. They are the fastest swimming enemies in the game and do not turn.
+
+== How to beat it ==
+
+[[Enguarde]] can stab a Bazza head-on. The Kongs have no attack in the water, so they should wait beside the path until one has passed and cross right behind it. Beating a Bazza does not help for long, because the next one is already on its way.
+
+== Levels ==
+
+The numbers are places from which Bazzas keep coming, not single fish.
+
+{| class="wikitable"
+|-
+! Level
+! World
+! Number
+|-
+| [[Seabed Shanty]]
+| [[Cape Codswallop]]
+| 8
+|-
+| [[Coral Quarrel]]
+| [[Primate Plains]]
+| 9
+|-
+| [[Deep Reef Grief]]
+| [[Great Ape Lakes]]
+| 15
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| バッザー
+| Bazza
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Bazza (technical)]]
+
+[[Category:Enemies]]

@@ -1,0 +1,141 @@
+'''Nid''' is an enemy object of ''[[Donkey Kong Land III]]''. For a description of the enemy in play, see [[Nid]]. How objects work in general is described in [[Object system (technical)|Object System]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Nid
+!
+|-
+| Object type
+| <code>OBJ_NID</code> (<code>$2B</code>)
+|-
+| Sprite
+| <code>SPR_NID</code> (<code>$10</code>)
+|-
+| Set up
+| <code>NidInit</code>, <code>03:5a51</code>
+|-
+| Every frame
+| <code>NidUpdate</code>, <code>03:5a88</code>
+|-
+| Hit type
+| <code>8</code>
+|}
+
+== How it works ==
+
+<code>NidUpdate</code> waits until a player stands on the object, plays <code>NidBounceAnim</code> and sets the Y speed from the parameters. The player is carried because hit type <code>8</code> is a platform. After the landing the next leap follows at once if the player is still there.
+
+Measured in the emulator, the leaps are 64, 82 and 101 pixels high for the three speeds in use.
+
+== Hit type ==
+
+<code>8</code>: a platform, no damage. The types are explained in [[Collision (technical)|Collision]].
+
+== Parameters ==
+
+Three bytes: facing, an unused one, Y speed in 1/16 pixel per frame.
+
+{| class="wikitable"
+|-
+! Parameters after the facing
+! Meaning
+! Main levels
+! Bonus stages
+|-
+| <code>$00, $9C</code>
+| leaps at -100/16, about 101 pixels high
+| 4
+| 3
+|-
+| <code>$00, $B0</code>
+| leaps at -80/16, about 64 pixels high
+| 2
+| 1
+|-
+| <code>$00, $A6</code>
+| leaps at -90/16, about 82 pixels high
+| 2
+| 0
+|}
+
+== Where it is used ==
+
+Counted from the level data of US v1.0: 8 in 3 main levels, 4 in 2 bonus stages.
+
+{| class="wikitable"
+|-
+! Level
+! Number
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| 3
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| 3
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]]
+| 2
+|}
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Minky Mischief (technical)|Minky Mischief]], bonus stage 1
+| 2
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]], bonus stage 1
+| 2
+|}
+
+== Differences between the builds ==
+
+From the English prototype to v1.0, <code>NidInit</code> was changed to clear the state byte (+<code>$1F</code>) when Nid appears; the effect is not known. Placement: the Nid at (66,36) in Minky Mischief was removed. From v1.0 on, all placements are the same in every build.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>NidInit</code>
+| <code>03:5a51</code>
+| <code>03:5a51</code>
+| <code>03:5a56</code>
+| <code>03:5a51</code>
+| <code>03:5a51</code>
+|-
+| <code>NidUpdate</code>
+| <code>03:5a88</code>
+| <code>03:5a88</code>
+| <code>03:5a88</code>
+| <code>03:5a88</code>
+| <code>03:5a88</code>
+|-
+| <code>NidAnim</code>
+| <code>03:5af6</code>
+| <code>03:5af6</code>
+| <code>03:5af6</code>
+| <code>03:5af6</code>
+| <code>03:5af6</code>
+|-
+| <code>NidBounceAnim</code>
+| <code>03:5b01</code>
+| <code>03:5b01</code>
+| <code>03:5b01</code>
+| <code>03:5b01</code>
+| <code>03:5b01</code>
+|}
+
+== See also ==
+
+* [[Nid]]
+* [[Collision (technical)|Collision]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Enemies]]

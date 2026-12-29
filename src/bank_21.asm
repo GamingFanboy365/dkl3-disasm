@@ -75,7 +75,7 @@ GBCBlockAttributes_Tube:
 	metatile_plane "GBCBlockAttributes_Tube", 106, 15
 
 ; 8 BG palettes x 4 little-endian RGB555 colours
-Padding_21:
+GBCPalettes_Coral:
 	rgb  0, 0, 0,   0, 6,11,   0,17,23,  18,23,28
 	rgb  0, 0, 0,   0, 6,11,   0,17,23,  31, 0,25
 	rgb  0, 0, 0,   0, 6,11,  31,10,14,  18,23,28

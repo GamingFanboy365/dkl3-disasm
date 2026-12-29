@@ -93,7 +93,7 @@ All read in the code. Addresses are for US v1.0, and the code is the same in all
 - **Ellie standing still** ignores one kind of hit reaction. The state number is loaded but never stored (`EllieState_Idle`, `02:44e6`).
 - **Grabbing a horizontal rope** is meant to stop your sideways speed. The code selects that value but never writes it (`CheckHorizontalRope`, `00:0b94`).
 - **Vertical ropes** in six tree and cliff levels were meant to have a narrow grab zone. The test always passes, so the whole square counts (`CheckVerticalRope`, `00:0b41`).
-- **Kaos** has no check for more hits than there are phases, so an extra hit would read past the list (`KaosCheckHit`, `05:76b3`). The Japanese release adds the check. Whether it can happen in play is not known.
+- **Kaos** has no check for more hits than there are phases, so an extra hit would read past the list (`KaosCheckHit`, `05:76b3`). The Japanese release adds the check. In a test, the Kong was placed above Kaos in the pause before the last flight: the fourth hit counted, and the fight had not ended about 80 seconds later. Whether a player can get there without help is not known.
 - **K. Rool's last message** checks for exactly 6 watches. The ending sets the counter to `$12`, so the "ready" text can no longer appear after that (`ShowLostWorldScreen`, `03:7694`).
 - **Arich** hurts in a different way during the swoop: US v1.1 and the Japanese builds use another contact type than US v1.0 (`05:7bc8`). It looks like a fix, but the reason is not known.
 

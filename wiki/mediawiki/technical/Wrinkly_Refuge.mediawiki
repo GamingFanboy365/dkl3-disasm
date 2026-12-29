@@ -1,0 +1,45 @@
+The '''Wrinkly Refuge''' is the save screen. For the player's view, see [[Wrinkly Refuge]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Wrinkly Refuge
+!
+|-
+| Main routine
+| <code>WrinklyRefugeMain</code>, <code>02:6ce3</code>
+|-
+| Menu
+| <code>SaveGameScreen</code>, <code>02:7c59</code>
+|-
+| Writes the file
+| <code>WriteSaveFile</code>, <code>02:7d92</code>
+|-
+| Save without the screen
+| <code>SaveGameAfterKRool</code>, <code>02:7c41</code>
+|-
+| Map node
+| <code>$FD</code> in the node tables
+|-
+| Song
+| <code>$1C</code>, <code>SONG_WRINKLY</code>
+|}
+
+== How it works ==
+
+<code>WrinklyRefugeMain</code> shows the room and one of two greetings. The menu offers SAVE and LEAVE. SAVE calls <code>WriteSaveFile</code> and then shows a last text.
+
+<code>WriteSaveFile</code> copies 11 bytes from high memory (<code>$FFAC</code>-<code>$FFB6</code>) and the work copy of the flags at <code>$A300</code> into the slot given by <code>hSaveFileOffset</code>. It computes the checksum and stores the whole block two more times. Lives (<code>hFFAA</code>) and bananas (<code>hFFAB</code>) lie just below the copied range, so they are not saved. The layout is on the page [[Save data (technical)|Save data]].
+
+The same routine runs once without the menu after K. Rool's Last Stand.
+
+== Differences between versions ==
+
+The Japanese builds have one greeting; the line about tea is gone. The Japanese text is printed letter by letter. Everything else works the same in all five builds.
+
+== See also ==
+
+* [[Wrinkly Refuge]]
+* [[Save data (technical)|Save data]]
+
+[[Category:Technical]]
+[[Category:Places and modes]]

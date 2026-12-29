@@ -1,0 +1,52 @@
+[[File:DKL3 Blinking Barrel Cannon.png|thumb|left|The barrel with its face, in eight directions]]
+The '''Blinking Barrel Cannon''' is a [[Barrel Cannon]] with a ghostly face that keeps vanishing. It is found in three levels of ''[[Donkey Kong Land III]]'', most of all in [[Stalagmite Frights]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Blinking Barrel Cannon
+!
+|-
+| Effect
+| Shoots the player at once
+|-
+| Visible for
+| About one second, then gone for one second
+|-
+| Number
+| 16 in levels, 3 in bonus stages
+|}
+
+== How it works ==
+
+The barrel is there for about a second and gone for about a second. It can only be entered while it can be seen. Then it fires immediately, about half as fast as a normal Barrel Cannon.
+
+There are two kinds. One always points the same way. The other points in a new random direction each time it comes back.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! style="text-align: right;"| In the level
+! style="text-align: right;"| Bonus stage 2
+|-
+| [[Stalagmite Frights]]
+| style="text-align: right;"| 10
+| style="text-align: right;"| 3
+|-
+| [[Haunted Hollows]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Ghoulish Grotto]]
+| style="text-align: right;"| 5
+| style="text-align: right;"| -
+|}
+
+The Japanese name of Stalagmite Frights is おばけタルのどうくつ, &quot;Cave of the Ghost Barrels&quot;.
+
+== See also ==
+
+* [[Blinking Barrel Cannon (technical)]]
+
+[[Category:Barrels]]

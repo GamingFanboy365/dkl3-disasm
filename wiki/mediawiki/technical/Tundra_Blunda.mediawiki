@@ -1,0 +1,224 @@
+'''Tundra Blunda''' is stage <code>$0B</code> in the code of ''Donkey Kong Land III''. This page lists what the ROM stores about it. For a description of the level, see [[Tundra Blunda]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Tundra Blunda
+!
+|-
+| World
+| [[Blackforest Plateau (technical)|Blackforest Plateau]], map point 7
+|-
+| Level ID
+| <code>$0B</code>
+|-
+| Header
+| <code>LevelHeader_TundraBlunda</code>, <code>10:40e2</code>
+|-
+| Map
+| <code>Map_TundraBlunda</code>, <code>17:59ff</code>
+|-
+| Size
+| 215 x 11 blocks (6880 x 352 pixels)
+|-
+| Tileset
+| <code>Snow</code>
+|-
+| Song
+| <code>$15</code>, <code>SONG_SNOW_AND_FALLS</code>
+|-
+| Flags
+| <code>$01</code>
+|-
+| Water line
+| none
+|-
+| Start
+| (10,3)
+|-
+| Checkpoint
+| (118,4)
+|-
+| Deadly depth
+| <code>$0180</code> pixels
+|}
+
+Positions are blocks of 32 x 32 pixels, counted from the top left corner, starting at (0,0). All data is for US v1.0.
+
+== Items ==
+
+{| class="wikitable"
+|-
+! Item
+! Where
+|-
+| Letter K
+| (24,5)
+|-
+| Letter O
+| (112,6)
+|-
+| Letter N
+| (161,6)
+|-
+| Letter G
+| (188,5)
+|-
+| Bear coin
+| (154,6)
+|-
+| DK coin
+| (210,4), on Koin's lid
+|-
+| Single bananas
+| 41
+|}
+
+== Enemies ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Koin
+| style="text-align: right;"| 1
+| (210,4)
+|-
+| Krimp
+| style="text-align: right;"| 5
+| (39,5), (51,5), (78,6), (86,7), (99,7)
+|-
+| Krusha
+| style="text-align: right;"| 5
+| (5,5), (60,7), (141,7), (144,7), (91,9)
+|-
+| Nik Nak
+| style="text-align: right;"| 8
+| (127,3), (83,4), (124,4), (154,4), (172,4), (169,5), (167,6), (91,7)
+|-
+| Skidda
+| style="text-align: right;"| 8
+| (23,3), (44,3), (51,3), (188,3), (74,4), (29,5), (31,5), (33,5)
+|}
+
+== Barrels and other objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Barrel Cannon
+| style="text-align: right;"| 1
+| (81,1) hidden
+|-
+| Bonus Barrel
+| style="text-align: right;"| 2
+| (2,1) bonus stage 1, hidden; (78,1) bonus stage 2, hidden
+|-
+| DK Barrel
+| style="text-align: right;"| 2
+| (130,2), (19,4)
+|-
+| Goal Flag
+| style="text-align: right;"| 1
+| (205,3)
+|-
+| Lemguin Spawner
+| style="text-align: right;"| 5
+| (181,3), (199,3), (116,5), (136,5), (69,6)
+|-
+| Star Barrel
+| style="text-align: right;"| 1
+| (118,4)
+|-
+| Steel Keg
+| style="text-align: right;"| 1
+| (214,3)
+|}
+
+== Bonus stages ==
+
+{| class="wikitable"
+|-
+! Stage
+! Goal
+! style="text-align: right;"| Time
+! Size
+! Entrance
+! Bonus coin
+|-
+| <code>TundraBlunda_Bonus1</code>
+| Bash the Baddies (3)
+| style="text-align: right;"| 25
+| 25 x 9
+| (2,1) hidden
+| (24,6)
+|-
+| <code>TundraBlunda_Bonus2</code>
+| Find the Token
+| style="text-align: right;"| 20
+| 36 x 11
+| (78,1) hidden
+| (35,4)
+|}
+
+The time is counted in steps of 64 frames, a little over a second each.
+
+* Bonus stage 1 holds: 3 Barrel, 3 Buzz (vertical).
+* Bonus stage 2 holds: 3 Lemguin Spawner.
+
+== Differences between versions ==
+
+* '''v1.0 to v1.1:''' the map is 218 blocks wide instead of 215; the new part is behind the goal.
+* The Japanese versions have the same map and objects as v1.1.
+* The Japanese name is レンギンのにわ (&quot;Lemguin's Garden&quot;).
+
+{| class="wikitable"
+|-
+! Build
+! Header
+! Map
+|-
+| US v1.0
+| <code>10:40e2</code>
+| <code>17:59ff</code>
+|-
+| US v1.1
+| <code>10:40e2</code>
+| <code>17:59ff</code>
+|-
+| English prototype
+| <code>10:40e2</code>
+| <code>17:5a05</code>
+|-
+| Japanese prototype
+| <code>10:40e2</code>
+| <code>17:59ff</code>
+|-
+| Japanese release
+| <code>10:40e4</code>
+| <code>17:59ff</code>
+|}
+
+== Notes ==
+
+* The level is flagged as slippery (bit 0 of the header flags), but has no snow particles, unlike Polar Pitfalls.
+* The only Barrel Cannon, (81,1), is hidden. It fires left into the Bonus Barrel at (78,1), which is hidden too. Tested in an emulator.
+* Bonus stage 1 holds exactly one Barrel for each of its three Buzzes. A Buzz is not defeated by a jump or a roll.
+
+== Pictures ==
+
+<code>python3 tools/extract_assets.py --only levels us</code> writes the map to <code>assets/us/levels/main/11_TundraBlunda.png</code>.
+
+== See also ==
+
+* [[Tundra Blunda]], the player's article
+* [[Level format (technical)|Level format]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Levels]]
+[[Category:Blackforest Plateau]]

@@ -1,0 +1,87 @@
+The '''credits''' of ''[[Donkey Kong Land III]]'' roll after [[K. Rool Duel]], the last fight in [[Tin Can Valley]]. First come the characters, then the people who made the game. This page gives the names as the game writes them.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Credits
+!
+|-
+| Shown after
+| [[K. Rool Duel]]
+|-
+| Order
+| Cast, then staff
+|-
+| Last words
+| THE END ?
+|}
+
+== Cast ==
+
+Each character comes on screen while its name rolls by.
+
+{| class="wikitable"
+|-
+! Group
+! Names in the game
+|-
+| Baddies
+| [[Sneek]], [[Re-Koil|Rekoil]], [[Buzz]], [[Knik-Knak|Niknak]], [[Krimp]], [[Skidda]], [[Kobble]], [[Koco]], [[Booty Bird]], [[Krusha]], [[Kuchuka]], [[Bounty Bass]], [[Lurchin]], [[Bazza]], [[Klasp]], [[Bristles]], [[Nid]], [[Krumple]], [[Lemguin]], [[Minky]], [[Kopter]], [[Bazuka]], [[Karbine]]
+|-
+| Bosses
+| [[Barbos]], [[Bleak]], [[Arich]], [[KAOS|Kaos]], [[Baron K. Roolenstein|K.Rool]]
+|-
+| Goodies
+| [[Wrinkly Kong|Wrinkly]], [[Bear]], [[Ellie]], [[Enguarde]], [[Squitter]], [[Squawks]]
+|}
+
+[[Koin]] is missing from the list.
+
+== Staff ==
+
+{| class="wikitable"
+|-
+! Role
+! Names
+|-
+| Programmer
+| I. Manders
+|-
+| Game designers
+| G. Richards, H. Ward
+|-
+| Graphics
+| K. Wood
+|-
+| Music and sound
+| E. Fischer
+|-
+| Game story
+| L. Loveday
+|-
+| Testing, Rare UK
+| M. Penny, G. Jones, J. Williams, D. Wong, G. Hood
+|-
+| Testing, NOA
+| M. Kelbaugh, S. Osborne, T. Bechtel, K. Buchanan, C. Needham, B. Smith, D. Bridgham, R. Johnson, T. Hertzog, C. Dolan, M. Forrest, S. Hosier, A. Myers, C. Phillips, E. Ridgeway
+|-
+| Special thanks
+| P. Machacek, R. Harrison, C. Tilley, S. Farmer, T. Stamper, C. Stamper, J. Hochberg, M. Arakawa, H. Lincoln, K. Lobb, A. Williams
+|-
+| Presented by
+| Nintendo
+|-
+| Produced by
+| Rare
+|}
+
+After that the screen reads &quot;THE END ?&quot;. The question mark points to the [[The Lost World|Lost World]], where K. Rool waits once more.
+
+== Japanese version ==
+
+''[[Donkey Kong GB: Dinky Kong & Dixie Kong|Donkey Kong GB]]'' has the same staff list and adds one section, Japanese translation: H. Yamagami, K. Nishimura, E. Kobayashi, Super Mario Club. The names of the cast are in Japanese.
+
+== See also ==
+
+* [[Credits (technical)]]
+
+[[Category:Game]]

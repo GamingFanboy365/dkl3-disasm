@@ -1,0 +1,95 @@
+[[File:DKL3 Rainforest Rumble.png|thumb|left|The whole level with its enemies and items]]
+'''Rainforest Rumble''' is the fourth level of [[The Lost World]] in ''[[Donkey Kong Land III]]''. The Kongs travel through a jungle as Ellie for most of the way.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Rainforest Rumble
+!
+|-
+| World
+| [[The Lost World]]
+|-
+| Setting
+| Jungle
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| No
+|-
+| Animal friends
+| [[Ellie]], [[Squawks]]
+|-
+| Next level
+| [[Barrel Boulevard]]
+|}
+
+== Overview ==
+
+The level runs from left to right. An [[Animal Barrel|animal barrel]] soon turns the Kongs into Ellie. A second Ellie barrel stands under the [[Star Barrel]] in the middle, so the Kongs can continue as Ellie from there. The ground is broken by many gaps, often with a [[Buzz]] moving up and down in them, and [[Sneek|Sneeks]] and [[Bristles]] walk or roll along it. A [[No Animal Sign]] near the end turns Ellie back into the Kongs. This level has only five bananas.
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| On the path in the first half, between two gaps with Buzz
+|-
+| O
+| On the path, a little before the Star Barrel
+|-
+| N
+| On the path, in the third quarter of the level
+|-
+| G
+| On the path near the end, just before a flying Buzz
+|}
+
+=== DK Coin ===
+
+[[Koin]] stands to the right of the goal, on the other side of a gap. The [[Steel Keg]] lies to the left of the [[Goal Flag|goal flag]]. Carry it to Koin and throw it over the shield, so that it bounces back and hits Koin from behind.
+
+=== Bear Coins ===
+
+* On the path, a little before the Star Barrel.
+
+== Bonus stages ==
+
+# '''Collect the Stars!''' (20 seconds) In the gap just after the last No Animal Sign, a [[Barrel Cannon]] that the Kongs can aim hangs over the edge. Fire down instead of right to reach the [[Bonus Barrel]]. In the stage, collect all 12 stars past three Buzzes.
+# '''Collect the Stars!''' (20 seconds) Go left from the starting point and drop into the gap. An animal barrel there turns the Kongs into Squawks. Fly left, past a Buzz and two [[Knik-Knak|Knik-Knaks]], to the Bonus Barrel at the left edge. In the stage, use the Barrel Cannons to collect all 4 stars.
+
+== Enemies ==
+
+* [[Bristles]] (5)
+* [[Buzz]] (16)
+* [[Knik-Knak]] (2)
+* [[Koin]] (1)
+* [[Krimp]] (2)
+* [[Krumple]] (1)
+* [[Sneek]] (12)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| エリーといっしょ
+| Together with Ellie
+|}
+
+== See also ==
+
+* [[Rainforest Rumble (technical)]]
+
+[[Category:Levels]]
+[[Category:The Lost World]]

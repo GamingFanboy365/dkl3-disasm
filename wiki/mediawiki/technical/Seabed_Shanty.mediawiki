@@ -1,0 +1,232 @@
+'''Seabed Shanty''' is stage <code>$00</code> in the code of ''Donkey Kong Land III''. This page lists what the ROM stores about it. For a description of the level, see [[Seabed Shanty]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Seabed Shanty
+!
+|-
+| World
+| [[Cape Codswallop (technical)|Cape Codswallop]], map point 2
+|-
+| Level ID
+| <code>$00</code>
+|-
+| Header
+| <code>LevelHeader_SeabedShanty</code>, <code>10:41aa</code>
+|-
+| Map
+| <code>Map_SeabedShanty</code>, <code>16:4001</code>
+|-
+| Size
+| 71 x 71 blocks (2272 x 2272 pixels)
+|-
+| Tileset
+| <code>Coral</code>
+|-
+| Song
+| <code>$10</code>, <code>SONG_CORAL</code>
+|-
+| Flags
+| <code>$00</code>
+|-
+| Water line
+| none
+|-
+| Start
+| (4,2)
+|-
+| Checkpoint
+| (16,37)
+|-
+| Deadly depth
+| <code>$0900</code> pixels
+|}
+
+Positions are blocks of 32 x 32 pixels, counted from the top left corner, starting at (0,0). All data is for US v1.0.
+
+== Items ==
+
+{| class="wikitable"
+|-
+! Item
+! Where
+|-
+| Letter K
+| (14,13)
+|-
+| Letter O
+| (22,35)
+|-
+| Letter N
+| (16,57)
+|-
+| Letter G
+| (66,35)
+|-
+| Bear coin
+| (61,10), (4,16), (55,18), (53,27), (32,28), (67,38)
+|-
+| DK coin
+| (66,23)
+|-
+| Extra life balloon
+| (16,10) (hidden), (67,19) (hidden), (5,42) (hidden)
+|-
+| Single bananas
+| 214
+|}
+
+== Enemies ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Bounty Bass
+| style="text-align: right;"| 7
+| (42,22), (68,28), (63,29), (26,34), (31,35), (11,57), (52,62)
+|-
+| Koco
+| style="text-align: right;"| 17
+| (11,2), (14,7), (10,15), (5,16), (8,20), (35,22), (9,24), (23,24), (13,26), (22,26), (8,37), (11,38), (7,44), (55,48), (10,49), (56,51), (18,66)
+|-
+| Lurchin
+| style="text-align: right;"| 18
+| (9,8), (6,9), (50,33), (58,33), (56,34), (61,34), (53,35), (60,42), (55,45), (59,46), (41,55), (44,55), (46,55), (39,58), (36,60), (34,63), (14,65), (12,66)
+|}
+
+== Barrels and other objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Animal Barrel
+| style="text-align: right;"| 2
+| (4,9) Enguarde; (42,34) Enguarde
+|-
+| Barrel Cannon
+| style="text-align: right;"| 7
+| (52,1) hidden, (56,1) hidden, (50,4) hidden, (52,4) hidden, (40,24), (47,55) hidden, (50,55) hidden
+|-
+| Bazza Spawner
+| style="text-align: right;"| 8
+| (23,3), (39,3), (22,4), (21,12), (51,14), (26,20), (45,39), (40,43)
+|-
+| Bonus Barrel
+| style="text-align: right;"| 3
+| (24,3) warp room, hidden; (9,66) bonus stage 1; (49,68) bonus stage 2
+|-
+| DK Barrel
+| style="text-align: right;"| 7
+| (12,5), (48,11), (45,27), (10,42), (45,49), (54,58), (24,67)
+|-
+| Goal Flag
+| style="text-align: right;"| 1
+| (69,58)
+|-
+| No Animal Sign
+| style="text-align: right;"| 2
+| (39,22), (21,68)
+|-
+| Star Barrel
+| style="text-align: right;"| 1
+| (16,37)
+|}
+
+== Bonus stages ==
+
+{| class="wikitable"
+|-
+! Stage
+! Goal
+! style="text-align: right;"| Time
+! Size
+! Entrance
+! Bonus coin
+|-
+| <code>SeabedShanty_Bonus1</code>
+| Bash the Baddies (5)
+| style="text-align: right;"| 30
+| 21 x 14
+| (9,66)
+| (11,11)
+|-
+| <code>SeabedShanty_Bonus2</code>
+| Collect the Stars (42)
+| style="text-align: right;"| 30
+| 24 x 14
+| (49,68)
+| (11,11)
+|-
+| <code>SeabedShanty_Warp</code>
+| Warp room
+| style="text-align: right;"| none
+| 21 x 7
+| (24,3) hidden
+| none
+|}
+
+The time is counted in steps of 64 frames, a little over a second each.
+
+* Bonus stage 1 holds: 1 Animal Barrel, 2 Bounty Bass, 3 Koco.
+* Bonus stage 2 holds: no objects besides the coin.
+* The warp room holds: 3 Exit Trigger, 1 Invisible No Animal Sign, 1 No Animal Sign.
+
+== Differences between versions ==
+
+* '''English prototype to v1.0:''' three barrel cannons moved: (49,55) to (50,55), and the pair (52,55), (53,4) replaced by (52,1), (52,4); 23 blocks redrawn around them.
+* The Japanese versions have the same map and objects as v1.1.
+* The Japanese name is バッザーの湖 (&quot;Bazza's Lake&quot;).
+
+{| class="wikitable"
+|-
+! Build
+! Header
+! Map
+|-
+| US v1.0
+| <code>10:41aa</code>
+| <code>16:4001</code>
+|-
+| US v1.1
+| <code>10:41aa</code>
+| <code>16:4001</code>
+|-
+| English prototype
+| <code>10:41aa</code>
+| <code>16:4001</code>
+|-
+| Japanese prototype
+| <code>10:41aa</code>
+| <code>16:4001</code>
+|-
+| Japanese release
+| <code>10:41ac</code>
+| <code>16:4001</code>
+|}
+
+== Notes ==
+
+* Six Barrel Cannons are invisible (bit 7 of the first argument): the four that lead into the hidden area, starting at (50,4), and the two of the shortcut at (47,55) and (50,55). <code>BarrelCannonInit</code> sets the same object flag that hides a Bonus Barrel, and it is cleared when a Kong enters.
+* The hidden area lies between columns 51 and 67. It holds three of the six Bear Coins and an extra life balloon. The cannon at (40,24) leads out of it.
+* All three extra life balloons are invisible as well (bit 7 of their first argument).
+* The DK Coin lies in the open. There is no Koin object.
+
+== Pictures ==
+
+<code>python3 tools/extract_assets.py --only levels us</code> writes the map to <code>assets/us/levels/main/00_SeabedShanty.png</code>.
+
+== See also ==
+
+* [[Seabed Shanty]], the player's article
+* [[Level format (technical)|Level format]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Levels]]
+[[Category:Cape Codswallop]]

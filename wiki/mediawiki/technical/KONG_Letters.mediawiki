@@ -1,0 +1,296 @@
+The '''KONG Letters''' are objects of type <code>$07</code>. For a description, see [[KONG Letters]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! KONG Letters
+!
+|-
+| Object type
+| <code>$07</code>, <code>OBJTYPE_KONG_LETTER</code>
+|-
+| Start routine
+| <code>KongLetterInit</code>, <code>03:44bb</code>
+|-
+| Update routine
+| <code>KongLetterUpdate</code>, <code>03:44e9</code>
+|-
+| Sprite
+| <code>$35</code>
+|-
+| Parameter 0
+| 0 K, 1 O, 2 N, 3 G
+|-
+| Letters found
+| <code>wKongLetters</code>
+|-
+| Letters at the checkpoint
+| <code>hCheckpointLetters</code>
+|}
+
+== How it works ==
+
+On contact bit 7 of the object's own byte <code>$1F</code> is set, sound <code>$09</code> is played and <code>wKongLetterTimer</code> is set to <code>$78</code> (120) frames, during which the letters are shown. The object then switches to screen coordinates and flies to its place in the row. When all four bits of <code>wKongLetters</code> are set, a life is added.
+
+<code>StarBarrelUpdate</code> copies <code>wKongLetters</code> to <code>hCheckpointLetters</code>.
+
+== Positions ==
+
+{| class="wikitable"
+|-
+! Level
+! K
+! O
+! N
+! G
+|-
+| [[Red Wharf (technical)|Red Wharf]]
+| (38,3)
+| (71,9)
+| (104,1)
+| (134,7)
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| (14,13)
+| (22,35)
+| (16,57)
+| (66,35)
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| (9,9)
+| (97,2)
+| (124,2)
+| (155,4)
+|-
+| [[Total Rekoil (technical)|Total Rekoil]]
+| (19,29)
+| (27,21)
+| (24,15)
+| (37,4)
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| (12,5)
+| (50,5)
+| (96,2) Booty Bird
+| (147,6)
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| (17,65)
+| (3,42)
+| (64,18)
+| (25,13)
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| (8,57)
+| (29,47)
+| (35,20)
+| (21,25)
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| (7,9)
+| (18,18)
+| (46,14)
+| (67,36)
+|-
+| [[Jetty Jitters (technical)|Jetty Jitters]]
+| (41,4)
+| (93,6)
+| (124,2)
+| (166,6)
+|-
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| (22,5)
+| (75,4)
+| (135,7)
+| (199,4)
+|-
+| [[Riverbank Riot (technical)|Riverbank Riot]]
+| (51,9)
+| (71,9)
+| (111,9)
+| (159,10)
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| (18,107)
+| (11,81)
+| (24,36)
+| (15,6)
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| (14,92)
+| (18,58)
+| (7,25)
+| (8,17)
+|-
+| [[Vertigo Verge (technical)|Vertigo Verge]]
+| (23,27)
+| (11,44)
+| (14,74)
+| (15,80)
+|-
+| [[Polar Pitfalls (technical)|Polar Pitfalls]]
+| (48,10)
+| (79,5)
+| (145,4)
+| (189,10)
+|-
+| [[Surface Tension (technical)|Surface Tension]]
+| (32,5)
+| (75,4)
+| (160,1)
+| (191,4)
+|-
+| [[Tundra Blunda (technical)|Tundra Blunda]]
+| (24,5)
+| (112,6)
+| (161,6)
+| (188,5)
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| (4,8)
+| (24,6)
+| (35,2)
+| (41,20)
+|-
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]]
+| (27,3)
+| (124,3)
+| (154,3)
+| (179,3)
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| (48,75)
+| (34,59)
+| (30,35) Booty Bird
+| (35,14)
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| (7,20)
+| (23,4)
+| (55,32)
+| (52,68)
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| (27,4)
+| (63,17)
+| (37,38)
+| (58,37)
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]]
+| (59,3)
+| (33,26) Booty Bird
+| (37,2)
+| (11,5)
+|-
+| [[Rockface Chase (technical)|Rockface Chase]]
+| (20,54)
+| (9,48)
+| (42,52)
+| (51,32)
+|-
+| [[Tropical Tightropes (technical)|Tropical Tightropes]]
+| (65,6)
+| (87,2)
+| (164,3)
+| (218,1)
+|-
+| [[Clifftop Critters (technical)|Clifftop Critters]]
+| (17,31)
+| (11,47)
+| (22,85)
+| (13,107)
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| (70,53)
+| (39,40)
+| (11,21)
+| (41,10)
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| (18,66)
+| (23,29)
+| (37,15)
+| (33,9)
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| (26,30)
+| (6,28)
+| (16,13)
+| (2,12)
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| (15,13)
+| (75,13)
+| (48,20)
+| (78,32)
+|-
+| [[Whiplash Dash (technical)|Whiplash Dash]]
+| (20,8)
+| (95,9)
+| (143,9)
+| (158,5)
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| (36,32)
+| (80,23)
+| (14,6)
+| (71,7)
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| (40,54)
+| (50,39)
+| (55,16)
+| (17,3)
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| (56,6)
+| (81,3)
+| (129,6)
+| (172,3)
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| (21,13)
+| (44,23)
+| (55,53)
+| (20,54)
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| (35,6)
+| (11,23)
+| (63,45)
+| (42,65)
+|}
+
+== Differences between builds ==
+
+The English prototype has only two letters in Tropical Tightropes (K and O) and in Kuchuka Karnage (K and N).
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>KongLetterInit</code>
+| <code>03:44bb</code>
+| <code>03:44bb</code>
+| <code>03:44bb</code>
+| <code>03:44bb</code>
+| <code>03:44bb</code>
+|-
+| <code>KongLetterUpdate</code>
+| <code>03:44e9</code>
+| <code>03:44e9</code>
+| <code>03:44e9</code>
+| <code>03:44e9</code>
+| <code>03:44e9</code>
+|}
+
+== See also ==
+
+* [[KONG Letters]]
+
+[[Category:Technical]]
+[[Category:Items]]

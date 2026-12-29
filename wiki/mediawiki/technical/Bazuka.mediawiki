@@ -1,0 +1,145 @@
+'''Bazuka''' is an enemy object of ''[[Donkey Kong Land III]]''. For a description of the enemy in play, see [[Bazuka]]. How objects work in general is described in [[Object system (technical)|Object System]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bazuka
+!
+|-
+| Object type
+| <code>OBJ_BAZUKA</code> (<code>$3F</code>), <code>OBJ_BAZUKA_BARREL</code> (<code>$41</code>)
+|-
+| Sprite
+| <code>SPR_BAZUKA</code> (<code>$2E</code>)
+|-
+| Set up
+| <code>BazukaInit</code>, <code>03:66dd</code>
+|-
+| Every frame
+| <code>BazukaUpdate</code>, <code>03:66f0</code>
+|-
+| Hit type
+| <code>8</code> or <code>6</code>; barrel <code>3</code>
+|}
+
+== How it works ==
+
+Bazuka runs a fixed animation loop of 84 frames (measured in the emulator). At the start of each loop <code>BazukaUpdate</code> makes an <code>OBJ_BAZUKA_BARREL</code>, 20 pixels below its own position.
+
+While it stands still the hit type is <code>8</code>, a platform; during the recoil frame (frame 3) it is <code>6</code>, which pushes a Kong away without damage.
+
+The barrel flies at 40/16 = 2.5 pixels per frame without gravity. <code>BazukaBarrelUpdate</code> breaks it on contact with a player or something solid. It uses the sprite of the normal wooden barrel.
+
+== Hit type ==
+
+Bazuka <code>8</code> (platform) or <code>6</code> (pushes, no damage); barrel <code>3</code> (hurts, unless jumped on). The types are explained in [[Collision (technical)|Collision]].
+
+== Parameters ==
+
+One byte: facing.
+
+== Where it is used ==
+
+Counted from the level data of US v1.0: 16 in 5 main levels, 7 in 3 bonus stages.
+
+{| class="wikitable"
+|-
+! Level
+! Number
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| 3
+|-
+| [[Tropical Tightropes (technical)|Tropical Tightropes]]
+| 2
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| 3
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| 4
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| 4
+|}
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]], bonus stage 2
+| 2
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]], bonus stage 1
+| 1
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]], bonus stage 2
+| 4
+|}
+
+== Differences between the builds ==
+
+Placement, English prototype to v1.0: a Bazuka in Tropical Tightropes was moved, one in Kuchuka Karnage was removed, and one in the second bonus stage of Jungle Jeopardy was moved from (24,4) to (32,4) and turned round.
+
+No difference in behavior between the five builds is known. From v1.0 on, all placements are the same in every build.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>BazukaInit</code>
+| <code>03:66dd</code>
+| <code>03:66dd</code>
+| <code>03:66dd</code>
+| <code>03:66dd</code>
+| <code>03:66dd</code>
+|-
+| <code>BazukaUpdate</code>
+| <code>03:66f0</code>
+| <code>03:66f0</code>
+| <code>03:66f0</code>
+| <code>03:66f0</code>
+| <code>03:66f0</code>
+|-
+| <code>BazukaBarrelInit</code>
+| <code>03:6757</code>
+| <code>03:6757</code>
+| <code>03:6757</code>
+| <code>03:6757</code>
+| <code>03:6757</code>
+|-
+| <code>BazukaBarrelUpdate</code>
+| <code>03:6771</code>
+| <code>03:6771</code>
+| <code>03:6771</code>
+| <code>03:6771</code>
+| <code>03:6771</code>
+|-
+| <code>BazukaAnim</code>
+| <code>03:6735</code>
+| <code>03:6735</code>
+| <code>03:6735</code>
+| <code>03:6735</code>
+| <code>03:6735</code>
+|-
+| <code>BazukaBarrelAnim</code>
+| <code>03:6792</code>
+| <code>03:6792</code>
+| <code>03:6792</code>
+| <code>03:6792</code>
+| <code>03:6792</code>
+|}
+
+== See also ==
+
+* [[Bazuka]]
+* [[Collision (technical)|Collision]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Enemies]]

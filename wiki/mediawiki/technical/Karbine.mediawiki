@@ -1,0 +1,180 @@
+'''Karbine''' is an enemy object of ''[[Donkey Kong Land III]]''. For a description of the enemy in play, see [[Karbine]]. How objects work in general is described in [[Object system (technical)|Object System]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Karbine
+!
+|-
+| Object type
+| <code>OBJ_KARBINE</code> (<code>$45</code>), <code>OBJ_KARBINE_FOLLOWER</code> (<code>$46</code>), <code>OBJ_KARBINE_FIREBALL</code> (<code>$47</code>)
+|-
+| Sprite
+| <code>SPR_KARBINE</code> (<code>$34</code>)
+|-
+| Set up
+| <code>KarbineInit</code>, <code>03:69e0</code>
+|-
+| Every frame
+| <code>KarbineUpdate</code>, <code>03:6a2a</code>
+|-
+| Hit type
+| <code>0</code>; fireball <code>5</code> or <code>0</code>
+|}
+
+== How it works ==
+
+<code>KarbineInit</code> never sets a hit type, so it stays <code>0</code>. <code>KarbineUpdate</code> counts frames and makes an <code>OBJ_KARBINE_FIREBALL</code> each time the counter and the interval mask have no bit in common. The label <code>KarbineFireAnim</code> in the source is misleading: this is the animation of firing.
+
+The follower type has its own update routine, <code>KarbineFollowerUpdate</code>. It adds a Y speed of up to 20/16 pixels per frame toward the height of the player.
+
+The fireball (<code>KarbineFireballInit</code>) falls with normal gravity, up to 70/16 pixels per frame. Its animation has eight frames of 5 game frames each and stays on the last. <code>KarbineFireballUpdate</code> sets hit type <code>5</code> for animation frames 3 to 6, which are game frames 15 to 34 after the shot, and <code>0</code> for all others. The first time it touches the ground it gets a Y speed of -40/16, then it falls through. All of this was confirmed in the emulator for both types.
+
+== Hit type ==
+
+Karbine <code>0</code> (no contact at all); fireball <code>5</code> (always hurts) at animation frames 3 to 6, otherwise <code>0</code>. The types are explained in [[Collision (technical)|Collision]].
+
+== Parameters ==
+
+One byte: interval mask, <code>$7F</code> or <code>$FF</code>.
+
+{| class="wikitable"
+|-
+! Parameters
+! Meaning
+! Main levels
+! Bonus stages
+|-
+| <code>$FF</code> (still)
+| fires every 256 frames
+| 15
+| 2
+|-
+| <code>$7F</code> (still)
+| fires every 128 frames
+| 15
+| 0
+|-
+| <code>$FF</code> (follower)
+| fires every 256 frames
+| 4
+| 0
+|}
+
+== Where it is used ==
+
+Counted from the level data of US v1.0: 34 in 4 main levels, 2 in 1 bonus stage.
+
+{| class="wikitable"
+|-
+! Level
+! Still
+! Follower
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| 7
+| 0
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| 9
+| 3
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| 10
+| 0
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| 4
+| 1
+|}
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Still
+! Follower
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]], bonus stage 1
+| 2
+| 0
+|}
+
+== Differences between the builds ==
+
+Placement, English prototype to v1.0: a Karbine in Karbine Kaos was moved, and one in Bazuka Bombard was moved and given another setting.
+
+No difference in behavior between the five builds is known. From v1.0 on, all placements are the same in every build.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>KarbineInit</code>
+| <code>03:69e0</code>
+| <code>03:69e0</code>
+| <code>03:69e0</code>
+| <code>03:69e2</code>
+| <code>03:69e2</code>
+|-
+| <code>KarbineUpdate</code>
+| <code>03:6a2a</code>
+| <code>03:6a2a</code>
+| <code>03:6a2a</code>
+| <code>03:6a2c</code>
+| <code>03:6a2c</code>
+|-
+| <code>KarbineFollowerUpdate</code>
+| <code>03:69ff</code>
+| <code>03:69ff</code>
+| <code>03:69ff</code>
+| <code>03:6a01</code>
+| <code>03:6a01</code>
+|-
+| <code>KarbineFireballInit</code>
+| <code>03:6a73</code>
+| <code>03:6a73</code>
+| <code>03:6a73</code>
+| <code>03:6a75</code>
+| <code>03:6a75</code>
+|-
+| <code>KarbineFireballUpdate</code>
+| <code>03:6a82</code>
+| <code>03:6a82</code>
+| <code>03:6a82</code>
+| <code>03:6a84</code>
+| <code>03:6a84</code>
+|-
+| <code>KarbineAnim</code>
+| <code>03:6a5b</code>
+| <code>03:6a5b</code>
+| <code>03:6a5b</code>
+| <code>03:6a5d</code>
+| <code>03:6a5d</code>
+|-
+| <code>KarbineFireAnim</code>
+| <code>03:6a67</code>
+| <code>03:6a67</code>
+| <code>03:6a67</code>
+| <code>03:6a69</code>
+| <code>03:6a69</code>
+|-
+| <code>KarbineFireballAnim</code>
+| <code>03:6ab8</code>
+| <code>03:6ab8</code>
+| <code>03:6ab8</code>
+| <code>03:6aba</code>
+| <code>03:6aba</code>
+|}
+
+== See also ==
+
+* [[Karbine]]
+* [[Collision (technical)|Collision]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Enemies]]

@@ -1,0 +1,126 @@
+[[File:DKL3 Great Ape Lakes.png|thumb|left|The map of the world]]
+'''Great Ape Lakes''' is the fourth world of ''[[Donkey Kong Land III]]'', after [[Blackforest Plateau]]. It lies around a large lake with a waterfall. The boss at its end is the machine [[KAOS]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Great Ape Lakes
+!
+|-
+| Number
+| World 4
+|-
+| Levels
+| 6 and a boss stage
+|-
+| Boss
+| [[KAOS]]
+|-
+| Previous world
+| [[Blackforest Plateau]]
+|-
+| Next world
+| [[Tin Can Valley]]
+|}
+
+== Overview ==
+
+The path starts among palm trees on the left, leads to the waterfall, and crosses the lake. On the other shore it passes a factory with smoking chimneys and climbs to a second building at the top right, where KAOS waits. The levels are played in a fixed order. After the third level come two stops in a row: [[Wrinkly Refuge]] in a cave, where the game can be saved, and [[Bear|Bear's]] [[Sheepy Shop]].
+
+Every level of this world has a different setting. Three of the six levels have an [[Animal Friends|animal friend]], more than in the world before.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| #
+! Level
+! Setting
+! style="text-align: right;"| Bonus stages
+! Animal friends
+|-
+| style="text-align: right;"| 1
+| [[Jungle Jeopardy]]
+| Jungle
+| style="text-align: right;"| 2
+| None
+|-
+| style="text-align: right;"| 2
+| [[Footloose Falls]]
+| Waterfall
+| style="text-align: right;"| 2
+| [[Ellie]]
+|-
+| style="text-align: right;"| 3
+| [[Deep Reef Grief]]
+| Underwater reef
+| style="text-align: right;"| 2
+| [[Enguarde]]
+|-
+| style="text-align: right;"|
+| [[Wrinkly Refuge]]
+|
+| style="text-align: right;"|
+|
+|-
+| style="text-align: right;"|
+| [[Sheepy Shop]]
+|
+| style="text-align: right;"|
+|
+|-
+| style="text-align: right;"| 4
+| [[Karbine Kaos]]
+| Factory
+| style="text-align: right;"| 2
+| [[Squitter]]
+|-
+| style="text-align: right;"| 5
+| [[Simian Shimmy]]
+| Treetop
+| style="text-align: right;"| 2
+| None
+|-
+| style="text-align: right;"| 6
+| [[Rockface Chase]]
+| Cliff
+| style="text-align: right;"| 2
+| None
+|-
+| style="text-align: right;"| 7
+| [[Krazy Kaos]]
+| Factory
+| style="text-align: right;"| Boss
+| None
+|}
+
+== Collectibles ==
+
+* '''[[Bonus Coin|Bonus Coins]]:''' 12, two in each level.
+* '''[[DK Coin|DK Coins]]:''' 6 in the levels, and one more as a prize in Bear's shop. Five are carried by [[Koin]]; the one in Deep Reef Grief lies in the open.
+* '''[[Watch]]:''' 1, a prize in Bear's shop.
+* '''[[Bear Coin|Bear Coins]]:''' 11 lie in the levels.
+
+== Sheepy Shop ==
+
+Bear sells hints about bonus stages in [[Deep Reef Grief]] and [[Karbine Kaos]]. The first round of the [[Card matching game|card matching game]] in this shop is only offered to players who have 45 Bonus Coins. That is more than the first three worlds hold.
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| オランガタンガ湖
+| Lake Orangatanga
+|}
+
+== See also ==
+
+* [[Great Ape Lakes (technical)]]
+* [[Northern Kremisphere]], the map of all worlds
+
+[[Category:Worlds]]
+[[Category:Great Ape Lakes]]

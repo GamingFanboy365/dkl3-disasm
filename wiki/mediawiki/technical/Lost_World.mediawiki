@@ -1,0 +1,295 @@
+'''The Lost World''' is map 5 of ''Donkey Kong Land III'', counted from 0. This page lists the tables that make up its map screen, and explains the two checks that guard the world and its last stage. For a description of the world, see [[The Lost World]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! The Lost World
+!
+|-
+| World number
+| 5 in <code>$FFAE</code> (<code>$FFAD</code> in the Japanese release)
+|-
+| Map points
+| 9
+|-
+| Contents of the points
+| <code>MapNodesLostWorld</code>, <code>02:6381</code>
+|-
+| Coordinates
+| <code>MapNodeCoordsLostWorld</code>, <code>02:6323</code>
+|-
+| Links
+| <code>MapLinksLostWorld</code>, <code>02:6235</code>
+|-
+| Walk after a win
+| <code>MapAutoWalkLostWorld</code>, <code>02:62ac</code>
+|-
+| Paths
+| <code>MapPathsLostWorld</code>, <code>02:6773</code>
+|-
+| Tiles
+| <code>WorldMapTiles_LostWorld</code>, <code>1c:51d0</code>
+|-
+| Tilemap
+| <code>WorldMapTilemap_LostWorld</code>, <code>14:4001</code>
+|-
+| Name text
+| <code>Name_TheLostWorld</code>, <code>02:6ccf</code>
+|-
+| Gate check
+| <code>WorldMapLoop_2</code>, <code>02:5c19</code>
+|-
+| Gate screen
+| <code>ShowLostWorldScreen</code>, <code>03:7694</code>
+|}
+
+All addresses are for US v1.0.
+
+== Map points ==
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Point
+! Content
+! Byte
+! X, Y
+! style="text-align: right;"| Up
+! style="text-align: right;"| Down
+! style="text-align: right;"| Left
+! style="text-align: right;"| Right
+! Walk after a win
+|-
+| style="text-align: right;"| 0
+| [[Whiplash Dash (technical)|Whiplash Dash]]
+| <code>$A3</code>
+| 36, 44
+| style="text-align: right;"| -
+| style="text-align: right;"| +1
+| style="text-align: right;"| -
+| style="text-align: right;"| +1
+| right
+|-
+| style="text-align: right;"| 1
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| <code>$A0</code>
+| 55, 59
+| style="text-align: right;"| -1
+| style="text-align: right;"| -
+| style="text-align: right;"| -1
+| style="text-align: right;"| +1
+| right
+|-
+| style="text-align: right;"| 2
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| <code>$99</code>
+| 134, 34
+| style="text-align: right;"| -
+| style="text-align: right;"| +1
+| style="text-align: right;"| -1
+| style="text-align: right;"| +1
+| right
+|-
+| style="text-align: right;"| 3
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| <code>$9D</code>
+| 111, 82
+| style="text-align: right;"| -1
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| +1
+| right
+|-
+| style="text-align: right;"| 4
+| [[Wrinkly Refuge (technical)|Wrinkly Refuge]]
+| <code>$FD</code>
+| 148, 86
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -1
+| style="text-align: right;"| +1
+| right
+|-
+| style="text-align: right;"| 5
+| [[Sheepy Shop (technical)|Sheepy Shop]]
+| <code>$FE</code>
+| 194, 88
+| style="text-align: right;"| +1
+| style="text-align: right;"| -
+| style="text-align: right;"| -1
+| style="text-align: right;"| +1
+| right
+|-
+| style="text-align: right;"| 6
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| <code>$A1</code>
+| 209, 73
+| style="text-align: right;"| +1
+| style="text-align: right;"| -1
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| up
+|-
+| style="text-align: right;"| 7
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| <code>$9A</code>
+| 198, 50
+| style="text-align: right;"| +1
+| style="text-align: right;"| -1
+| style="text-align: right;"| +1
+| style="text-align: right;"| -1
+| up
+|-
+| style="text-align: right;"| 8
+| [[K. Rool's Last Stand (technical)|K. Rool's Last Stand]]
+| <code>$A9</code>
+| 233, 254
+| style="text-align: right;"| -
+| style="text-align: right;"| -1
+| style="text-align: right;"| -1
+| style="text-align: right;"| -
+| none
+|}
+
+* The content byte is <code>$80</code> plus the level ID, <code>$FD</code> for Wrinkly Refuge or <code>$FE</code> for the Sheepy Shop. <code>$FF</code> ends the list.
+* X and Y are pixels on the 256 x 144 map. The Y value 254 of the last point is -2: it lies just above the top of the map.
+* A link is the step that is added to the point number in <code>$FFAF</code>. All steps are +1 or -1. <code>MapTryMove</code> allows a step of +1 only up to the furthest point reached, which <code>FindFurthestMapNode</code> (<code>02:5d51</code>) works out when the map is loaded.
+* &quot;Walk after a win&quot; is the direction that the game presses by itself after a point was cleared for the first time.
+
+== The gate ==
+
+The checks sit at the end of <code>WorldMapLoop_2</code>, after the player has chosen a point and the map has faded out. They use these variables:
+
+{| class="wikitable"
+|-
+! Address
+! Meaning
+|-
+| <code>$FFB5</code>
+| number of DK Coins, BCD
+|-
+| <code>$FFB6</code>
+| number of watches, BCD
+|-
+| <code>wLostWorldGateFlags</code>, <code>$C5BF</code>
+| bit 1: the check for the world was passed; bit 0: the check for the last stage was passed
+|}
+
+=== Entering the world ===
+
+# The check runs on the overworld map (<code>$FFAE</code> = 6) when point 5 is chosen.
+# If bit 1 of <code>wLostWorldGateFlags</code> is set, the player goes straight in.
+# Otherwise <code>FarRunLostWorldGate</code> (<code>00:0523</code>) calls <code>ShowLostWorldScreen</code>. With <code>$FFB5</code> at <code>$35</code> or more, it sets bit 1 and shows <code>TextLostWorldOpen</code> (<code>03:77d6</code>). With less, it shows <code>TextLostWorldGate</code> (<code>03:7774</code>), and the game returns to <code>WorldMapMain</code>.
+
+The player only gets as far as point 5 after K. Rool Duel, because <code>FindFurthestMapNode</code> stops at the first world whose boss is not beaten.
+
+=== Entering the last stage ===
+
+The check runs on the map of The Lost World when level <code>$29</code>, [[K. Rool's Last Stand (technical)|K. Rool's Last Stand]], is chosen. If bit 0 is set, the stage starts. Otherwise the same screen is shown:
+
+* With exactly <code>$42</code> DK Coins and exactly 6 watches, bit 0 is set and <code>TextFinalReady</code> (<code>03:789c</code>) appears.
+* In any other case <code>TextFinalNeedCoins</code> (<code>03:783b</code>) appears.
+
+The map code then makes its own decision: it needs <code>$42</code> DK Coins and '''6 or more''' watches. The two tests differ after the ending. <code>KRoolFarewellScene</code> (<code>02:7ee5</code>) sets <code>$FFB6</code> to <code>$12</code>, so after the next power-on the screen shows the text for missing items, but the stage starts anyway. This was read in the code, not tested in play.
+
+No coins or watches are taken away. The other levels of the world have no check of their own.
+
+=== The screen ===
+
+<code>ShowLostWorldScreen</code> unpacks the picture of K. Rool (<code>KRoolPictureTiles</code>, <code>1c:7593</code>; <code>KRoolPictureTilemap</code>, <code>1b:7b65</code>), writes five lines of text from tilemap address <code>$99A0</code> on, and plays song <code>$1D</code>. The A, B or Start button ends it.
+
+=== The flags are not saved ===
+
+<code>wLostWorldGateFlags</code> is in work RAM and belongs to no save file. The screen therefore comes back after every power-on. In the first four builds the flags are also kept when another file is started, so that a file without coins can enter. The Japanese release clears them in <code>InitPlaySession</code>. See Bugs and quirks.
+
+=== Where the 42 coins and 6 watches come from ===
+
+Each of the 36 normal levels has one DK Coin. Each of the six shops can give one DK Coin and one watch as prizes in the card game: <code>RewardItemUpdate</code> (<code>03:6b1f</code>) adds them to <code>$FFB5</code> and <code>$FFB6</code> and sets bit 1 or bit 6 of <code>sShopFlags</code>, and <code>ShopOp_GivePrizes</code> (<code>02:70cb</code>) does not give a prize again once its bit is set. That makes 7 coins per world, 35 for the first five worlds.
+
+== Completion ==
+
+<code>UpdateWorldCompletionFlags</code> (<code>02:6079</code>) goes through the points when the map is drawn and writes one byte to SRAM, <code>sMapFlags</code> (<code>$A30D</code> + 5):
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Bit
+! Set when
+|-
+| style="text-align: right;"| 0
+| the boss stage was cleared
+|-
+| style="text-align: right;"| 1
+| the DK Coin flag is set for all levels and the shop (the boss stage is left out)
+|-
+| style="text-align: right;"| 6
+| the completion flag is set for all levels, the boss stage and the shop
+|}
+
+The shop has its own byte in <code>sShopFlags</code> (<code>$A316</code> + 5): bit 0 is set once the card game was played, bit 1 when the DK Coin was won and bit 6 when the watch was won.
+
+== Shop settings ==
+
+* '''Bonus Coins needed for the first card game:''' 77, from <code>BonusCoinRequirements</code>, <code>02:6fa9</code> (BCD, one byte per world).
+* '''Hints:''' <code>HintWhiplashDash</code>, <code>02:77ce</code> and <code>HintHauntedHollows</code>, <code>02:77fc</code>.
+
+== Differences between versions ==
+
+* The points, coordinates, links and walk directions are the same in all five builds. Only their addresses differ.
+* '''English prototype:''' the last stage needs only the six watches, not the DK Coins. The texts say so as well.
+* '''Japanese prototype:''' the code checks for 42 DK Coins and six watches, but the text only asks for the watches.
+* '''Japanese release:''' the texts were rewritten. <code>TextLostWorldGate3</code> (<code>1f:6421</code>), which is shown while something is missing, is worded as if the player had brought everything.
+* The Japanese name is ロストワールド (&quot;Lost World&quot;).
+* The Japanese release has a color version of the map: <code>AttributeMap_WorldMap5</code>, <code>22:58c1</code>, and <code>ScreenPalettes_WorldMap5</code>, <code>21:577b</code>. The gate screen has its own colors in <code>AttributeMap_LostWorldGate</code>, <code>22:4671</code>.
+
+{| class="wikitable"
+|-
+! Build
+! <code>MapNodesLostWorld</code>
+! <code>WorldMapTiles_LostWorld</code>
+! <code>WorldMapLoop_2</code>
+! <code>ShowLostWorldScreen</code>
+|-
+| US v1.0
+| <code>02:6381</code>
+| <code>1c:51d0</code>
+| <code>02:5c19</code>
+| <code>03:7694</code>
+|-
+| US v1.1
+| <code>02:6381</code>
+| <code>1c:51d1</code>
+| <code>02:5c19</code>
+| <code>03:7694</code>
+|-
+| English prototype
+| <code>02:636b</code>
+| <code>1c:51d0</code>
+| <code>02:5c08</code>
+| <code>03:7694</code>
+|-
+| Japanese prototype
+| <code>02:6374</code>
+| <code>1c:51d1</code>
+| <code>02:5c24</code>
+| <code>03:769d</code>
+|-
+| Japanese release
+| <code>02:63a7</code>
+| <code>1c:51d1</code>
+| <code>02:5c24</code>
+| <code>03:76b9</code>
+|}
+
+== Pictures ==
+
+<code>python3 tools/extract_assets.py --only screens us</code> writes the map to <code>assets/us/screens/WorldMap_LostWorld.png</code> and the picture of K. Rool to <code>assets/us/screens/KRoolPicture.png</code>.
+
+== See also ==
+
+* [[The Lost World]], the player's article
+* [[Tin Can Valley (technical)|Tin Can Valley]]
+* [[Northern Kremisphere (technical)|Northern Kremisphere]], the overworld map
+* [[Save data (technical)|Save data]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Worlds]]
+[[Category:The Lost World]]

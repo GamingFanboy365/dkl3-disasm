@@ -1,0 +1,247 @@
+'''Ellie''' is character <code>$02</code>. The jump and fall handlers are shared with Dixie. For a description, see [[Ellie]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Ellie
+!
+|-
+| Character number
+| <code>$02</code>
+|-
+| State handlers
+| <code>EllieStateHandlers</code>, <code>02:4436</code>
+|-
+| Animations
+| <code>EllieStateAnims</code>, <code>02:448e</code>
+|-
+| Parameters
+| <code>CharacterParams</code>, <code>02:4031</code>
+|-
+| Sprites
+| <code>$53</code>-<code>$55</code>
+|-
+| Water shot
+| object type <code>$43</code>, <code>EllieWaterShotInit</code>, <code>03:691b</code>, sprite <code>$31</code>
+|}
+
+== States ==
+
+{| class="wikitable"
+|-
+! State
+! Name
+! Handler
+! Address
+! Animation
+|-
+| <code>$00</code>
+| Idle
+| <code>EllieState_Idle</code>
+| <code>02:44e6</code>
+| <code>EllieAnim_Idle</code>
+|-
+| <code>$01</code>
+| Turn
+| <code>PlayerState_Turn</code>
+| <code>02:4dde</code>
+| <code>EllieAnim_Turn</code>
+|-
+| <code>$02</code>
+| Walk
+| <code>EllieState_Walk</code>
+| <code>02:4506</code>
+| <code>EllieAnim_Walk</code>
+|-
+| <code>$03</code>
+| Walk
+| <code>EllieState_Walk</code>
+| <code>02:4506</code>
+| <code>EllieAnim_Walk</code>
+|-
+| <code>$04</code>
+| Water Spray
+| <code>EllieState_WaterSpray</code>
+| <code>02:45a7</code>
+| <code>EllieAnim_WaterSpray</code>
+|-
+| <code>$05</code>
+| Jump
+| <code>DixieEllieState_Jump</code>
+| <code>02:503a</code>
+| <code>EllieAnim_Jump</code>
+|-
+| <code>$06</code>
+| Fall
+| <code>DixieEllieState_Fall</code>
+| <code>02:50b6</code>
+| <code>EllieAnim_Fall</code>
+|-
+| <code>$07</code>
+| Land
+| <code>EllieState_Land</code>
+| <code>02:45fc</code>
+| <code>EllieAnim_Land</code>
+|-
+| <code>$08</code>
+| Slide
+| <code>PlayerState_Slide</code>
+| <code>02:512e</code>
+| <code>EllieAnim_Slide</code>
+|-
+| <code>$09</code>
+| Water Spray
+| <code>EllieState_WaterSpray</code>
+| <code>02:45a7</code>
+| <code>EllieAnim_WaterSpray</code>
+|-
+| <code>$0A</code>
+| Launched Spray
+| <code>EllieState_LaunchedSpray</code>
+| <code>02:45a3</code>
+| <code>EllieAnim_LaunchedSpray</code>
+|-
+| <code>$14</code>
+| Defeated
+| <code>PlayerState_Defeated</code>
+| <code>02:54a5</code>
+| <code>EllieAnim_Defeated</code>
+|-
+| <code>$15</code>
+| Bounce
+| <code>PlayerState_Bounce</code>
+| <code>02:54c5</code>
+| <code>EllieAnim_BounceKnockback</code>
+|-
+| <code>$16</code>
+| Knockback
+| <code>PlayerState_Knockback</code>
+| <code>02:550b</code>
+| <code>EllieAnim_BounceKnockback</code>
+|-
+| <code>$17</code>
+| In Barrel
+| <code>PlayerState_InBarrel</code>
+| <code>02:551d</code>
+| <code>PlayerAnim_InBarrel</code>
+|-
+| <code>$18</code>
+| Launched
+| <code>EllieState_Launched</code>
+| <code>02:4625</code>
+| <code>EllieAnim_Launched</code>
+|-
+| <code>$23</code>
+| Swim
+| <code>PlayerState_Swim</code>
+| <code>02:57cb</code>
+| <code>PlayerAnim_Swim</code>
+|-
+| <code>$24</code>
+| Swim Turn
+| <code>PlayerState_SwimTurn</code>
+| <code>02:5893</code>
+| <code>PlayerAnim_SwimTurn</code>
+|-
+| <code>$2B</code>
+| Do Nothing
+| <code>PlayerState_DoNothing</code>
+| <code>02:589c</code>
+| <code>EllieAnim_SwapSpin</code>
+|}
+
+== Movement ==
+
+Walking and running have the same target speed, <code>$23</code> (2.2 pixels per frame). The jump is the same as Dixie's. The acceleration bytes are <code>13 03 35 03</code>: slower than a Kong on the ground, and very slow on ice.
+
+== Water shot ==
+
+<code>EllieState_WaterSpray</code> (<code>02:45a7</code>) serves states <code>$04</code> (ground) and <code>$09</code> (in a jump). On animation frame 9 it creates the shot and starts a pause of <code>$14</code> (20) frames.
+
+{| class="wikitable"
+|-
+! Value
+! Setting
+|-
+| X speed
+| <code>$28</code> plus the speed of Ellie
+|-
+| Y speed
+| <code>-$2D</code>; with Up <code>-$55</code>; with Down 0
+|-
+| Life
+| <code>$14</code> ticks
+|}
+
+Pressing B after being shot from a Barrel Cannon only plays the animation; <code>EllieState_LaunchedSpray</code> creates no shot.
+
+<code>EllieState_Idle</code> (<code>02:44e6</code>) loads the state number for one kind of hit and never stores it, so a standing Ellie ignores it.
+
+== Barrels ==
+
+{| class="wikitable"
+|-
+! Level
+! Stage
+! Position
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| level
+| (12,80)
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| level
+| (75,53)
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| level
+| (101,3), (33,4)
+|}
+
+== Differences between builds ==
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>EllieStateHandlers</code>
+| <code>02:4436</code>
+| <code>02:4436</code>
+| <code>02:4424</code>
+| <code>02:4436</code>
+| <code>02:4436</code>
+|-
+| <code>EllieState_WaterSpray</code>
+| <code>02:45a7</code>
+| <code>02:45a7</code>
+| <code>02:4595</code>
+| <code>02:45a7</code>
+| <code>02:45a7</code>
+|-
+| <code>EllieWaterShotInit</code>
+| <code>03:691b</code>
+| <code>03:691b</code>
+| <code>03:691b</code>
+| <code>03:691d</code>
+| <code>03:691d</code>
+|-
+| <code>EllieWaterShotUpdate</code>
+| <code>03:697d</code>
+| <code>03:697d</code>
+| <code>03:697d</code>
+| <code>03:697f</code>
+| <code>03:697f</code>
+|}
+
+== See also ==
+
+* [[Ellie]]
+* [[Animal Friends (technical)|Animal Friends]]
+* [[Player engine (technical)|Player Engine]]
+
+[[Category:Technical]]
+[[Category:Animal friends]]

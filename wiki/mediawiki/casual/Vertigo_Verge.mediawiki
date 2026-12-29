@@ -1,0 +1,97 @@
+[[File:DKL3 Vertigo Verge.png|thumb|left|The whole level with its enemies and items]]
+'''Vertigo Verge''' is the second level of [[Blackforest Plateau]]. It leads down the inside of a cliff in the rain, along hanging and stretched [[Rope|ropes]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Vertigo Verge
+!
+|-
+| World
+| [[Blackforest Plateau]]
+|-
+| Setting
+| Cliff
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| No
+|-
+| Animal friends
+| None
+|-
+| Next level
+| [[Polar Pitfalls]]
+|}
+
+== Overview ==
+
+The Kongs start at the top left and work their way down. Flat paths with [[Kobble|Kobbles]], [[Krumple|Krumples]] and [[Sneek|Sneeks]] take turns with shafts, where the Kongs climb down from rope to rope. [[Klasp|Klasps]] hang from some of the stretched ropes in their TNT barrels, and [[Buzz|Buzzes]] fly across the shafts.
+
+About a third of the way down is a large room with three rock pillars and a second path below them. The [[Star Barrel]] comes after this room, followed by a [[DK Barrel]]. The [[Goal Flag|goal flag]] is at the bottom right.
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| On the path below the first shaft with Klasps, just before a hanging rope
+|-
+| O
+| At the bottom left of the large room, below two wooden platforms with Sneeks
+|-
+| N
+| On the ground at the left end of the path below Koin
+|-
+| G
+| On the path in the lower half of the level, between two Kobbles
+|}
+
+=== DK Coin ===
+
+[[Koin]] stands on a rock ledge soon after the Star Barrel, below two hanging ropes. There is a [[Steel Keg]] a little higher up on the left, just past the DK Barrel. Carry it down, and throw it so that it bounces off the wall and hits Koin from behind.
+
+=== Bear Coin ===
+
+At the bottom of the first shaft with Klasps, close to the left wall.
+
+== Bonus stages ==
+
+# '''Collect the Stars!''' (30 seconds) The [[Bonus Barrel]] is in the large room, at the far left end of the top rope. Three Buzzes fly below the rope, one of them right beside the barrel. In the stage, three ropes hang above each other with a Klasp on each. Collect the 11 stars, then take the [[Bonus Coin]] at the bottom right.
+# '''Find the Token!''' (20 seconds) At the bottom of the last shaft on the left, below the final wooden platform. The way to the goal turns right above this shaft, so climb down on the left side first. In the stage, climb the rope on the right past two Buzzes, cross the top, and climb down on the left to the Bonus Coin.
+
+== Enemies ==
+
+* [[Buzz]] (10)
+* [[Klasp]] (6)
+* [[Kobble]] (7)
+* [[Koin]] (1)
+* [[Krumple]] (6)
+* [[Krusha]] (2)
+* [[Sneek]] (7)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| クラクラがけっぷち
+| Dizzy Cliff Edge
+|}
+
+== See also ==
+
+* [[Vertigo Verge (technical)]]
+
+[[Category:Levels]]
+[[Category:Blackforest Plateau]]

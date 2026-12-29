@@ -1,0 +1,92 @@
+[[File:DKL3 Enguarde.png|thumb|left|Enguarde swimming, turning and stabbing]]
+'''Enguarde''' is a swordfish and one of the four [[Animal Friends|animal friends]] in ''[[Donkey Kong Land III]]''. Enguarde lives in the water and stabs enemies with the long bill.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Enguarde
+!
+|-
+| Kind
+| Swordfish
+|-
+| Attack
+| Stab with the bill
+|-
+| Animal Barrels
+| 6, and 2 in bonus stages
+|-
+| Name in Japan
+| エンガード
+|}
+
+== Moves ==
+
+{| class="wikitable"
+|-
+! Move
+! Buttons
+|-
+| Swim
+| Any direction
+|-
+| Stab
+| A
+|}
+
+Enguarde swims at an even pace in all directions and does not sink, unlike the Kongs, who need a stroke to rise. For the stab Enguarde draws back for a moment and then shoots forward. Only the stab defeats enemies; touching them at any other time hurts. The Kongs have no attack of their own under water, so Enguarde is the way to fight there.
+
+Enguarde cannot leave the water.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! style="text-align: right;"| In the level
+! style="text-align: right;"| Bonus stage 1
+|-
+| [[Seabed Shanty]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 1
+|-
+| [[Ford Knocks]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Koco Channel]]
+| style="text-align: right;"| -
+| style="text-align: right;"| 1
+|-
+| [[Barbos's Bastion]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Coral Quarrel]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Deep Reef Grief]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|}
+
+In [[Barbos's Bastion]] the Animal Barrel is next to the start, for the fight against [[Barbos]].
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| エンガード
+| Enguarde
+|}
+
+== See also ==
+
+* [[Enguarde (technical)]]
+
+[[Category:Animal friends]]

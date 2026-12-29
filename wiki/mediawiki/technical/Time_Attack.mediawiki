@@ -1,0 +1,99 @@
+'''Time Attack''' plays 12 levels with a normal level loop and one flag set. For the course list, see [[Time Attack]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Time Attack
+!
+|-
+| Menu
+| <code>TimeAttackMenu</code>, <code>05:5702</code>
+|-
+| Level list
+| <code>TimeAttackLevels</code>, <code>05:5874</code>
+|-
+| Start of a run
+| <code>BeginTimeAttack</code>, <code>05:59b9</code>
+|-
+| Clock
+| <code>UpdateGameTimer</code>, <code>05:56b7</code>
+|-
+| Times to beat
+| <code>TimeAttackDefaultTimes</code>, <code>05:5a46</code>
+|-
+| Result
+| <code>SaveTimeAttackResult</code>, <code>05:5aaa</code>
+|-
+| Trophy screen
+| <code>TimeAttackCompleteScreen</code>, <code>05:5ba5</code>
+|-
+| Flag
+| <code>hTimeAttack</code>, <code>$FFFB</code>
+|}
+
+== A run ==
+
+<code>BeginTimeAttack</code> sets <code>hTimeAttack</code>, gives the player a partner and puts the playing time aside, because the same clock (<code>hFFB0</code> to <code>hFFB2</code>) counts the run. Dixie leads. The clock counts 60 frames per second and stops at 9:59. It does not run while <code>wLevelEndTimer</code> is set.
+
+A result is stored only if <code>wStageCleared</code> is set and the time is better than the stored one. Losing a life ends the run.
+
+== Saved block ==
+
+Each save file has a block of 51 bytes at <code>$A350</code>, <code>$A383</code> and <code>$A3B6</code>.
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Offset
+! style="text-align: right;"| Size
+! Contents
+|-
+| style="text-align: right;"| <code>$00</code>
+| style="text-align: right;"| 36
+| 12 times: minutes, seconds, hundredths in BCD
+|-
+| style="text-align: right;"| <code>$24</code>
+| style="text-align: right;"| 12
+| Beaten flags
+|-
+| style="text-align: right;"| <code>$30</code>
+| style="text-align: right;"| 1
+| Number of beaten courses
+|-
+| style="text-align: right;"| <code>$31</code>
+| style="text-align: right;"| 1
+| Bit 0: the mode is unlocked
+|-
+| style="text-align: right;"| <code>$32</code>
+| style="text-align: right;"| 1
+| Checksum: <code>$57</code> minus the sum of the first 50 bytes
+|}
+
+<code>UnlockTimeAttack</code> (<code>05:5a87</code>) sets the byte at <code>$31</code> after K. Rool's Last Stand. If the checksum is wrong, the block is filled again with the default times.
+
+== Differences between versions ==
+
+{| class="wikitable"
+|-
+! Build
+! Difference
+|-
+| English prototype
+| Tube course 0:45 instead of 0:46; checksum constant <code>$4F</code>; all three blocks are checked at power-on
+|-
+| US v1.0
+| <code>SaveTimeAttackResult</code> compares hundredths with the raw frame count, so a slower time can win a tie
+|-
+| US v1.1
+| Fixed at <code>05:5b1b</code>
+|-
+| Japanese builds
+| Fixed as well; the menu has no line for the last time
+|}
+
+== See also ==
+
+* [[Time Attack]]
+* [[Save data (technical)|Save data]]
+* [[Glitches (technical)|Glitches]]
+
+[[Category:Technical]]
+[[Category:Places and modes]]

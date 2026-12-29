@@ -1,0 +1,201 @@
+''Donkey Kong Land III'' uses three '''compression formats''': a Huffman code for tiles, a difference code for screen layouts and a nibble code for level maps. All three are unpacked by routines in bank <code>00</code>.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Compression
+!
+|-
+| Tiles
+| <code>DecompressTiles</code>, <code>00:3a55</code>
+|-
+| Screen layouts
+| <code>DecompressTilemap</code>, <code>00:3ab0</code>
+|-
+| Level maps
+| <code>DecompressMap</code>, <code>00:3bc4</code>
+|-
+| Huffman tree
+| <code>00:3d00</code>-<code>00:3fff</code>
+|-
+| Decoders in Python
+| <code>tools/dkl3/codecs.py</code>
+|-
+| Encoders in Python
+| <code>tools/dkl3/encoders.py</code>
+|}
+
+In the examples below <code>rom</code> is the whole ROM as bytes and <code>p</code> a file offset. For <code>bank:address</code> the offset is <code>bank * 0x4000 + address - 0x4000</code>; in bank <code>00</code> it is the address itself.
+
+== Tiles ==
+
+Tilesets, screens, fonts for menus and the Super Game Boy border are packed this way. Sprites are not packed.
+
+* Byte 0 is the number of 16-byte tiles. 0 means 256.
+* After it comes a bit stream, highest bit first. Each code gives one byte of tile data.
+* All codes share one tree in bank <code>00</code>. It has three pages of 256 bytes, indexed by node: the child for a 0 bit (<code>$3D00</code>), the child for a 1 bit (<code>$3E00</code>) and flags (<code>$3F00</code>). Flag bit 3 says that the 0 child is another node, bit 7 the same for the 1 child. Otherwise the child is the finished byte. Every code starts at node <code>$FE</code>.
+
+<syntaxhighlight lang="python">def tiles(rom, p):
+    size = (rom[p] or 256) * 16
+    p += 1
+    out, node, bits = bytearray(), 0xFE, 0
+    while len(out) < size:
+        if not bits:
+            byte, bits, p = rom[p], 8, p + 1
+        bits -= 1
+        one = byte >> bits & 1
+        child = rom[0x3D00 + 0x100 * one + node]
+        if rom[0x3F00 + node] & (0x80 if one else 0x08):
+            node = child
+        else:
+            out.append(child)
+            node = 0xFE
+    return bytes(out)</syntaxhighlight>
+The game writes the result straight to VRAM and turns from <code>$9800</code> back to <code>$8800</code>, so 256 tiles can be loaded from <code>$9000</code> on.
+
+There are three different trees: one in US v1.0 and the English prototype, one in US v1.1, and one in the two Japanese builds. Packed tiles from one of these groups cannot be read with the tree of another.
+
+== Screen layouts ==
+
+A layout is a rectangle of tile numbers, for example a menu or a world map.
+
+* Two bytes: width and height.
+* A bit stream, '''lowest''' bit first. Each tile is coded by its difference from the tile before. The first one is compared with 1.
+
+{| class="wikitable"
+|-
+! Bits, in reading order
+! Meaning
+|-
+| 0, 0
+| Same as before
+|-
+| 0, 1
+| One less
+|-
+| 1, 0
+| One more
+|-
+| 1, 1, then 8 bits
+| New value, lowest bit first
+|}
+
+<syntaxhighlight lang="python">def layout(rom, p):
+    width, height = rom[p], rom[p + 1]
+    pos = (p + 2) * 8
+    def bit():
+        nonlocal pos
+        pos += 1
+        return rom[pos - 1 >> 3] >> (pos - 1 & 7) & 1
+    value, out = 1, bytearray()
+    for _ in range(width * height):
+        if bit():
+            value = sum(bit() << i for i in range(8)) if bit() else value + 1 & 255
+        elif bit():
+            value = value - 1 & 255
+        out.append(value)
+    return width, height, bytes(out)</syntaxhighlight>
+On screen the rows are written <code>$20</code> apart, the width of the background map.
+
+== Level maps ==
+
+A map gives one byte for each block of 32 x 32 pixels.
+
+* Two bytes: width and height in blocks.
+* A stream of half bytes (nibbles), high one first, up to the end code.
+* One byte for every map cell that is <code>$80</code>, in reading order. The meaning of both is on the page [[Level format (technical)|Level format]].
+
+A code begins with one nibble. Letters stand for nibbles, <code>bb</code> for two of them.
+
+{| class="wikitable"
+|-
+! Code
+! Meaning
+|-
+| <code>00</code>-<code>BD</code>
+| This byte
+|-
+| <code>BE ss n</code>
+| n + 3 bytes that count up from ss
+|-
+| <code>BF aa bb n</code>
+| The pair aa, bb repeated n + 2 times
+|-
+| <code>C bb [h] n [cc]</code>
+| Copy from earlier output. h follows only if bb is odd. Distance = (h x 128 + bb / 2) + 1. Length = n + 4; for n = 15 a byte cc follows and the length is cc + 4, with 0 for 256
+|-
+| <code>D h cc</code> and nibbles
+| cc + 20 bytes that share the high nibble h; one low nibble each
+|-
+| <code>E h n</code> and nibbles
+| n + 4 bytes that share the high nibble h
+|-
+| <code>EE</code>
+| End
+|-
+| <code>F vv n [m]</code>
+| vv repeated n + 3 times; if n is 8 or more, (n - 8) x 16 + m + 11 times
+|}
+
+<syntaxhighlight lang="python">def level_map(rom, p):
+    width, height = rom[p], rom[p + 1]
+    pos, out = (p + 2) * 2, bytearray()
+    def nib():
+        nonlocal pos
+        pos += 1
+        byte = rom[pos - 1 >> 1]
+        return byte & 15 if pos - 1 & 1 else byte >> 4
+    def byte():
+        return nib() << 4 | nib()
+    while True:
+        n = nib()
+        if n < 12:
+            b = n << 4 | nib()
+            if b < 0xBE:
+                out.append(b)
+            elif b == 0xBE:
+                start, count = byte(), nib() + 3
+                out += bytes(start + i & 255 for i in range(count))
+            else:
+                pair = bytes((byte(), byte()))
+                out += pair * (nib() + 2)
+        elif n == 12:
+            b = byte()
+            distance = ((nib() if b & 1 else 0) << 7 | b >> 1) + 1
+            count = nib()
+            if count == 15:
+                count = byte()
+            for _ in range(count + 4 & 255 or 256):
+                out.append(out[-distance])
+        elif n == 13:
+            high, count = nib() << 4, byte()
+            for _ in range(19 + (count + 1 & 255 or 256)):
+                out.append(high | nib())
+        elif n == 14:
+            high = nib()
+            if high == 14:
+                break
+            for _ in range(nib() + 4):
+                out.append(high << 4 | nib())
+        else:
+            value, count = byte(), nib()
+            count = ((count & 7) << 4 | nib()) + 11 if count & 8 else count + 3
+            out += bytes([value]) * count
+    p = pos >> 1
+    if rom[p] == 0xE0:
+        p += 1
+    objects = rom[p:p + sum(b >> 7 for b in out)]
+    return width, height, bytes(out), objects</syntaxhighlight>
+If the stream ends in the middle of a byte, that byte is <code>$E0</code> and has to be skipped. Nine of the original maps (eight in the English prototype) unpack to one block more than width x height. The game ignores it.
+
+== Differences between versions ==
+
+The formats and routines are the same in all five builds. The tree and the addresses differ.
+
+== See also ==
+
+* [[Level format (technical)|Level format]]
+* [[Tileset format (technical)|Tileset format]]
+* Editing graphics and maps
+
+[[Category:Technical]]
+[[Category:Formats]]

@@ -1,0 +1,119 @@
+[[File:DKL3 Seabed Shanty.png|thumb|left|The whole level with its enemies and items]]
+'''Seabed Shanty''' is the second level of [[Cape Codswallop]] in ''[[Donkey Kong Land III]]''. It takes place entirely underwater, in the winding passages of a coral reef. A visit to [[Wrinkly Refuge]] follows it on the map.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Seabed Shanty
+!
+|-
+| World
+| [[Cape Codswallop]]
+|-
+| Setting
+| Underwater coral reef
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| Yes
+|-
+| Animal friends
+| [[Enguarde]]
+|-
+| Next level
+| [[Ford Knocks]]
+|}
+
+== Overview ==
+
+The Kongs start in the top left corner of the reef and swim to the [[Goal Flag|goal flag]] near the bottom right corner. The way leads down, up a long shaft to the ceiling, down a second shaft, and then back to the left side, where a [[Star Barrel]] marks the middle of the level. After that it runs along the bottom, up again through the center, and across to the right side.
+
+[[Koco|Kocos]], [[Bounty Bass|Bounty Basses]] and motionless [[Lurchin|Lurchins]] are in the passages. In the long shafts, [[Bazza|Bazzas]] shoot out of openings in the walls and cross the shaft.
+
+[[Animal Barrel|Animal Barrels]] turn the Kongs into [[Enguarde]] in two places: in a short side tunnel on the left near the start, and after the Star Barrel, at the left end of the wide tunnel full of Lurchins. A [[No Animal Sign]] left of the bottom of the second shaft ends the first ride.
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| In the first chamber, below the round block of coral
+|-
+| O
+| In the tunnel that leads left to the Star Barrel
+|-
+| N
+| In the chamber far below the Star Barrel, right of the round block of coral
+|-
+| G
+| On the far right, in the passage that leads down from the DK Coin's chamber
+|}
+
+=== DK Coin ===
+
+The coin lies in the open; there is no [[Koin]] in this level. From the right end of the tunnel with the second Enguarde, swim up into the round chamber. The coin is at its very top.
+
+=== Bear Coins ===
+
+* In a niche on the left, below the tunnel with the first Enguarde
+* On the left side of the narrow shaft below the first No Animal Sign
+* On the left wall of the passage below the letter G
+* Three in the hidden area described below
+
+=== Extra lives ===
+
+All three [[Extra Life Balloon|extra life balloons]] are invisible until a Kong touches them.
+
+* Right of the round block of coral in the first chamber
+* On the left side of the chamber to the left of the Star Barrel
+* In the hidden area, at the right end of the tunnel in its middle
+
+=== Hidden area ===
+
+An invisible [[Barrel Cannon]] sits against the right wall at the top of the second long shaft. More cannons behind the coral carry the Kongs on into a separate stretch of passages with three Bear Coins, an extra life balloon, a DK Barrel and many [[Banana|bananas]]. A visible Barrel Cannon at its end shoots them back up to the first No Animal Sign.
+
+=== Shortcut ===
+
+Two more invisible cannons sit in the wall at the right end of the sloping tunnel full of Lurchins, where the way turns upward. They shoot the Kongs right, into the last part of the level. This skips the second Enguarde, the letter G and the DK Coin.
+
+== Bonus stages ==
+
+# '''Bash the Baddies!''' (30 seconds) The [[Bonus Barrel]] is at the left end of the lowest tunnel, below the letter N and behind two Lurchins. In the stage, use Enguarde to defeat three Kocos and two Bounty Basses.
+# '''Collect the Stars!''' (30 seconds) At the last [[DK Barrel]], where the passage to the goal begins, swim down instead. The Bonus Barrel is at the bottom of the chamber, below the round block of coral. In the stage, swim around two large blocks of coral to collect all 42 stars. The [[Bonus Coin]] is at the bottom in the middle.
+
+== Warp Barrel ==
+
+The invisible [[Warp Barrel]] is at the very top of the first long shaft, under the ceiling. It leads to a small room with bananas, and from there to the passage in front of the goal.
+
+== Enemies ==
+
+* [[Bazza]] (shot out of 8 openings in the walls)
+* [[Bounty Bass]] (7)
+* [[Koco]] (17)
+* [[Lurchin]] (18)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| バッザーの湖
+| Bazza's Lake
+|}
+
+== See also ==
+
+* [[Seabed Shanty (technical)]]
+
+[[Category:Levels]]
+[[Category:Cape Codswallop]]

@@ -1,0 +1,103 @@
+[[File:DKL3 Ghoulish Grotto.png|thumb|left|The whole level with its enemies and items]]
+'''Ghoulish Grotto''' is the sixth level of [[The Lost World]] in ''[[Donkey Kong Land III]]'', and the last one before the final fight. It is set in a large cave.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Ghoulish Grotto
+!
+|-
+| World
+| [[The Lost World]]
+|-
+| Setting
+| Cave
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| No
+|-
+| Animal friends
+| [[Squawks]]
+|-
+| Next level
+| [[K. Rool's Last Stand]]
+|}
+
+== Overview ==
+
+The Kongs start at the top left. A shaft of [[Barrel Cannon|Barrel Cannons]] in the upper middle shoots them down and to the right, and the way then turns back left. An [[Animal Barrel|animal barrel]] turns the Kongs into Squawks for a flight through the left side of the cave, past many [[Buzz]]. After a [[No Animal Sign]] comes the [[Star Barrel]]. The last part goes right and down through caves with [[Krumple|Krumples]] and [[Kuchuka|Kuchukas]], and across [[Blinking Barrel Cannon|Blinking Barrel Cannons]], to the goal at the bottom right.
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| Below two [[Kopter|Kopters]], near the start
+|-
+| O
+| In the upper left cave, during the Squawks part
+|-
+| N
+| In a shaft between Barrel Cannons that fire down
+|-
+| G
+| Below a hole in the ceiling, near the end
+|}
+
+=== DK Coin ===
+
+[[Koin]] stands at the right end of the passage to the right of the first cannon shaft. Carry the [[Steel Keg]] that lies at the start of that passage to Koin and throw it over the shield, so that it bounces back and hits Koin from behind. A Barrel Cannon at the right end brings the Kongs back.
+
+=== Bear Coins ===
+
+* At the left side of the Squawks part, beside a Buzz.
+
+=== Extra life balloons ===
+
+* Under the cannon shaft in the upper middle.
+* In a dead end during the Squawks part, guarded by three Buzzes.
+* Above a Blinking Barrel Cannon, after the Star Barrel.
+
+== Bonus stages ==
+
+# '''Collect the Stars!''' (20 seconds) The [[Bonus Barrel]] is in a pit with Buzz, just before the Squawks barrel. In the stage, go up through eleven Barrel Cannons and collect all 20 stars.
+# '''Bash the Baddies!''' (30 seconds) The Bonus Barrel is on a ledge that is reached with a Blinking Barrel Cannon, in the lower middle. In the stage, defeat 5 [[Re-Koil|Re-Koils]].
+
+== Enemies ==
+
+* [[Bristles]] (12)
+* [[Buzz]] (18)
+* [[Kobble]] (3)
+* [[Koin]] (1)
+* [[Kopter]] (2)
+* [[Krumple]] (6)
+* [[Kuchuka]] (6)
+* [[Re-Koil]] (3)
+* [[Sneek]] (2)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| ぶきみなどうくつ
+| Eerie Cave
+|}
+
+== See also ==
+
+* [[Ghoulish Grotto (technical)]]
+
+[[Category:Levels]]
+[[Category:The Lost World]]

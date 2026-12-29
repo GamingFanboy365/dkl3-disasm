@@ -1,0 +1,99 @@
+[[File:DKL3 Bounty Bass.png|thumb|left|The drawings of Bounty Bass in the game]]
+'''Bounty Bass''' is a round, puffed-up fish with stripes. It is larger than [[Koco]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bounty Bass
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| Enguarde's stab, a thrown barrel, or a shot from an animal friend
+|-
+| First level
+| [[Seabed Shanty]]
+|-
+| Appears in
+| 7 levels, 2 bonus stages
+|}
+
+== Behavior ==
+
+A Bounty Bass swims to and fro at the same height, over a distance of about three blocks. It does not follow the Kongs.
+
+== How to beat it ==
+
+Swimming Kongs have no attack and must swim around it. [[Enguarde]] beats it with one stab. Where it swims close to the surface, a Kong who drops onto it from the air beats it too.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! World
+! Number
+|-
+| [[Seabed Shanty]]
+| [[Cape Codswallop]]
+| 7
+|-
+| [[Coral Quarrel]]
+| [[Primate Plains]]
+| 9
+|-
+| [[Riverbank Riot]]
+| [[Primate Plains]]
+| 3
+|-
+| [[Surface Tension]]
+| [[Blackforest Plateau]]
+| 12
+|-
+| [[Deep Reef Grief]]
+| [[Great Ape Lakes]]
+| 9
+|-
+| [[Ugly Ducting]]
+| [[Tin Can Valley]]
+| 1
+|-
+| [[Haunted Hollows]]
+| [[The Lost World]]
+| 3
+|}
+
+=== Bonus stages ===
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Seabed Shanty]], bonus stage 1
+| 2
+|-
+| [[Deep Reef Grief]], bonus stage 2
+| 3
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| バウンティバス
+| Bounty Bass
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Bounty Bass (technical)]]
+
+[[Category:Enemies]]

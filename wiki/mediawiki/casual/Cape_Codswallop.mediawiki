@@ -1,0 +1,125 @@
+[[File:DKL3 Cape Codswallop.png|thumb|left|The map of Cape Codswallop]]
+'''Cape Codswallop''' is the first world of ''[[Donkey Kong Land III]]''. It is a stretch of coast in the [[Northern Kremisphere]] with wooden piers, coral reefs, mills and a river. Its boss is [[Barbos]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Cape Codswallop
+!
+|-
+| Part of
+| [[Northern Kremisphere]]
+|-
+| Levels
+| 6 and a boss level
+|-
+| Bonus Coins
+| 12 in the levels
+|-
+| DK Coins
+| 6 in the levels
+|-
+| Boss
+| [[Barbos]]
+|-
+| Next world
+| [[Primate Plains]]
+|}
+
+== The map ==
+
+The path starts on a jetty at the right edge of the map. It goes over the water to the mainland, past a cave and across a bridge below a waterfall. A mill stands behind the bridge. The path then bends around a hut to the river in the lower left corner, passes a second mill and ends in the open sea at the top left.
+
+The cave is [[Wrinkly Refuge]], where the game can be saved. The hut is Bear's [[Sheepy Shop]].
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! style="text-align: right;"|
+! Place
+! Setting
+! style="text-align: right;"| Bonus stages
+! Warp Barrel
+|-
+| style="text-align: right;"| 1
+| [[Red Wharf]]
+| Wooden pier
+| style="text-align: right;"| 2
+| Yes
+|-
+| style="text-align: right;"| 2
+| [[Seabed Shanty]]
+| Coral reef
+| style="text-align: right;"| 2
+| Yes
+|-
+| style="text-align: right;"|
+| [[Wrinkly Refuge]]
+|
+| style="text-align: right;"|
+|
+|-
+| style="text-align: right;"| 3
+| [[Ford Knocks]]
+| Wooden pier
+| style="text-align: right;"| 2
+| Yes
+|-
+| style="text-align: right;"| 4
+| [[Total Rekoil]]
+| Mill
+| style="text-align: right;"| 2
+| Yes
+|-
+| style="text-align: right;"|
+| [[Sheepy Shop]]
+|
+| style="text-align: right;"|
+|
+|-
+| style="text-align: right;"| 5
+| [[Koco Channel]]
+| Riverbank
+| style="text-align: right;"| 2
+| Yes
+|-
+| style="text-align: right;"| 6
+| [[Liftshaft Lottery]]
+| Mill
+| style="text-align: right;"| 2
+| Yes
+|-
+| style="text-align: right;"| Boss
+| [[Barbos's Bastion]]
+| Coral reef
+| style="text-align: right;"| None
+| No
+|}
+
+Each level has to be finished before the path to the next one opens. Defeating Barbos opens the way to Primate Plains.
+
+All six levels have a [[Warp Barrel]], which leads to a place near the end of the level. No other world has any.
+
+== Sheepy Shop ==
+
+In this world, [[Bear]] sells hints about the first bonus stages of Total Rekoil and Koco Channel. A game of [[Card matching game|cards]] is offered to Kongs who have found at least 8 [[Bonus Coin|Bonus Coins]]. The teleporter does not work until Barbos is defeated.
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| コットントップみさき
+| Cotton Top Cape
+|}
+
+== See also ==
+
+* [[Cape Codswallop (technical)]]
+
+[[Category:Worlds]]
+[[Category:Cape Codswallop]]

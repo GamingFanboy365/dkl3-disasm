@@ -1,0 +1,234 @@
+'''Tropical Tightropes''' is stage <code>$1C</code> in the code of ''Donkey Kong Land III''. This page lists what the ROM stores about it. For a description of the level, see [[Tropical Tightropes]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Tropical Tightropes
+!
+|-
+| World
+| [[Tin Can Valley (technical)|Tin Can Valley]], map point 1
+|-
+| Level ID
+| <code>$1C</code>
+|-
+| Header
+| <code>LevelHeader_TropicalTightropes</code>, <code>10:4385</code>
+|-
+| Map
+| <code>Map_TropicalTightropes</code>, <code>17:6e04</code>
+|-
+| Size
+| 235 x 11 blocks (7520 x 352 pixels)
+|-
+| Tileset
+| <code>Jungle</code>
+|-
+| Song
+| <code>$13</code>, <code>SONG_JUNGLE</code>
+|-
+| Flags
+| <code>$00</code>
+|-
+| Water line
+| none
+|-
+| Start
+| (5,4)
+|-
+| Checkpoint
+| (94,6)
+|-
+| Deadly depth
+| <code>$0180</code> pixels
+|}
+
+Positions are blocks of 32 x 32 pixels, counted from the top left corner, starting at (0,0). All data is for US v1.0.
+
+== Items ==
+
+{| class="wikitable"
+|-
+! Item
+! Where
+|-
+| Letter K
+| (65,6)
+|-
+| Letter O
+| (87,2)
+|-
+| Letter N
+| (164,3)
+|-
+| Letter G
+| (218,1)
+|-
+| Bear coin
+| (162,3), (225,6), (114,7)
+|-
+| DK coin
+| (2,3), on Koin's lid
+|-
+| Extra life balloon
+| (33,10)
+|-
+| Banana bunch
+| (156,2)
+|-
+| Single bananas
+| 32
+|}
+
+== Enemies ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Bazuka
+| style="text-align: right;"| 2
+| (136,6), (228,6)
+|-
+| Bristles
+| style="text-align: right;"| 1
+| (42,5)
+|-
+| Buzz (vertical)
+| style="text-align: right;"| 29
+| (68,1), (70,1), (73,1), (118,1), (121,1), (135,1), (143,1), (146,1), (78,2), (82,2), (111,2), (154,2), (174,2), (180,2), (188,2), (194,2), (198,2), (60,3), (63,3), (85,3), (121,3), (139,3), (149,3), (36,4), (108,4), (113,4), (177,4), (183,4), (191,4)
+|-
+| Koin
+| style="text-align: right;"| 1
+| (2,3)
+|-
+| Krimp
+| style="text-align: right;"| 3
+| (57,7), (60,7), (131,7)
+|-
+| Re-Koil
+| style="text-align: right;"| 6
+| (20,5), (25,5), (48,6), (153,7), (159,7), (166,7)
+|-
+| Sneek
+| style="text-align: right;"| 4
+| (10,4), (15,4), (125,7), (104,8)
+|}
+
+== Barrels and other objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Barrel Cannon
+| style="text-align: right;"| 24
+| (31,1), (35,1), (213,1) hidden, (219,1) hidden, (225,1) hidden, (231,1) hidden, (90,2), (203,3), (28,4), (53,5), (134,5), (223,5), (31,6) hidden, (35,6) hidden, (106,6), (169,6), (31,10) hidden, (35,10) hidden, (212,10) hidden, (215,10) hidden, (219,10) hidden, (223,10) hidden, (227,10) hidden, (230,10)
+|-
+| Bonus Barrel
+| style="text-align: right;"| 2
+| (233,5) bonus stage 2; (75,10) bonus stage 1
+|-
+| DK Barrel
+| style="text-align: right;"| 2
+| (13,3), (99,5)
+|-
+| Goal Flag
+| style="text-align: right;"| 1
+| (209,7)
+|-
+| Star Barrel
+| style="text-align: right;"| 1
+| (94,6)
+|-
+| Steel Keg
+| style="text-align: right;"| 1
+| (8,4)
+|}
+
+== Bonus stages ==
+
+{| class="wikitable"
+|-
+! Stage
+! Goal
+! style="text-align: right;"| Time
+! Size
+! Entrance
+! Bonus coin
+|-
+| <code>TropicalTightropes_Bonus1</code>
+| Collect the Stars (9)
+| style="text-align: right;"| 35
+| 28 x 9
+| (75,10)
+| (2,5)
+|-
+| <code>TropicalTightropes_Bonus2</code>
+| Find the Token
+| style="text-align: right;"| 15
+| 37 x 7
+| (233,5)
+| (36,4)
+|}
+
+The time is counted in steps of 64 frames, a little over a second each.
+
+* Bonus stage 1 holds: 1 Barrel Cannon, 3 Buzz (vertical).
+* Bonus stage 2 holds: 10 Buzz (vertical).
+
+== Differences between versions ==
+
+* '''English prototype to v1.0:''' letter N added at (164,3) in place of a banana bunch, letter G added at (218,1); one of four bear coins removed (224,6); goal flag, bonus barrel, Bazuka, ReKoil and several cannons near the end moved; 20 blocks.
+* The Japanese versions have the same map and objects as v1.1.
+* The Japanese name is とこなつのタイトロープ (&quot;Tightrope of Endless Summer&quot;).
+
+{| class="wikitable"
+|-
+! Build
+! Header
+! Map
+|-
+| US v1.0
+| <code>10:4385</code>
+| <code>17:6e04</code>
+|-
+| US v1.1
+| <code>10:4385</code>
+| <code>17:6e1d</code>
+|-
+| English prototype
+| <code>10:4385</code>
+| <code>17:6e01</code>
+|-
+| Japanese prototype
+| <code>10:4385</code>
+| <code>17:6e1d</code>
+|-
+| Japanese release
+| <code>10:4387</code>
+| <code>17:6e1d</code>
+|}
+
+== Notes ==
+
+* The [[Rope (technical)|ropes]] move. <code>UpdateRopeSpeed</code> (<code>05:4b78</code>) looks up a speed for the player's column in <code>RopeSpeedData</code> (<code>05:4be6</code>) and stores it in <code>wRopeSpeed</code>. The speed is <code>$0F</code> up to column 10, <code>$19</code> up to column 80 and <code>$28</code> after that; positive values carry the player to the right. The first bonus stage uses <code>$E2</code>, which carries to the left.
+* 13 of the 24 [[Barrel Cannon (technical)|Barrel Cannons]] are invisible until they are used (bit 7 of the first argument): the four in the first pit at columns 31 and 35, and the row past the goal between columns 212 and 231.
+* Letter G and four of these cannons lie past the goal in the top rows, on the way back from the second bonus stage, which returns the player at (231,1).
+
+== Pictures ==
+
+<code>python3 tools/extract_assets.py --only levels us</code> writes the map to <code>assets/us/levels/main/28_TropicalTightropes.png</code>.
+
+== See also ==
+
+* [[Tropical Tightropes]], the player's article
+* [[Level format (technical)|Level format]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Levels]]
+[[Category:Tin Can Valley]]

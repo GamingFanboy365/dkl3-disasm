@@ -1,0 +1,183 @@
+'''Barbos''' is the boss object of [[Barbos's Bastion (technical)|Barbos's Bastion]] in ''[[Donkey Kong Land III]]''. For a description of the fight in play, see [[Barbos]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Barbos
+!
+|-
+| Object number
+| <code>OBJ_BARBOS</code> (<code>$3C</code>)
+|-
+| Sprite
+| <code>SPR_BARBOS</code> (<code>$1E</code>)
+|-
+| Set up
+| <code>BarbosInit</code>, <code>05:78b2</code>
+|-
+| Every frame
+| <code>BarbosUpdate</code>, <code>05:78ca</code>
+|-
+| Script
+| <code>BarbosScript</code>, <code>05:7a33</code>
+|-
+| Hits
+| 3
+|}
+
+== Script ==
+
+All bosses share one engine. <code>BossSetScript</code> (<code>05:7d2c</code>) starts a script, and <code>BossRunState</code> (<code>05:7d4c</code>) reads it two bytes at a time: a state and its parameter. When a state is finished, it writes <code>$0F</code> into the state field, and the next pair is read. Waiting times count every second frame.
+
+{| class="wikitable"
+|-
+! State
+! Routine
+! What it does
+|-
+| 0
+| <code>BarbosWait</code>
+| waits
+|-
+| 1
+| <code>BarbosSpin</code>
+| spin animation
+|-
+| 2
+| <code>BarbosDefeat</code>
+| defeat, then <code>BossDefeated</code>
+|-
+| 3
+| <code>BarbosHurt</code>
+| hurt animation
+|-
+| 4
+| <code>BarbosLurchinPhase</code>
+| makes the homing Lurchin and waits for a hit
+|-
+| 5
+| <code>BarbosFireSpine</code>
+| makes one spine; the parameter picks the direction
+|}
+
+== How it works ==
+
+Barbos has hit type <code>5</code> all the time and does not move. In state 4 it adds 4 to the homing speed <code>wBossShotSpeed</code> and makes an <code>OBJ_BARBOS_HOMING_LURCHIN</code>.
+
+=== The Lurchin ===
+
+The Lurchin chases the player for 255 frames, with a speed limit of 5, 9 and 13 (in 1/16 pixel per frame) for the three hits. In the last 60 frames the limit is halved and the sprite flashes. Then it stops and plays its opening animation three times, 84 frames each. The hit type is <code>5</code> for frames 0 and 1 and <code>2</code> for the others.
+
+If the player touches it with the stomp bit set, which Enguarde's stab does, the Lurchin gets an X speed of 60/16 in the player's direction and hit type <code>D</code>. Barbos counts a hit when such an object touches it. If there is no Lurchin for three frames, the script goes back two steps and another one is made, with the speed unchanged.
+
+=== Spines ===
+
+<code>BarbosSpineVelocities</code> holds the three speeds (-20,-10), (-30,0) and (-20,10). After the first and second hit each spine is fired once. After the third hit the same volley follows, then the defeat.
+
+Tested in the emulator (US v1.0): stabs with Enguarde while the Lurchin was open. Three hits, at speeds 5, 9 and 13, ended the fight.
+
+At the end, <code>BossDefeated</code> (<code>05:79ee</code>) marks the stage as completed, starts song <code>$1A</code> and makes an <code>OBJ_COIN</code> at the place of the player: a Bonus Coin the first time, a Bear Coin if bit 6 of the save flags for this stage is already set.
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! Number
+! Sprite
+|-
+| <code>OBJ_BARBOS</code>
+| <code>$3C</code>
+| <code>SPR_BARBOS</code>
+|-
+| <code>OBJ_BARBOS_HOMING_LURCHIN</code>
+| <code>$38</code>
+| <code>SPR_LURCHIN</code>
+|-
+| <code>OBJ_BARBOS_LURCHIN_SHOT</code>
+| <code>$57</code>
+| <code>SPR_LURCHIN</code>
+|}
+
+== Where it is used ==
+
+One in [[Barbos's Bastion (technical)|Barbos's Bastion]]; no parameters are used.
+
+== Differences between the builds ==
+
+No difference between the builds is known.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>BarbosInit</code>
+| <code>05:78b2</code>
+| <code>05:78b2</code>
+| <code>05:7889</code>
+| <code>05:75fd</code>
+| <code>05:757a</code>
+|-
+| <code>BarbosUpdate</code>
+| <code>05:78ca</code>
+| <code>05:78ca</code>
+| <code>05:78a1</code>
+| <code>05:7615</code>
+| <code>05:7592</code>
+|-
+| <code>BarbosStateTable</code>
+| <code>05:78db</code>
+| <code>05:78db</code>
+| <code>05:78b2</code>
+| <code>05:7626</code>
+| <code>05:75a3</code>
+|-
+| <code>BarbosScript</code>
+| <code>05:7a33</code>
+| <code>05:7a33</code>
+| <code>05:7a0a</code>
+| <code>05:777e</code>
+| <code>05:76fb</code>
+|-
+| <code>BarbosHomingLurchinInit</code>
+| <code>03:60b5</code>
+| <code>03:60b5</code>
+| <code>03:60b5</code>
+| <code>03:60b5</code>
+| <code>03:60b5</code>
+|-
+| <code>BarbosHomingLurchinUpdate</code>
+| <code>03:60c9</code>
+| <code>03:60c9</code>
+| <code>03:60c9</code>
+| <code>03:60c9</code>
+| <code>03:60c9</code>
+|-
+| <code>BarbosLurchinShotInit</code>
+| <code>03:61db</code>
+| <code>03:61db</code>
+| <code>03:61db</code>
+| <code>03:61db</code>
+| <code>03:61db</code>
+|-
+| <code>BarbosSpineVelocities</code>
+| <code>05:79e8</code>
+| <code>05:79e8</code>
+| <code>05:79bf</code>
+| <code>05:7733</code>
+| <code>05:76b0</code>
+|}
+
+== See also ==
+
+* [[Barbos]]
+* [[Barbos's Bastion (technical)]]
+* [[Enemies (technical)]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Bosses]]

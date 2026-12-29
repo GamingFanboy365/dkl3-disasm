@@ -1,0 +1,249 @@
+'''Liftshaft Lottery''' is stage <code>$04</code> in the code of ''Donkey Kong Land III''. This page lists what the ROM stores about it. For a description of the level, see [[Liftshaft Lottery]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Liftshaft Lottery
+!
+|-
+| World
+| [[Cape Codswallop (technical)|Cape Codswallop]], map point 8
+|-
+| Level ID
+| <code>$04</code>
+|-
+| Header
+| <code>LevelHeader_LiftshaftLottery</code>, <code>10:407e</code>
+|-
+| Map
+| <code>Map_LiftshaftLottery</code>, <code>16:688e</code>
+|-
+| Size
+| 74 x 70 blocks (2368 x 2240 pixels)
+|-
+| Tileset
+| <code>Mill</code>
+|-
+| Song
+| <code>$11</code>, <code>SONG_MILL</code>
+|-
+| Flags
+| <code>$00</code>
+|-
+| Water line
+| none
+|-
+| Start
+| (5,69)
+|-
+| Checkpoint
+| (28,23)
+|-
+| Deadly depth
+| <code>$08E0</code> pixels
+|}
+
+Positions are blocks of 32 x 32 pixels, counted from the top left corner, starting at (0,0). All data is for US v1.0.
+
+== Items ==
+
+{| class="wikitable"
+|-
+! Item
+! Where
+|-
+| Letter K
+| (17,65)
+|-
+| Letter O
+| (3,42)
+|-
+| Letter N
+| (64,18)
+|-
+| Letter G
+| (25,13)
+|-
+| Bear coin
+| (2,20), (50,22), (24,36), (2,66)
+|-
+| DK coin
+| (64,12), on Koin's lid
+|-
+| Banana bunch
+| (32,24), carried by a Booty Bird, (65,58), carried by a Booty Bird
+|-
+| Single bananas
+| 155
+|}
+
+== Enemies ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Booty Bird
+| style="text-align: right;"| 2
+| (32,24), (65,58)
+|-
+| Bristles
+| style="text-align: right;"| 6
+| (34,13), (18,15), (7,16), (11,16), (10,39), (14,39)
+|-
+| Buzz
+| style="text-align: right;"| 9
+| (23,23), (51,24), (19,26), (17,29), (7,46), (7,55), (42,56), (58,57), (39,58)
+|-
+| Buzz (vertical)
+| style="text-align: right;"| 2
+| (21,31), (27,66)
+|-
+| Kobble
+| style="text-align: right;"| 6
+| (57,30), (59,30), (66,30), (15,67), (17,67), (19,67)
+|-
+| Koin
+| style="text-align: right;"| 1
+| (64,12)
+|-
+| Krusha
+| style="text-align: right;"| 2
+| (59,19), (43,34)
+|-
+| Re-Koil
+| style="text-align: right;"| 9
+| (43,11), (27,14), (14,47), (23,48), (14,57), (19,57), (26,59), (30,59), (60,67)
+|-
+| Sneek
+| style="text-align: right;"| 6
+| (49,57), (37,66), (43,67), (49,68), (51,68), (53,68)
+|}
+
+== Barrels and other objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Barrel Cannon
+| style="text-align: right;"| 3
+| (2,8) hidden, (2,11) hidden, (3,45)
+|-
+| Bonus Barrel
+| style="text-align: right;"| 3
+| (2,5) bonus stage 2; (27,46) bonus stage 1; (69,56) warp room, hidden
+|-
+| DK Barrel
+| style="text-align: right;"| 3
+| (41,10), (38,27), (7,67)
+|-
+| Goal Flag
+| style="text-align: right;"| 1
+| (5,22)
+|-
+| Mill Platform
+| style="text-align: right;"| 10
+| (3,13), (70,15), (2,18), (70,22), (38,26), (70,26), (3,40), (6,48), (7,53), (72,63)
+|-
+| Star Barrel
+| style="text-align: right;"| 1
+| (28,23)
+|-
+| Steel Keg
+| style="text-align: right;"| 2
+| (67,13), (69,60)
+|}
+
+== Bonus stages ==
+
+{| class="wikitable"
+|-
+! Stage
+! Goal
+! style="text-align: right;"| Time
+! Size
+! Entrance
+! Bonus coin
+|-
+| <code>LiftshaftLottery_Bonus1</code>
+| Collect the Stars (33)
+| style="text-align: right;"| 35
+| 18 x 15
+| (27,46)
+| (14,8)
+|-
+| <code>LiftshaftLottery_Bonus2</code>
+| Find the Token
+| style="text-align: right;"| 30
+| 24 x 15
+| (2,5)
+| (1,2)
+|-
+| <code>LiftshaftLottery_Warp</code>
+| Warp room
+| style="text-align: right;"| none
+| 21 x 7
+| (69,56) hidden
+| none
+|}
+
+The time is counted in steps of 64 frames, a little over a second each.
+
+* Bonus stage 1 holds: 5 Buzz (vertical).
+* Bonus stage 2 holds: 1 Buzz, 4 Re-Koil.
+* The warp room holds: 1 Exit Trigger, 1 Extra Life Balloon.
+
+== Differences between versions ==
+
+* '''English prototype to v1.0:''' letter G moved from (13,14) to (25,13).
+* The Japanese versions have the same map and objects as v1.1.
+* The Japanese name is 命がけのリフト (&quot;Lift at the Risk of Your Life&quot;).
+
+{| class="wikitable"
+|-
+! Build
+! Header
+! Map
+|-
+| US v1.0
+| <code>10:407e</code>
+| <code>16:688e</code>
+|-
+| US v1.1
+| <code>10:407e</code>
+| <code>16:688e</code>
+|-
+| English prototype
+| <code>10:407e</code>
+| <code>16:6886</code>
+|-
+| Japanese prototype
+| <code>10:407e</code>
+| <code>16:688e</code>
+|-
+| Japanese release
+| <code>10:4080</code>
+| <code>16:688e</code>
+|}
+
+== Notes ==
+
+* Bonus stage 2 is reached through two invisible Barrel Cannons at (2,11) and (2,8), which fire up.
+
+== Pictures ==
+
+<code>python3 tools/extract_assets.py --only levels us</code> writes the map to <code>assets/us/levels/main/04_LiftshaftLottery.png</code>.
+
+== See also ==
+
+* [[Liftshaft Lottery]], the player's article
+* [[Level format (technical)|Level format]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Levels]]
+[[Category:Cape Codswallop]]

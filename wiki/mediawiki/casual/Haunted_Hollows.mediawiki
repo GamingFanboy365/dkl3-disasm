@@ -1,0 +1,101 @@
+[[File:DKL3 Haunted Hollows.png|thumb|left|The whole level with its enemies and items]]
+'''Haunted Hollows''' is the third level of [[The Lost World]] in ''[[Donkey Kong Land III]]''. It is a dark cave whose lower part is flooded.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Haunted Hollows
+!
+|-
+| World
+| [[The Lost World]]
+|-
+| Setting
+| Cave, partly under water
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| No
+|-
+| Animal friends
+| None
+|-
+| Next level
+| [[Rainforest Rumble]]
+|}
+
+== Overview ==
+
+The Kongs start at the right side, in the water. They swim left through the flooded caves, past [[Koco|Kocos]], [[Lurchin|Lurchins]] and three [[Bounty Bass|Bounty Basses]], and later turn back to the right side, where [[Barrel Cannon|Barrel Cannons]] lift them out of the water. A [[Star Barrel]] stands in the middle of the cave, just above the flooded part. The way then goes up through dry caves with [[Krumple|Krumples]], [[Re-Koil|Re-Koils]] and [[Kuchuka|Kuchukas]], with more Barrel Cannons on the way, to the goal at the top left. When the level starts from the beginning, lightning flashes twice.
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| On the floor of the flooded part, in the middle
+|-
+| O
+| On the floor of the flooded part, at the right side, shortly before the way out of the water
+|-
+| N
+| At the right side, by the Barrel Cannons that lead up
+|-
+| G
+| Close to the goal at the top left
+|}
+
+=== DK Coin ===
+
+[[Koin]] stands on a small ledge just above the water, in the middle of the level, with the [[Steel Keg]] next to it. The shaft above the water leads up to the ledge. Throw the keg over Koin so that it bounces back and hits Koin from behind.
+
+=== Bear Coins ===
+
+* In the bottom right corner, under water.
+* In a hollow in the ceiling of the flooded part.
+* Near the top, close to the [[Blinking Barrel Cannon]].
+
+== Bonus stages ==
+
+# '''Collect the Stars!''' (20 seconds) The [[Bonus Barrel]] is under water, in a hollow in the ceiling behind a Lurchin. In the stage, collect all 12 stars and avoid the four Kuchukas.
+# '''Bash the Baddies!''' (40 seconds) The Bonus Barrel is in a hole in the ceiling above a [[Krusha]], and a Barrel Cannon under it shoots the Kongs up. This matches the hint that [[Bear]] sells: &quot;Look above Krusha's head.&quot; In the stage, play as [[Squitter]] and defeat 9 Buzzes.
+
+== Enemies ==
+
+* [[Bounty Bass]] (3)
+* [[Bristles]] (3)
+* [[Koco]] (11)
+* [[Koin]] (1)
+* [[Krimp]] (3)
+* [[Krumple]] (5)
+* [[Krusha]] (1)
+* [[Kuchuka]] (4)
+* [[Lurchin]] (10)
+* [[Re-Koil]] (5)
+* [[Sneek]] (4)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| あんこくのしょうにゅうどう
+| Pitch-Dark Dripstone Cave
+|}
+
+== See also ==
+
+* [[Haunted Hollows (technical)]]
+
+[[Category:Levels]]
+[[Category:The Lost World]]

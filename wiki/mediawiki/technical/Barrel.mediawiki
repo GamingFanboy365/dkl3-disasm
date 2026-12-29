@@ -1,0 +1,119 @@
+The '''barrel''' is object type <code>$0D</code>, called the wooden barrel in the code. For a description, see [[Barrel]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Barrel
+!
+|-
+| Object type
+| <code>$0D</code>, <code>OBJTYPE_WOODEN_BARREL</code>
+|-
+| Start routine
+| <code>WoodenBarrelInit</code>, <code>03:4814</code>
+|-
+| Update routine
+| <code>WoodenBarrelUpdate</code>, <code>03:481d</code>
+|-
+| Shared start
+| <code>InitThrowableBarrel</code>, <code>03:48d8</code>
+|-
+| Sprite
+| <code>$6A</code>; pieces <code>$43</code>
+|}
+
+== States ==
+
+The state is byte <code>$1F</code> of the object.
+
+{| class="wikitable"
+|-
+! State
+! Meaning
+|-
+| 0, 1
+| on the ground or carried; <code>HandleCarriedObject</code> (<code>03:6dc6</code>)
+|-
+| 2
+| thrown, in the air
+|-
+| 3
+| rolling at <code>$28</code> (2.5 pixels per frame)
+|-
+| bit 6 set
+| broken
+|}
+
+A hit on an enemy in state 2 or 3, or a wall in state 3, starts <code>BarrelBreakAnim</code>. Below the water line the object gets the falling animation of the Steel Keg.
+
+The player throws with an X speed of <code>$41</code> (4.1 pixels per frame) and a Y speed of <code>-$14</code>. Picking up is done by <code>TryPickUpObject</code> (<code>02:59dd</code>).
+
+<code>InitThrowableBarrel</code> sets one bit twice and loads the script of the unused TNT barrel, which both callers replace at once.
+
+== Positions ==
+
+{| class="wikitable"
+|-
+! Level
+! Stage
+! Position
+|-
+| [[Red Wharf (technical)|Red Wharf]]
+| level
+| (111,2)
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| bonus stage 1
+| (15,4), (9,5)
+|-
+| [[Tundra Blunda (technical)|Tundra Blunda]]
+| bonus stage 1
+| (4,7), (9,7), (21,7)
+|}
+
+== Differences between builds ==
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>WoodenBarrelInit</code>
+| <code>03:4814</code>
+| <code>03:4814</code>
+| <code>03:481e</code>
+| <code>03:4814</code>
+| <code>03:4814</code>
+|-
+| <code>WoodenBarrelUpdate</code>
+| <code>03:481d</code>
+| <code>03:481d</code>
+| <code>03:4827</code>
+| <code>03:481d</code>
+| <code>03:481d</code>
+|-
+| <code>InitThrowableBarrel</code>
+| <code>03:48d8</code>
+| <code>03:48d8</code>
+| <code>03:48e2</code>
+| <code>03:48d8</code>
+| <code>03:48d8</code>
+|-
+| <code>HandleCarriedObject</code>
+| <code>03:6dc6</code>
+| <code>03:6dc6</code>
+| <code>03:6dc6</code>
+| <code>03:6dc8</code>
+| <code>03:6dc8</code>
+|}
+
+== See also ==
+
+* [[Barrel]]
+* [[Steel Keg (technical)|Steel Keg]]
+
+[[Category:Technical]]
+[[Category:Barrels]]

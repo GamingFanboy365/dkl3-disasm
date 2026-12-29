@@ -1,0 +1,103 @@
+[[File:DKL3 Riverbank Riot.png|thumb|left|The whole level with its enemies and items]]
+'''Riverbank Riot''' is the fifth level of [[Primate Plains]] in ''[[Donkey Kong Land III]]''. It is a riverbank level like [[Koco Channel]], but with higher hills and deeper ponds.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Riverbank Riot
+!
+|-
+| World
+| [[Primate Plains]]
+|-
+| Setting
+| Riverbank
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| No
+|-
+| Animal friends
+| None
+|-
+| Next level
+| [[Miller Instinct]]
+|}
+
+== Overview ==
+
+The level runs from left to right. The Kongs climb down from high ground, cross several ponds and get over a steep peak, with four [[Knik-Knak|Knik-Knaks]] in the air beside it. The ponds are home to [[Koco|Kocos]], [[Lurchin|Lurchins]] and [[Bounty Bass|Bounty Basses]]. The [[Star Barrel]] stands on the bank after the third pond.
+
+In the second half, the way goes over a high plateau with [[Bristles]] and across deep gaps, where [[Buzz|Buzzes]] move up and down.
+
+Rows of [[Barrel Cannon|Barrel Cannons]] high in the air cover much of the middle of the level. One row leads from the top of the peak to the Star Barrel, another from the pond after the Star Barrel to the plateau. Many of these cannons are invisible until the Kongs land in them.
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| Close above the water at the start of the second pond
+|-
+| O
+| Close above the water at the start of the third pond, behind the peak
+|-
+| N
+| Close above the water at the end of the wide pond after the Star Barrel
+|-
+| G
+| On the bank after the last deep gap
+|}
+
+=== DK Coin ===
+
+[[Koin]] stands in the dip right after the start. The [[Steel Keg]] is on the high ground left of the start. Throw it over Koin, so that it bounces back off the opposite slope.
+
+=== Bear Coins ===
+
+* At the bottom of the first pond
+* Between the second and third cannon of the row that starts at the top of the peak
+* Underwater below the Star Barrel, at the left end of the passage that starts in the pond to the right
+
+== Bonus stages ==
+
+# '''Find the Token!''' (20 seconds) In the first, narrow pond, dive and swim left to the end of the tunnel. The [[Bonus Barrel]] is there. In the stage, jump over three ponds and avoid six Buzzes. The [[Bonus Coin]] is at the far right.
+# '''Bash the Baddies!''' (25 seconds) At the end of the plateau, drop into the first deep gap. A Barrel Cannon shoots the Kongs down into the water, where an invisible one shoots them right into the Bonus Barrel. In the stage, defeat all six Knik-Knaks in the air.
+
+== Enemies ==
+
+* [[Bounty Bass]] (3)
+* [[Bristles]] (6)
+* [[Buzz]] (11)
+* [[Knik-Knak]] (9)
+* [[Kobble]] (2)
+* [[Koco]] (8)
+* [[Koin]] (1)
+* [[Lurchin]] (10)
+* [[Sneek]] (3)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| かわべの大あばれ
+| Riverside Rampage
+|}
+
+== See also ==
+
+* [[Riverbank Riot (technical)]]
+
+[[Category:Levels]]
+[[Category:Primate Plains]]

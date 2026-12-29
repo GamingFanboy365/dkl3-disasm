@@ -1,0 +1,477 @@
+'''Kiddy Kong''' is character 0 in the code of ''Donkey Kong Land III''. All player states are in bank <code>$02</code>; the movement engine and the collision with the map are in bank <code>$00</code> (see [[Player engine (technical)|Player Engine]] and [[Collision (technical)|Collision]]). For a description, see [[Kiddy Kong]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Kiddy Kong
+!
+|-
+| Character number
+| <code>$00</code> in <code>wDF00</code>; the same value in <code>hFFAC</code> when leading
+|-
+| State handlers
+| <code>KiddyStateHandlers</code>, <code>02:4a0b</code>
+|-
+| Animations
+| <code>KiddyStateAnims</code>, <code>02:4a69</code>
+|-
+| Parameters
+| <code>CharacterParams</code>, <code>02:4021</code>
+|-
+| Sprites
+| <code>$47</code>-<code>$4F</code>, <code>$51</code>, <code>$52</code>, <code>$56</code>-<code>$5C</code>, <code>$60</code>
+|-
+| On the toboggan
+| sprite <code>$77</code>
+|}
+
+== States ==
+
+The state is <code>wDF13</code> without bit 7; bit 7 asks for a fresh start of the state. <code>$14</code> is the default state. States that a character does not have are 0 in the table and left out here.
+
+{| class="wikitable"
+|-
+! State
+! Name
+! Handler
+! Address
+! Animation
+|-
+| <code>$00</code>
+| Idle
+| <code>KongState_Idle</code>
+| <code>02:4da2</code>
+| <code>KiddyAnim_Idle</code>
+|-
+| <code>$01</code>
+| Turn
+| <code>PlayerState_Turn</code>
+| <code>02:4dde</code>
+| <code>KiddyAnim_Turn</code>
+|-
+| <code>$02</code>
+| Walk
+| <code>KongState_Walk</code>
+| <code>02:4e3e</code>
+| <code>KiddyAnim_Walk</code>
+|-
+| <code>$03</code>
+| Run
+| <code>KongState_Run</code>
+| <code>02:4ec0</code>
+| <code>KiddyAnim_Run</code>
+|-
+| <code>$04</code>
+| Attack
+| <code>KongState_Attack</code>
+| <code>02:4f55</code>
+| <code>KiddyAnim_Roll</code>
+|-
+| <code>$05</code>
+| Jump
+| <code>KiddySquitterState_Jump</code>
+| <code>02:4ac7</code>
+| <code>KiddyAnim_Jump</code>
+|-
+| <code>$06</code>
+| Fall
+| <code>KiddySquitterState_Fall</code>
+| <code>02:4b1f</code>
+| <code>KiddyAnim_Fall</code>
+|-
+| <code>$07</code>
+| Land
+| <code>KongState_Land</code>
+| <code>02:50f7</code>
+| <code>KiddyAnim_Land</code>
+|-
+| <code>$08</code>
+| Slide
+| <code>PlayerState_Slide</code>
+| <code>02:512e</code>
+| <code>KiddyAnim_Slide</code>
+|-
+| <code>$09</code>
+| Helicopter Spin
+| <code>KongState_HelicopterSpin</code>
+| <code>02:5151</code>
+| <code>KongAnim_HelicopterSpin</code>
+|-
+| <code>$0A</code>
+| Climb Idle
+| <code>KongState_ClimbIdle</code>
+| <code>02:51bb</code>
+| <code>KiddyAnim_ClimbIdle</code>
+|-
+| <code>$0B</code>
+| Climb Up
+| <code>KongState_ClimbUp</code>
+| <code>02:51ed</code>
+| <code>KiddyAnim_ClimbUpDown</code>
+|-
+| <code>$0C</code>
+| Climb Down
+| <code>KongState_ClimbDown</code>
+| <code>02:528f</code>
+| <code>KiddyAnim_ClimbUpDown</code>
+|-
+| <code>$0D</code>
+| Climb Turn
+| <code>KongState_ClimbTurn</code>
+| <code>02:532c</code>
+| <code>KiddyAnim_ClimbTurn</code>
+|-
+| <code>$0E</code>
+| Climb Dismount
+| <code>KongState_ClimbDismount</code>
+| <code>02:535e</code>
+| <code>KiddyAnim_ClimbDismount</code>
+|-
+| <code>$0F</code>
+| Hang Idle
+| <code>KongState_HangIdle</code>
+| <code>02:5377</code>
+| <code>KiddyAnim_HangIdle</code>
+|-
+| <code>$10</code>
+| Hang Move
+| <code>KongState_HangMove</code>
+| <code>02:539f</code>
+| <code>KiddyAnim_HangMove</code>
+|-
+| <code>$11</code>
+| Climb Enter From Top
+| <code>KongState_ClimbEnterFromTop</code>
+| <code>02:536d</code>
+| <code>KiddyAnim_ClimbEnterFromTop</code>
+|-
+| <code>$12</code>
+| Duck
+| <code>KongState_Duck</code>
+| <code>02:5456</code>
+| <code>KiddyAnim_Duck</code>
+|-
+| <code>$13</code>
+| Stand Up
+| <code>KongState_StandUp</code>
+| <code>02:5492</code>
+| <code>KiddyAnim_StandUp</code>
+|-
+| <code>$14</code>
+| Defeated
+| <code>PlayerState_Defeated</code>
+| <code>02:54a5</code>
+| <code>KiddyAnim_Defeated</code>
+|-
+| <code>$15</code>
+| Bounce
+| <code>PlayerState_Bounce</code>
+| <code>02:54c5</code>
+| <code>KiddyAnim_Bounce</code>
+|-
+| <code>$16</code>
+| Knockback
+| <code>PlayerState_Knockback</code>
+| <code>02:550b</code>
+| <code>KiddyAnim_Knockback</code>
+|-
+| <code>$17</code>
+| In Barrel
+| <code>PlayerState_InBarrel</code>
+| <code>02:551d</code>
+| <code>PlayerAnim_InBarrel</code>
+|-
+| <code>$18</code>
+| Launched
+| <code>PlayerState_Launched</code>
+| <code>02:552f</code>
+| <code>KiddyAnim_Launched</code>
+|-
+| <code>$19</code>
+| Pick Up
+| <code>KongState_PickUp</code>
+| <code>02:55b7</code>
+| <code>KiddyAnim_PickUp</code>
+|-
+| <code>$1A</code>
+| Carry Idle
+| <code>KongState_CarryIdle</code>
+| <code>02:55c6</code>
+| <code>KiddyAnim_CarryIdle</code>
+|-
+| <code>$1B</code>
+| Carry Walk
+| <code>KongState_CarryWalk</code>
+| <code>02:5632</code>
+| <code>KiddyAnim_CarryWalk</code>
+|-
+| <code>$1C</code>
+| Carry Jump
+| <code>KongState_CarryJump</code>
+| <code>02:56f0</code>
+| <code>KiddyAnim_CarryJump</code>
+|-
+| <code>$1D</code>
+| Carry Fall
+| <code>KongState_CarryFall</code>
+| <code>02:5740</code>
+| <code>KiddyAnim_CarryFall</code>
+|-
+| <code>$1E</code>
+| Throw
+| <code>KongState_Throw</code>
+| <code>02:574a</code>
+| <code>KiddyAnim_Throw</code>
+|-
+| <code>$1F</code>
+| Put Down
+| <code>KongState_PutDown</code>
+| <code>02:5761</code>
+| <code>KiddyAnim_PutDown</code>
+|-
+| <code>$20</code>
+| Snap To Object
+| <code>KongState_SnapToObject</code>
+| <code>02:57c0</code>
+| <code>KiddyAnim_SnapToObject</code>
+|-
+| <code>$21</code>
+| Carry Slide
+| <code>KongState_CarrySlide</code>
+| <code>02:57aa</code>
+| <code>KiddyAnim_CarrySlide</code>
+|-
+| <code>$22</code>
+| Carry Land
+| <code>KongState_CarryLand</code>
+| <code>02:5770</code>
+| <code>KiddyAnim_CarryLand</code>
+|-
+| <code>$23</code>
+| Swim
+| <code>PlayerState_Swim</code>
+| <code>02:57cb</code>
+| <code>KiddyAnim_Swim</code>
+|-
+| <code>$24</code>
+| Swim Turn
+| <code>PlayerState_SwimTurn</code>
+| <code>02:5893</code>
+| <code>KiddyAnim_SwimTurn</code>
+|-
+| <code>$2B</code>
+| Do Nothing
+| <code>PlayerState_DoNothing</code>
+| <code>02:589c</code>
+| <code>KongAnim_SwapSpin</code>
+|-
+| <code>$2C</code>
+| Wall Cling
+| <code>KongState_WallCling</code>
+| <code>02:58c8</code>
+| <code>KiddyAnim_WallCling</code>
+|-
+| <code>$2D</code>
+| Updraft
+| <code>KongState_Updraft</code>
+| <code>02:58ec</code>
+| <code>KiddyAnim_Updraft</code>
+|-
+| <code>$2E</code>
+| Do Nothing
+| <code>PlayerState_DoNothing</code>
+| <code>02:589c</code>
+| <code>KongAnim_TagInSpin</code>
+|}
+
+States <code>$09</code> (the helicopter spin, drawn with Dixie's pictures), <code>$22</code>, <code>$2C</code> and <code>$2D</code> are never entered in play. See [[Unused content (technical)|Unused Content]].
+
+== Speeds ==
+
+Speeds are signed bytes in 1/16 pixel per frame. An object with gravity on moves toward its target Y speed by at most 4 units per frame. The game runs at about 60 frames per second.
+
+{| class="wikitable"
+|-
+! Movement
+! Value
+! style="text-align: right;"| Pixels per frame
+|-
+| Walk
+| <code>$19</code>
+| style="text-align: right;"| 1.6
+|-
+| Run (B held)
+| <code>$23</code>
+| style="text-align: right;"| 2.2
+|-
+| Attack from walking or running
+| <code>$23</code>
+| style="text-align: right;"| 2.2
+|-
+| Attack from standing
+| <code>$0F</code>
+| style="text-align: right;"| 0.9
+|-
+| Attack from ducking
+| <code>$14</code> or 0
+| style="text-align: right;"| 1.3 or 0
+|-
+| Chained attack
+| +<code>$0A</code> per hit, up to <code>$37</code>
+| style="text-align: right;"| up to 3.4
+|-
+| Jump, start of the rise
+| <code>-$51</code>
+| style="text-align: right;"| 5.1 up
+|-
+| Jump, forward / with B
+| <code>$23</code> / <code>$28</code>
+| style="text-align: right;"| 2.2 / 2.5
+|-
+| Fall, forward
+| <code>$1E</code>
+| style="text-align: right;"| 1.9
+|-
+| Gravity target
+| <code>$46</code>
+| style="text-align: right;"| 4.4 down
+|-
+| After stomping an enemy
+| <code>-$65</code>, with A held <code>-$6F</code>
+| style="text-align: right;"| 6.3 / 6.9 up
+|-
+| Carrying, forward
+| <code>$1E</code>
+| style="text-align: right;"| 1.9
+|-
+| Vertical rope
+| <code>$0F</code>, with B <code>$19</code>
+| style="text-align: right;"| 0.9 / 1.6
+|-
+| Horizontal rope
+| <code>$0F</code>, with B <code>$1E</code>
+| style="text-align: right;"| 0.9 / 1.9
+|-
+| Swimming, forward
+| <code>$0F</code>, with B <code>$14</code>
+| style="text-align: right;"| 0.9 / 1.3
+|-
+| Swimming, stroke up / down
+| <code>$14</code>
+| style="text-align: right;"| 1.3
+|-
+| Sinking / with Down
+| <code>$0A</code> / <code>$14</code>
+| style="text-align: right;"| 0.6 / 1.3
+|}
+
+Measured in an emulator in Red Wharf, US v1.0: a tapped jump rises 48 pixels, a held jump 71 pixels from standing and 75 with a run-up. Both Kongs reach the same heights. Holding A suspends gravity for up to 7 frames.
+
+== Attack ==
+
+<code>KongState_Attack</code> (<code>02:4f55</code>) is shared by both Kongs. It lasts 39 frames (42 for Dixie); started from standing it covers 26 pixels. Both times were measured.
+
+* Over an edge the attack goes on without falling for <code>$14</code> (20) frames; Dixie gets 5. Then gravity is switched on. A starts a normal jump at any time in the attack, also in the air.
+* When the attack defeats an object, bit 1 of <code>$DF29</code> is set. With B held the state restarts and the speed grows by <code>$0A</code> while it is below <code>$32</code>.
+* Sliding down a steep slope (state <code>$08</code>) also counts as an attack.
+
+== In the air ==
+
+Kiddy uses <code>KiddySquitterState_Jump</code> (<code>02:4ac7</code>) and <code>KiddySquitterState_Fall</code>, which do not test B.
+
+== Differences between the Kongs ==
+
+{| class="wikitable"
+|-
+!
+! Kiddy
+! Dixie
+|-
+| Character number
+| 0
+| 1
+|-
+| B in a jump
+| nothing
+| helicopter spin
+|-
+| Attack past an edge
+| 20 frames
+| 5 frames
+|-
+| Forward speed in a fall
+| <code>$1E</code>
+| <code>$23</code>
+|-
+| Acceleration bytes (ground, air, ice ground, ice air)
+| <code>03 03 03 03</code>
+| <code>03 03 08 03</code>
+|-
+| Krumple, jumped on (<code>KrumpleSetHitType</code>, <code>03:5c37</code>)
+| defeated
+| bounces off
+|-
+| Hit box of a carried barrel
+| normal
+| larger
+|-
+| Climbing animation
+| slower
+| faster
+|}
+
+In an acceleration byte the low nibble is a shift and the high nibble masks frames, so a larger value means slower changes of speed. The third byte is used on ice. How much further Dixie slides was read from the table and not measured. The Krumple test was seen in an emulator: Kiddy bounces up and the Krumple is defeated, Dixie is pushed back and the Krumple stays.
+
+== Hits and partner ==
+
+<code>HurtPlayer</code> (<code>05:514e</code>) handles a hit. <code>hFFAC</code> holds the leading Kong and <code>hFFAD</code> whether the partner is there. With a partner the flag is cleared, <code>hFFAC</code> changes to the other Kong and the player cannot be hurt for <code>$4B</code> (75) frames. Without one the defeat state <code>$14</code> runs and a life is taken. In a bonus stage the stage ends instead. Select swaps the Kongs in the idle and swim states only.
+
+== Differences between builds ==
+
+The states and speeds are the same in all five builds. In the English prototype a failed bonus stage always brings back the Kong that entered it; from v1.0 on only an animal is changed back. The hit box on the toboggan is <code>$33</code> in the prototype and <code>$43</code> later.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>KiddyStateHandlers</code>
+| <code>02:4a0b</code>
+| <code>02:4a0b</code>
+| <code>02:49f9</code>
+| <code>02:4a0b</code>
+| <code>02:4a0b</code>
+|-
+| <code>KiddyStateAnims</code>
+| <code>02:4a69</code>
+| <code>02:4a69</code>
+| <code>02:4a57</code>
+| <code>02:4a69</code>
+| <code>02:4a69</code>
+|-
+| <code>KongState_Attack</code>
+| <code>02:4f55</code>
+| <code>02:4f55</code>
+| <code>02:4f43</code>
+| <code>02:4f55</code>
+| <code>02:4f55</code>
+|-
+| <code>KiddySquitterState_Jump</code>
+| <code>02:4ac7</code>
+| <code>02:4ac7</code>
+| <code>02:4ab5</code>
+| <code>02:4ac7</code>
+| <code>02:4ac7</code>
+|}
+
+== See also ==
+
+* [[Kiddy Kong]]
+* [[Dixie Kong (technical)|Dixie Kong]]
+* [[Player engine (technical)|Player Engine]]
+
+[[Category:Technical]]
+[[Category:Characters]]

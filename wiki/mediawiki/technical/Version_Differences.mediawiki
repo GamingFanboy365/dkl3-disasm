@@ -1,0 +1,82 @@
+This page gives an overview of the '''differences''' between the five builds. Full tables with addresses, item counts and texts are in the document Differences between the five builds. For players there is [[Version differences]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Version differences
+!
+|-
+| Builds
+| <code>us</code>, <code>reva</code>, <code>proto</code>, <code>jpproto</code>, <code>jp</code>
+|-
+| Order of development
+| <code>proto</code>, <code>us</code>, <code>reva</code>, <code>jpproto</code>, <code>jp</code>, as the changes suggest
+|-
+| Check script
+| <code>tools/check_differences.py</code>
+|}
+
+== US v1.0 to v1.1 ==
+
+{| class="wikitable"
+|-
+! Change
+! Address in v1.0
+|-
+| Title picture
+| <code>14:55fa</code>, <code>1b:7a00</code>
+|-
+| Super Game Boy area of the title starts one row lower
+| <code>04:4748</code>
+|-
+| Tundra Blunda three blocks wider
+| <code>17:59ff</code>
+|-
+| Snow blocks <code>$33</code>, <code>$3E</code> solid
+| <code>10:6898</code>
+|-
+| Credits: <code>jp z</code> became <code>jp</code>
+| <code>05:6845</code>
+|-
+| Arich's swoop: collision type 2 became 3
+| <code>05:7bc8</code>
+|-
+| Time Attack: hundredths compared correctly
+| <code>05:5b1b</code>
+|}
+
+The Huffman tree in bank <code>00</code> was built anew, so nearly all packed tiles have other bytes with the same contents.
+
+== English prototype to US v1.0 ==
+
+* Last gate: the test for 42 DK Coins was added (<code>02:5d11</code>, <code>03:7694</code>).
+* 20 levels and 15 bonus stages edited, among them the missing letters of Tropical Tightropes and Kuchuka Karnage.
+* Collision of 32 blocks in the tree, river and factory tilesets.
+* Time Attack: 0:46 for the last course, new checksum constant, files are checked when they are chosen.
+* Small fixes in the bonus stage code, in Squawks's egg, in erasing files and in the completion percentage.
+* The code of banks <code>02</code> and <code>05</code> is shifted by some bytes. In bank <code>02</code> prototype addresses are mostly <code>$12</code> lower.
+
+== US v1.1 to the Japanese prototype ==
+
+* Text is moved to bank <code>1f</code> with a new printer at <code>1f:5600</code>. See [[Text format (technical)|Text format]].
+* <code>AnimateWorldMap</code> became an empty routine. Its tiles are still in bank <code>1f</code>.
+* New credit routines, <code>RunCastRoll_JP</code> and <code>RunStaffRoll_JP</code>.
+* All 120 stages decode to the same data as in v1.1.
+
+== Japanese prototype to the Japanese release ==
+
+* Color data in banks <code>20</code> to <code>24</code>, double speed, MBC5. See [[Donkey Kong GB: Dinky Kong & Dixie Kong (technical)|Donkey Kong GB]].
+* Bank <code>04</code> is empty; the Super Game Boy code is gone.
+* <code>KaosCheckHit</code> and the Lost World gate are corrected.
+* Eleven texts reworded.
+
+== Comparing builds yourself ==
+
+<code>python3 tools/check_differences.py --list proto us</code> prints every difference between the stages of two builds. The symbol files in <code>build/</code> show where a label moved.
+
+== See also ==
+
+* [[Version differences]]
+* [[Donkey Kong Land III (technical)|Donkey Kong Land III]]
+
+[[Category:Technical]]
+[[Category:Game]]

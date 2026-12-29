@@ -1,0 +1,123 @@
+[[File:DKL3 Koco.png|thumb|left|The drawings of Koco in the game]]
+'''Koco''' is a small striped fish. The level [[Koco Channel]] is named after it.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Koco
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| Enguarde's stab, a thrown barrel, or a shot from an animal friend
+|-
+| First level
+| [[Seabed Shanty]]
+|-
+| Appears in
+| 10 levels, 6 bonus stages
+|}
+
+== Behavior ==
+
+A Koco swims to and fro over a distance of about three blocks, always at the same height. It does not chase the Kongs.
+
+== How to beat it ==
+
+The Kongs cannot attack while they swim, so on their own they have to dodge it. [[Enguarde]] beats it with a stab of the bill. A Kong who jumps on a Koco from the air beats it too, which can happen near the surface.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! World
+! Number
+|-
+| [[Seabed Shanty]]
+| [[Cape Codswallop]]
+| 17
+|-
+| [[Ford Knocks]]
+| [[Cape Codswallop]]
+| 4
+|-
+| [[Koco Channel]]
+| [[Cape Codswallop]]
+| 16
+|-
+| [[Coral Quarrel]]
+| [[Primate Plains]]
+| 11
+|-
+| [[Jetty Jitters]]
+| [[Primate Plains]]
+| 1
+|-
+| [[Riverbank Riot]]
+| [[Primate Plains]]
+| 8
+|-
+| [[Surface Tension]]
+| [[Blackforest Plateau]]
+| 4
+|-
+| [[Deep Reef Grief]]
+| [[Great Ape Lakes]]
+| 8
+|-
+| [[Ugly Ducting]]
+| [[Tin Can Valley]]
+| 10
+|-
+| [[Haunted Hollows]]
+| [[The Lost World]]
+| 11
+|}
+
+=== Bonus stages ===
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Red Wharf]], bonus stage 1
+| 1
+|-
+| [[Seabed Shanty]], bonus stage 1
+| 3
+|-
+| [[Koco Channel]], bonus stage 1
+| 7
+|-
+| [[Coral Quarrel]], bonus stage 2
+| 2
+|-
+| [[Surface Tension]], bonus stage 2
+| 5
+|-
+| [[Deep Reef Grief]], bonus stage 2
+| 2
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| ココ
+| Koco
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Koco (technical)]]
+
+[[Category:Enemies]]

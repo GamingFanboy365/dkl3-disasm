@@ -1,0 +1,264 @@
+The '''Star Barrel''' is object type <code>$0B</code>. For a description, see [[Star Barrel]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Star Barrel
+!
+|-
+| Object type
+| <code>$0B</code>, <code>OBJTYPE_STAR_BARREL</code>
+|-
+| Start routine
+| <code>StarBarrelInit</code>, <code>03:472b</code>
+|-
+| Update routine
+| <code>StarBarrelUpdate</code>, <code>03:475f</code>
+|-
+| Sprite
+| <code>$6E</code>, 8 frames
+|-
+| Parameter 0
+| direction the player faces after a restart: 0 right, 1 left
+|}
+
+On contact the object plays sound <code>$03</code>, breaks and stores three values:
+
+{| class="wikitable"
+|-
+! Variable
+! Value
+|-
+| <code>hCheckpointLevel</code>
+| the current level, <code>hFFA6</code>
+|-
+| <code>hCheckpointLetters</code>
+| <code>wKongLetters</code>
+|-
+| <code>hFFA9</code>
+| the character, <code>wDF00</code>
+|}
+
+The place of the restart is the checkpoint position in the level header, not the position of the object. After a restart the player is held for <code>$23</code> (35) frames while the barrel shakes. The goal flag sets <code>hCheckpointLevel</code> to <code>$FF</code>. The object is not created in Time Attack.
+
+== Positions ==
+
+{| class="wikitable"
+|-
+! Level
+! Barrel
+! Checkpoint in the header
+! Facing
+|-
+| [[Red Wharf (technical)|Red Wharf]]
+| (83,4)
+| (83,4)
+| right
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| (16,37)
+| (16,37)
+| left
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| (102,4)
+| (102,4)
+| right
+|-
+| [[Total Rekoil (technical)|Total Rekoil]]
+| (7,21)
+| (7,21)
+| left
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| (77,10)
+| (77,10)
+| right
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| (28,23)
+| (28,23)
+| right
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| (44,61)
+| (44,61)
+| right
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| (31,35)
+| (31,35)
+| right
+|-
+| [[Jetty Jitters (technical)|Jetty Jitters]]
+| (101,4)
+| (101,4)
+| right
+|-
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| (106,5)
+| (106,7)
+| right
+|-
+| [[Riverbank Riot (technical)|Riverbank Riot]]
+| (90,9)
+| (90,9)
+| right
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| (16,67)
+| (16,67)
+| left
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| (14,46)
+| (14,46)
+| right
+|-
+| [[Vertigo Verge (technical)|Vertigo Verge]]
+| (9,60)
+| (9,60)
+| right
+|-
+| [[Polar Pitfalls (technical)|Polar Pitfalls]]
+| (116,4)
+| (116,4)
+| right
+|-
+| [[Surface Tension (technical)|Surface Tension]]
+| (108,7)
+| (108,7)
+| right
+|-
+| [[Tundra Blunda (technical)|Tundra Blunda]]
+| (118,4)
+| (118,4)
+| right
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| (31,10)
+| (31,10)
+| right
+|-
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]]
+| (134,5)
+| (134,5)
+| right
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| (28,43)
+| (28,43)
+| left
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| (54,11)
+| (54,11)
+| left
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| (39,21)
+| (39,21)
+| left
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]]
+| (26,31)
+| (26,31)
+| left
+|-
+| [[Rockface Chase (technical)|Rockface Chase]]
+| (21,27)
+| (21,27)
+| right
+|-
+| [[Tropical Tightropes (technical)|Tropical Tightropes]]
+| (94,6)
+| (94,6)
+| right
+|-
+| [[Clifftop Critters (technical)|Clifftop Critters]]
+| (20,43)
+| (20,43)
+| right
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| (41,31)
+| (41,31)
+| left
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| (42,37)
+| (42,37)
+| right
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| (18,26)
+| (18,26)
+| right
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| (96,20)
+| (96,20)
+| left
+|-
+| [[Whiplash Dash (technical)|Whiplash Dash]]
+| (108,6)
+| (108,6)
+| right
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| (44,20)
+| (44,20)
+| left
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| (36,27)
+| (36,27)
+| left
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| (101,2)
+| (101,3)
+| right
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| (10,36)
+| (10,36)
+| left
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| (26,43)
+| (26,43)
+| right
+|}
+
+== Differences between builds ==
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>StarBarrelInit</code>
+| <code>03:472b</code>
+| <code>03:472b</code>
+| <code>03:4735</code>
+| <code>03:472b</code>
+| <code>03:472b</code>
+|-
+| <code>StarBarrelUpdate</code>
+| <code>03:475f</code>
+| <code>03:475f</code>
+| <code>03:4769</code>
+| <code>03:475f</code>
+| <code>03:475f</code>
+|}
+
+== See also ==
+
+* [[Star Barrel]]
+
+[[Category:Technical]]
+[[Category:Barrels]]

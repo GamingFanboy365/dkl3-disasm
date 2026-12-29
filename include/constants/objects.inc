@@ -3,7 +3,7 @@
 ; bounds are 32-pixel blocks relative to the starting block.
 DEF OBJ_UNUSED_00                    EQU $00
 DEF OBJ_SNEEK                        EQU $01 ; facing, mode (0 none, 1 bounds, 2 bounds and physics, 3 edges only), left, right
-DEF OBJ_REKOIL                       EQU $02
+DEF OBJ_REKOIL                       EQU $02 ; facing, 1 = turns after each jump, Y speed, X speed
 DEF OBJ_BUZZ                         EQU $03 ; facing, mode (0 none, 1 bounds, 2 bounds and physics, 3 edges only), left, right
 DEF OBJ_BUZZ_VERTICAL                EQU $04 ; facing, collision, top, bottom, up speed, down speed
 DEF OBJ_NIKNAK                       EQU $05 ; facing, collision, top, bottom, up speed, down speed
@@ -36,15 +36,15 @@ DEF OBJ_NO_ANIMAL_SIGN               EQU $1f ; facing, reward ($ff none)
 DEF OBJ_MILL_PLATFORM                EQU $20 ; facing, collision, top, bottom, up speed, down speed
 DEF OBJ_BOUNTY_BASS                  EQU $21 ; facing, mode (0 none, 1 bounds, 2 bounds and physics, 3 edges only), left, right
 DEF OBJ_GOAL_FLAG                    EQU $22
-DEF OBJ_BAZZA                        EQU $23
+DEF OBJ_BAZZA                        EQU $23 ; lifetime (2 bytes)
 DEF OBJ_EXIT_TRIGGER                 EQU $24 ; exit number
 DEF OBJ_LURCHIN                      EQU $25 ; facing, collision, top, bottom, up speed, down speed
-DEF OBJ_BAZZA_SPAWNER                EQU $26 ; facing, two values passed on to BAZZA, interval mask, first count
+DEF OBJ_BAZZA_SPAWNER                EQU $26 ; facing, lifetime of each Bazza (2 bytes), interval mask, first count
 DEF OBJ_COIN_2                       EQU $27 ; as COIN
 DEF OBJ_KLASP                        EQU $28 ; facing, mode (0 none, 1 bounds, 2 bounds and physics, 3 edges only), left, right
 DEF OBJ_BRISTLES                     EQU $29 ; facing, mode (0 none, 1 bounds, 2 bounds and physics, 3 edges only), left, right
 DEF OBJ_SQUAWKS_EGG                  EQU $2a
-DEF OBJ_NID                          EQU $2b ; facing, two values for the launch
+DEF OBJ_NID                          EQU $2b ; facing, unused, Y speed
 DEF OBJ_KRUMPLE                      EQU $2c ; facing, mode (0 none, 1 bounds, 2 bounds and physics, 3 edges only), left, right
 DEF OBJ_KLASP_2                      EQU $2d ; facing, mode (0 none, 1 bounds, 2 bounds and physics, 3 edges only), left, right
 DEF OBJ_INVISIBLE_NO_ANIMAL_SIGN     EQU $2e
@@ -60,7 +60,7 @@ DEF OBJ_CRUMBLING_PLATFORM           EQU $37
 DEF OBJ_BARBOS_HOMING_LURCHIN        EQU $38
 DEF OBJ_BOOSTER_BARREL               EQU $39 ; fuel in frames
 DEF OBJ_STEERABLE_BARREL             EQU $3a ; unused, unused, left, right
-DEF OBJ_KOPTER                       EQU $3b
+DEF OBJ_KOPTER                       EQU $3b ; X speed, Y speed
 DEF OBJ_BARBOS                       EQU $3c
 DEF OBJ_KUCHUKA                      EQU $3d
 DEF OBJ_KUCHUKA_BOMB                 EQU $3e
@@ -70,7 +70,7 @@ DEF OBJ_BAZUKA_BARREL                EQU $41
 DEF OBJ_WRINKLY                      EQU $42
 DEF OBJ_FILE_SELECT_CURSOR           EQU $43
 DEF OBJ_ELLIE_WATER_SHOT             EQU $44
-DEF OBJ_KARBINE                      EQU $45
+DEF OBJ_KARBINE                      EQU $45 ; interval mask
 DEF OBJ_KARBINE_FOLLOWER             EQU $46
 DEF OBJ_KARBINE_FIREBALL             EQU $47
 DEF OBJ_BEAR                         EQU $48

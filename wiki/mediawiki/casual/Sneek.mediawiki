@@ -1,0 +1,202 @@
+[[File:DKL3 Sneek.png|thumb|left|The drawings of Sneek in the game]]
+'''Sneek''' is a rat and the most common walking enemy of ''[[Donkey Kong Land III]]''.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Sneek
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| Jumping on it, rolling or spinning into it, a thrown barrel, or an attack of an animal friend
+|-
+| First level
+| [[Red Wharf]]
+|-
+| Appears in
+| 29 levels, 7 bonus stages
+|}
+
+== Behavior ==
+
+A Sneek runs along the ground at a steady pace. Many turn round only at a wall or at the edge of their platform; others stay within a stretch of two to three blocks. Sneeks do not react to the Kongs and never leave the ground.
+
+== How to beat it ==
+
+Kiddy's roll and Dixie's ponytail spin beat a Sneek as well as a jump. A thrown [[Barrel|barrel]], a shot from [[Ellie]], [[Squitter]] or [[Squawks]], and a jump by Ellie or Squitter work too. Simply touching a Sneek hurts.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! World
+! Number
+|-
+| [[Red Wharf]]
+| [[Cape Codswallop]]
+| 6
+|-
+| [[Ford Knocks]]
+| [[Cape Codswallop]]
+| 10
+|-
+| [[Total Rekoil]]
+| [[Cape Codswallop]]
+| 6
+|-
+| [[Koco Channel]]
+| [[Cape Codswallop]]
+| 6
+|-
+| [[Liftshaft Lottery]]
+| [[Cape Codswallop]]
+| 6
+|-
+| [[Minky Mischief]]
+| [[Primate Plains]]
+| 4
+|-
+| [[Jetty Jitters]]
+| [[Primate Plains]]
+| 7
+|-
+| [[Riverbank Riot]]
+| [[Primate Plains]]
+| 3
+|-
+| [[Miller Instinct]]
+| [[Primate Plains]]
+| 6
+|-
+| [[Rocketeer Rally]]
+| [[Blackforest Plateau]]
+| 7
+|-
+| [[Vertigo Verge]]
+| [[Blackforest Plateau]]
+| 7
+|-
+| [[Polar Pitfalls]]
+| [[Blackforest Plateau]]
+| 3
+|-
+| [[Surface Tension]]
+| [[Blackforest Plateau]]
+| 2
+|-
+| [[Redwood Rampage]]
+| [[Blackforest Plateau]]
+| 5
+|-
+| [[Jungle Jeopardy]]
+| [[Great Ape Lakes]]
+| 12
+|-
+| [[Footloose Falls]]
+| [[Great Ape Lakes]]
+| 5
+|-
+| [[Karbine Kaos]]
+| [[Great Ape Lakes]]
+| 4
+|-
+| [[Simian Shimmy]]
+| [[Great Ape Lakes]]
+| 14
+|-
+| [[Rockface Chase]]
+| [[Great Ape Lakes]]
+| 2
+|-
+| [[Tropical Tightropes]]
+| [[Tin Can Valley]]
+| 4
+|-
+| [[Clifftop Critters]]
+| [[Tin Can Valley]]
+| 3
+|-
+| [[Rickety Rapids]]
+| [[Tin Can Valley]]
+| 5
+|-
+| [[Bazuka Bombard]]
+| [[Tin Can Valley]]
+| 1
+|-
+| [[Stalagmite Frights]]
+| [[Tin Can Valley]]
+| 6
+|-
+| [[Kuchuka Karnage]]
+| [[The Lost World]]
+| 4
+|-
+| [[Haunted Hollows]]
+| [[The Lost World]]
+| 4
+|-
+| [[Rainforest Rumble]]
+| [[The Lost World]]
+| 12
+|-
+| [[Barrel Boulevard]]
+| [[The Lost World]]
+| 3
+|-
+| [[Ghoulish Grotto]]
+| [[The Lost World]]
+| 2
+|}
+
+=== Bonus stages ===
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Red Wharf]], bonus stage 1
+| 1
+|-
+| [[Ford Knocks]], bonus stage 2
+| 4
+|-
+| [[Total Rekoil]], bonus stage 1
+| 1
+|-
+| [[Vertigo Verge]], bonus stage 2
+| 1
+|-
+| [[Simian Shimmy]], bonus stage 2
+| 1
+|-
+| [[Clifftop Critters]], bonus stage 2
+| 1
+|-
+| [[Bazuka Bombard]], bonus stage 2
+| 2
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| スニーク
+| Sneek
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Sneek (technical)]]
+
+[[Category:Enemies]]

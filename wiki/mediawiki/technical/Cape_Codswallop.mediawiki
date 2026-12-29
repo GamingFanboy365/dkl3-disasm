@@ -1,0 +1,274 @@
+'''Cape Codswallop''' is map 0 of ''Donkey Kong Land III'', counted from 0. This page lists the tables that make up its map screen. For a description of the world, see [[Cape Codswallop]]. The map engine is the same for all worlds and is described in [[Northern Kremisphere (technical)]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Cape Codswallop
+!
+|-
+| World number
+| 0 in <code>$FFAE</code> (<code>$FFAD</code> in the Japanese release)
+|-
+| Map points
+| 9
+|-
+| Contents of the points
+| <code>MapNodesCapeCodswallop</code>, <code>02:634f</code>
+|-
+| Coordinates
+| <code>MapNodeCoordsCapeCodswallop</code>, <code>02:62c9</code>
+|-
+| Links
+| <code>MapLinksCapeCodswallop</code>, <code>02:6181</code>
+|-
+| Automatic walk
+| <code>MapAutoWalkCapeCodswallop</code>, <code>02:627f</code>
+|-
+| Paths
+| <code>MapPathsCapeCodswallop</code>, <code>02:63a0</code>
+|-
+| Tiles
+| <code>WorldMapTiles_CapeCodswallop</code>, <code>1b:4000</code>
+|-
+| Tilemap
+| <code>WorldMapTilemap_CapeCodswallop</code>, <code>1b:71f5</code>
+|-
+| Animation
+| <code>AnimateMapWorld0</code>, <code>05:6436</code>
+|-
+| Name text
+| <code>Name_CapeCodswallop</code>, <code>02:6c6c</code>
+|-
+| Song
+| <code>$04</code>, <code>SONG_WORLD_MAP</code>
+|}
+
+All addresses are for US v1.0.
+
+== Map points ==
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Point
+! Content
+! Byte
+! X, Y
+! style="text-align: right;"| Up
+! style="text-align: right;"| Down
+! style="text-align: right;"| Left
+! style="text-align: right;"| Right
+! Automatic walk
+|-
+| style="text-align: right;"| 0
+| [[Red Wharf (technical)|Red Wharf]]
+| <code>$8C</code>
+| 225, 90
+| style="text-align: right;"| +1
+| style="text-align: right;"| -
+| style="text-align: right;"| +1
+| style="text-align: right;"| -
+| left
+|-
+| style="text-align: right;"| 1
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| <code>$80</code>
+| 196, 57
+| style="text-align: right;"| +1
+| style="text-align: right;"| -1
+| style="text-align: right;"| +1
+| style="text-align: right;"| -1
+| left
+|-
+| style="text-align: right;"| 2
+| [[Wrinkly Refuge (technical)|Wrinkly Refuge]]
+| <code>$FD</code>
+| 171, 24
+| style="text-align: right;"| -
+| style="text-align: right;"| -1
+| style="text-align: right;"| +1
+| style="text-align: right;"| -1
+| left
+|-
+| style="text-align: right;"| 3
+| [[Ford Knocks (technical)|Ford Knocks]]
+| <code>$8D</code>
+| 131, 31
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| +1
+| style="text-align: right;"| -1
+| left
+|-
+| style="text-align: right;"| 4
+| [[Total Rekoil (technical)|Total Rekoil]]
+| <code>$83</code>
+| 96, 33
+| style="text-align: right;"| -
+| style="text-align: right;"| +1
+| style="text-align: right;"| +1
+| style="text-align: right;"| -1
+| left
+|-
+| style="text-align: right;"| 5
+| [[Sheepy Shop (technical)|Sheepy Shop]]
+| <code>$FE</code>
+| 74, 54
+| style="text-align: right;"| -1
+| style="text-align: right;"| +1
+| style="text-align: right;"| +1
+| style="text-align: right;"| -1
+| left
+|-
+| style="text-align: right;"| 6
+| [[Koco Channel (technical)|Koco Channel]]
+| <code>$86</code>
+| 30, 77
+| style="text-align: right;"| +1
+| style="text-align: right;"| -1
+| style="text-align: right;"| +1
+| style="text-align: right;"| -1
+| left
+|-
+| style="text-align: right;"| 7
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| <code>$84</code>
+| 62, 48
+| style="text-align: right;"| +1
+| style="text-align: right;"| -1
+| style="text-align: right;"| -1
+| style="text-align: right;"| +1
+| right
+|-
+| style="text-align: right;"| 8
+| [[Barbos's Bastion (technical)|Barbos's Bastion]]
+| <code>$A4</code>
+| 34, 4
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -1
+| none
+|}
+
+* The content byte is <code>$80</code> plus the level ID, <code>$FD</code> for Wrinkly Refuge or <code>$FE</code> for the Sheepy Shop. <code>$FF</code> ends the list.
+* X and Y are pixels on the 256 pixels wide map.
+* A link is the step that is added to the point number when that direction is pressed. A dash means that the direction does nothing.
+* The automatic walk is the direction that the game presses by itself after a level was completed in full for the first time.
+
+== Paths ==
+
+Each path leads from one point to the next. Walking back uses the same path in reverse. The map moves the Kong two steps per picture frame, so a walk lasts half as many frames as there are steps.
+
+{| class="wikitable"
+|-
+! Path
+! style="text-align: right;"| Segments
+! style="text-align: right;"| Steps
+! Way in pixels (X, Y)
+|-
+| 0 to 1
+| style="text-align: right;"| 3
+| style="text-align: right;"| 118
+| -30, -33
+|-
+| 1 to 2
+| style="text-align: right;"| 5
+| style="text-align: right;"| 92
+| -25, -35
+|-
+| 2 to 3
+| style="text-align: right;"| 4
+| style="text-align: right;"| 93
+| -43, +7
+|-
+| 3 to 4
+| style="text-align: right;"| 5
+| style="text-align: right;"| 83
+| -37, +2
+|-
+| 4 to 5
+| style="text-align: right;"| 3
+| style="text-align: right;"| 72
+| -23, +22
+|-
+| 5 to 6
+| style="text-align: right;"| 4
+| style="text-align: right;"| 118
+| -46, +23
+|-
+| 6 to 7
+| style="text-align: right;"| 5
+| style="text-align: right;"| 112
+| +33, -30
+|-
+| 7 to 8
+| style="text-align: right;"| 5
+| style="text-align: right;"| 233
+| -28, -46
+|}
+
+The list before the first path has a pointer of its own but belongs to no point. Nothing uses it.
+
+== Shop settings ==
+
+* '''Bonus Coins needed for the card game:''' 8, from <code>BonusCoinRequirements</code>, <code>02:6fa9</code> (BCD, one byte per world).
+* '''Hints:''' <code>HintTotalRekoil</code>, <code>02:75d2</code>, and <code>HintKocoChannel</code>, <code>02:7607</code>.
+
+== Differences between versions ==
+
+* The points, coordinates, links and walk directions are the same in all five builds. Only their addresses differ.
+* The Japanese name is コットントップみさき (&quot;Cotton Top Cape&quot;).
+* The animated tiles exist only in the three English builds.
+* The Japanese release has a color version of the map: <code>AttributeMap_WorldMap0</code>, <code>22:65cd</code>, and <code>ScreenPalettes_WorldMap0</code>, <code>21:58fb</code>.
+
+{| class="wikitable"
+|-
+! Build
+! Points
+! Coordinates
+! Paths
+! Tiles
+|-
+| US v1.0
+| <code>02:634f</code>
+| <code>02:62c9</code>
+| <code>02:63a0</code>
+| <code>1b:4000</code>
+|-
+| US v1.1
+| <code>02:634f</code>
+| <code>02:62c9</code>
+| <code>02:63a0</code>
+| <code>1b:4000</code>
+|-
+| English prototype
+| <code>02:6339</code>
+| <code>02:62b3</code>
+| <code>02:638a</code>
+| <code>1b:4000</code>
+|-
+| Japanese prototype
+| <code>02:6342</code>
+| <code>02:62bc</code>
+| <code>02:6393</code>
+| <code>1b:4000</code>
+|-
+| Japanese release
+| <code>02:6375</code>
+| <code>02:62ef</code>
+| <code>02:63c6</code>
+| <code>1b:4000</code>
+|}
+
+== Pictures ==
+
+<code>python3 tools/extract_assets.py --only screens us</code> writes the map to <code>assets/us/screens/WorldMap_CapeCodswallop.png</code>.
+
+== See also ==
+
+* [[Cape Codswallop]], the player's article
+* [[Northern Kremisphere (technical)|Northern Kremisphere]], the map engine
+* [[Save data (technical)|Save data]]
+
+[[Category:Technical]]
+[[Category:Worlds]]
+[[Category:Cape Codswallop]]

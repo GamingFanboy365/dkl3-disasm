@@ -1,0 +1,242 @@
+'''Squitter''' is character <code>$05</code>. For a description, see [[Squitter]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Squitter
+!
+|-
+| Character number
+| <code>$05</code>
+|-
+| State handlers
+| <code>SquitterStateHandlers</code>, <code>02:46c5</code>
+|-
+| Animations
+| <code>SquitterStateAnims</code>, <code>02:471d</code>
+|-
+| Parameters
+| <code>CharacterParams</code>, <code>02:4049</code>
+|-
+| Sprites
+| <code>$5D</code>, <code>$5E</code>
+|-
+| Web
+| object type <code>$1D</code>, <code>SquitterWebInit</code>, <code>03:5442</code>, sprite <code>$63</code>
+|}
+
+== States ==
+
+{| class="wikitable"
+|-
+! State
+! Name
+! Handler
+! Address
+! Animation
+|-
+| <code>$00</code>
+| Idle
+| <code>SquitterState_Idle</code>
+| <code>02:47ad</code>
+| <code>SquitterAnim_Idle</code>
+|-
+| <code>$01</code>
+| Turn
+| <code>PlayerState_Turn</code>
+| <code>02:4dde</code>
+| <code>SquitterAnim_Turn</code>
+|-
+| <code>$02</code>
+| Walk
+| <code>SquitterState_Walk</code>
+| <code>02:47a5</code>
+| <code>SquitterAnim_Walk</code>
+|-
+| <code>$03</code>
+| Walk
+| <code>SquitterState_Walk</code>
+| <code>02:47a5</code>
+| <code>SquitterAnim_Walk</code>
+|-
+| <code>$04</code>
+| Web Shot
+| <code>SquitterState_WebShot</code>
+| <code>02:47da</code>
+| <code>SquitterAnim_WebShot</code>
+|-
+| <code>$05</code>
+| Jump
+| <code>KiddySquitterState_Jump</code>
+| <code>02:4ac7</code>
+| <code>SquitterAnim_Jump</code>
+|-
+| <code>$06</code>
+| Fall
+| <code>KiddySquitterState_Fall</code>
+| <code>02:4b1f</code>
+| <code>SquitterAnim_Fall</code>
+|-
+| <code>$07</code>
+| Land
+| <code>SquitterState_Land</code>
+| <code>02:4775</code>
+| <code>SquitterAnim_Land</code>
+|-
+| <code>$08</code>
+| Slide
+| <code>PlayerState_Slide</code>
+| <code>02:512e</code>
+| <code>SquitterAnim_Slide</code>
+|-
+| <code>$14</code>
+| Defeated
+| <code>PlayerState_Defeated</code>
+| <code>02:54a5</code>
+| <code>SquitterAnim_Defeated</code>
+|-
+| <code>$15</code>
+| Bounce
+| <code>PlayerState_Bounce</code>
+| <code>02:54c5</code>
+| <code>SquitterAnim_BounceKnockback</code>
+|-
+| <code>$16</code>
+| Knockback
+| <code>PlayerState_Knockback</code>
+| <code>02:550b</code>
+| <code>SquitterAnim_BounceKnockback</code>
+|-
+| <code>$17</code>
+| In Barrel
+| <code>PlayerState_InBarrel</code>
+| <code>02:551d</code>
+| <code>PlayerAnim_InBarrel</code>
+|-
+| <code>$18</code>
+| Launched
+| <code>PlayerState_Launched</code>
+| <code>02:552f</code>
+| <code>SquitterAnim_Launched</code>
+|-
+| <code>$23</code>
+| Swim
+| <code>PlayerState_Swim</code>
+| <code>02:57cb</code>
+| <code>PlayerAnim_Swim</code>
+|-
+| <code>$24</code>
+| Swim Turn
+| <code>PlayerState_SwimTurn</code>
+| <code>02:5893</code>
+| <code>PlayerAnim_SwimTurn</code>
+|-
+| <code>$2B</code>
+| Do Nothing
+| <code>PlayerState_DoNothing</code>
+| <code>02:589c</code>
+| <code>SquitterAnim_SwapSpin</code>
+|}
+
+== Movement ==
+
+Walking and running have the same target speed, <code>$23</code> (2.2 pixels per frame). Jump and fall are shared with Kiddy. The acceleration on ice is <code>$33</code>.
+
+<code>UpdateHazardTouch</code> in bank <code>$05</code> marks Squitter as hurt when the player is in water.
+
+== Web ==
+
+<code>SquitterState_WebShot</code> (<code>02:47da</code>) creates the web and starts a pause of <code>$22</code> (34) frames.
+
+{| class="wikitable"
+|-
+! Value
+! Setting
+|-
+| X speed
+| <code>$28</code> plus the speed of Squitter
+|-
+| Up / Down held
+| Y speed changed by <code>$14</code> up or down
+|-
+| Life as a shot
+| <code>$11</code> ticks
+|-
+| Life as a platform
+| <code>$96</code> (150) ticks, then it blinks and vanishes
+|}
+
+<code>SquitterWebUpdate</code> (<code>03:54a4</code>) turns the web into a platform when Select is pressed. The older platform is removed. In an emulator a platform lasted 339 frames, blinking included.
+
+== Barrels ==
+
+{| class="wikitable"
+|-
+! Level
+! Stage
+! Position
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| level
+| (91,6)
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| level
+| (36,5)
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| level
+| (55,7), (93,21)
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| bonus stage 2
+| (3,7)
+|}
+
+== Differences between builds ==
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>SquitterStateHandlers</code>
+| <code>02:46c5</code>
+| <code>02:46c5</code>
+| <code>02:46b3</code>
+| <code>02:46c5</code>
+| <code>02:46c5</code>
+|-
+| <code>SquitterState_WebShot</code>
+| <code>02:47da</code>
+| <code>02:47da</code>
+| <code>02:47c8</code>
+| <code>02:47da</code>
+| <code>02:47da</code>
+|-
+| <code>SquitterWebInit</code>
+| <code>03:5442</code>
+| <code>03:5442</code>
+| <code>03:5447</code>
+| <code>03:5442</code>
+| <code>03:5442</code>
+|-
+| <code>SquitterWebUpdate</code>
+| <code>03:54a4</code>
+| <code>03:54a4</code>
+| <code>03:54a9</code>
+| <code>03:54a4</code>
+| <code>03:54a4</code>
+|}
+
+== See also ==
+
+* [[Squitter]]
+* [[Animal Friends (technical)|Animal Friends]]
+* [[Player engine (technical)|Player Engine]]
+
+[[Category:Technical]]
+[[Category:Animal friends]]

@@ -1,0 +1,399 @@
+'''Buzz''' is an enemy object of ''[[Donkey Kong Land III]]''. For a description of the enemy in play, see [[Buzz]]. How objects work in general is described in [[Object system (technical)|Object System]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Buzz
+!
+|-
+| Object type
+| <code>OBJ_BUZZ</code> (<code>$03</code>), <code>OBJ_BUZZ_VERTICAL</code> (<code>$04</code>)
+|-
+| Sprite
+| <code>SPR_BUZZ</code> (<code>$15</code>)
+|-
+| Set up
+| <code>BuzzInit</code>, <code>03:4270</code>
+|-
+| Every frame
+| <code>BuzzUpdate</code>, <code>03:4292</code>
+|-
+| Hit type
+| <code>5</code>
+|}
+
+== How it works ==
+
+There are two object types with the same sprite. <code>BuzzUpdate</code> runs the shared horizontal patrol at 10/16 pixel per frame, <code>BuzzVerticalUpdate</code> the vertical patrol at the speeds given in the parameters. A vertical Buzz with all zeros stays where it is.
+
+== Hit type ==
+
+<code>5</code>: always hurts. The types are explained in [[Collision (technical)|Collision]].
+
+== Parameters ==
+
+Horizontal: Four bytes: facing, mode, left bound, right bound. Bounds are blocks of 32 pixels relative to the block where the enemy starts. Vertical: Six bytes: facing, collision, top bound, bottom bound, speed up, speed down. Speeds are in 1/16 pixel per frame.
+
+Horizontal type:
+
+{| class="wikitable"
+|-
+! Parameters after the facing
+! Meaning
+! Main levels
+! Bonus stages
+|-
+| <code>$01, $FF, $01</code>
+| patrols from 1 block to the left to 1 block to the right
+| 84
+| 17
+|-
+| <code>$01, $FF, $00</code>
+| patrols from 1 block to the left to the starting block
+| 8
+| 0
+|-
+| <code>$01, $00, $00</code>
+| patrols within the starting block
+| 5
+| 0
+|-
+| <code>$01, $FE, $02</code>
+| patrols from 2 blocks to the left to 2 blocks to the right
+| 4
+| 0
+|-
+| <code>$00, $FE, $02</code>
+| no bounds: turns at walls, walks off edges
+| 2
+| 0
+|}
+
+Vertical type:
+
+{| class="wikitable"
+|-
+! Parameters after the facing
+! Meaning
+! Main levels
+! Bonus stages
+|-
+| <code>$00, $FF, $01, $F8, $08</code>
+| moves through 2 blocks of height at 8/16
+| 142
+| 46
+|-
+| <code>$00, $00, $00, $00, $00</code>
+| stays in place
+| 99
+| 12
+|-
+| <code>$00, $FE, $02, $F8, $08</code>
+| moves through 4 blocks of height at 8/16
+| 13
+| 13
+|-
+| <code>$00, $FF, $00, $F8, $08</code>
+| moves through 1 block of height at 8/16
+| 9
+| 4
+|}
+
+== Where it is used ==
+
+Counted from the level data of US v1.0: 366 in 28 main levels, 92 in 24 bonus stages.
+
+{| class="wikitable"
+|-
+! Level
+! Horizontal
+! Vertical
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| 0
+| 5
+|-
+| [[Total Rekoil (technical)|Total Rekoil]]
+| 3
+| 0
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| 9
+| 2
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| 13
+| 19
+|-
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| 0
+| 8
+|-
+| [[Riverbank Riot (technical)|Riverbank Riot]]
+| 0
+| 11
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| 25
+| 2
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| 0
+| 8
+|-
+| [[Vertigo Verge (technical)|Vertigo Verge]]
+| 2
+| 8
+|-
+| [[Polar Pitfalls (technical)|Polar Pitfalls]]
+| 0
+| 2
+|-
+| [[Surface Tension (technical)|Surface Tension]]
+| 0
+| 11
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| 9
+| 10
+|-
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]]
+| 0
+| 9
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| 0
+| 12
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| 1
+| 1
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]]
+| 1
+| 4
+|-
+| [[Rockface Chase (technical)|Rockface Chase]]
+| 4
+| 3
+|-
+| [[Tropical Tightropes (technical)|Tropical Tightropes]]
+| 0
+| 29
+|-
+| [[Clifftop Critters (technical)|Clifftop Critters]]
+| 9
+| 11
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| 0
+| 23
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| 0
+| 4
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| 1
+| 18
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| 14
+| 14
+|-
+| [[Whiplash Dash (technical)|Whiplash Dash]]
+| 0
+| 17
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| 0
+| 4
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| 7
+| 9
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| 1
+| 5
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| 4
+| 14
+|}
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Horizontal
+! Vertical
+|-
+| [[Total Rekoil (technical)|Total Rekoil]], bonus stage 1
+| 0
+| 1
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]], bonus stage 1
+| 0
+| 5
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]], bonus stage 2
+| 1
+| 0
+|-
+| [[Minky Mischief (technical)|Minky Mischief]], bonus stage 2
+| 3
+| 3
+|-
+| [[Jetty Jitters (technical)|Jetty Jitters]], bonus stage 1
+| 2
+| 0
+|-
+| [[Black Ice Blitz (technical)|Black Ice Blitz]], bonus stage 2
+| 0
+| 1
+|-
+| [[Riverbank Riot (technical)|Riverbank Riot]], bonus stage 1
+| 0
+| 6
+|-
+| [[Miller Instinct (technical)|Miller Instinct]], bonus stage 1
+| 0
+| 1
+|-
+| [[Vertigo Verge (technical)|Vertigo Verge]], bonus stage 2
+| 4
+| 0
+|-
+| [[Surface Tension (technical)|Surface Tension]], bonus stage 2
+| 0
+| 3
+|-
+| [[Tundra Blunda (technical)|Tundra Blunda]], bonus stage 1
+| 0
+| 3
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]], bonus stage 2
+| 3
+| 5
+|-
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]], bonus stage 1
+| 0
+| 3
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]], bonus stage 1
+| 0
+| 3
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]], bonus stage 2
+| 4
+| 0
+|-
+| [[Rockface Chase (technical)|Rockface Chase]], bonus stage 1
+| 0
+| 3
+|-
+| [[Tropical Tightropes (technical)|Tropical Tightropes]], bonus stage 1
+| 0
+| 3
+|-
+| [[Tropical Tightropes (technical)|Tropical Tightropes]], bonus stage 2
+| 0
+| 10
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]], bonus stage 1
+| 0
+| 1
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]], bonus stage 2
+| 0
+| 5
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]], bonus stage 2
+| 0
+| 5
+|-
+| [[Whiplash Dash (technical)|Whiplash Dash]], bonus stage 2
+| 0
+| 2
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]], bonus stage 2
+| 0
+| 9
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]], bonus stage 1
+| 0
+| 3
+|}
+
+== Differences between the builds ==
+
+Placement, English prototype to v1.0: a Buzz in Redwood Rampage was moved down one block, the one at (47,12) in Ugly Ducting was removed, and one each in the first bonus stage of Rockface Chase and the second of Ugly Ducting was moved.
+
+No difference in behavior between the five builds is known. From v1.0 on, all placements are the same in every build.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>BuzzInit</code>
+| <code>03:4270</code>
+| <code>03:4270</code>
+| <code>03:4270</code>
+| <code>03:4270</code>
+| <code>03:4270</code>
+|-
+| <code>BuzzVerticalInit</code>
+| <code>03:4285</code>
+| <code>03:4285</code>
+| <code>03:4285</code>
+| <code>03:4285</code>
+| <code>03:4285</code>
+|-
+| <code>BuzzUpdate</code>
+| <code>03:4292</code>
+| <code>03:4292</code>
+| <code>03:4292</code>
+| <code>03:4292</code>
+| <code>03:4292</code>
+|-
+| <code>BuzzVerticalUpdate</code>
+| <code>03:42a0</code>
+| <code>03:42a0</code>
+| <code>03:42a0</code>
+| <code>03:42a0</code>
+| <code>03:42a0</code>
+|-
+| <code>BuzzAnim</code>
+| <code>03:42ae</code>
+| <code>03:42ae</code>
+| <code>03:42ae</code>
+| <code>03:42ae</code>
+| <code>03:42ae</code>
+|-
+| <code>BuzzTurnAnim</code>
+| <code>03:42c0</code>
+| <code>03:42c0</code>
+| <code>03:42c0</code>
+| <code>03:42c0</code>
+| <code>03:42c0</code>
+|-
+| <code>BuzzDefeatAnim</code>
+| <code>03:42cd</code>
+| <code>03:42cd</code>
+| <code>03:42cd</code>
+| <code>03:42cd</code>
+| <code>03:42cd</code>
+|}
+
+== See also ==
+
+* [[Buzz]]
+* [[Collision (technical)|Collision]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Enemies]]

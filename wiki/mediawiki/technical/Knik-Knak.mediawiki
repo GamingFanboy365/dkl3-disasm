@@ -1,0 +1,163 @@
+'''Knik-Knak''' is an enemy object of ''[[Donkey Kong Land III]]''. For a description of the enemy in play, see [[Knik-Knak]]. How objects work in general is described in [[Object system (technical)|Object System]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Knik-Knak
+!
+|-
+| Object type
+| <code>OBJ_NIKNAK</code> (<code>$05</code>)
+|-
+| Sprite
+| <code>SPR_NIKNAK</code> (<code>$00</code>)
+|-
+| Set up
+| <code>NikNakInit</code>, <code>03:43ba</code>
+|-
+| Every frame
+| <code>NikNakUpdate</code>, <code>03:43c7</code>
+|-
+| Hit type
+| <code>2</code>
+|}
+
+== How it works ==
+
+<code>NikNakUpdate</code> runs the shared vertical patrol, so a Knik-Knak could fly up and down like a [[Buzz (technical)|Buzz]]. In every placement the bounds and speeds are zero, and it stays where it is.
+
+== Hit type ==
+
+<code>2</code>: hurts, unless a Kong jumps on it or rolls or spins into it. The types are explained in [[Collision (technical)|Collision]].
+
+== Parameters ==
+
+Six bytes: facing, collision, top bound, bottom bound, speed up, speed down. Speeds are in 1/16 pixel per frame.
+
+{| class="wikitable"
+|-
+! Parameters after the facing
+! Meaning
+! Main levels
+! Bonus stages
+|-
+| <code>$00, $00, $00, $00, $00</code>
+| stays in place
+| 36
+| 10
+|}
+
+== Where it is used ==
+
+Counted from the level data of US v1.0: 36 in 12 main levels, 10 in 2 bonus stages.
+
+{| class="wikitable"
+|-
+! Level
+! Number
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| 2
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| 4
+|-
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| 4
+|-
+| [[Riverbank Riot (technical)|Riverbank Riot]]
+| 9
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| 2
+|-
+| [[Tundra Blunda (technical)|Tundra Blunda]]
+| 8
+|-
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]]
+| 1
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]]
+| 1
+|-
+| [[Rockface Chase (technical)|Rockface Chase]]
+| 1
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| 1
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| 1
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| 2
+|}
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Riverbank Riot (technical)|Riverbank Riot]], bonus stage 2
+| 6
+|-
+| [[Surface Tension (technical)|Surface Tension]], bonus stage 1
+| 4
+|}
+
+== Differences between the builds ==
+
+No difference in behavior between the five builds is known. From v1.0 on, all placements are the same in every build.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>NikNakInit</code>
+| <code>03:43ba</code>
+| <code>03:43ba</code>
+| <code>03:43ba</code>
+| <code>03:43ba</code>
+| <code>03:43ba</code>
+|-
+| <code>NikNakUpdate</code>
+| <code>03:43c7</code>
+| <code>03:43c7</code>
+| <code>03:43c7</code>
+| <code>03:43c7</code>
+| <code>03:43c7</code>
+|-
+| <code>NikNakAnim</code>
+| <code>03:43d5</code>
+| <code>03:43d5</code>
+| <code>03:43d5</code>
+| <code>03:43d5</code>
+| <code>03:43d5</code>
+|-
+| <code>NikNakTurnAnim</code>
+| <code>03:43e4</code>
+| <code>03:43e4</code>
+| <code>03:43e4</code>
+| <code>03:43e4</code>
+| <code>03:43e4</code>
+|-
+| <code>NikNakDefeatAnim</code>
+| <code>03:43ee</code>
+| <code>03:43ee</code>
+| <code>03:43ee</code>
+| <code>03:43ee</code>
+| <code>03:43ee</code>
+|}
+
+== See also ==
+
+* [[Knik-Knak]]
+* [[Collision (technical)|Collision]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Enemies]]

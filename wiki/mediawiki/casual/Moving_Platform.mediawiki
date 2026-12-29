@@ -1,0 +1,59 @@
+[[File:DKL3 Moving Platform.png|thumb|left|The moving platform]]
+A '''moving platform''' is a flat wooden box that goes up and down without a stop. It is found in the mill and factory levels of ''[[Donkey Kong Land III]]''.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Moving platform
+!
+|-
+| Effect
+| Carries the player up and down
+|-
+| Number
+| 35 in levels
+|}
+
+== How it works ==
+
+The Kongs can stand on the box and ride it. All of them move only up and down, at the same speed; some have a longer way than others. They never stop and do not react to the Kongs.
+
+The [[Goal Flag|goal flag]] cannot be raised while standing on one.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! style="text-align: right;"| Number
+|-
+| [[Total Rekoil]]
+| style="text-align: right;"| 9
+|-
+| [[Liftshaft Lottery]]
+| style="text-align: right;"| 10
+|-
+| [[Miller Instinct]]
+| style="text-align: right;"| 3
+|-
+| [[Karbine Kaos]]
+| style="text-align: right;"| 2
+|-
+| [[Bazuka Bombard]]
+| style="text-align: right;"| 4
+|-
+| [[Kuchuka Karnage]]
+| style="text-align: right;"| 4
+|-
+| [[Barrel Boulevard]]
+| style="text-align: right;"| 3
+|}
+
+== Small objects on ropes ==
+
+[[Minky Mischief]] and [[Simian Shimmy]] each have two small ribbed objects that move up and down along a [[Rope|rope]] in the same way. The Kongs pass right through them.
+
+== See also ==
+
+* [[Moving Platform (technical)]]
+
+[[Category:Objects]]

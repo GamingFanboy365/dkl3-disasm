@@ -1,0 +1,91 @@
+[[File:DKL3 Kopter.png|thumb|left|The drawings of Kopter in the game]]
+'''Kopter''' is a small Kremling with a helmet that spins like a propeller, holding a blade in each hand.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Kopter
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| Jumping on it, a thrown barrel, or an attack of an animal friend
+|-
+| First level
+| [[Footloose Falls]]
+|-
+| Appears in
+| 5 levels, 2 bonus stages
+|}
+
+== Behavior ==
+
+A Kopter sinks through the air at a steady speed, either straight down or diagonally. It does not turn and does not aim at the Kongs. When it touches the ground, it tumbles away and is gone.
+
+== How to beat it ==
+
+Jump on it from above. Kiddy's roll and Dixie's ponytail spin do not work, because the blades are at the sides. It is just as easy to step aside and let it land.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! World
+! Number
+|-
+| [[Footloose Falls]]
+| [[Great Ape Lakes]]
+| 2
+|-
+| [[Rockface Chase]]
+| [[Great Ape Lakes]]
+| 2
+|-
+| [[Clifftop Critters]]
+| [[Tin Can Valley]]
+| 1
+|-
+| [[Rickety Rapids]]
+| [[Tin Can Valley]]
+| 2
+|-
+| [[Ghoulish Grotto]]
+| [[The Lost World]]
+| 2
+|}
+
+=== Bonus stages ===
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Clifftop Critters]], bonus stage 2
+| 3
+|-
+| [[Stalagmite Frights]], bonus stage 1
+| 6
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| コプター
+| Kopter
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Kopter (technical)]]
+
+[[Category:Enemies]]

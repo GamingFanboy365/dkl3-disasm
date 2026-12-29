@@ -1,0 +1,89 @@
+The Japanese release is the only Game Boy Color build in the source. It is built with <code>make jp</code> and marked with <code>_JP</code>. For the game, see [[Donkey Kong GB: Dinky Kong & Dixie Kong|Donkey Kong GB]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Donkey Kong GB
+!
+|-
+| Header title
+| <code>DONKEY KONG</code>, code <code>AD3J</code>
+|-
+| Color flag
+| <code>$C0</code>, Game Boy Color only
+|-
+| ROM size
+| 1 MiB, 64 banks, <code>25</code>-<code>3f</code> empty
+|-
+| Mapper
+| MBC5 with battery (<code>$1B</code>)
+|-
+| Save RAM
+| 8 KiB
+|-
+| Super Game Boy flag
+| <code>$00</code>
+|-
+| Processor speed
+| Double
+|}
+
+== Added banks ==
+
+{| class="wikitable"
+|-
+! Bank
+! Contents
+|-
+| <code>20</code>, <code>21</code>
+| Color attributes of all metatiles, tileset palettes, screen palettes
+|-
+| <code>22</code>
+| Attribute maps of the screens, status bar attributes, <code>EnableDoubleSpeed</code> (<code>22:777a</code>)
+|-
+| <code>23</code>
+| Title screen (code at <code>23:6ceb</code>) and the notice for older systems, <code>ShowGBCOnlyScreen</code> (<code>23:6c47</code>)
+|-
+| <code>24</code>
+| Logo screen (code at <code>24:5845</code>)
+|}
+
+Bank <code>04</code>, which holds the Super Game Boy code elsewhere, is empty. The kana font and the text printer sit in bank <code>1f</code> from <code>1f:5600</code>.
+
+== Color ==
+
+* The level data has a ninth table, <code>LevelPalettePointers</code> (<code>10:4b39</code>). It gives each tileset an attribute table and 64 bytes of background palettes. See [[Tileset format (technical)|Tileset format]].
+* Every sprite has one of eight object palettes, <code>SpritePaletteTable</code> at <code>06:7ea0</code>. The palettes themselves are at <code>06:7e60</code>.
+* 36 layouts for full screens are paired with palettes in bank <code>21</code>. 17 of them are unused. See [[Unused content (technical)|Unused content]].
+* Fades cut to a white palette, because the monochrome palette registers have no effect in color mode.
+
+More on this is in [[Color and palettes (technical)|Color and palettes]].
+
+== Changes in memory ==
+
+Most variables have the same place as in the English builds. Two shifts matter when reading addresses:
+
+* In high memory, <code>hSaveFileOffset</code> and the variables after it are one byte lower. The level number, for example, is at <code>$FFA5</code> instead of <code>$FFA6</code>.
+* In work memory, some variables from <code>$C5C1</code> on are one byte higher.
+
+<code>src/ram.asm</code> defines each name for every build.
+
+== Code changes ==
+
+* <code>RunCatchUpFrame</code> starts to catch up from screen line <code>$08</code> instead of <code>$20</code>.
+* <code>KaosCheckHit</code> (<code>05:7378</code>) ignores values of 3 and more.
+* <code>InitPlaySession</code> (<code>05:69ee</code>) clears the flags of the Lost World gate.
+* The credits use separate routines for cast and staff.
+
+The version differences document has all of them with addresses.
+
+== Differences to the Japanese prototype ==
+
+The prototype (<code>jpproto</code>) runs on the original Game Boy, has Super Game Boy support and the title &quot;DONKEY KONG LAND 2&quot;. Its text system is the same. Its old title picture is still in the release: tiles at <code>14:52b1</code>, layout at <code>1b:79ff</code>, palettes at <code>21:593b</code>.
+
+== See also ==
+
+* [[Donkey Kong GB: Dinky Kong & Dixie Kong|Donkey Kong GB]]
+* [[Version differences (technical)|Version differences]]
+
+[[Category:Technical]]
+[[Category:Game]]

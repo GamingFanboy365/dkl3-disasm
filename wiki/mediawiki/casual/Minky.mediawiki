@@ -1,0 +1,80 @@
+[[File:DKL3 Minky.png|thumb|left|The drawings of Minky in the game]]
+'''Minky''' is a small monkey that looks out from behind the bark of a tree and throws acorns. The level [[Minky Mischief]] is named after it.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Minky
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| Cannot be beaten
+|-
+| First level
+| [[Minky Mischief]]
+|-
+| Appears in
+| 3 levels, 1 bonus stage
+|}
+
+== Behavior ==
+
+A Minky never leaves its place at the inner wall of a trunk. It throws an acorn about once a second, but only while a Kong is hanging on a [[Rope|rope]]. The acorn flies straight across the trunk and sinks a little on the way.
+
+== How to get past ==
+
+Nothing can hit a Minky, and touching it does no harm. Only the acorns hurt. On the rope, wait above or below the line of the acorns and climb past it right after a throw. An acorn breaks when a Kong rolls or spins into it, but a Kong on a rope cannot do that.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! World
+! Number
+|-
+| [[Minky Mischief]]
+| [[Primate Plains]]
+| 6
+|-
+| [[Redwood Rampage]]
+| [[Blackforest Plateau]]
+| 9
+|-
+| [[Simian Shimmy]]
+| [[Great Ape Lakes]]
+| 11
+|}
+
+=== Bonus stages ===
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Redwood Rampage]], bonus stage 1
+| 8
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| ミンキー
+| Minky
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Minky (technical)]]
+
+[[Category:Enemies]]

@@ -1,0 +1,252 @@
+'''Animal friends''' are characters <code>$02</code> to <code>$05</code> of the player engine. A character has a table of state handlers, a table of animations and eight parameter bytes. For a description, see [[Animal Friends]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Animal friends
+!
+|-
+| Character number
+| <code>wDF00</code>
+|-
+| State tables
+| <code>CharacterStateTables</code>, <code>02:4001</code>
+|-
+| Parameters
+| <code>CharacterParams</code>, <code>02:4021</code>
+|-
+| Change of character
+| <code>ChangeCharacter</code>, <code>00:05e9</code>
+|-
+| Barrel
+| [[Animal Barrel (technical)|Animal Barrel]], object type <code>$1C</code>
+|}
+
+== Characters ==
+
+{| class="wikitable"
+|-
+! Number
+! Character
+! Handlers
+! Parameters
+! Acceleration (ground, air, ice ground, ice air)
+|-
+| 0
+| [[Kiddy Kong (technical)|Kiddy]]
+| <code>02:4a0b</code>
+| <code>02:4021</code>
+| <code>03 03 03 03</code>
+|-
+| 1
+| [[Dixie Kong (technical)|Dixie]]
+| <code>02:4ce6</code>
+| <code>02:4029</code>
+| <code>03 03 08 03</code>
+|-
+| 2
+| [[Ellie (technical)|Ellie]]
+| <code>02:4436</code>
+| <code>02:4031</code>
+| <code>13 03 35 03</code>
+|-
+| 3
+| [[Squawks (technical)|Squawks]]
+| <code>02:4061</code>
+| <code>02:4039</code>
+| <code>13 13 13 13</code>
+|-
+| 4
+| [[Enguarde (technical)|Enguarde]]
+| <code>02:4258</code>
+| <code>02:4041</code>
+| <code>15 15 15 15</code>
+|-
+| 5
+| [[Squitter (technical)|Squitter]]
+| <code>02:46c5</code>
+| <code>02:4049</code>
+| <code>03 03 33 03</code>
+|-
+| 6
+| none (snake)
+| 0
+| <code>02:4051</code>
+| <code>03 03 33 03</code>
+|-
+| 7
+| [[Toboggan (technical)|Toboggan]]
+| <code>02:4838</code>
+| <code>02:4059</code>
+| <code>35 03 35 03</code>
+|}
+
+The full record is: start state, default state (<code>$14</code>), character number, 0, and the four acceleration bytes. In an acceleration byte the low nibble is a shift and the high nibble a mask for frames without a change. Kiddy and Dixie have 47 states, the others 44.
+
+Entry 6 has no tables. A barrel with that number shows a snake; the player then stays in place as a puff of smoke.
+
+== Changing ==
+
+* The Animal Barrel sets the character and makes the player safe for <code>$3C</code> (60) frames. When the player already is that animal, the partner flag <code>hFFAD</code> is set instead.
+* A hit with <code>hFFAD</code> set only clears that flag and gives 75 safe frames.
+* The [[No Animal Sign (technical)|No Animal Sign]] calls <code>ChangeCharacter</code> with <code>hFFAC</code>, the leading Kong, and ends any time of safety.
+* The [[Star Barrel (technical)|Star Barrel]] and the [[Bonus Barrel (technical)|Bonus Barrel]] remember the character.
+
+== Barrels ==
+
+{| class="wikitable"
+|-
+! Level
+! Stage
+! Animal
+! Position
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| level
+| Enguarde
+| (4,9), (42,34)
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| bonus stage 1
+| Enguarde
+| (11,7)
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| level
+| Enguarde
+| (6,9)
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| level
+| Squitter
+| (91,6)
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| bonus stage 1
+| Enguarde
+| (9,8)
+|-
+| [[Barbos's Bastion (technical)|Barbos's Bastion]]
+| level
+| Enguarde
+| (3,3)
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| level
+| Enguarde
+| (61,34)
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| level
+| Squawks
+| (60,1), (39,42)
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| level
+| Squawks
+| (6,66), (5,91)
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| level
+| Squawks
+| (33,4)
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| level
+| Ellie
+| (12,80)
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| level
+| Enguarde
+| (48,15)
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| level
+| Squitter
+| (36,5)
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| level
+| Ellie
+| (75,53)
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| level
+| Squawks
+| (4,20), (44,20)
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| bonus stage 2
+| Squawks
+| (4,9)
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| level
+| Squitter
+| (55,7), (93,21)
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| bonus stage 2
+| Squawks
+| (4,24)
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| bonus stage 2
+| Squitter
+| (3,7)
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| level
+| Ellie
+| (101,3), (33,4)
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| level
+| Squawks
+| (12,7)
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| level
+| Squawks
+| (21,31)
+|}
+
+== Differences between builds ==
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>CharacterStateTables</code>
+| <code>02:4001</code>
+| <code>02:4001</code>
+| <code>02:4001</code>
+| <code>02:4001</code>
+| <code>02:4001</code>
+|-
+| <code>CharacterParams</code>
+| <code>02:4021</code>
+| <code>02:4021</code>
+| <code>02:4021</code>
+| <code>02:4021</code>
+| <code>02:4021</code>
+|-
+| <code>ChangeCharacter</code>
+| <code>00:05e9</code>
+| <code>00:05e9</code>
+| <code>00:05e9</code>
+| <code>00:061a</code>
+| <code>00:05de</code>
+|}
+
+== See also ==
+
+* [[Animal Friends]]
+
+[[Category:Technical]]
+[[Category:Animal friends]]

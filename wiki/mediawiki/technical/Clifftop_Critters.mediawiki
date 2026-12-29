@@ -1,0 +1,250 @@
+'''Clifftop Critters''' is stage <code>$14</code> in the code of ''Donkey Kong Land III''. This page lists what the ROM stores about it. For a description of the level, see [[Clifftop Critters]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Clifftop Critters
+!
+|-
+| World
+| [[Tin Can Valley (technical)|Tin Can Valley]], map point 2
+|-
+| Level ID
+| <code>$14</code>
+|-
+| Header
+| <code>LevelHeader_ClifftopCritters</code>, <code>10:42a4</code>
+|-
+| Map
+| <code>Map_ClifftopCritters</code>, <code>1a:5873</code>
+|-
+| Size
+| 33 x 116 blocks (1056 x 3712 pixels)
+|-
+| Tileset
+| <code>Cliff</code>
+|-
+| Song
+| <code>$0F</code>, <code>SONG_CLIFF</code>
+|-
+| Flags
+| <code>$08</code>
+|-
+| Water line
+| none
+|-
+| Start
+| (32,4)
+|-
+| Checkpoint
+| (20,43)
+|-
+| Deadly depth
+| <code>$0E80</code> pixels
+|}
+
+Positions are blocks of 32 x 32 pixels, counted from the top left corner, starting at (0,0). All data is for US v1.0.
+
+== Items ==
+
+{| class="wikitable"
+|-
+! Item
+! Where
+|-
+| Letter K
+| (17,31)
+|-
+| Letter O
+| (11,47)
+|-
+| Letter N
+| (22,85)
+|-
+| Letter G
+| (13,107)
+|-
+| Bear coin
+| (22,2), (3,58), (14,58), (3,59), (30,70), (14,85)
+|-
+| DK coin
+| (21,27), on Koin's lid
+|-
+| Extra life balloon
+| (21,2), (2,58), (21,80), (2,109)
+|-
+| Single bananas
+| 92
+|}
+
+== Enemies ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Bristles
+| style="text-align: right;"| 1
+| (20,68)
+|-
+| Buzz
+| style="text-align: right;"| 9
+| (6,8), (6,12), (16,18), (28,20), (30,26), (3,81), (4,87), (13,88), (26,88)
+|-
+| Buzz (vertical)
+| style="text-align: right;"| 11
+| (6,23), (8,31), (7,41), (17,43), (25,44), (14,46), (7,89), (18,89), (8,90), (17,90), (18,107)
+|-
+| Klasp
+| style="text-align: right;"| 12
+| (10,37), (30,48), (30,50), (22,56), (20,58), (13,74), (19,74), (28,74), (28,97), (26,99), (29,101), (26,103)
+|-
+| Kobble
+| style="text-align: right;"| 4
+| (19,10), (21,10), (13,32), (27,68)
+|-
+| Koin
+| style="text-align: right;"| 1
+| (21,27)
+|-
+| Kopter
+| style="text-align: right;"| 1
+| (9,101)
+|-
+| Krimp
+| style="text-align: right;"| 1
+| (12,22)
+|-
+| Krumple
+| style="text-align: right;"| 5
+| (22,34), (26,34), (22,108), (26,108), (13,114)
+|-
+| Krusha
+| style="text-align: right;"| 2
+| (11,5), (11,17)
+|-
+| Re-Koil
+| style="text-align: right;"| 2
+| (18,22), (22,22)
+|-
+| Sneek
+| style="text-align: right;"| 3
+| (17,8), (7,46), (8,78)
+|}
+
+== Barrels and other objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Barrel Cannon
+| style="text-align: right;"| 6
+| (7,55), (11,55), (13,57), (7,60), (16,60), (10,63)
+|-
+| Bonus Barrel
+| style="text-align: right;"| 2
+| (5,26) bonus stage 1; (7,100) bonus stage 2
+|-
+| DK Barrel
+| style="text-align: right;"| 2
+| (28,3), (27,46)
+|-
+| Goal Flag
+| style="text-align: right;"| 1
+| (9,114)
+|-
+| Star Barrel
+| style="text-align: right;"| 1
+| (20,43)
+|-
+| Steel Keg
+| style="text-align: right;"| 2
+| (25,28), (30,32)
+|}
+
+== Bonus stages ==
+
+{| class="wikitable"
+|-
+! Stage
+! Goal
+! style="text-align: right;"| Time
+! Size
+! Entrance
+! Bonus coin
+|-
+| <code>ClifftopCritters_Bonus1</code>
+| Collect the Stars (8)
+| style="text-align: right;"| 20
+| 14 x 11
+| (5,26)
+| (8,6)
+|-
+| <code>ClifftopCritters_Bonus2</code>
+| Find the Token
+| style="text-align: right;"| 30
+| 13 x 23
+| (7,100)
+| (10,3)
+|}
+
+The time is counted in steps of 64 frames, a little over a second each.
+
+* Bonus stage 1 holds: 4 Barrel Cannon.
+* Bonus stage 2 holds: 3 Kopter, 1 Sneek.
+
+== Differences between versions ==
+
+* The map and its objects are the same in all five builds.
+* The Japanese name is クリフトップ クリターズ (&quot;Clifftop Critters&quot;).
+
+{| class="wikitable"
+|-
+! Build
+! Header
+! Map
+|-
+| US v1.0
+| <code>10:42a4</code>
+| <code>1a:5873</code>
+|-
+| US v1.1
+| <code>10:42a4</code>
+| <code>1a:5873</code>
+|-
+| English prototype
+| <code>10:42a4</code>
+| <code>1a:586d</code>
+|-
+| Japanese prototype
+| <code>10:42a4</code>
+| <code>1a:5873</code>
+|-
+| Japanese release
+| <code>10:42a6</code>
+| <code>1a:5873</code>
+|}
+
+== Notes ==
+
+* The header asks for the rain effect (particle type 1).
+* Bit 3 of the flags (<code>$08</code>) makes the Kongs face left at the start.
+* There are two [[Steel Keg (technical)|Steel Kegs]]. The one at (25,28) is the closer to [[Koin (technical)|Koin]] at (21,27); the other is at (30,32).
+
+== Pictures ==
+
+<code>python3 tools/extract_assets.py --only levels us</code> writes the map to <code>assets/us/levels/main/20_ClifftopCritters.png</code>.
+
+== See also ==
+
+* [[Clifftop Critters]], the player's article
+* [[Level format (technical)|Level format]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Levels]]
+[[Category:Tin Can Valley]]

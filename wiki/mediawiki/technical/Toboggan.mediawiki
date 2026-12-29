@@ -1,0 +1,190 @@
+The '''toboggan''' is object type <code>$31</code> while it stands in the level. During the ride it is player character <code>$07</code>, like an [[Animal Friends (technical)|animal friend]]. For a description, see [[Toboggan]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Toboggan
+!
+|-
+| Object type
+| <code>$31</code>, <code>OBJTYPE_TOBOGGAN</code>
+|-
+| Start routine
+| <code>TobogganInit</code>, <code>03:5e1d</code>
+|-
+| Update routine
+| <code>TobogganUpdate</code>, <code>03:5e34</code>
+|-
+| Rider object
+| type <code>$30</code>, <code>TobogganRiderInit</code>, <code>03:5db4</code>
+|-
+| Character number
+| <code>$07</code>
+|-
+| State handlers
+| <code>TobogganStateHandlers</code>, <code>02:4838</code>
+|-
+| Parameters
+| <code>CharacterParams</code>, <code>02:4059</code>
+|-
+| Sprites
+| empty <code>$62</code>, Kiddy <code>$77</code>, Dixie <code>$78</code>
+|}
+
+== States ==
+
+{| class="wikitable"
+|-
+! State
+! Handler
+! Address
+|-
+| <code>$00</code>
+| <code>TobogganState_Ride</code>
+| <code>02:48e8</code>
+|-
+| <code>$05</code>
+| <code>TobogganState_Jump</code>
+| <code>02:498b</code>
+|-
+| <code>$06</code>
+| <code>TobogganState_Fall</code>
+| <code>02:49a2</code>
+|-
+| <code>$14</code>
+| <code>TobogganState_Defeated</code>
+| <code>02:49f3</code>
+|-
+| <code>$15</code>
+| <code>TobogganState_Fall</code>
+| <code>02:49a2</code>
+|-
+| <code>$16</code>
+| <code>TobogganState_Fall</code>
+| <code>02:49a2</code>
+|-
+| <code>$17</code>
+| <code>PlayerState_InBarrel</code>
+| <code>02:551d</code>
+|-
+| <code>$18</code>
+| <code>PlayerState_Launched</code>
+| <code>02:552f</code>
+|-
+| <code>$23</code>
+| <code>PlayerState_Swim</code>
+| <code>02:57cb</code>
+|-
+| <code>$24</code>
+| <code>PlayerState_SwimTurn</code>
+| <code>02:5893</code>
+|-
+| <code>$2B</code>
+| <code>TobogganState_Defeated</code>
+| <code>02:49f3</code>
+|}
+
+== Movement ==
+
+{| class="wikitable"
+|-
+! Movement
+! Value
+! style="text-align: right;"| Pixels per frame
+|-
+| On the ground
+| <code>$32</code>
+| style="text-align: right;"| 3.1
+|-
+| In the air, back held / nothing / forward held
+| <code>$23</code> / <code>$2B</code> / <code>$32</code>
+| style="text-align: right;"| 2.2 / 2.7 / 3.1
+|-
+| Jump
+| <code>-$41</code>, gravity held off up to 7 frames with A
+| style="text-align: right;"| 4.1 up
+|}
+
+<code>TobogganAirSpeeds</code> (<code>02:49e1</code>) has a slower set, <code>$1C</code>, <code>$23</code>, <code>$2B</code>, for level <code>$15</code>, Rocketeer Rally. There is no toboggan in that level, so the set is a leftover. <code>UnusedTobogganSlopeSpeeds</code> (<code>02:4953</code>) has a speed for each slope; the value is read and then replaced by the fixed one.
+
+<code>UpdateHazardTouch</code> marks the player as hurt after a crash into a wall. Getting on gives no time of safety, unlike an [[Animal Barrel (technical)|Animal Barrel]].
+
+== Positions ==
+
+{| class="wikitable"
+|-
+! Level
+! Stage
+! Position
+|-
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| level
+| (10,5), (106,7)
+|-
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| bonus stage 2
+| (3,4)
+|-
+| [[Whiplash Dash (technical)|Whiplash Dash]]
+| level
+| (108,7), (6,10)
+|-
+| [[Whiplash Dash (technical)|Whiplash Dash]]
+| bonus stage 2
+| (2,6)
+|}
+
+== Differences between builds ==
+
+The hit box of the sled with a rider reaches 12 pixels to each side in the English prototype (<code>$33</code>) and 16 to one side from v1.0 on (<code>$43</code>).
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>TobogganInit</code>
+| <code>03:5e1d</code>
+| <code>03:5e1d</code>
+| <code>03:5e1d</code>
+| <code>03:5e1d</code>
+| <code>03:5e1d</code>
+|-
+| <code>TobogganUpdate</code>
+| <code>03:5e34</code>
+| <code>03:5e34</code>
+| <code>03:5e34</code>
+| <code>03:5e34</code>
+| <code>03:5e34</code>
+|-
+| <code>TobogganRiderInit</code>
+| <code>03:5db4</code>
+| <code>03:5db4</code>
+| <code>03:5db4</code>
+| <code>03:5db4</code>
+| <code>03:5db4</code>
+|-
+| <code>TobogganStateHandlers</code>
+| <code>02:4838</code>
+| <code>02:4838</code>
+| <code>02:4826</code>
+| <code>02:4838</code>
+| <code>02:4838</code>
+|-
+| <code>TobogganAirSpeeds</code>
+| <code>02:49e1</code>
+| <code>02:49e1</code>
+| <code>02:49cf</code>
+| <code>02:49e1</code>
+| <code>02:49e1</code>
+|}
+
+== See also ==
+
+* [[Toboggan]]
+
+[[Category:Technical]]
+[[Category:Objects]]

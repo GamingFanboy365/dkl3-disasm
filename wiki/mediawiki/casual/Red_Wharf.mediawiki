@@ -1,0 +1,96 @@
+[[File:DKL3 Red Wharf.png|thumb|left|The whole level with its enemies and items]]
+'''Red Wharf''' is the first level of [[Cape Codswallop]], and so the first level of ''[[Donkey Kong Land III]]''. It takes place on a long wooden pier above the water.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Red Wharf
+!
+|-
+| World
+| [[Cape Codswallop]]
+|-
+| Setting
+| Wooden pier
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| Yes
+|-
+| Animal friends
+| None
+|-
+| Next level
+| [[Seabed Shanty]]
+|}
+
+== Overview ==
+
+The Kongs start beside a hut and follow the pier to the right, up and down its ramps, until they reach a second hut with the [[Goal Flag|goal flag]]. [[Sneek|Sneeks]] and [[Kobble|Kobbles]] walk along the planks. The pier has a few gaps, but falling through one is not dangerous: the Kongs land in the water, where they can swim and pick up some hidden items. A [[Star Barrel]] marks the middle of the level.
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| In the air over the pier, just past the two Sneeks that walk close together
+|-
+| O
+| Underwater, below the first gap in the pier
+|-
+| N
+| High above the pier, before the tallest part of the level
+|-
+| G
+| Low in the wide gap before the last stretch of pier
+|}
+
+=== DK Coin ===
+
+[[Koin]] stands on the roof of the hut at the end. A Barrel Cannon low in the air, just after the letter G, starts the way up to that roof. Carry the [[Steel Keg]] from the left edge of the roof and throw it over Koin, so that it bounces back and hits Koin from behind.
+
+=== Bear Coins ===
+
+* On the roof of the first hut, next to an extra life balloon. The Barrel Cannon to the right of the hut shoots the Kongs back there.
+* In the air between the last two high Barrel Cannons.
+
+== Bonus stages ==
+
+# '''Find the Token!''' (15 seconds) The [[Bonus Barrel]] is underwater. From the letter O, swim left below the pier. In the stage, cross the gaps to reach the [[Bonus Coin]] at the far right.
+# '''Collect the Stars!''' (15 seconds) The Bonus Barrel is in the air past the letter N, before the rope near the end. Use the Barrel Cannon to collect all 15 stars. The Bonus Coin then appears on the right.
+
+== Warp Barrel ==
+
+An invisible [[Warp Barrel]] floats high in the air a little before the first gap. It leads to a small room with an extra life balloon, and from there to the end of the level.
+
+== Enemies ==
+
+* [[Kobble]] (9)
+* [[Koin]] (1)
+* [[Sneek]] (6)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| 赤いふなつきば
+| Red Dock
+|}
+
+== See also ==
+
+* [[Red Wharf (technical)]]
+
+[[Category:Levels]]
+[[Category:Cape Codswallop]]

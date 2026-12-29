@@ -1,0 +1,86 @@
+[[File:DKL3 Karbine.png|thumb|left|The drawings of Karbine in the game]]
+'''Karbine''' is a small flying Kremling that hangs in the air and shoots fireballs straight down. The level [[Karbine Kaos]] is named after it.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Karbine
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| Cannot be beaten
+|-
+| First level
+| [[Karbine Kaos]]
+|-
+| Appears in
+| 4 levels, 1 bonus stage
+|}
+
+== Behavior ==
+
+A Karbine hovers in one spot and fires every two or four seconds, whether a Kong is near or not. The fireball starts small and grows while it falls. It bounces once when it hits the ground and then drops out of sight through the floor.
+
+A rarer kind moves up and down to stay at the height of the Kongs. It is found in [[Bazuka Bombard]] and [[Barrel Boulevard]].
+
+== How to get past ==
+
+Neither jumps nor [[Barrel|barrels]] nor animal friends can touch a Karbine; everything passes through it, and touching it does no harm. Only the fireball hurts, and only for about a third of a second in the middle of its flight, from shortly after the shot until just after the bounce. While it is still small under the Karbine, or sinking away at the end, it is harmless. Pass below a Karbine right after a fireball has gone.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! World
+! Number
+|-
+| [[Karbine Kaos]]
+| [[Great Ape Lakes]]
+| 7
+|-
+| [[Bazuka Bombard]]
+| [[Tin Can Valley]]
+| 12
+|-
+| [[Kuchuka Karnage]]
+| [[The Lost World]]
+| 10
+|-
+| [[Barrel Boulevard]]
+| [[The Lost World]]
+| 5
+|}
+
+=== Bonus stages ===
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Kuchuka Karnage]], bonus stage 1
+| 2
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| カービン
+| Carbine
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Karbine (technical)]]
+
+[[Category:Enemies]]

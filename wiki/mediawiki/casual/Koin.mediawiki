@@ -1,0 +1,67 @@
+[[File:DKL3 Koin.png|thumb|left|The drawings of Koin in the game]]
+'''Koin''' is a Kremling that hides behind a big round shield and guards a [[DK Coin]]. There is exactly one Koin in each normal level except the three reef levels [[Seabed Shanty]], [[Coral Quarrel]] and [[Deep Reef Grief]], where the coin lies in the open.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Koin
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| A Steel Keg that hits it from behind
+|-
+| First level
+| [[Red Wharf]]
+|-
+| Appears in
+| 33 levels
+|}
+
+== Behavior ==
+
+A Koin stands still, but always holds the shield toward the Kong. If the Kong walks around it, Koin turns round; if the Kong is above, Koin lifts the shield overhead. It does not attack. A Kong who runs into the shield is pushed back, and a Kong who lands on the raised shield can stand on it.
+
+== How to beat it ==
+
+Jumps, rolls, normal [[Barrel|barrels]] and animal friends do nothing. Koin can be beaten only with a [[Steel Keg]], and only from the side that is not covered by the shield. One always lies in the same level.
+
+The trick is the rebound: a Steel Keg turns back once when it hits a wall.
+
+# Bring the keg to Koin and stand so that Koin is between the Kong and a wall.
+# Throw the keg over Koin. A keg thrown straight at the shield falls off the screen.
+# The keg hits the wall, rolls back and strikes Koin from behind.
+
+Koin then tumbles away and the DK Coin is given up. There is one more way, seen only in the code: while Koin holds the shield almost straight up because the Kong is above, a keg from either side is enough.
+
+== Levels ==
+
+One Koin each:
+
+* [[Cape Codswallop]]: [[Red Wharf]], [[Ford Knocks]], [[Total Rekoil]], [[Koco Channel]], [[Liftshaft Lottery]]
+* [[Primate Plains]]: [[Minky Mischief]], [[Jetty Jitters]], [[Black Ice Blitz]], [[Riverbank Riot]], [[Miller Instinct]]
+* [[Blackforest Plateau]]: [[Rocketeer Rally]], [[Vertigo Verge]], [[Polar Pitfalls]], [[Surface Tension]], [[Tundra Blunda]], [[Redwood Rampage]]
+* [[Great Ape Lakes]]: [[Jungle Jeopardy]], [[Footloose Falls]], [[Karbine Kaos]], [[Simian Shimmy]], [[Rockface Chase]]
+* [[Tin Can Valley]]: [[Tropical Tightropes]], [[Clifftop Critters]], [[Rickety Rapids]], [[Bazuka Bombard]], [[Ugly Ducting]], [[Stalagmite Frights]]
+* [[The Lost World]]: [[Whiplash Dash]], [[Kuchuka Karnage]], [[Haunted Hollows]], [[Rainforest Rumble]], [[Barrel Boulevard]], [[Ghoulish Grotto]]
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| コイン
+| Coin
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Koin (technical)]]
+
+[[Category:Enemies]]

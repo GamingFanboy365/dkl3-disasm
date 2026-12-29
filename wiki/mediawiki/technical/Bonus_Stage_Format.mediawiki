@@ -1,0 +1,113 @@
+A '''bonus stage''' uses the same maps, tilesets and object records as a level, but a shorter header with the rules of the stage. How the stages work in play is on [[Bonus stage (technical)|Bonus stage]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bonus stage format
+!
+|-
+| Headers
+| <code>BonusHeaderPointers</code>, <code>10:447f</code>, 78 addresses
+|-
+| Object layouts
+| <code>BonusObjectLayoutPointers</code>, <code>10:4bcd</code>
+|-
+| Rules loader
+| <code>LoadBonusRules</code>, <code>00:31df</code>
+|-
+| Header size
+| 14 bytes
+|-
+| Numbers
+| <code>$00</code>-<code>$47</code> bonus stages, <code>$48</code>-<code>$4D</code> warp rooms
+|}
+
+== Header ==
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Offset
+! style="text-align: right;"| Size
+! Contents
+|-
+| style="text-align: right;"| 0
+| style="text-align: right;"| 1
+| Map number
+|-
+| style="text-align: right;"| 1
+| style="text-align: right;"| 1
+| Tileset
+|-
+| style="text-align: right;"| 2
+| style="text-align: right;"| 1
+| Object layout, in the table for bonus stages
+|-
+| style="text-align: right;"| 3
+| style="text-align: right;"| 1
+| Flags, as in a [[Level format (technical)|level header]]
+|-
+| style="text-align: right;"| 4
+| style="text-align: right;"| 1
+| Song, always <code>$F3</code>
+|-
+| style="text-align: right;"| 5
+| style="text-align: right;"| 1
+| Water row, <code>$FF</code> for none
+|-
+| style="text-align: right;"| 6
+| style="text-align: right;"| 1
+| Particles, <code>$FF</code> for none
+|-
+| style="text-align: right;"| 7
+| style="text-align: right;"| 1
+| Type: 0 Find the Token, 1 Collect the Stars, 2 Bash the Baddies, 3 warp room
+|-
+| style="text-align: right;"| 8
+| style="text-align: right;"| 1
+| Time limit in '''BCD''', in units of 64 frames
+|-
+| style="text-align: right;"| 9
+| style="text-align: right;"| 1
+| Stars or baddies in '''BCD'''
+|-
+| style="text-align: right;"| 10
+| style="text-align: right;"| 2
+| Start x, y in blocks
+|-
+| style="text-align: right;"| 12
+| style="text-align: right;"| 2
+| Pixel row below which the player falls out, high byte first
+|}
+
+BCD means that the two hexadecimal digits are the decimal digits. <code>$42</code> stands for 42, not for 66. To convert a value v, compute (v / 16) x 10 + (v mod 16).
+
+Example, the second stage of Red Wharf at <code>10:4599</code>: type 1, time <code>$15</code> (15), count <code>$15</code> (15 stars), start (2,7), bottom <code>$01A0</code>.
+
+The song number is <code>$F3</code> because the loader always adds <code>$14</code> to it here. The sum wraps around to <code>$07</code>.
+
+== Two headers with extra bytes ==
+
+The headers of Ford Knocks 1 (<code>10:45a7</code>) and 2 (<code>10:45b7</code>) are 16 bytes long. The loader still reads bytes 12 and 13, which gives a bottom of <code>$0207</code> and <code>$0204</code>. See [[Glitches (technical)|Glitches]].
+
+== Map and objects ==
+
+Everything else is read as on the page [[Level format (technical)|Level format]]. Two things have another meaning:
+
+* A record of collectibles stands for stars in a stage of type 1. The number of stars in the map always equals the count in the header.
+* Object <code>$10</code> (<code>OBJ_BONUS_STAGE_COIN</code>) is the prize. It stays hidden while the count is not 0.
+
+== Tools ==
+
+<code>python3 tools/extract_assets.py --only levels us</code> writes the stages to <code>levels/bonus/</code>. The JSON files give time and count as normal decimal numbers.
+
+== Differences between versions ==
+
+The format is the same in all builds. In the Japanese release the table and headers lie two bytes further.
+
+== See also ==
+
+* [[Bonus stage (technical)|Bonus stage]]
+* [[Level format (technical)|Level format]]
+
+[[Category:Technical]]
+[[Category:Formats]]
+[[Category:Places and modes]]

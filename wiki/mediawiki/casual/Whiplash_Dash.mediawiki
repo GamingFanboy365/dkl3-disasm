@@ -1,0 +1,91 @@
+[[File:DKL3 Whiplash Dash.png|thumb|left|The whole level with its enemies and items]]
+'''Whiplash Dash''' is the first level of [[The Lost World]] in ''[[Donkey Kong Land III]]''. Most of it is a fast ride through pipes on a [[Toboggan|toboggan]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Whiplash Dash
+!
+|-
+| World
+| [[The Lost World]]
+|-
+| Setting
+| Pipes
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| No
+|-
+| Animal friends
+| None
+|-
+| Next level
+| [[Kuchuka Karnage]]
+|}
+
+== Overview ==
+
+Barrel Cannons shoot the Kongs down to a toboggan right after the start. It races to the right by itself, and the Kongs can only jump to avoid [[Buzz]], [[Krimp|Krimps]] and gaps. The first ride ends at a [[No Animal Sign]]. After a short part on foot, a second toboggan waits at the [[Star Barrel]] in the middle of the level. The second ride ends at another sign near the end, where a [[Barrel Cannon]] lifts the Kongs to the pipe with the goal. There are no Bear Coins or extra life balloons in this level.
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| During the first ride, just past the first Buzz
+|-
+| O
+| On foot, past the Steel Keg, before the Barrel Cannons that lead to the Star Barrel
+|-
+| N
+| During the second ride, beside a Krimp
+|-
+| G
+| During the second ride, on a raised part of the pipe
+|}
+
+=== DK Coin ===
+
+[[Koin]] stands just after the end of the first ride. The [[Steel Keg]] lies farther to the right. Bring it back to Koin and throw it over the shield, so that it bounces back and hits Koin from behind.
+
+== Bonus stages ==
+
+# '''Collect the Stars!''' (35 seconds) At the end of the level, a Barrel Cannon that the Kongs can aim offers two ways. Fire right instead of left, where the goal is, to reach the [[Bonus Barrel]]. In the stage, collect all 9 stars while avoiding three [[Kuchuka|Kuchukas]].
+# '''Collect the Stars!''' (10 seconds) Fire right as for the first bonus stage, but pass over that Bonus Barrel. A Barrel Cannon that cannot be seen catches the Kongs and shoots them down to the second one. This matches the hint that [[Bear]] sells: &quot;Go beyond what you first see.&quot; In the stage, ride a toboggan and collect all 15 stars.
+
+== Trivia ==
+
+* This level is played by the computer in one of the demonstrations shown when nothing is pressed on the title screen.
+
+== Enemies ==
+
+* [[Buzz]] (17)
+* [[Koin]] (1)
+* [[Krimp]] (3)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| ダクトコースター
+| Duct Coaster
+|}
+
+== See also ==
+
+* [[Whiplash Dash (technical)]]
+
+[[Category:Levels]]
+[[Category:The Lost World]]

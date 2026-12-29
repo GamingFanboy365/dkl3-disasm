@@ -1,0 +1,222 @@
+'''Squawks''' is character <code>$03</code>. For a description, see [[Squawks]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Squawks
+!
+|-
+| Character number
+| <code>$03</code>
+|-
+| State handlers
+| <code>SquawksStateHandlers</code>, <code>02:4061</code>
+|-
+| Animations
+| <code>SquawksStateAnims</code>, <code>02:40b9</code>
+|-
+| Parameters
+| <code>CharacterParams</code>, <code>02:4039</code>
+|-
+| Sprites
+| <code>$5F</code>
+|-
+| Egg
+| object type <code>$29</code>, <code>SquawksEggInit</code>, <code>03:5b29</code>, sprite <code>$11</code>
+|}
+
+== States ==
+
+{| class="wikitable"
+|-
+! State
+! Name
+! Handler
+! Address
+! Animation
+|-
+| <code>$00</code>
+| Fly
+| <code>SquawksState_Fly</code>
+| <code>02:4111</code>
+| <code>SquawksAnim_Fly</code>
+|-
+| <code>$01</code>
+| Spit Egg
+| <code>SquawksState_SpitEgg</code>
+| <code>02:41dd</code>
+| <code>SquawksAnim_SpitEgg</code>
+|-
+| <code>$14</code>
+| Defeated
+| <code>PlayerState_Defeated</code>
+| <code>02:54a5</code>
+| <code>SquawksAnim_Defeated</code>
+|-
+| <code>$15</code>
+| Bounce
+| <code>PlayerState_Bounce</code>
+| <code>02:54c5</code>
+| <code>SquawksAnim_Launched</code>
+|-
+| <code>$16</code>
+| Do Nothing
+| <code>PlayerState_DoNothing</code>
+| <code>02:589c</code>
+| <code>SquawksAnim_KnockbackSwap</code>
+|-
+| <code>$17</code>
+| In Barrel
+| <code>PlayerState_InBarrel</code>
+| <code>02:551d</code>
+| <code>PlayerAnim_InBarrel</code>
+|-
+| <code>$18</code>
+| Launched
+| <code>SwimmerFlierState_Launched</code>
+| <code>02:4227</code>
+| <code>SquawksAnim_Launched</code>
+|-
+| <code>$23</code>
+| Swim
+| <code>PlayerState_Swim</code>
+| <code>02:57cb</code>
+| <code>PlayerAnim_Swim</code>
+|-
+| <code>$24</code>
+| Swim Turn
+| <code>PlayerState_SwimTurn</code>
+| <code>02:5893</code>
+| <code>PlayerAnim_SwimTurn</code>
+|-
+| <code>$2B</code>
+| Do Nothing
+| <code>PlayerState_DoNothing</code>
+| <code>02:589c</code>
+| <code>SquawksAnim_KnockbackSwap</code>
+|}
+
+== Flying ==
+
+{| class="wikitable"
+|-
+! Movement
+! Value
+! style="text-align: right;"| Pixels per frame
+|-
+| Forward / with B
+| <code>$19</code> / <code>$23</code>
+| style="text-align: right;"| 1.6 / 2.2
+|-
+| Sinking / with Down
+| <code>$14</code> / <code>$1E</code>
+| style="text-align: right;"| 1.3 / 1.9
+|-
+| Flap (A)
+| lift for <code>$1E</code> (30) frames; Up adds <code>$0F</code>, Down takes <code>$0F</code> away
+| style="text-align: right;"|
+|}
+
+<code>SquawksState_Fly</code> (<code>02:4111</code>) has a separate branch with constant lift for level <code>$23</code>, Whiplash Dash. That level has no Squawks barrel, so the branch is a leftover.
+
+== Egg ==
+
+<code>SquawksState_SpitEgg</code> (<code>02:41dd</code>) creates the egg on animation frame <code>$0B</code> and starts a pause of <code>$14</code> (20) frames. The egg gets an X speed of <code>$28</code> plus the speed of the bird, a Y speed of <code>-$1E</code>, falls in an arc and lasts <code>$14</code> ticks. It shares sprite <code>$11</code> with the acorn of [[Minky (technical)|Minky]].
+
+== Barrels ==
+
+{| class="wikitable"
+|-
+! Level
+! Stage
+! Position
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| level
+| (60,1), (39,42)
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| level
+| (6,66), (5,91)
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| level
+| (33,4)
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| level
+| (4,20), (44,20)
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| bonus stage 2
+| (4,9)
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| bonus stage 2
+| (4,24)
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| level
+| (12,7)
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| level
+| (21,31)
+|}
+
+== Differences between builds ==
+
+In the English prototype the egg appears at the middle of the bird. From v1.0 on it appears 11 pixels further forward.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>SquawksStateHandlers</code>
+| <code>02:4061</code>
+| <code>02:4061</code>
+| <code>02:4061</code>
+| <code>02:4061</code>
+| <code>02:4061</code>
+|-
+| <code>SquawksState_Fly</code>
+| <code>02:4111</code>
+| <code>02:4111</code>
+| <code>02:4111</code>
+| <code>02:4111</code>
+| <code>02:4111</code>
+|-
+| <code>SquawksState_SpitEgg</code>
+| <code>02:41dd</code>
+| <code>02:41dd</code>
+| <code>02:41dd</code>
+| <code>02:41dd</code>
+| <code>02:41dd</code>
+|-
+| <code>SquawksEggInit</code>
+| <code>03:5b29</code>
+| <code>03:5b29</code>
+| <code>03:5b29</code>
+| <code>03:5b29</code>
+| <code>03:5b29</code>
+|-
+| <code>SquawksEggUpdate</code>
+| <code>03:5b6b</code>
+| <code>03:5b6b</code>
+| <code>03:5b6b</code>
+| <code>03:5b6b</code>
+| <code>03:5b6b</code>
+|}
+
+== See also ==
+
+* [[Squawks]]
+* [[Animal Friends (technical)|Animal Friends]]
+* [[Player engine (technical)|Player Engine]]
+
+[[Category:Technical]]
+[[Category:Animal friends]]

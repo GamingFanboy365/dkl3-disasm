@@ -1,0 +1,286 @@
+The '''Barrel Cannon''' is object type <code>$1A</code>. For a description, see [[Barrel Cannon]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Barrel Cannon
+!
+|-
+| Object type
+| <code>$1A</code>, <code>OBJTYPE_BARREL_CANNON</code>
+|-
+| Start routine
+| <code>BarrelCannonInit</code>, <code>03:4f48</code>
+|-
+| Update routine
+| <code>BarrelCannonUpdate</code>, <code>03:4fe3</code>
+|-
+| Launch
+| <code>FirePlayerFromBarrel</code>, <code>03:4905</code>
+|-
+| Launch presets
+| <code>BarrelLaunchPresets</code>, <code>03:49a8</code>
+|-
+| Directions
+| <code>DirectionVelocities</code>, <code>03:49b7</code>
+|-
+| Sprite
+| <code>$3D</code>, 16 frames
+|-
+| Parameters
+| 6 bytes, 5 used
+|}
+
+== Parameters ==
+
+{| class="wikitable"
+|-
+! Byte
+! Bits
+! Meaning
+|-
+| 0
+| 7
+| invisible until entered
+|-
+| 0
+| 4-2
+| mode, see below
+|-
+| 0
+| 1-0
+| movement: 0 none, 1 horizontal, 2 vertical
+|-
+| 1
+|
+| launch preset
+|-
+| 2
+| 7-4 / 3-0
+| movement range left or up / right or down, in blocks
+|-
+| 3
+| 7-4
+| direction at rest
+|-
+| 3
+| 3-0
+| direction of fire
+|-
+| 4
+|
+| speed of movement
+|}
+
+Directions count clockwise in sixteenths of a circle from 0, up.
+
+{| class="wikitable"
+|-
+! Mode
+! Behavior
+! Placed
+|-
+| <code>$00</code>
+| turns from the resting to the firing direction and fires by itself; the map and the pad are ignored for <code>$12</code> (18) frames
+| 278
+|-
+| <code>$04</code>
+| Left and Right turn it by 45 degrees every 8 frames, A fires
+| 31
+|-
+| <code>$08</code>
+| turns all the way round, A fires; eight directions
+| none
+|-
+| <code>$0C</code>
+| swings between the two directions, A fires
+| none
+|-
+| <code>$10</code>
+| turns to its direction and waits for A
+| none
+|}
+
+Of the 309 placed cannons none moves, and only modes <code>$00</code> and <code>$04</code> are used. The other modes and the movement were read in the code.
+
+Directions of the cannons that fire by themselves: right 72, up 71, down 43, left 27, up-right 23, up-left 19, down-right 15, down-left 8.
+
+== Launch ==
+
+The full speed is <code>$70</code>, 7 pixels per frame. <code>DirectionVelocities</code> stores a quarter circle; the rest is mirrored. A preset gives two timers in frames, during which the player keeps the Y and X speed of the shot, and a factor for the speed afterwards.
+
+{| class="wikitable"
+|-
+! Preset
+! Y timer
+! X timer
+! Factor
+! Placed
+|-
+| 0
+| 30
+| 30
+| 3/4
+| 173
+|-
+| 1
+| 100
+| 100
+| 3/4
+| 3
+|-
+| 2
+| 15
+| 0
+| 3/4
+| 42
+|-
+| 3
+| 20
+| 0
+| 1/2
+| 21
+|-
+| 4
+| 0
+| 15
+| 3/4
+| 70
+|}
+
+The player is in state <code>$17</code> inside the barrel and <code>$18</code> after the shot. The barrel can be entered again after 23 frames.
+
+== Placed settings ==
+
+{| class="wikitable"
+|-
+! Byte 0
+! Preset
+! Rest / fire
+! style="text-align: right;"| Number
+|-
+| <code>$80</code>
+| 0
+| <code>$44</code>
+| style="text-align: right;"| 55
+|-
+| <code>$00</code>
+| 0
+| <code>$88</code>
+| style="text-align: right;"| 23
+|-
+| <code>$00</code>
+| 0
+| <code>$00</code>
+| style="text-align: right;"| 17
+|-
+| <code>$00</code>
+| 4
+| <code>$22</code>
+| style="text-align: right;"| 15
+|-
+| <code>$00</code>
+| 2
+| <code>$00</code>
+| style="text-align: right;"| 15
+|-
+| <code>$04</code>
+| 2
+| <code>$00</code>
+| style="text-align: right;"| 15
+|-
+| <code>$00</code>
+| 0
+| <code>$44</code>
+| style="text-align: right;"| 14
+|-
+| <code>$00</code>
+| 0
+| <code>$CC</code>
+| style="text-align: right;"| 13
+|-
+| <code>$80</code>
+| 0
+| <code>$00</code>
+| style="text-align: right;"| 13
+|-
+| <code>$00</code>
+| 4
+| <code>$EE</code>
+| style="text-align: right;"| 11
+|-
+| <code>$80</code>
+| 4
+| <code>$88</code>
+| style="text-align: right;"| 9
+|-
+| <code>$04</code>
+| 3
+| <code>$00</code>
+| style="text-align: right;"| 9
+|-
+| <code>$80</code>
+| 0
+| <code>$CC</code>
+| style="text-align: right;"| 8
+|-
+| <code>$00</code>
+| 4
+| <code>$00</code>
+| style="text-align: right;"| 7
+|-
+| <code>$04</code>
+| 0
+| <code>$00</code>
+| style="text-align: right;"| 7
+|}
+
+This table has the 15 most common settings of 39.
+
+== Differences between builds ==
+
+The code is the same. From the English prototype to v1.0 cannons were moved, added or removed in Seabed Shanty, Polar Pitfalls, Footloose Falls, Tropical Tightropes, Bazuka Bombard, Kuchuka Karnage and Whiplash Dash.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>BarrelCannonInit</code>
+| <code>03:4f48</code>
+| <code>03:4f48</code>
+| <code>03:4f4d</code>
+| <code>03:4f48</code>
+| <code>03:4f48</code>
+|-
+| <code>BarrelCannonUpdate</code>
+| <code>03:4fe3</code>
+| <code>03:4fe3</code>
+| <code>03:4fe8</code>
+| <code>03:4fe3</code>
+| <code>03:4fe3</code>
+|-
+| <code>FirePlayerFromBarrel</code>
+| <code>03:4905</code>
+| <code>03:4905</code>
+| <code>03:490f</code>
+| <code>03:4905</code>
+| <code>03:4905</code>
+|-
+| <code>BarrelLaunchPresets</code>
+| <code>03:49a8</code>
+| <code>03:49a8</code>
+| <code>03:49b2</code>
+| <code>03:49a8</code>
+| <code>03:49a8</code>
+|}
+
+== See also ==
+
+* [[Barrel Cannon]]
+
+[[Category:Technical]]
+[[Category:Barrels]]

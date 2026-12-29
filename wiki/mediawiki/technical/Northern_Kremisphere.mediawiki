@@ -1,0 +1,386 @@
+The '''Northern Kremisphere''' is map 6 in the code of ''Donkey Kong Land III'': the overworld, whose points are the six worlds. It runs on the same engine as the world maps. This page describes that engine and the data of the overworld. For a description of the map in play, see [[Northern Kremisphere]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! World map engine
+!
+|-
+| Main routine
+| <code>WorldMapMain</code>, <code>02:5b5a</code>
+|-
+| Caller
+| <code>WorldMapLoop</code>, <code>00:01c9</code>
+|-
+| Maps
+| 7 (0-5 worlds, 6 overworld)
+|-
+| Current map
+| <code>$FFAE</code> (<code>$FFAD</code> in the Japanese release)
+|-
+| Current point
+| <code>$FFAF</code> (<code>$FFAE</code> in the Japanese release)
+|-
+| Tiles of the overworld
+| <code>WorldMapTiles_Overview</code>, <code>1c:5f86</code>
+|-
+| Tilemap of the overworld
+| <code>WorldMapTilemap_Overview</code>, <code>1b:7caf</code>
+|-
+| Song
+| <code>$04</code>, <code>SONG_WORLD_MAP</code>
+|}
+
+All addresses are for US v1.0 unless noted otherwise.
+
+== Tables ==
+
+Each table starts with seven pointers, one per map. <code>InitWorldMap</code> (<code>02:60ef</code>) copies the pointers of the current map to RAM. All of them are stored with the high byte first.
+
+{| class="wikitable"
+|-
+! Table
+! Address
+! RAM copy
+! Entry for each point
+|-
+| <code>MapNodeCoordTables</code>
+| <code>02:62bb</code>
+| <code>$DF90</code>
+| X and Y in pixels, 2 bytes
+|-
+| <code>MapAutoWalkTables</code>
+| <code>02:6271</code>
+| <code>$DF92</code>
+| a direction of the Control Pad, 1 byte
+|-
+| <code>MapLinkTables</code>
+| <code>02:6173</code>
+| <code>$DF94</code>
+| steps for up, down, left and right, 4 signed bytes
+|-
+| <code>MapNameTables</code>
+| <code>02:68a8</code>
+| <code>$DF96</code>
+| pointer to the name text
+|-
+| <code>MapPathTables</code>
+| <code>02:6392</code>
+| <code>$DF98</code>
+| pointer to the path to the next point
+|-
+| <code>MapNodeTables</code>
+| <code>02:6341</code>
+| <code>$DF9A</code>
+| content, 1 byte
+|}
+
+<code>MapGraphicsTable</code> (<code>02:6149</code>) has six bytes per map: bank and address of the compressed tiles, then bank and address of the compressed tilemap.
+
+The content byte is <code>$80</code> plus the level ID or, on the overworld, <code>$80</code> plus the world number. <code>$FD</code> stands for Wrinkly Refuge, <code>$FE</code> for the Sheepy Shop, and <code>$FF</code> ends the list.
+
+== Points of the overworld ==
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Point
+! Content
+! Byte
+! X, Y
+! style="text-align: right;"| Up
+! style="text-align: right;"| Down
+! style="text-align: right;"| Left
+! style="text-align: right;"| Right
+! Automatic walk
+|-
+| style="text-align: right;"| 0
+| [[Cape Codswallop (technical)|Cape Codswallop]]
+| <code>$80</code>
+| 208, 106
+| style="text-align: right;"| +1
+| style="text-align: right;"| -
+| style="text-align: right;"| +1
+| style="text-align: right;"| -
+| up
+|-
+| style="text-align: right;"| 1
+| [[Primate Plains (technical)|Primate Plains]]
+| <code>$81</code>
+| 45, 71
+| style="text-align: right;"| +1
+| style="text-align: right;"| -
+| style="text-align: right;"| +1
+| style="text-align: right;"| -1
+| up
+|-
+| style="text-align: right;"| 2
+| [[Blackforest Plateau (technical)|Blackforest Plateau]]
+| <code>$82</code>
+| 61, 24
+| style="text-align: right;"| -
+| style="text-align: right;"| -1
+| style="text-align: right;"| -1
+| style="text-align: right;"| +1
+| right
+|-
+| style="text-align: right;"| 3
+| [[Great Ape Lakes (technical)|Great Ape Lakes]]
+| <code>$83</code>
+| 97, 23
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -1
+| style="text-align: right;"| +1
+| right
+|-
+| style="text-align: right;"| 4
+| [[Tin Can Valley (technical)|Tin Can Valley]]
+| <code>$84</code>
+| 180, 24
+| style="text-align: right;"| -
+| style="text-align: right;"| +1
+| style="text-align: right;"| -1
+| style="text-align: right;"| +1
+| down
+|-
+| style="text-align: right;"| 5
+| [[The Lost World (technical)|Lost World]]
+| <code>$85</code>
+| 213, 75
+| style="text-align: right;"| -1
+| style="text-align: right;"| -
+| style="text-align: right;"| -1
+| style="text-align: right;"| -
+| none
+|}
+
+== Paths ==
+
+A path is a list of segments of five bytes, ended by <code>$FF</code>:
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Byte
+! Meaning
+|-
+| style="text-align: right;"| 0
+| X speed in 1/256 pixel per step
+|-
+| style="text-align: right;"| 1
+| X sign, <code>$00</code> right, <code>$FF</code> left
+|-
+| style="text-align: right;"| 2
+| Y speed in 1/256 pixel per step
+|-
+| style="text-align: right;"| 3
+| Y sign, <code>$00</code> down, <code>$FF</code> up
+|-
+| style="text-align: right;"| 4
+| number of steps
+|}
+
+The path of a point leads to the next point. To walk back, <code>PrevMapPathSegment</code> reads the segments in front of the pointer of the current point from last to first and inverts the signs. This works because the paths are stored one after the other.
+
+{| class="wikitable"
+|-
+! Path
+! style="text-align: right;"| Segments
+! style="text-align: right;"| Steps
+! Way in pixels (X, Y)
+|-
+| Cape Codswallop to Primate Plains
+| style="text-align: right;"| 10
+| style="text-align: right;"| 383
+| -166, -36
+|-
+| Primate Plains to Blackforest Plateau
+| style="text-align: right;"| 4
+| style="text-align: right;"| 134
+| +15, -47
+|-
+| Blackforest Plateau to Great Ape Lakes
+| style="text-align: right;"| 2
+| style="text-align: right;"| 78
+| +37, -2
+|-
+| Great Ape Lakes to Tin Can Valley
+| style="text-align: right;"| 5
+| style="text-align: right;"| 186
+| +85, +1
+|-
+| Tin Can Valley to Lost World
+| style="text-align: right;"| 2
+| style="text-align: right;"| 141
+| +33, +52
+|}
+
+The main loop calls <code>HandleMapInput</code> twice per frame, so a walk lasts half as many frames as it has steps.
+
+== Movement ==
+
+<code>HandleMapInput</code> (<code>02:5e19</code>) reads the Control Pad and the A Button only. There is no code for leaving a world with a button. <code>MapTryMove</code> (<code>02:5e60</code>) looks up the step for the direction:
+
+* <code>0</code>: nothing happens.
+* <code>-1</code>: always allowed.
+* <code>+1</code>: allowed as long as the current point is before the furthest open one.
+
+<code>FindFurthestMapNode</code> (<code>02:5d51</code>) works out the furthest open point when the map is loaded. In a world, it is the first level whose flag bit 0 (cleared) is not set; Wrinkly Refuge and the Sheepy Shop are skipped. On the overworld it is the first world whose boss level (level IDs <code>$24</code> to <code>$29</code>) is not cleared.
+
+<code>UpdateMapScroll</code> keeps the Kong in the middle: <code>rSCX</code> is the X coordinate minus <code>$50</code>, limited to 0 to <code>$60</code>. The maps do not scroll vertically.
+
+=== Automatic walk ===
+
+<code>QueueMapAutoWalk</code> (<code>02:5d2e</code>) presses the direction from <code>MapAutoWalkTables</code> once if <code>wMapAutoWalk</code> is set. In an emulator, this happened after a level that had just been completed with both bonus stages and the DK Coin, but not after a level that was only finished. After a boss, <code>WorldMapMain</code> changes to the overworld first and the Kong walks on from there.
+
+After the game has been beaten, <code>WorldMapMain</code> sets the map to 6 and the point to 4 and walks once more, as part of the ending.
+
+== Entering a point ==
+
+A press of A copies the content byte to <code>$FFA6</code>, which ends the loop. The return value tells the caller what to load:
+
+{| class="wikitable"
+|-
+! Value
+! Meaning
+|-
+| <code>$00</code>-<code>$29</code>
+| level ID
+|-
+| <code>$FD</code>
+| Sheepy Shop
+|-
+| <code>$FE</code>
+| Wrinkly Refuge
+|-
+| <code>$FF</code>
+| another map was chosen
+|}
+
+The two shop values are swapped compared with the table.
+
+== Lost World ==
+
+Two checks belong to the Lost World. Both use <code>ShowLostWorldScreen</code> (<code>03:7694</code>) for K. Rool's text and store the result in <code>wLostWorldGateFlags</code> (<code>$C5BF</code>).
+
+* '''Entering the world:''' at least 35 DK Coins, compared with <code>$FFB5</code> in BCD. Bit 1 is set when passed.
+* '''Entering K. Rool's Last Stand''' (level <code>$29</code>): exactly 42 DK Coins and at least 6 watches (<code>$FFB6</code>). Bit 0 is set when passed.
+
+The gate at 35 coins was tried in an emulator with 0 and 35 coins; the second check was only read in the code.
+
+If bit 6 of the flags of K. Rool Duel is set, <code>WorldMapMain</code> writes the tiles <code>$DB</code> to <code>$DE</code> to <code>$997A</code> and <code>$999A</code>. They show the top of a pipe in the sea.
+
+== Completion flags ==
+
+<code>UpdateWorldCompletionFlags</code> (<code>02:6079</code>) writes one byte per map to <code>sMapFlags</code> (<code>$A30D</code>) each time a map is loaded:
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Bit
+! Set when
+|-
+| style="text-align: right;"| 1
+| the DK Coin flag is set for all levels and the shop; the boss level is left out
+|-
+| style="text-align: right;"| 6
+| the completion flag is set for all levels, the boss level and the shop
+|}
+
+<code>DrawMapNodeName</code> (<code>02:5f72</code>) shows bit 6 as an exclamation mark and bit 1 as a DK Coin next to the name.
+
+Two oddities:
+
+* <code>SaveBossDefeated</code> (<code>05:4236</code>) also sets bit 0 in this byte, but the routine above rewrites the whole byte without it. The overworld does not need it, because it reads the flags of the boss levels.
+* For map 6 itself, the routine treats the contents <code>$80</code> to <code>$85</code> as level IDs and checks levels 0 to 5 instead of the six worlds. No code that uses the result was found.
+
+== Differences between versions ==
+
+* The points, links, coordinates and paths are the same in all five builds.
+* The English builds animate parts of the maps, such as the sea (<code>AnimateWorldMap</code>, <code>05:641a</code>). In both Japanese builds the maps stand still.
+* The Japanese release adds <code>MapColorTable</code> (<code>02:616f</code>) with an attribute map and palettes for each map. Those of the overworld are at <code>22:72bd</code> and <code>21:5b3b</code>.
+* In the English prototype, K. Rool's Last Stand checks only the watches, not the DK Coins.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese release
+|-
+| <code>WorldMapMain</code>
+| <code>02:5b5a</code>
+| <code>02:5b5a</code>
+| <code>02:5b49</code>
+| <code>02:5b61</code>
+| <code>02:5b61</code>
+|-
+| <code>HandleMapInput</code>
+| <code>02:5e19</code>
+| <code>02:5e19</code>
+| <code>02:5e03</code>
+| <code>02:5e1f</code>
+| <code>02:5ded</code>
+|-
+| <code>MapGraphicsTable</code>
+| <code>02:6149</code>
+| <code>02:6149</code>
+| <code>02:6133</code>
+| <code>02:613c</code>
+| <code>02:6145</code>
+|-
+| <code>MapLinkTables</code>
+| <code>02:6173</code>
+| <code>02:6173</code>
+| <code>02:615d</code>
+| <code>02:6166</code>
+| <code>02:6199</code>
+|-
+| <code>MapAutoWalkTables</code>
+| <code>02:6271</code>
+| <code>02:6271</code>
+| <code>02:625b</code>
+| <code>02:6264</code>
+| <code>02:6297</code>
+|-
+| <code>MapNodeCoordTables</code>
+| <code>02:62bb</code>
+| <code>02:62bb</code>
+| <code>02:62a5</code>
+| <code>02:62ae</code>
+| <code>02:62e1</code>
+|-
+| <code>MapNodeTables</code>
+| <code>02:6341</code>
+| <code>02:6341</code>
+| <code>02:632b</code>
+| <code>02:6334</code>
+| <code>02:6367</code>
+|-
+| <code>MapPathTables</code>
+| <code>02:6392</code>
+| <code>02:6392</code>
+| <code>02:637c</code>
+| <code>02:6385</code>
+| <code>02:63b8</code>
+|-
+| <code>MapNameTables</code>
+| <code>02:68a8</code>
+| <code>02:68a8</code>
+| <code>02:6892</code>
+| <code>02:689b</code>
+| <code>02:68ce</code>
+|}
+
+== Pictures ==
+
+<code>python3 tools/extract_assets.py --only screens us</code> writes the map to <code>assets/us/screens/WorldMap_Overview.png</code>.
+
+== See also ==
+
+* [[Northern Kremisphere]], the player's article
+* [[Cape Codswallop (technical)|Cape Codswallop]], [[Primate Plains (technical)|Primate Plains]], [[Blackforest Plateau (technical)|Blackforest Plateau]], [[Great Ape Lakes (technical)|Great Ape Lakes]], [[Tin Can Valley (technical)|Tin Can Valley]] and [[The Lost World (technical)|Lost World]]
+* [[Save data (technical)|Save data]]
+
+[[Category:Technical]]
+[[Category:Worlds]]
+[[Category:Places and modes]]

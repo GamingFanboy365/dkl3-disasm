@@ -1,0 +1,212 @@
+[[File:DKL3 Barrel Cannon.png|thumb|left|The Barrel Cannon in its 16 directions]]
+A '''Barrel Cannon''' is a barrel that shoots the Kongs through the air. It is the most common barrel in ''[[Donkey Kong Land III]]'', with 241 in the levels and 68 in bonus stages.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Barrel Cannon
+!
+|-
+| Effect
+| Shoots the player in one direction
+|-
+| Number
+| 241 in levels, 68 in bonus stages
+|}
+
+== How it works ==
+
+A Kong or an animal friend who touches the barrel goes inside. What happens next depends on the barrel.
+
+{| class="wikitable"
+|-
+! Kind
+! style="text-align: right;"| Count
+|-
+| Turns to its direction and fires by itself
+| style="text-align: right;"| 130 in levels, 41 in bonus stages
+|-
+| The same, but invisible until entered
+| style="text-align: right;"| 107 in levels
+|-
+| The player aims with Left and Right and fires with A
+| style="text-align: right;"| 4 in levels, 27 in bonus stages
+|}
+
+Most Barrel Cannons are of the first kind. The barrel turns to the way it will shoot and fires after a moment. Several of them in a row can carry the Kongs over a long distance without a button press.
+
+About a third of all Barrel Cannons are invisible. They can only be found by moving into them.
+
+In the third kind the player turns the barrel in eighths of a circle and picks the moment.
+
+Related barrels are the [[Blinking Barrel Cannon]], the [[Booster Barrel]] and the [[Steerable Barrel]].
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! style="text-align: right;"| In the level
+! style="text-align: right;"| Bonus stage 1
+! style="text-align: right;"| Bonus stage 2
+|-
+| [[Red Wharf]]
+| style="text-align: right;"| 5
+| style="text-align: right;"| -
+| style="text-align: right;"| 1
+|-
+| [[Seabed Shanty]]
+| style="text-align: right;"| 7
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Ford Knocks]]
+| style="text-align: right;"| 13
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Total Rekoil]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Koco Channel]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Liftshaft Lottery]]
+| style="text-align: right;"| 3
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Minky Mischief]]
+| style="text-align: right;"| 3
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Jetty Jitters]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Black Ice Blitz]]
+| style="text-align: right;"| 3
+| style="text-align: right;"| 6
+| style="text-align: right;"| -
+|-
+| [[Riverbank Riot]]
+| style="text-align: right;"| 16
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Miller Instinct]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+| style="text-align: right;"| 6
+|-
+| [[Rocketeer Rally]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Polar Pitfalls]]
+| style="text-align: right;"| 18
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Surface Tension]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Tundra Blunda]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Jungle Jeopardy]]
+| style="text-align: right;"| 11
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Footloose Falls]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Karbine Kaos]]
+| style="text-align: right;"| 9
+| style="text-align: right;"| -
+| style="text-align: right;"| 6
+|-
+| [[Simian Shimmy]]
+| style="text-align: right;"| 6
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Rockface Chase]]
+| style="text-align: right;"| 7
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Tropical Tightropes]]
+| style="text-align: right;"| 24
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Clifftop Critters]]
+| style="text-align: right;"| 6
+| style="text-align: right;"| 4
+| style="text-align: right;"| -
+|-
+| [[Rickety Rapids]]
+| style="text-align: right;"| 4
+| style="text-align: right;"| -
+| style="text-align: right;"| 5
+|-
+| [[Bazuka Bombard]]
+| style="text-align: right;"| 8
+| style="text-align: right;"| 10
+| style="text-align: right;"| -
+|-
+| [[Stalagmite Frights]]
+| style="text-align: right;"| 9
+| style="text-align: right;"| -
+| style="text-align: right;"| 2
+|-
+| [[Whiplash Dash]]
+| style="text-align: right;"| 11
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Kuchuka Karnage]]
+| style="text-align: right;"| 12
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Haunted Hollows]]
+| style="text-align: right;"| 11
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Rainforest Rumble]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| 7
+|-
+| [[Barrel Boulevard]]
+| style="text-align: right;"| 27
+| style="text-align: right;"| -
+| style="text-align: right;"| 8
+|-
+| [[Ghoulish Grotto]]
+| style="text-align: right;"| 15
+| style="text-align: right;"| 11
+| style="text-align: right;"| -
+|}
+
+== See also ==
+
+* [[Barrel Cannon (technical)]]
+
+[[Category:Barrels]]

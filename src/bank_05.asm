@@ -2480,7 +2480,7 @@ AnimateRopeTiles:
 	ld a, [wDF2B]
 	bit 0, a
 	ret z
-	ld a, [wLevelWind]
+	ld a, [wRopeSpeed]
 	and a, a
 	ret z
 	ld b, a
@@ -3298,7 +3298,7 @@ ELIF _JP
 	db $01, $83, $00, $8d, $01, $90, $00, $94, $01, $99, $00, $9c, $01, $a7, $00
 ENDC
 
-; levels $1B-$1D: looks up the moving-rope speed for the player's map column
+; levels $1B-$1D: looks up the speed of the moving ropes for the player's map column
 UpdateRopeSpeed:
 	ldh a, [hFFA6]
 	sub a, $1b
@@ -3369,7 +3369,7 @@ ENDC
 	cp a, d
 	jr c, .l4bc9
 	ld a, e
-	ld [wLevelWind], a
+	ld [wRopeSpeed], a
 	ret
 IF _US || _REVA
 
@@ -5277,7 +5277,7 @@ TimeAttackMenu:
 	ld a, $0a
 	ld [$0000], a
 	ld a, [hl]
-	ld [wLevelWind], a
+	ld [wRopeSpeed], a
 	ldh [hTimeAttack], a
 	xor a, a
 	ld [$0000], a

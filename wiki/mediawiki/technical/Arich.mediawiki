@@ -1,0 +1,235 @@
+'''Arich''' is the boss object of [[Arich Attack (technical)|Arich Attack]] in ''[[Donkey Kong Land III]]''. For a description of the fight in play, see [[Arich]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Arich
+!
+|-
+| Object number
+| <code>OBJ_ARICH</code> (<code>$4B</code>)
+|-
+| Sprite
+| <code>SPR_ARICH</code> (<code>$4C</code>)
+|-
+| Set up
+| <code>ArichInit</code>, <code>05:7aac</code>
+|-
+| Every frame
+| <code>ArichUpdate</code>, <code>05:7ac4</code>
+|-
+| Script
+| <code>ArichScript</code>, <code>05:7c82</code>
+|-
+| Hits
+| 4
+|}
+
+== Script ==
+
+All bosses share one engine. <code>BossSetScript</code> (<code>05:7d2c</code>) starts a script, and <code>BossRunState</code> (<code>05:7d4c</code>) reads it two bytes at a time: a state and its parameter. When a state is finished, it writes <code>$0F</code> into the state field, and the next pair is read. Waiting times count every second frame.
+
+{| class="wikitable"
+|-
+! State
+! Routine
+! What it does
+|-
+| 0
+| <code>ArichWait</code>
+| waits
+|-
+| 1
+| <code>ArichReturn</code>
+| flies back to the start; parameter 1 shows the hurt animation
+|-
+| 2
+| <code>ArichDefeat</code>
+| defeat
+|-
+| 3
+| <code>ArichSwoop</code>
+| follows one of two mirrored paths; can be jumped on
+|-
+| 4
+| <code>ArichSpit</code>
+| spits one ball; the parameter picks the speed
+|-
+| 5
+| <code>BossScriptJump</code>
+| goes back to the start of the round
+|-
+| 6
+| <code>ArichBounceAway</code>
+| bounces around the room
+|}
+
+== How it works ==
+
+Arich has hit type <code>0</code> while it waits and spits. Only <code>ArichSwoop</code> looks for a jump (contact bits 0 and 1); on a hit it moves the script pointer past the jump back, so the next round begins.
+
+=== Balls ===
+
+The balls have hit type <code>5</code> and bounce off solid blocks. Speeds from <code>ArichSpitVelocities</code>, in 1/16 pixel per frame:
+
+{| class="wikitable"
+|-
+! Entry
+! X
+! Y
+|-
+| 0
+| 5
+| 15
+|-
+| 1
+| -5
+| 15
+|-
+| 2
+| 15
+| 10
+|-
+| 3
+| -15
+| 15
+|-
+| 4
+| 0
+| 15
+|}
+
+The fifth, straight down, is never used.
+
+=== Rounds ===
+
+{| class="wikitable"
+|-
+! Hits taken
+! Balls (entries)
+|-
+| 0
+| 0, 1
+|-
+| 1
+| 0, 1, 2
+|-
+| 2
+| 0, 1, 2, 3
+|-
+| 3
+| 0, 1, 2, 3, 2, 3
+|}
+
+After the last ball Arich waits 100 steps and swoops.
+
+Tested in the emulator (US v1.0) by placing the Kong above Arich during the swoop: the fourth jump ended the fight.
+
+At the end, <code>BossDefeated</code> (<code>05:79ee</code>) marks the stage as completed, starts song <code>$1A</code> and makes an <code>OBJ_COIN</code> at the place of the player: a Bonus Coin the first time, a Bear Coin if bit 6 of the save flags for this stage is already set.
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! Number
+! Sprite
+|-
+| <code>OBJ_ARICH</code>
+| <code>$4B</code>
+| <code>SPR_ARICH</code>
+|-
+| <code>OBJ_ARICH_SHOT</code>
+| <code>$4C</code>
+| <code>SPR_ARICH_SHOT</code>
+|}
+
+== Where it is used ==
+
+One in [[Arich Attack (technical)|Arich Attack]]; no parameters are used.
+
+== Differences between the builds ==
+
+During the swoop, US v1.0 and the English prototype use hit type <code>2</code>: rolling or spinning into Arich does not hurt. US v1.1 and both Japanese builds use type <code>3</code>, where it does. Only a jump counts as a hit in all of them.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>ArichInit</code>
+| <code>05:7aac</code>
+| <code>05:7aac</code>
+| <code>05:7a83</code>
+| <code>05:77f7</code>
+| <code>05:7774</code>
+|-
+| <code>ArichUpdate</code>
+| <code>05:7ac4</code>
+| <code>05:7ac4</code>
+| <code>05:7a9b</code>
+| <code>05:780f</code>
+| <code>05:778c</code>
+|-
+| <code>ArichStateTable</code>
+| <code>05:7ad5</code>
+| <code>05:7ad5</code>
+| <code>05:7aac</code>
+| <code>05:7820</code>
+| <code>05:779d</code>
+|-
+| <code>ArichScript</code>
+| <code>05:7c82</code>
+| <code>05:7c82</code>
+| <code>05:7c59</code>
+| <code>05:79cd</code>
+| <code>05:794a</code>
+|-
+| <code>ArichSwoop</code>
+| <code>05:7b7b</code>
+| <code>05:7b7b</code>
+| <code>05:7b52</code>
+| <code>05:78c6</code>
+| <code>05:7843</code>
+|-
+| <code>ArichSwoopPathA</code>
+| <code>05:7be7</code>
+| <code>05:7be7</code>
+| <code>05:7bbe</code>
+| <code>05:7932</code>
+| <code>05:78af</code>
+|-
+| <code>ArichSwoopPathB</code>
+| <code>05:7bf6</code>
+| <code>05:7bf6</code>
+| <code>05:7bcd</code>
+| <code>05:7941</code>
+| <code>05:78be</code>
+|-
+| <code>ArichSpitVelocities</code>
+| <code>05:7c57</code>
+| <code>05:7c57</code>
+| <code>05:7c2e</code>
+| <code>05:79a2</code>
+| <code>05:791f</code>
+|-
+| <code>ArichShotInit</code>
+| <code>03:6bc7</code>
+| <code>03:6bc7</code>
+| <code>03:6bc7</code>
+| <code>03:6bc9</code>
+| <code>03:6bc9</code>
+|}
+
+== See also ==
+
+* [[Arich]]
+* [[Arich Attack (technical)]]
+* [[Enemies (technical)]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Bosses]]

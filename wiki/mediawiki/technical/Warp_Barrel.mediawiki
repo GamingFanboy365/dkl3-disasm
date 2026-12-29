@@ -1,0 +1,113 @@
+The '''Warp Barrel''' is the [[Bonus Barrel (technical)|Bonus Barrel]] object, type <code>$0A</code>, with parameter 0 set to 2. For a description, see [[Warp Barrel]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Warp Barrel
+!
+|-
+| Object type
+| <code>$0A</code>, <code>OBJTYPE_BONUS_BARREL</code>, parameter 0 = 2
+|-
+| Start routine
+| <code>BonusBarrelInit</code>, <code>03:4675</code>
+|-
+| Update routine
+| <code>BonusBarrelUpdate</code>, <code>03:46ba</code>
+|-
+| Sprite
+| <code>$6D</code>, frame 1
+|-
+| Way out
+| type <code>$23</code>, <code>OBJTYPE_EXIT_TRIGGER</code>, <code>ExitTriggerInit</code>, <code>03:5810</code>
+|}
+
+The barrel uses the third stage number and the third return position of the level header. The warp room is stored like a bonus stage, with kind 3 and no goal. An invisible Exit Trigger with parameter 3 ends it.
+
+== Positions ==
+
+{| class="wikitable"
+|-
+! Level
+! Barrel
+! Return position
+! Exit triggers in the room
+|-
+| [[Red Wharf (technical)|Red Wharf]]
+| (65,3)
+| (147,6)
+| (13,4)
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| (24,3)
+| (67,57)
+| (17,3), (17,4), (17,5)
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| (32,6)
+| (186,5)
+| (10,3)
+|-
+| [[Total Rekoil (technical)|Total Rekoil]]
+| (32,34)
+| (14,5)
+| (15,3)
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| (12,2)
+| (159,5)
+| (11,3)
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| (69,56)
+| (3,22)
+| (20,5)
+|}
+
+All six have parameter 1 set to <code>$80</code> (hidden).
+
+== Differences between builds ==
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>BonusBarrelInit</code>
+| <code>03:4675</code>
+| <code>03:4675</code>
+| <code>03:467f</code>
+| <code>03:4675</code>
+| <code>03:4675</code>
+|-
+| <code>BonusBarrelUpdate</code>
+| <code>03:46ba</code>
+| <code>03:46ba</code>
+| <code>03:46c4</code>
+| <code>03:46ba</code>
+| <code>03:46ba</code>
+|-
+| <code>ExitTriggerInit</code>
+| <code>03:5810</code>
+| <code>03:5810</code>
+| <code>03:5815</code>
+| <code>03:5810</code>
+| <code>03:5810</code>
+|-
+| <code>ExitTriggerUpdate</code>
+| <code>03:582e</code>
+| <code>03:582e</code>
+| <code>03:5833</code>
+| <code>03:582e</code>
+| <code>03:582e</code>
+|}
+
+== See also ==
+
+* [[Warp Barrel]]
+
+[[Category:Technical]]
+[[Category:Barrels]]

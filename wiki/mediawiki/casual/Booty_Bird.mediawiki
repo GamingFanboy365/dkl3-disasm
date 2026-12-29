@@ -1,0 +1,113 @@
+[[File:DKL3 Booty Bird.png|thumb|left|The drawings of Booty Bird in the game]]
+'''Booty Bird''' is a fat, round bird with thin legs. It always carries something, and drops it when beaten.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Booty Bird
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| Jumping on it, rolling or spinning into it, a thrown barrel, or an attack of an animal friend
+|-
+| First level
+| [[Total Rekoil]]
+|-
+| Appears in
+| 5 levels, 3 bonus stages
+|}
+
+== Behavior ==
+
+A Booty Bird hovers in one place and flaps its short wings. It does not attack, but touching it hurts.
+
+== How to beat it ==
+
+Jump on it, roll or spin into it in the air, throw a [[Barrel|barrel]] or use an animal friend. The item it was carrying then falls out and can be collected.
+
+== Carried items ==
+
+Most Booty Birds carry a bunch of [[Banana|bananas]]. Three carry one of the [[KONG Letters]]:
+
+{| class="wikitable"
+|-
+! Level
+! Letter
+|-
+| [[Koco Channel]]
+| N
+|-
+| [[Simian Shimmy]]
+| O
+|-
+| [[Footloose Falls]]
+| N
+|}
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! World
+! Number
+|-
+| [[Total Rekoil]]
+| [[Cape Codswallop]]
+| 2
+|-
+| [[Koco Channel]]
+| [[Cape Codswallop]]
+| 1
+|-
+| [[Liftshaft Lottery]]
+| [[Cape Codswallop]]
+| 2
+|-
+| [[Footloose Falls]]
+| [[Great Ape Lakes]]
+| 1
+|-
+| [[Simian Shimmy]]
+| [[Great Ape Lakes]]
+| 1
+|}
+
+=== Bonus stages ===
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Ford Knocks]], bonus stage 1
+| 2
+|-
+| [[Jetty Jitters]], bonus stage 1
+| 2
+|-
+| [[Bazuka Bombard]], bonus stage 2
+| 2
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| ブーティーバード
+| Booty Bird
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Booty Bird (technical)]]
+
+[[Category:Enemies]]

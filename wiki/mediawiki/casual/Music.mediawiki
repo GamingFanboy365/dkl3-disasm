@@ -1,0 +1,121 @@
+The '''music''' of ''[[Donkey Kong Land III]]'' consists of 21 songs and four short jingles. The [[Credits|credits]] give E. Fischer for music and sound.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Music
+!
+|-
+| Music and sound
+| E. Fischer
+|-
+| Songs heard in the game
+| 21
+|-
+| Jingles
+| 4
+|-
+| Songs never played
+| 6
+|}
+
+The songs have no names on the cartridge. The words in the first column only say where a song is heard.
+
+== Levels ==
+
+Levels with the same scenery usually share a song.
+
+{| class="wikitable"
+|-
+! Song
+! Heard in
+|-
+| Wooden pier
+| [[Red Wharf]], [[Ford Knocks]], [[Jetty Jitters]]
+|-
+| River
+| [[Koco Channel]], [[Riverbank Riot]], [[Surface Tension]]
+|-
+| Factory
+| [[Karbine Kaos]], [[Bazuka Bombard]], [[Kuchuka Karnage]], [[Barrel Boulevard]]
+|-
+| Giant trees
+| [[Minky Mischief]], [[Redwood Rampage]], [[Simian Shimmy]]
+|-
+| Cliffs
+| [[Vertigo Verge]], [[Rockface Chase]], [[Clifftop Critters]]
+|-
+| Reef
+| [[Seabed Shanty]], [[Coral Quarrel]], [[Deep Reef Grief]]
+|-
+| Mill
+| [[Total Rekoil]], [[Liftshaft Lottery]], [[Miller Instinct]]
+|-
+| Fast rides
+| [[Black Ice Blitz]], [[Whiplash Dash]]
+|-
+| Jungle
+| [[Jungle Jeopardy]], [[Tropical Tightropes]], [[Rainforest Rumble]]
+|-
+| Snow and waterfalls
+| [[Polar Pitfalls]], [[Tundra Blunda]], [[Rocketeer Rally]], [[Footloose Falls]], [[Rickety Rapids]]
+|-
+| Caves
+| [[Stalagmite Frights]], [[Haunted Hollows]], [[Ghoulish Grotto]], [[Ugly Ducting]]
+|-
+| Boss fights
+| [[Barbos's Bastion]], [[Bleak Magic]], [[Arich Attack]], [[Krazy Kaos]], [[K. Rool Duel]], [[K. Rool's Last Stand]]
+|}
+
+When a level is entered again, for example after losing a life, its song leaves out the intro and starts with the main part.
+
+== Other places ==
+
+{| class="wikitable"
+|-
+! Song
+! Heard in
+|-
+| Title
+| Title screen and the menu of [[Time Attack]]
+|-
+| File select
+| Screen with the three save files
+|-
+| World map
+| [[Northern Kremisphere]] and the maps of the worlds
+|-
+| Shop
+| [[Sheepy Shop]]
+|-
+| Refuge
+| [[Wrinkly Refuge]]
+|-
+| Bonus picture
+| The picture before a [[Bonus stage|bonus stage]]
+|-
+| Bonus stage
+| All bonus stages
+|-
+| Ending
+| [[Credits]], the [[Card matching game|card matching game]] and a few scenes with [[Baron K. Roolenstein]]
+|-
+| Game over
+| Game over screen
+|}
+
+== Jingles ==
+
+* Success, for a won bonus stage or card game
+* Failure, for a lost one
+* Losing a life
+* Finishing a level or beating a boss
+
+== Never played ==
+
+Six more songs are complete but not used anywhere. See [[Unused content]].
+
+== See also ==
+
+* [[Music (technical)]]
+
+[[Category:Game]]

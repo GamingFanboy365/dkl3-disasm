@@ -1,0 +1,232 @@
+The '''Bonus Coin''' is placed as object type <code>$0F</code> in bonus stages. After a boss fight it is the general coin object, type <code>$14</code>, with parameter 1. For a description, see [[Bonus Coin]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bonus Coin
+!
+|-
+| Object in a stage
+| <code>$0F</code>, <code>OBJTYPE_BONUS_STAGE_COIN</code>
+|-
+| Start routine
+| <code>BonusStageCoinInit</code>, <code>03:4a10</code>
+|-
+| Update routine
+| <code>BonusStageCoinUpdate</code>, <code>03:4a79</code>
+|-
+| Already owned
+| type <code>$11</code>, <code>CollectedBonusStageCoinUpdate</code>, <code>03:4a2c</code>
+|-
+| Sprites
+| <code>$37</code>; owned <code>$7E</code>, frame 1
+|-
+| Counter
+| <code>hFFB4</code>, BCD
+|}
+
+== In a bonus stage ==
+
+<code>wC5EE</code> holds the stars or enemies that are left. As long as it is not 0 the coin cannot be touched. After that the coin runs <code>CoinUpdate</code>; when it is taken, <code>wLevelEndTimer</code> is set to <code>$2D</code> (45) frames, the exit code to 3 and song <code>$08</code> is started.
+
+The stage number decides the flag in the level byte <code>hFFE9</code>: bit 3 for the first stage, bit 4 for the second, bit 5 for a third that no level has. When all stages of a level are done, <code>SaveLevelCompletion</code> (<code>05:41d4</code>) also sets bit 6.
+
+== After a boss ==
+
+<code>BossDefeated</code> (<code>05:79ee</code>) creates the coin object with parameter 1 at the player's position, or with parameter 0, a Bear Coin, when bit 6 of the boss flags is already set. The coin sets bit 2 of the level byte. With the first five bosses this gives 72 + 5 = 77, the highest number Bear asks for. The sum was worked out from the code and not checked in a full game.
+
+== Positions ==
+
+{| class="wikitable"
+|-
+! Level
+! style="text-align: right;"| Bonus stage 1
+! style="text-align: right;"| Bonus stage 2
+|-
+| [[Red Wharf (technical)|Red Wharf]]
+| style="text-align: right;"| (24,2)
+| style="text-align: right;"| (14,3)
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| style="text-align: right;"| (11,11)
+| style="text-align: right;"| (11,11)
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| style="text-align: right;"| (24,3)
+| style="text-align: right;"| (19,3)
+|-
+| [[Total Rekoil (technical)|Total Rekoil]]
+| style="text-align: right;"| (22,4)
+| style="text-align: right;"| (21,5)
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| style="text-align: right;"| (40,4)
+| style="text-align: right;"| (29,2)
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| style="text-align: right;"| (14,8)
+| style="text-align: right;"| (1,2)
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| style="text-align: right;"| (30,4)
+| style="text-align: right;"| (18,4)
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| style="text-align: right;"| (5,18)
+| style="text-align: right;"| (18,13)
+|-
+| [[Jetty Jitters (technical)|Jetty Jitters]]
+| style="text-align: right;"| (23,2)
+| style="text-align: right;"| (7,7)
+|-
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| style="text-align: right;"| (2,1)
+| style="text-align: right;"| (42,3)
+|-
+| [[Riverbank Riot (technical)|Riverbank Riot]]
+| style="text-align: right;"| (31,2)
+| style="text-align: right;"| (6,6)
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| style="text-align: right;"| (24,9)
+| style="text-align: right;"| (12,1)
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| style="text-align: right;"| (11,2)
+| style="text-align: right;"| (3,2)
+|-
+| [[Vertigo Verge (technical)|Vertigo Verge]]
+| style="text-align: right;"| (11,9)
+| style="text-align: right;"| (3,15)
+|-
+| [[Polar Pitfalls (technical)|Polar Pitfalls]]
+| style="text-align: right;"| (28,3)
+| style="text-align: right;"| (29,8)
+|-
+| [[Surface Tension (technical)|Surface Tension]]
+| style="text-align: right;"| (22,4)
+| style="text-align: right;"| (1,9)
+|-
+| [[Tundra Blunda (technical)|Tundra Blunda]]
+| style="text-align: right;"| (24,6)
+| style="text-align: right;"| (35,4)
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| style="text-align: right;"| (12,19)
+| style="text-align: right;"| (12,24)
+|-
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]]
+| style="text-align: right;"| (30,6)
+| style="text-align: right;"| (34,4)
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| style="text-align: right;"| (3,2)
+| style="text-align: right;"| (1,3)
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| style="text-align: right;"| (12,11)
+| style="text-align: right;"| (3,15)
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| style="text-align: right;"| (24,4)
+| style="text-align: right;"| (20,4)
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]]
+| style="text-align: right;"| (15,13)
+| style="text-align: right;"| (17,7)
+|-
+| [[Rockface Chase (technical)|Rockface Chase]]
+| style="text-align: right;"| (41,8)
+| style="text-align: right;"| (5,13)
+|-
+| [[Tropical Tightropes (technical)|Tropical Tightropes]]
+| style="text-align: right;"| (2,5)
+| style="text-align: right;"| (36,4)
+|-
+| [[Clifftop Critters (technical)|Clifftop Critters]]
+| style="text-align: right;"| (8,6)
+| style="text-align: right;"| (10,3)
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| style="text-align: right;"| (3,1)
+| style="text-align: right;"| (10,2)
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| style="text-align: right;"| (10,4)
+| style="text-align: right;"| (5,11)
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| style="text-align: right;"| (13,3)
+| style="text-align: right;"| (2,3)
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| style="text-align: right;"| (29,6)
+| style="text-align: right;"| (3,4)
+|-
+| [[Whiplash Dash (technical)|Whiplash Dash]]
+| style="text-align: right;"| (21,3)
+| style="text-align: right;"| (27,5)
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| style="text-align: right;"| (29,5)
+| style="text-align: right;"| (11,6)
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| style="text-align: right;"| (28,6)
+| style="text-align: right;"| (44,6)
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| style="text-align: right;"| (16,11)
+| style="text-align: right;"| (2,2)
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| style="text-align: right;"| (18,9)
+| style="text-align: right;"| (18,9)
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| style="text-align: right;"| (14,2)
+| style="text-align: right;"| (33,6)
+|}
+
+== Differences between builds ==
+
+In the English prototype the coin can still be taken while the stage is already ending; from v1.0 on it is ignored once the end timer runs. The coin was moved in Total Rekoil 1, Surface Tension 2, Polar Pitfalls 2, Vertigo Verge 1 and 2 and Stalagmite Frights 2.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>BonusStageCoinInit</code>
+| <code>03:4a10</code>
+| <code>03:4a10</code>
+| <code>03:4a1a</code>
+| <code>03:4a10</code>
+| <code>03:4a10</code>
+|-
+| <code>BonusStageCoinUpdate</code>
+| <code>03:4a79</code>
+| <code>03:4a79</code>
+| <code>03:4a83</code>
+| <code>03:4a79</code>
+| <code>03:4a79</code>
+|-
+| <code>CollectedBonusStageCoinUpdate</code>
+| <code>03:4a2c</code>
+| <code>03:4a2c</code>
+| <code>03:4a36</code>
+| <code>03:4a2c</code>
+| <code>03:4a2c</code>
+|}
+
+== See also ==
+
+* [[Bonus Coin]]
+* [[Bonus stage (technical)|Bonus Stage]]
+* [[Bear Coin (technical)|Bear Coin]]
+
+[[Category:Technical]]
+[[Category:Items]]

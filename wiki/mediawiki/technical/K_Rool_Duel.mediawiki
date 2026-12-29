@@ -1,0 +1,101 @@
+'''K. Rool Duel''' is stage <code>$28</code> in the code of ''Donkey Kong Land III''. This page lists what the ROM stores about it. For a description of the level, see [[K. Rool Duel]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! K. Rool Duel
+!
+|-
+| World
+| [[Tin Can Valley (technical)|Tin Can Valley]], map point 9
+|-
+| Level ID
+| <code>$28</code>
+|-
+| Header
+| <code>LevelHeader_KRoolDuel</code>, <code>10:4466</code>
+|-
+| Map
+| <code>Map_KRoolDuel</code>, <code>1a:7dcf</code>
+|-
+| Size
+| 11 x 8 blocks (352 x 256 pixels)
+|-
+| Tileset
+| <code>Tube</code>
+|-
+| Song
+| <code>$1B</code>, <code>SONG_BOSS</code>
+|-
+| Flags
+| <code>$40</code>
+|-
+| Water line
+| none
+|-
+| Start
+| (4,2)
+|-
+| Deadly depth
+| <code>$0140</code> pixels
+|}
+
+Positions are blocks of 32 x 32 pixels, counted from the top left corner, starting at (0,0). All data is for US v1.0.
+
+== Boss and enemies ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| K. Rool
+| style="text-align: right;"| 1
+| (8,6)
+|}
+
+== Differences between versions ==
+
+* The map and its objects are the same in all five builds.
+* The Japanese name is たいけつ!!クルール (&quot;Showdown!! K. Rool&quot;).
+
+{| class="wikitable"
+|-
+! Build
+! Header
+! Map
+|-
+| US v1.0
+| <code>10:4466</code>
+| <code>1a:7dcf</code>
+|-
+| US v1.1
+| <code>10:4466</code>
+| <code>1a:7dcf</code>
+|-
+| English prototype
+| <code>10:4466</code>
+| <code>1a:7ddb</code>
+|-
+| Japanese prototype
+| <code>10:4466</code>
+| <code>1a:7dcf</code>
+|-
+| Japanese release
+| <code>10:4468</code>
+| <code>1a:7dcf</code>
+|}
+
+== Pictures ==
+
+<code>python3 tools/extract_assets.py --only levels us</code> writes the map to <code>assets/us/levels/main/40_KRoolDuel.png</code>.
+
+== See also ==
+
+* [[K. Rool Duel]], the player's article
+* [[Level format (technical)|Level format]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Levels]]
+[[Category:Tin Can Valley]]

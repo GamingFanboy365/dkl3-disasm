@@ -1,0 +1,72 @@
+The three '''cheat codes''' are byte strings that are compared with the last D-pad presses on the title screen. For the codes themselves, see [[Cheat codes]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Cheat codes
+!
+|-
+| Recording
+| <code>TitleLogInput</code>, <code>05:4169</code>
+|-
+| Comparison
+| <code>CheckAllCheatCodes</code>, <code>05:4184</code>
+|-
+| Codes
+| <code>05:41b8</code>, <code>05:41be</code>, <code>05:41c4</code>
+|-
+| Input ring
+| <code>$D100</code>
+|-
+| Active cheats
+| <code>$FFF9</code>
+|}
+
+== Recording and comparing ==
+
+The title loop hands every new press to <code>TitleLogInput</code>. Up, Down, Left and Select are written to a ring buffer at <code>$D100</code> and counted. Right is not written: it starts the comparison.
+
+Each code is stored as a length, that many buttons, and the flags to set. A button is the high nibble of the joypad byte: 1 Right, 2 Left, 4 Up, 8 Down.
+
+{| class="wikitable"
+|-
+! Address
+! Buttons before Right
+! style="text-align: right;"| Flags
+|-
+| <code>05:41b8</code>
+| Up, Up, Down, Left
+| style="text-align: right;"| <code>$01</code>
+|-
+| <code>05:41be</code>
+| Down, Down, Up, Left
+| style="text-align: right;"| <code>$02</code>
+|-
+| <code>05:41c4</code>
+| Up, Down, Left, Left, Down, Up
+| style="text-align: right;"| <code>$04</code>
+|}
+
+The flags are added to <code>$FFF9</code>. With bit 0 set, START opens <code>CardMatchGame</code> instead of the file select screen. <code>InitPlaySession</code> (<code>05:63d0</code>) reads the other two when a file is opened: bit 1 gives 50 lives instead of 5, bit 2 marks every level as cleared.
+
+Eight bytes after the last code (<code>CheatCodeRemnant_Unused</code>, <code>05:41cc</code>) look like a fourth code. Nothing compares them.
+
+== Demo choice ==
+
+The press counter also selects the demo. <code>StartTitleDemo</code> (<code>05:40fb</code>) takes its lowest two bits as an index into <code>DemoLevels</code> (<code>05:415d</code>): Jetty Jitters, Rickety Rapids, Whiplash Dash, Deep Reef Grief. The counter goes up by one after each demo, so without any presses they are shown in this order. A demo starts after 26 x 64 frames.
+
+== Restart ==
+
+<code>SoftResetByButtons</code> (<code>00:384c</code>) jumps to <code>SoftReset</code> when A, B, Select and Start are held together. Work memory is not cleared.
+
+== Differences between versions ==
+
+The codes are the same in all builds. In the Japanese prototype they start at <code>05:49c3</code>, and in the Japanese release at <code>23:6e86</code>.
+
+== See also ==
+
+* [[Cheat codes]]
+* Bugs, cheat codes and hidden details
+
+[[Category:Technical]]
+[[Category:Places and modes]]
+[[Category:Game]]

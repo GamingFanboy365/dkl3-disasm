@@ -1,0 +1,165 @@
+The ROM of ''Donkey Kong Land III'' exists in four Game Boy builds and one Game Boy Color build. This page describes how they are made up and where to read on. For the game itself, see [[Donkey Kong Land III]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Donkey Kong Land III
+!
+|-
+| Title in the header
+| <code>DONKEYKONGLAND 3</code>
+|-
+| ROM size
+| 512 KiB, 32 banks
+|-
+| Mapper
+| MBC1 with battery (<code>$03</code>)
+|-
+| Save RAM
+| 8 KiB
+|-
+| Super Game Boy flag
+| <code>$03</code>, set
+|-
+| Entry point
+| <code>Start</code>, <code>00:0150</code>
+|-
+| First routine after a cold start
+| <code>ColdBootInit</code>, <code>00:37a3</code>
+|}
+
+== The five builds ==
+
+{| class="wikitable"
+|-
+! Build
+! <code>make</code> target
+! Header title
+! style="text-align: right;"| Version byte
+! SHA-1
+|-
+| US v1.0
+| <code>us</code>
+| <code>DONKEYKONGLAND 3</code>
+| style="text-align: right;"| 0
+| <code>a33f10194b5b228863c04abd0e65c7cc5d73fc3e</code>
+|-
+| US v1.1
+| <code>reva</code>
+| <code>DONKEYKONGLAND 3</code>
+| style="text-align: right;"| 1
+| <code>a6ce883727212e1afb45b48431a46cfbc6f7f6ef</code>
+|-
+| English prototype
+| <code>proto</code>
+| <code>DONKEYKONGLAND 3</code>
+| style="text-align: right;"| 0
+| <code>9d17bc07bd3c48f8bb8a3315faf817d055417f53</code>
+|-
+| Japanese prototype
+| <code>jpproto</code>
+| <code>DONKEYKONGLAND 2</code>
+| style="text-align: right;"| 0
+| <code>af66548c1a96468dae76e61823e9a9fe439c227c</code>
+|-
+| Japanese release
+| <code>jp</code>
+| <code>DONKEY KONG</code>, code <code>AD3J</code>
+| style="text-align: right;"| 0
+| <code>55b133b739a5472d477336647cb9ec97b7fa85a2</code>
+|}
+
+The Japanese release is described in [[Donkey Kong GB: Dinky Kong & Dixie Kong (technical)|Donkey Kong GB]]. All builds come from one source. Differences are wrapped in <code>IF _US</code>, <code>_REVA</code>, <code>_PROTO</code>, <code>_JPPROTO</code> and <code>_JP</code>; <code>_ENGLISH</code> and <code>_JAPANESE</code> stand for the two language groups.
+
+No build holds a build date in readable form. The only years are those on the copyright screen: 1995-1997, and 1997, 2000 in the Japanese release.
+
+== Contents of the ROM ==
+
+{| class="wikitable"
+|-
+! Part
+! Banks
+! Page
+|-
+| Core code, unpacking, collision
+| <code>00</code>
+| [[Main loop (technical)|Main loop]], [[Compression (technical)|Compression]], [[Collision (technical)|Collision]]
+|-
+| Sound
+| <code>01</code>
+| [[Sound engine (technical)|Sound engine]]
+|-
+| Player states, map, shops
+| <code>02</code>
+| [[Player engine (technical)|Player engine]]
+|-
+| Object behavior
+| <code>03</code>
+| [[Object system (technical)|Object system]]
+|-
+| Super Game Boy
+| <code>04</code>
+| [[Super Game Boy (technical)|Super Game Boy]]
+|-
+| Status bar, camera, bosses, credits
+| <code>05</code>
+|
+|-
+| Sprites
+| <code>06</code>-<code>0f</code>, <code>19</code>, <code>1d</code>, <code>1e</code>
+| [[Metasprite format (technical)|Metasprite format]]
+|-
+| Level data
+| <code>10</code>-<code>13</code>, <code>15</code>-<code>18</code>, <code>1a</code>
+| [[Level format (technical)|Level format]], [[Tileset format (technical)|Tileset format]]
+|-
+| Screens and maps
+| <code>14</code>, <code>1b</code>, <code>1c</code>
+|
+|-
+| Tables, fonts, status bar tiles
+| <code>1f</code>
+| [[Text format (technical)|Text format]]
+|}
+
+The [[ROM map (technical)|ROM map]] lists every bank, the [[RAM map (technical)|RAM map]] the variables.
+
+== Numbers ==
+
+{| class="wikitable"
+|-
+! Item
+! style="text-align: right;"| Count
+|-
+| Stages with a level header
+| style="text-align: right;"| 42 (36 levels, 6 boss stages)
+|-
+| Stages with a bonus header
+| style="text-align: right;"| 78 (72 bonus stages, 6 warp rooms)
+|-
+| Tilesets
+| style="text-align: right;"| 12
+|-
+| Object definitions
+| style="text-align: right;"| 88
+|-
+| Object types
+| style="text-align: right;"| 87
+|-
+| Sprite table entries
+| style="text-align: right;"| 137
+|-
+| Songs in the table
+| style="text-align: right;"| 43, and <code>$2F</code> read past its end
+|-
+| Numbered sound effects
+| style="text-align: right;"| 41
+|}
+
+== See also ==
+
+* [[Donkey Kong Land III]]
+* [[Version differences (technical)|Version differences]]
+* Editing graphics and maps
+
+[[Category:Technical]]
+[[Category:Game]]

@@ -26,10 +26,18 @@ def glyphs(codes):
 def decode(kind, data):
     """Lines of text of one record."""
     if kind == 'text':                          # optional line count, then lines ended by $FF
+        count = None
         if data and data[0] < 0x20:
-            data = data[1:]
-        parts = bytes(data).split(b'\xff')
-        return [''.join(chr(c) if 32 <= c < 127 else '<%02x>' % c for c in p) for p in parts[:-1]]
+            count, data = data[0], data[1:]
+        parts = bytes(data).split(b'\xff')[:-1]
+        if count is not None:
+            parts = parts[:count]
+        else:                                   # the record can be followed by code: stop at the first line that is not text
+            for i, p in enumerate(parts):
+                if any(c < 32 or c > 126 and c != 0xa1 for c in p):
+                    parts = parts[:i]
+                    break
+        return [''.join(chr(c) if 32 <= c < 127 else '<%02x>' % c for c in p) for p in parts]
     if kind == 'textlayout':                    # rows of indexes, $FF = new row, $FE, characters used, $FF
         end = data.index(0xfe)
         used = data[end + 1:data.index(0xff, end)]

@@ -1,0 +1,101 @@
+'''Arich Attack''' is stage <code>$26</code> in the code of ''Donkey Kong Land III''. This page lists what the ROM stores about it. For a description of the level, see [[Arich Attack]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Arich Attack
+!
+|-
+| World
+| [[Blackforest Plateau (technical)|Blackforest Plateau]], map point 9
+|-
+| Level ID
+| <code>$26</code>
+|-
+| Header
+| <code>LevelHeader_ArichAttack</code>, <code>10:4259</code>
+|-
+| Map
+| <code>Map_ArichAttack</code>, <code>17:6939</code>
+|-
+| Size
+| 8 x 7 blocks (256 x 224 pixels)
+|-
+| Tileset
+| <code>Tree</code>
+|-
+| Song
+| <code>$1B</code>, <code>SONG_BOSS</code>
+|-
+| Flags
+| <code>$00</code>
+|-
+| Water line
+| none
+|-
+| Start
+| (3,6)
+|-
+| Deadly depth
+| <code>$0120</code> pixels
+|}
+
+Positions are blocks of 32 x 32 pixels, counted from the top left corner, starting at (0,0). All data is for US v1.0.
+
+== Boss and enemies ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Arich
+| style="text-align: right;"| 1
+| (4,6)
+|}
+
+== Differences between versions ==
+
+* The map and its objects are the same in all five builds.
+* The Japanese name is どくグモ アリック (&quot;Poison Spider, Arich&quot;).
+
+{| class="wikitable"
+|-
+! Build
+! Header
+! Map
+|-
+| US v1.0
+| <code>10:4259</code>
+| <code>17:6939</code>
+|-
+| US v1.1
+| <code>10:4259</code>
+| <code>17:6952</code>
+|-
+| English prototype
+| <code>10:4259</code>
+| <code>17:6936</code>
+|-
+| Japanese prototype
+| <code>10:4259</code>
+| <code>17:6952</code>
+|-
+| Japanese release
+| <code>10:425b</code>
+| <code>17:6952</code>
+|}
+
+== Pictures ==
+
+<code>python3 tools/extract_assets.py --only levels us</code> writes the map to <code>assets/us/levels/main/38_ArichAttack.png</code>.
+
+== See also ==
+
+* [[Arich Attack]], the player's article
+* [[Level format (technical)|Level format]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Levels]]
+[[Category:Blackforest Plateau]]

@@ -1,0 +1,245 @@
+'''Collision''' has two parts: things that move against the solid edges of the map, and things that touch each other. The first uses the blocks of the [[Tileset format (technical)|tileset]], the second a box for each sprite.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Collision
+!
+|-
+| Player against the map
+| <code>00:2832</code>
+|-
+| Objects against the map
+| <code>00:276c</code>
+|-
+| Height of a floor
+| <code>GetFloorHeight</code>, <code>00:2c62</code>
+|-
+| Height of a ceiling
+| <code>GetCeilingHeight</code>, <code>00:2cb0</code>
+|-
+| Slope heights
+| <code>SlopeHeightTables</code>, <code>1f:4200</code>
+|-
+| Player against objects
+| <code>CheckPlayerObjectCollision</code>, <code>00:0ef8</code>
+|-
+| Reaction of the player
+| <code>HandlePlayerCollision</code>, <code>05:4f18</code>
+|-
+| Hit boxes
+| <code>SpriteHitboxes</code>, <code>1f:5404</code>
+|}
+
+== Blocks ==
+
+A block of 32 x 32 pixels has a left and a right half of 16 pixels. For each half the ROM stores two bytes.
+
+'''Byte 0, shape.''' 0 means open. Otherwise the upper three bits are the slope and the lower five a height h.
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Slope
+! Rise
+! Height added at x = 0 to 15
+|-
+| style="text-align: right;"| 0
+| Flat
+| 4 everywhere
+|-
+| style="text-align: right;"| 1
+| 1 in 4
+| 1 to 4
+|-
+| style="text-align: right;"| 2
+| 1 in 2
+| 1 to 8
+|-
+| style="text-align: right;"| 3
+| 1 in 1
+| 1 to 16
+|-
+| style="text-align: right;"| 4
+| 3 in 2
+| 2 to 24
+|-
+| style="text-align: right;"| 5
+| 2 in 1
+| 2 to 32
+|-
+| style="text-align: right;"| 6
+| 4 in 1
+| 4 to 64
+|-
+| style="text-align: right;"| 7
+| Wall
+| 32 everywhere
+|}
+
+The surface is at
+
+height = 4 x h - 64 + <code>SlopeHeightTables</code>[slope x 16 + x]
+
+pixels above the bottom of the block, where x is the column within the half. A result outside 0 to 32 means that there is no floor in this column.
+
+'''Byte 1, flags.'''
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Bit
+! Meaning
+|-
+| style="text-align: right;"| <code>$01</code>
+| Mirrored: use 15 - x, so the slope falls to the right
+|-
+| style="text-align: right;"| <code>$02</code>
+| Ceiling: measured down from the top of the block instead
+|-
+| style="text-align: right;"| <code>$04</code>
+| One way: can be passed from below
+|-
+| style="text-align: right;"| <code>$08</code>
+| Horizontal rope
+|-
+| style="text-align: right;"| <code>$10</code>
+| Vertical rope
+|-
+| style="text-align: right;"| <code>$20</code>
+| Sticky; in no tileset
+|-
+| style="text-align: right;"| <code>$40</code>
+| Hazard
+|-
+| style="text-align: right;"| <code>$80</code>
+| Top of a rope; in no tileset
+|}
+
+Example: <code>$90</code> as shape is slope 4 with h = 16. The surface goes from 2 to 24 pixels across the half.
+
+== Finding the floor ==
+
+# The five blocks from one above the player to three below are copied.
+# The search starts one block above the player, unless that block is a ceiling, and goes down in steps of 32 pixels. It ends after 96 pixels; the distance <code>$60</code> means &quot;no floor&quot;.
+# A one-way floor is ignored if it lies more than 4 pixels above the feet.
+# If the player would have to be lifted 6 pixels or more, the place counts as a wall and stops the sideways move.
+
+Everything left of x = 48 and the right half of the last column always act as walls. Above the map there is nothing. Below the bottom line of the [[Level format (technical)|level header]] the player is lost.
+
+Objects use the same routines with three blocks.
+
+== Results ==
+
+The result is a byte (<code>wCollisionFlags</code>, copied to <code>wPlayerContact</code>):
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Bit
+! Touched
+|-
+| style="text-align: right;"| 0
+| Ground
+|-
+| style="text-align: right;"| 1
+| Wall
+|-
+| style="text-align: right;"| 2
+| Horizontal rope
+|-
+| style="text-align: right;"| 3
+| Vertical rope
+|-
+| style="text-align: right;"| 4
+| Sticky surface
+|-
+| style="text-align: right;"| 5
+| Hazard
+|-
+| style="text-align: right;"| 6
+| Top of a rope
+|}
+
+Bits 2 to 6 are the flag byte shifted right by one.
+
+The slope under the feet goes to <code>wSlopeType</code>: bits 0-2 the slope, bit 3 mirrored, bits 4 and up for a ceiling. <code>SlopePushTable</code> (<code>00:0bd9</code>) turns it into a push along the slope, with stronger values on ice (<code>00:0be9</code>). On a slope of 3 in 2 or steeper the Kongs slide.
+
+== Boxes ==
+
+Each sprite has two bytes in <code>SpriteHitboxes</code>: left and right in one byte, up and down in the other, one nibble each. A nibble n reaches 2n + 1 pixels from the anchor point. Left and right are swapped for a mirrored sprite.
+
+Every frame four of the eight object slots are tested against the player, so each slot is tested every other frame. Distances are kept in steps of 2 pixels: <code>hObjectDistances</code> holds half the distance from the player.
+
+== Contact types ==
+
+The high nibble of byte <code>+$16</code> in an [[Object system (technical)|object slot]] says what a touch does. Read in the code.
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Type
+! Effect on the player
+|-
+| style="text-align: right;"| 1
+| Bounces off
+|-
+| style="text-align: right;"| 2
+| Is hurt, unless jumping on it or rolling into it
+|-
+| style="text-align: right;"| 3
+| Is hurt, unless jumping on it
+|-
+| style="text-align: right;"| 4
+| Is hurt, unless rolling into it
+|-
+| style="text-align: right;"| 5
+| Is always hurt
+|-
+| style="text-align: right;"| 6
+| Is knocked back
+|-
+| style="text-align: right;"| 7
+| Nothing
+|-
+| style="text-align: right;"| 8
+| Stands on it: a platform
+|-
+| style="text-align: right;"| 9
+| Can pick it up
+|-
+| style="text-align: right;"| <code>$A</code>
+| Enters it: a barrel
+|-
+| style="text-align: right;"| <code>$B</code>
+| Snaps to it; unused
+|-
+| style="text-align: right;"| <code>$C</code>
+| Ignored
+|-
+| style="text-align: right;"| <code>$D</code>
+| Nothing; the object is a thrown one that hits others
+|-
+| style="text-align: right;"| <code>$E</code>
+| Is knocked back, unless jumping on it
+|-
+| style="text-align: right;"| <code>$F</code>
+| Touched only by jumping on it
+|}
+
+A player who is protected (bit 6 of <code>wPlayerPhysics</code>) is not hurt by these.
+
+== Thrown things ==
+
+<code>CheckObjectObjectCollision</code> (<code>00:1120</code>) compares a flying barrel, keg, egg or shot with all other objects. <code>ApplyProjectileHit</code> (<code>05:42ca</code>) then marks both as hit. Objects of type 2 to 7 and <code>$E</code> can be defeated this way. [[Koin (technical)|Koin]] is a special case and tests the direction.
+
+== Differences between versions ==
+
+* US v1.1 and the Japanese builds use type 3 instead of 2 for the swooping [[Arich (technical)|Arich]].
+* The snow blocks <code>$33</code> and <code>$3E</code> are open in US v1.0 and the English prototype.
+* 32 blocks differ between the English prototype and US v1.0.
+* The box of the Kongs on the toboggan is 4 pixels wider on one side since US v1.0.
+
+== See also ==
+
+* [[Tileset format (technical)|Tileset format]]
+* [[Player engine (technical)|Player engine]]
+* [[Object system (technical)|Object system]]
+
+[[Category:Technical]]
+[[Category:Engine]]

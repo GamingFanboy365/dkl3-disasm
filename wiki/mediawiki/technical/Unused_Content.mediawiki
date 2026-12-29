@@ -1,0 +1,157 @@
+This page sums up the '''unused content''' in the ROM by kind and says where it is stored. The document Unused content has the full tables and tells what was seen running. For a short description without addresses, see [[Unused content]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Unused content
+!
+|-
+| Address format
+| <code>bank:address</code> for US v1.0
+|-
+| Builds
+| All five, unless noted
+|}
+
+== Sprites ==
+
+No object and no animation script selects these entries of the [[Metasprite format (technical)|sprite table]].
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Sprite
+! Label
+! Address
+! Picture
+|-
+| style="text-align: right;"| <code>$30</code>
+| <code>Sprite_UnusedArrow</code>
+| <code>19:7aa0</code>
+| Arrowhead
+|-
+| style="text-align: right;"| <code>$39</code>
+| <code>Sprite_SmallWatchCoin</code>
+| <code>0b:5fe0</code>
+| Small coin with clock hands
+|-
+| style="text-align: right;"| <code>$3E</code>
+| <code>Sprite_TNTBarrel</code>
+| <code>0c:4900</code>
+| Barrel marked TNT
+|-
+| style="text-align: right;"| <code>$5A</code>
+| <code>Sprite_UnusedTailedFigure</code>
+| <code>09:4340</code>
+| Small figure with a striped tail
+|-
+| style="text-align: right;"| <code>$70</code>
+| <code>Sprite_UnusedMarkedBarrels</code>
+| <code>0f:61e0</code>
+| Six barrels with marks
+|-
+| style="text-align: right;"| <code>$7C</code>
+| <code>Sprite_UnusedDust</code>
+| <code>09:6cc0</code>
+| Dust
+|-
+| style="text-align: right;"| <code>$83</code>
+| <code>Sprite_UnusedParrot</code>
+| <code>0f:66c0</code>
+| Parrot
+|-
+| style="text-align: right;"| <code>$87</code>
+| <code>Sprite_UnusedHornedAnimal</code>
+| <code>19:5f40</code>
+| Rhinoceros
+|}
+
+Three more blocks of tiles have no table entry: <code>Sprite_UnusedChequeredFlag</code> (<code>0c:7080</code>), <code>Tiles_UnusedKoinTumble</code> (<code>06:64a0</code>) and <code>Tiles_UnusedEllieSpray</code> (<code>19:4ee0</code>).
+
+== Player ==
+
+* '''State <code>$2D</code>''', <code>KongState_Updraft</code> (<code>02:58ec</code>). <code>CheckUpdraft</code> (<code>00:0a45</code>) starts it when the particle type is <code>$80</code> or more, which no header has.
+* '''State <code>$2C</code>''', clinging to a sticky wall. It needs collision flag <code>$20</code>, which no tileset has, and the empty sprite <code>$74</code>.
+* '''Character 6.''' Its row in <code>CharacterParams</code> (<code>02:4021</code>), its status bar icon and its frame of the animal barrel exist. States and sprites do not.
+* '''State <code>$04</code> of Enguarde''', a longer stab (<code>02:4308</code>).
+* '''State <code>$09</code> of Kiddy''', the helicopter spin (<code>02:5151</code>), drawn with Dixie's sprite.
+
+See [[Player engine (technical)|Player engine]] for the state tables.
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Type
+! Object
+! State
+|-
+| style="text-align: right;"| <code>$16</code>
+| Koco that patrols up and down, <code>03:4bec</code>
+| Never moves
+|-
+| style="text-align: right;"| <code>$18</code>
+| Booty Bird without an item, <code>03:4c6d</code>
+| Works
+|-
+| style="text-align: right;"| <code>$2C</code>
+| Second Klasp
+| Works like the first
+|-
+| style="text-align: right;"| <code>$48</code>
+| Standing Dixie, <code>03:684b</code>
+| Works
+|}
+
+None of the 5176 placed objects of US v1.0 uses them.
+
+== Sound ==
+
+* Song <code>$14</code> with its version without intro, <code>$28</code>. Its channels start at <code>01:73d0</code>.
+* Five songs in bank <code>1c</code> from <code>1c:4000</code>. <code>LoadMusicData</code> (<code>00:378a</code>) copies the block to <code>$D000</code>, but no entry of the song table points there.
+* 31 of 41 sound effects. Used are <code>$03</code>, <code>$04</code>, <code>$06</code>, <code>$07</code>, <code>$08</code>, <code>$09</code>, <code>$0E</code>, <code>$12</code>, <code>$1A</code> and <code>$27</code>.
+* Nine effects without a number, <code>01:4782</code> to <code>01:47e1</code>.
+
+<code>python3 tools/extract_assets.py --only sound us</code> writes listings and MIDI files of all of them.
+
+== Code ==
+
+{| class="wikitable"
+|-
+! Label
+! Address
+! Purpose
+|-
+| <code>ForceLevelComplete_Unused</code>
+| <code>05:4af3</code>
+| Ends the level as cleared
+|-
+| <code>UnusedBlowUpAllObjects</code>
+| <code>03:57a8</code>
+| Turns objects into explosions
+|-
+| <code>UnusedMultiply</code>
+| <code>00:3967</code>
+| Multiplication
+|-
+| <code>UnusedDecompressTilemapPacked</code>
+| <code>00:3adf</code>
+| Unpacks a tilemap without gaps between rows
+|}
+
+The document lists nine more.
+
+== Header switches ==
+
+Bits 5 and 7 of the flags in a [[Level format (technical)|level header]] have code but are set in no level.
+
+== Only in the Japanese release ==
+
+* The title picture of the prototype: <code>OldTitleTiles</code> (<code>14:52b1</code>), <code>OldTitleTilemap</code> (<code>1b:79ff</code>), with color layout (<code>22:680f</code>) and palettes (<code>21:593b</code>).
+* 17 of 36 screen layouts for color in bank <code>22</code>. One is for the old title. The other 16 have no matching picture.
+
+== See also ==
+
+* [[Unused content]]
+* [[Glitches (technical)|Glitches]]
+
+[[Category:Technical]]
+[[Category:Game]]

@@ -1,0 +1,101 @@
+'''Krazy Kaos''' is stage <code>$27</code> in the code of ''Donkey Kong Land III''. This page lists what the ROM stores about it. For a description of the level, see [[Krazy Kaos]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Krazy Kaos
+!
+|-
+| World
+| [[Great Ape Lakes (technical)|Great Ape Lakes]], map point 9
+|-
+| Level ID
+| <code>$27</code>
+|-
+| Header
+| <code>LevelHeader_KrazyKaos</code>, <code>10:441b</code>
+|-
+| Map
+| <code>Map_KrazyKaos</code>, <code>1a:7d5e</code>
+|-
+| Size
+| 9 x 11 blocks (288 x 352 pixels)
+|-
+| Tileset
+| <code>Machine</code>
+|-
+| Song
+| <code>$1B</code>, <code>SONG_BOSS</code>
+|-
+| Flags
+| <code>$00</code>
+|-
+| Water line
+| none
+|-
+| Start
+| (2,9)
+|-
+| Deadly depth
+| <code>$0180</code> pixels
+|}
+
+Positions are blocks of 32 x 32 pixels, counted from the top left corner, starting at (0,0). All data is for US v1.0.
+
+== Boss and enemies ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Kaos
+| style="text-align: right;"| 1
+| (4,6)
+|}
+
+== Differences between versions ==
+
+* The map and its objects are the same in all five builds.
+* The Japanese name is ふくしゅうのマシン カオス (&quot;Machine of Revenge, Kaos&quot;).
+
+{| class="wikitable"
+|-
+! Build
+! Header
+! Map
+|-
+| US v1.0
+| <code>10:441b</code>
+| <code>1a:7d5e</code>
+|-
+| US v1.1
+| <code>10:441b</code>
+| <code>1a:7d5e</code>
+|-
+| English prototype
+| <code>10:441b</code>
+| <code>1a:7d6a</code>
+|-
+| Japanese prototype
+| <code>10:441b</code>
+| <code>1a:7d5e</code>
+|-
+| Japanese release
+| <code>10:441d</code>
+| <code>1a:7d5e</code>
+|}
+
+== Pictures ==
+
+<code>python3 tools/extract_assets.py --only levels us</code> writes the map to <code>assets/us/levels/main/39_KrazyKaos.png</code>.
+
+== See also ==
+
+* [[Krazy Kaos]], the player's article
+* [[Level format (technical)|Level format]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Levels]]
+[[Category:Great Ape Lakes]]

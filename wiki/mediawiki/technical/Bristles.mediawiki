@@ -1,0 +1,192 @@
+'''Bristles''' is an enemy object of ''[[Donkey Kong Land III]]''. For a description of the enemy in play, see [[Bristles]]. How objects work in general is described in [[Object system (technical)|Object System]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bristles
+!
+|-
+| Object type
+| <code>OBJ_BRISTLES</code> (<code>$29</code>)
+|-
+| Sprite
+| <code>SPR_BRISTLES</code> (<code>$0F</code>)
+|-
+| Set up
+| <code>BristlesInit</code>, <code>03:59de</code>
+|-
+| Every frame
+| <code>BristlesUpdate</code>, <code>03:59f3</code>
+|-
+| Hit type
+| <code>4</code> or <code>5</code>
+|}
+
+== How it works ==
+
+<code>BristlesUpdate</code> runs the shared horizontal patrol at 12/16 pixel per frame and sets the hit type in every frame, from the facing and the side on which the player is.
+
+== Hit type ==
+
+<code>4</code> in front (hurts, unless a Kong rolls or spins into it), <code>5</code> behind (always hurts). The types are explained in [[Collision (technical)|Collision]].
+
+== Parameters ==
+
+Four bytes: facing, mode, left bound, right bound. Bounds are blocks of 32 pixels relative to the block where the enemy starts.
+
+{| class="wikitable"
+|-
+! Parameters after the facing
+! Meaning
+! Main levels
+! Bonus stages
+|-
+| <code>$03, $00, $00</code>
+| turns only at walls and edges
+| 70
+| 0
+|-
+| <code>$01, $FF, $01</code>
+| patrols from 1 block to the left to 1 block to the right
+| 18
+| 0
+|-
+| <code>$02, $FE, $02</code>
+| patrols from 2 blocks to the left to 2 blocks to the right, and turns at walls and edges
+| 3
+| 0
+|-
+| <code>$00, $00, $00</code>
+| no bounds: turns at walls, walks off edges
+| 1
+| 0
+|}
+
+== Where it is used ==
+
+Counted from the level data of US v1.0: 92 in 20 main levels, none in bonus stages.
+
+{| class="wikitable"
+|-
+! Level
+! Number
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| 6
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| 2
+|-
+| [[Riverbank Riot (technical)|Riverbank Riot]]
+| 6
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| 8
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| 3
+|-
+| [[Surface Tension (technical)|Surface Tension]]
+| 5
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| 2
+|-
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]]
+| 9
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| 5
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| 2
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]]
+| 3
+|-
+| [[Tropical Tightropes (technical)|Tropical Tightropes]]
+| 1
+|-
+| [[Clifftop Critters (technical)|Clifftop Critters]]
+| 1
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| 4
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| 7
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| 1
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| 3
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| 5
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| 7
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| 12
+|}
+
+== Differences between the builds ==
+
+Placement, English prototype to v1.0: three Bristles in Miller Instinct, at (10,59), (12,43) and (14,43), and one in Barrel Boulevard got other movement settings.
+
+No difference in behavior between the five builds is known. From v1.0 on, all placements are the same in every build.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>BristlesInit</code>
+| <code>03:59de</code>
+| <code>03:59de</code>
+| <code>03:59e3</code>
+| <code>03:59de</code>
+| <code>03:59de</code>
+|-
+| <code>BristlesUpdate</code>
+| <code>03:59f3</code>
+| <code>03:59f3</code>
+| <code>03:59f8</code>
+| <code>03:59f3</code>
+| <code>03:59f3</code>
+|-
+| <code>BristlesAnim</code>
+| <code>03:5a27</code>
+| <code>03:5a27</code>
+| <code>03:5a2c</code>
+| <code>03:5a27</code>
+| <code>03:5a27</code>
+|-
+| <code>BristlesTurnAnim</code>
+| <code>03:5a39</code>
+| <code>03:5a39</code>
+| <code>03:5a3e</code>
+| <code>03:5a39</code>
+| <code>03:5a39</code>
+|-
+| <code>BristlesDefeatAnim</code>
+| <code>03:5a45</code>
+| <code>03:5a45</code>
+| <code>03:5a4a</code>
+| <code>03:5a45</code>
+| <code>03:5a45</code>
+|}
+
+== See also ==
+
+* [[Bristles]]
+* [[Collision (technical)|Collision]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Enemies]]

@@ -1,0 +1,102 @@
+[[File:DKL3 Rockface Chase.png|thumb|left|The whole level with its enemies and items]]
+'''Rockface Chase''' is the sixth level of [[Great Ape Lakes]] and the last one before the boss. The Kongs climb through a cliff in the rain, past 20 [[Klasp|Klasps]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Rockface Chase
+!
+|-
+| World
+| [[Great Ape Lakes]]
+|-
+| Setting
+| Cliff
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| No
+|-
+| Animal friends
+| None
+|-
+| Next level
+| [[Krazy Kaos]]
+|}
+
+== Overview ==
+
+The Kongs start at the bottom left. The way winds upward through paths and shafts with [[Rope|ropes]]. Klasps move along the stretched ropes in TNT barrels that explode when they are touched, so the Kongs have to change ropes at the right moment.
+
+After a first climb on the left side, the [[Star Barrel]] stands at the top of the path. From there the way goes down a shaft, along a row of [[Barrel Cannon|Barrel Cannons]], and up again on the right side. A long rope with four Klasps leads back to the left, and another shaft full of Klasps leads to the top. The [[Goal Flag|goal flag]] is at the top left.
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| On the path after the first shaft with ropes, before a slope
+|-
+| O
+| On the path with the [[Kobble]], before the Barrel Cannon that shoots up
+|-
+| N
+| At the left end of the low path below the last Barrel Cannon of the row
+|-
+| G
+| In a small opening above the long rope with four Klasps, guarded by a [[Knik-Knak]]
+|}
+
+=== DK Coin ===
+
+[[Koin]] stands at the bottom of the last pit before the goal. The [[Steel Keg]] is on a wooden platform on the right side of the pit. Throw it so that it bounces off the wall and hits Koin from behind.
+
+=== Bear Coins ===
+
+* Above the start: jump up from the wooden platform at the end of the first path.
+* Two in a pit below the long rope with four Klasps. A single Klasp moves on a short rope above them.
+* At the top right, at the left end of the top rope, near the second Bonus Barrel.
+
+== Bonus stages ==
+
+# '''Bash the Baddies!''' (20 seconds) Go up the shaft above the letter O. The [[Bonus Barrel]] is at its top on the right side, while the way on leads to the left. In the stage, defeat two [[Krimp|Krimps]] and three [[Buzz|Buzzes]], five enemies in all. Three Steel Kegs are there to be thrown.
+# '''Collect the Stars!''' (20 seconds) At the top of the level, go right instead of left, past two [[Re-Koil|Re-Koils]]. The Bonus Barrel is at the end, above three ropes with a Klasp on each. In the stage, collect all 27 stars on the ropes around a large rock. The [[Bonus Coin]] then appears at the bottom left.
+
+== Enemies ==
+
+* [[Buzz]] (7)
+* [[Klasp]] (20)
+* [[Knik-Knak]] (1)
+* [[Kobble]] (8)
+* [[Koin]] (1)
+* [[Kopter]] (2)
+* [[Krumple]] (1)
+* [[Krusha]] (1)
+* [[Re-Koil]] (4)
+* [[Sneek]] (2)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| 雨のロッククライミング
+| Rock Climbing in the Rain
+|}
+
+== See also ==
+
+* [[Rockface Chase (technical)]]
+
+[[Category:Levels]]
+[[Category:Great Ape Lakes]]

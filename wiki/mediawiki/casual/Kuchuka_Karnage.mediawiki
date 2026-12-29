@@ -1,0 +1,100 @@
+[[File:DKL3 Kuchuka Karnage.png|thumb|left|The whole level with its enemies and items]]
+'''Kuchuka Karnage''' is the second level of [[The Lost World]] in ''[[Donkey Kong Land III]]''. It is set in a factory and shares its name with the [[Kuchuka|Kuchukas]], two of which wait near the start.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Kuchuka Karnage
+!
+|-
+| World
+| [[The Lost World]]
+|-
+| Setting
+| Factory
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| No
+|-
+| Animal friends
+| None
+|-
+| Next level
+| [[Haunted Hollows]]
+|}
+
+== Overview ==
+
+The Kongs start at the bottom left and go right, climb at the right side, and come back left through the middle. After the [[Star Barrel]] in the middle, [[Barrel Cannon|Barrel Cannons]] lead up at the left side, and the last part runs right along the top to the goal. [[Karbine|Karbines]] shoot fireballs along the way, four [[Bazuka|Bazukas]] block the floors with barrels, and [[Klasp|Klasps]] patrol the [[Rope|ropes]] over the vats. [[Moving Platform|Moving platforms]] cross some of the gaps.
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| On a platform by the first rope, past two Karbines
+|-
+| O
+| In the shaft at the right side
+|-
+| N
+| In the upper left part, before the last stretch
+|-
+| G
+| Below a cannon that fires down, just before the goal
+|}
+
+=== DK Coin ===
+
+[[Koin]] stands to the right of the goal. The [[Steel Keg]] lies a little to the left of the goal. Carry it past the [[Goal Flag|goal flag]] and throw it over Koin, so that it bounces back and hits Koin from behind.
+
+=== Bear Coins ===
+
+* Two in a small room above the rope over the three vats, in the middle floor.
+
+== Bonus stages ==
+
+# '''Collect the Stars!''' (20 seconds) The [[Bonus Barrel]] hangs low over the vats, below the moving platforms in the lower right part. Bananas point down to it. In the stage, collect all 18 stars while avoiding a Bazuka, two Karbines and a Kuchuka.
+# '''Collect the Stars!''' (20 seconds) After the climb at the left side, a Barrel Cannon that the Kongs can aim gives a choice. Fire left instead of right to reach the Bonus Barrel in the top left corner. In the stage, fly up as [[Squawks]] past four Bazukas and collect all 13 stars. An extra life balloon is in the stage too.
+
+== Enemies ==
+
+* [[Bazuka]] (4)
+* [[Bristles]] (1)
+* [[Buzz]] (4)
+* [[Karbine]] (10)
+* [[Klasp]] (4)
+* [[Knik-Knak]] (1)
+* [[Kobble]] (1)
+* [[Koin]] (1)
+* [[Krusha]] (1)
+* [[Kuchuka]] (2)
+* [[Re-Koil]] (2)
+* [[Sneek]] (4)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| クチャカのぎゃくしゅう
+| Kuchuka Strikes Back
+|}
+
+== See also ==
+
+* [[Kuchuka Karnage (technical)]]
+
+[[Category:Levels]]
+[[Category:The Lost World]]

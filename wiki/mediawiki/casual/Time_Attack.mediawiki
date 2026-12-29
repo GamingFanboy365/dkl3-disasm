@@ -1,0 +1,97 @@
+[[File:DKL3 Time Attack.png|thumb|left|The background of the course menu]]
+'''Time Attack''' is a mode in which 12 levels are played against the clock. It opens after [[K. Rool's Last Stand]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Time Attack
+!
+|-
+| Opened by
+| Winning [[K. Rool's Last Stand]]
+|-
+| Courses
+| 12
+|-
+| Worth
+| Up to 6% of the [[Completion|completion]]
+|}
+
+== How it works ==
+
+After his last defeat [[Baron K. Roolenstein]] hands over his own watches and dares the Kongs to beat his times. From then on the menu appears whenever that save file is opened. RE-ENTER GAME, the last line, goes on to the normal game.
+
+* Dixie leads and Kiddy follows.
+* The clock starts at once and stops at the [[Goal Flag|goal flag]].
+* Losing a life ends the run. So does pausing and pressing Select.
+* A course counts as beaten when the time is better than the one in the list. The new time then takes its place and is saved.
+
+== Courses ==
+
+{| class="wikitable"
+|-
+! Course
+! Level
+! style="text-align: right;"| Time to beat
+|-
+| STILT
+| [[Ford Knocks]]
+| style="text-align: right;"| 0:48
+|-
+| MILL
+| [[Liftshaft Lottery]]
+| style="text-align: right;"| 1:30
+|-
+| SNOW
+| [[Polar Pitfalls]]
+| style="text-align: right;"| 0:53
+|-
+| RIVER
+| [[Riverbank Riot]]
+| style="text-align: right;"| 0:55
+|-
+| CORAL
+| [[Seabed Shanty]]
+| style="text-align: right;"| 1:20
+|-
+| TREE
+| [[Simian Shimmy]]
+| style="text-align: right;"| 1:22
+|-
+| CLIFF
+| [[Clifftop Critters]]
+| style="text-align: right;"| 1:20
+|-
+| MACHINE
+| [[Bazuka Bombard]]
+| style="text-align: right;"| 1:40
+|-
+| FALLS
+| [[Rickety Rapids]]
+| style="text-align: right;"| 2:00
+|-
+| CAVE
+| [[Stalagmite Frights]]
+| style="text-align: right;"| 1:45
+|-
+| JUNGLE
+| [[Tropical Tightropes]]
+| style="text-align: right;"| 0:58
+|-
+| TUBE
+| [[Whiplash Dash]]
+| style="text-align: right;"| 0:46
+|}
+
+== Reward ==
+
+Every beaten course adds half a percent to a file that is otherwise complete. Beating all twelve shows a trophy with the words &quot;CONGRATULATIONS, GAME COMPLETED!&quot;
+
+== Good to know ==
+
+In the first English release a slightly slower run can replace the record, if both times have the same minutes and seconds. See [[Glitches]]. The Japanese version leaves out the line that shows the last time.
+
+== See also ==
+
+* [[Time Attack (technical)]]
+
+[[Category:Places and modes]]

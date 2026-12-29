@@ -1,0 +1,40 @@
+[[File:DKL3 DK Coin.png|thumb|left|A spinning DK Coin]]
+A '''DK Coin''' is a large coin with the letters DK cut out of it. ''[[Donkey Kong Land III]]'' has 42 of them.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! DK Coin
+!
+|-
+| Number
+| 42
+|-
+| In levels
+| 36, one in each normal level
+|-
+| From Bear
+| 6, one in each shop
+|-
+| Used for
+| Entry to the [[The Lost World|Lost World]] and the last boss
+|}
+
+== Where they are ==
+
+In 33 levels [[Koin]], a Kremling, holds the coin like a shield. Koin always turns to face the Kongs, so a [[Steel Keg]] has to be thrown over Koin and come back from the wall behind. The three underwater reef levels have no Koin. There the coin lies in the open: [[Seabed Shanty]], [[Coral Quarrel]], [[Deep Reef Grief]].
+
+The other six come from the [[Card matching game|card-matching game]] in the [[Sheepy Shop]]. One pair of cards in each shop holds a DK Coin. It counts even when the game is lost afterwards.
+
+A coin that was already found is shown crossed out in the reef levels.
+
+== What they are for ==
+
+* '''35 DK Coins''' open the way into the Lost World. That is every coin of the first five worlds, shops included.
+* '''All 42''', together with the six [[Watch|watches]], are needed for the fight in [[K. Rool's Last Stand]].
+* A level with its DK Coin and both [[Bonus Coin|Bonus Coins]] gets a different [[Goal Flag|goal flag]].
+
+== See also ==
+
+* [[DK Coin (technical)]]
+
+[[Category:Items]]

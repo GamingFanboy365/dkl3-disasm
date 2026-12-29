@@ -1,0 +1,62 @@
+[[File:DKL3 Barbos's Bastion.png|thumb|left|The arena, with the barrel where the Kongs start]]
+'''Barbos's Bastion''' is the boss level of [[Cape Codswallop]] in ''[[Donkey Kong Land III]]''. The Kongs fight [[Barbos]] here, the first boss of the game.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Barbos's Bastion
+!
+|-
+| World
+| [[Cape Codswallop]]
+|-
+| Setting
+| Underwater coral reef
+|-
+| Boss
+| [[Barbos]]
+|-
+| Bonus stages
+| None
+|-
+| Animal friends
+| [[Enguarde]]
+|-
+| Previous level
+| [[Liftshaft Lottery]]
+|-
+| Next level
+| [[Coral Quarrel]] in [[Primate Plains]]
+|}
+
+== Overview ==
+
+The arena is a small underwater cave in the coral, closed on the left and little wider than the screen. The Kongs start right at an [[Animal Barrel]] on the left side, so they are [[Enguarde]] from the first moment. Barbos waits on the right.
+
+For the fight itself, see [[Barbos]].
+
+There are no KONG Letters, coins, [[Banana|bananas]] or [[DK Barrel|DK Barrels]], and there is no checkpoint.
+
+== After the fight ==
+
+Defeating Barbos takes the Kongs back to the map of the [[Northern Kremisphere]] and opens the way to Primate Plains. From then on, the teleporter in the [[Sheepy Shop|Sheepy Shops]] works as well.
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| みさきのばんにん バーボス
+| Guardian of the Cape, Barbos
+|}
+
+== See also ==
+
+* [[Barbos's Bastion (technical)]]
+
+[[Category:Levels]]
+[[Category:Bosses]]
+[[Category:Cape Codswallop]]

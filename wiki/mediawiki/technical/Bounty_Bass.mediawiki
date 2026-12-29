@@ -1,0 +1,153 @@
+'''Bounty Bass''' is an enemy object of ''[[Donkey Kong Land III]]''. For a description of the enemy in play, see [[Bounty Bass]]. How objects work in general is described in [[Object system (technical)|Object System]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bounty Bass
+!
+|-
+| Object type
+| <code>OBJ_BOUNTY_BASS</code> (<code>$21</code>)
+|-
+| Sprite
+| <code>SPR_BOUNTY_BASS</code> (<code>$0A</code>)
+|-
+| Set up
+| <code>BountyBassInit</code>, <code>03:56d6</code>
+|-
+| Every frame
+| <code>BountyBassUpdate</code>, <code>03:56eb</code>
+|-
+| Hit type
+| <code>2</code>
+|}
+
+== How it works ==
+
+<code>BountyBassUpdate</code> runs the shared horizontal patrol at 10/16 pixel per frame. It does not look at the position of the player.
+
+== Hit type ==
+
+<code>2</code>: hurts, unless a Kong jumps on it or rolls or spins into it. A swimming Kong has no attack, so every contact hurts. The types are explained in [[Collision (technical)|Collision]].
+
+== Parameters ==
+
+Four bytes: facing, mode, left bound, right bound. Bounds are blocks of 32 pixels relative to the block where the enemy starts.
+
+{| class="wikitable"
+|-
+! Parameters after the facing
+! Meaning
+! Main levels
+! Bonus stages
+|-
+| <code>$01, $FF, $01</code>
+| patrols from 1 block to the left to 1 block to the right
+| 43
+| 5
+|-
+| <code>$01, $FE, $02</code>
+| patrols from 2 blocks to the left to 2 blocks to the right
+| 1
+| 0
+|}
+
+== Where it is used ==
+
+Counted from the level data of US v1.0: 44 in 7 main levels, 5 in 2 bonus stages.
+
+{| class="wikitable"
+|-
+! Level
+! Number
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| 7
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| 9
+|-
+| [[Riverbank Riot (technical)|Riverbank Riot]]
+| 3
+|-
+| [[Surface Tension (technical)|Surface Tension]]
+| 12
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| 9
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| 1
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| 3
+|}
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]], bonus stage 1
+| 2
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]], bonus stage 2
+| 3
+|}
+
+== Differences between the builds ==
+
+No difference in behavior between the five builds is known. From v1.0 on, all placements are the same in every build.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>BountyBassInit</code>
+| <code>03:56d6</code>
+| <code>03:56d6</code>
+| <code>03:56db</code>
+| <code>03:56d6</code>
+| <code>03:56d6</code>
+|-
+| <code>BountyBassUpdate</code>
+| <code>03:56eb</code>
+| <code>03:56eb</code>
+| <code>03:56f0</code>
+| <code>03:56eb</code>
+| <code>03:56eb</code>
+|-
+| <code>BountyBassAnim</code>
+| <code>03:56f9</code>
+| <code>03:56f9</code>
+| <code>03:56fe</code>
+| <code>03:56f9</code>
+| <code>03:56f9</code>
+|-
+| <code>BountyBassTurnAnim</code>
+| <code>03:5707</code>
+| <code>03:5707</code>
+| <code>03:570c</code>
+| <code>03:5707</code>
+| <code>03:5707</code>
+|-
+| <code>BountyBassDefeatAnim</code>
+| <code>03:5713</code>
+| <code>03:5713</code>
+| <code>03:5718</code>
+| <code>03:5713</code>
+| <code>03:5713</code>
+|}
+
+== See also ==
+
+* [[Bounty Bass]]
+* [[Collision (technical)|Collision]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Enemies]]

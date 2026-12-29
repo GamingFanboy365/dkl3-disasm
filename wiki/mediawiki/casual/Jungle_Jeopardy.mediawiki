@@ -1,0 +1,98 @@
+[[File:DKL3 Jungle Jeopardy.png|thumb|left|The whole level with its enemies and items]]
+'''Jungle Jeopardy''' is the first level of [[Great Ape Lakes]]. It leads through a jungle with hills, gaps and [[Rope|ropes]] stretched between trees.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Jungle Jeopardy
+!
+|-
+| World
+| [[Great Ape Lakes]]
+|-
+| Setting
+| Jungle
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| No
+|-
+| Animal friends
+| None
+|-
+| Next level
+| [[Footloose Falls]]
+|}
+
+== Overview ==
+
+The path goes to the right. [[Bristles]] and [[Sneek|Sneeks]] appear all through the level. At the first wide gap, two ropes hang above each other between two trees, with a pair of [[Buzz|Buzzes]] on each. More ropes with Buzzes follow later. All of them move and carry the Kongs to the right.
+
+The [[Star Barrel]] stands on a hill in the middle of the level. After it, a [[Barrel Cannon]] helps the Kongs over a gap and up to a higher part, where three [[Re-Koil|Re-Koils]] bounce around. The [[Goal Flag|goal flag]] is at the end on the right.
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| Above the path at the end of the first flat stretch, before it drops to the [[Kobble]]
+|-
+| O
+| On the lower of the two ropes shortly before the Star Barrel
+|-
+| N
+| On the high ground after the Star Barrel, just before the first Re-Koil
+|-
+| G
+| On a hilltop in the second half, close to the second Re-Koil
+|}
+
+=== DK Coin ===
+
+[[Koin]] stands in a dip near the end. The [[Steel Keg]] is farther right, just before the goal flag. Carry it back and throw it so that it bounces off the slope and hits Koin from behind.
+
+=== Bear Coin ===
+
+On a high rope above the platform with a [[Krusha]], in the first half.
+
+== Bonus stages ==
+
+# '''Collect the Stars!''' (20 seconds) The [[Bonus Barrel]] hangs low in the first wide gap. A line of bananas leads down from the ropes to it. In the stage, climb along two ropes past three Buzzes and collect all 18 stars. The [[Bonus Coin]] then appears on the ground to the right.
+# '''Find the Token!''' (30 seconds) The Bonus Barrel is hidden underground, below the ground after the last gap. Two ways lead there. In the gap with the visible Barrel Cannon, an invisible cannon low at the right side carries the Kongs on a long ride under the ground, past some bananas. Falling into the last gap, the one with the [[Knik-Knak]], also works, because an invisible cannon there fires straight into the barrel. In the stage, cross the gaps on five [[Crumbling Platform|Crumbling Platforms]] while two [[Bazuka|Bazukas]] fire barrels.
+
+== Enemies ==
+
+* [[Bristles]] (9)
+* [[Buzz]] (9)
+* [[Knik-Knak]] (1)
+* [[Kobble]] (1)
+* [[Koin]] (1)
+* [[Krusha]] (2)
+* [[Re-Koil]] (3)
+* [[Sneek]] (12)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| きけんなジャングル
+| Dangerous Jungle
+|}
+
+== See also ==
+
+* [[Jungle Jeopardy (technical)]]
+
+[[Category:Levels]]
+[[Category:Great Ape Lakes]]

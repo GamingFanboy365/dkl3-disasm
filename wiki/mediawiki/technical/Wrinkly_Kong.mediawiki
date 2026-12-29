@@ -1,0 +1,59 @@
+'''Wrinkly Kong''' is an object that only plays an animation. The texts and the saving are run by a shop script in bank <code>$02</code>, the same script system that [[Bear (technical)|Bear]] uses. For a description, see [[Wrinkly Kong]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Wrinkly Kong
+!
+|-
+| Object type
+| <code>$41</code>, <code>OBJTYPE_WRINKLY</code>
+|-
+| Start routine
+| <code>WrinklyInit</code>, <code>03:679e</code>
+|-
+| Update routine
+| <code>WrinklyUpdate</code>, <code>03:67b4</code> (does nothing)
+|-
+| Sprite
+| <code>$2F</code>, 4 frames
+|}
+
+The animation shows frames 0-3 with 6 ticks each and then with 3 ticks each. <code>WrinklyUpdate</code> is shared with Bear and the unused standing Dixie.
+
+The texts are <code>TextWrinklyGreeting1</code>, <code>TextWrinklyGreeting2</code> and <code>TextWrinklySaved</code>. The menu text is <code>TextMenuSaveLeave</code>. For the layout of a save file, see [[Save data (technical)|Save Data]].
+
+== Differences between builds ==
+
+Both Japanese versions have one greeting (<code>TextWrinklyGreeting1</code>, <code>1f:62b4</code> in the Color release) and no text about tea.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>WrinklyInit</code>
+| <code>03:679e</code>
+| <code>03:679e</code>
+| <code>03:679e</code>
+| <code>03:679e</code>
+| <code>03:679e</code>
+|-
+| <code>WrinklyUpdate</code>
+| <code>03:67b4</code>
+| <code>03:67b4</code>
+| <code>03:67b4</code>
+| <code>03:67b4</code>
+| <code>03:67b4</code>
+|}
+
+== See also ==
+
+* [[Wrinkly Kong]]
+* [[Wrinkly Refuge (technical)|Wrinkly Refuge]]
+
+[[Category:Technical]]
+[[Category:Characters]]

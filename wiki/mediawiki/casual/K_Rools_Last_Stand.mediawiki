@@ -1,0 +1,52 @@
+[[File:DKL3 K. Rool's Last Stand.png|thumb|left|The arena]]
+'''K. Rool's Last Stand''' is the boss stage of [[The Lost World]] and the last stage of ''[[Donkey Kong Land III]]''. The Kongs fight Baron K. Roolenstein, better known as King K. Rool, for the second time.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! K. Rool's Last Stand
+!
+|-
+| World
+| [[The Lost World]]
+|-
+| Setting
+| Cave
+|-
+| Boss
+| [[Baron K. Roolenstein]]
+|-
+| Needed to enter
+| All 42 [[DK Coin|DK Coins]] and 6 [[Watch|watches]]
+|-
+| Bonus stages
+| None
+|}
+
+== Arena ==
+
+The arena is a cave with one stretch of floor in the middle. There is a pit at each side, and falling in is deadly. K. Rool starts in the air at the right side. For the fight itself, see Baron K. Roolenstein.
+
+== After the fight ==
+
+K. Rool hands over the six watches in a farewell scene and dares the Kongs to beat the time trial. This opens [[Time Attack]].
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| さいごのたいけつ!!クルール
+| Final Showdown!! K. Rool
+|}
+
+== See also ==
+
+* [[Baron K. Roolenstein]]
+* [[K. Rool's Last Stand (technical)]]
+
+[[Category:Levels]]
+[[Category:The Lost World]]

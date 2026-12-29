@@ -1,0 +1,205 @@
+'''Koin''' is an enemy object of ''[[Donkey Kong Land III]]''. For a description of the enemy in play, see [[Koin]]. How objects work in general is described in [[Object system (technical)|Object System]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Koin
+!
+|-
+| Object type
+| <code>OBJ_KOIN</code> (<code>$33</code>)
+|-
+| Sprite
+| <code>SPR_KOIN</code> (<code>$17</code>)
+|-
+| Set up
+| <code>KoinInit</code>, <code>03:5e97</code>
+|-
+| Every frame
+| <code>KoinUpdate</code>, <code>03:5ea7</code>
+|-
+| Hit type
+| <code>6</code> or <code>8</code>
+|}
+
+== How it works ==
+
+<code>KoinUpdate</code> never moves the object. In every frame it takes the distance to the player and looks up a frame in <code>KoinFacingTable</code> (<code>03:7400</code>): frame 0 is the shield held to the side, frame 9 straight up. From frame 6 on the hit type is <code>8</code>, so the shield is a platform; below that it is <code>6</code>, which pushes back without damage.
+
+It then checks the other objects for a Steel Keg (type byte <code>$1B</code>):
+
+* The keg must be moving in the direction in which Koin faces. A keg that comes toward the shield is stopped and falls out of the level.
+* If the shield frame is 8 or 9, the direction does not matter.
+
+On a hit, <code>KoinDefeatAnim</code> plays and <code>OBJ_COIN_2</code> is made with parameter 2, a DK Coin.
+
+Confirmed in the emulator: wooden barrel, jump and roll have no effect; a keg thrown at the shield falls out of the level; a keg moving in the direction in which Koin faces beats it, and the coin appears.
+
+== Hit type ==
+
+<code>6</code> (pushes, no damage) or <code>8</code> (platform), by shield frame. The types are explained in [[Collision (technical)|Collision]].
+
+== Parameters ==
+
+None are used.
+
+== Where it is used ==
+
+Counted from the level data of US v1.0: 33 in 33 main levels, none in bonus stages.
+
+{| class="wikitable"
+|-
+! Level
+! Number
+|-
+| [[Red Wharf (technical)|Red Wharf]]
+| 1
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| 1
+|-
+| [[Total Rekoil (technical)|Total Rekoil]]
+| 1
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| 1
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| 1
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| 1
+|-
+| [[Jetty Jitters (technical)|Jetty Jitters]]
+| 1
+|-
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| 1
+|-
+| [[Riverbank Riot (technical)|Riverbank Riot]]
+| 1
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| 1
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| 1
+|-
+| [[Vertigo Verge (technical)|Vertigo Verge]]
+| 1
+|-
+| [[Polar Pitfalls (technical)|Polar Pitfalls]]
+| 1
+|-
+| [[Surface Tension (technical)|Surface Tension]]
+| 1
+|-
+| [[Tundra Blunda (technical)|Tundra Blunda]]
+| 1
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| 1
+|-
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]]
+| 1
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| 1
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| 1
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]]
+| 1
+|-
+| [[Rockface Chase (technical)|Rockface Chase]]
+| 1
+|-
+| [[Tropical Tightropes (technical)|Tropical Tightropes]]
+| 1
+|-
+| [[Clifftop Critters (technical)|Clifftop Critters]]
+| 1
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| 1
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| 1
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| 1
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| 1
+|-
+| [[Whiplash Dash (technical)|Whiplash Dash]]
+| 1
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| 1
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| 1
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| 1
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| 1
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| 1
+|}
+
+== Differences between the builds ==
+
+Placement, English prototype to v1.0: the Koin in Haunted Hollows was moved one block to the left together with its Steel Keg, and the one in Kuchuka Karnage was moved. The sprite tiles contain two unused drawings of Koin falling away from the shield, <code>Tiles_UnusedKoinTumble</code>.
+
+No difference in behavior between the five builds is known. From v1.0 on, all placements are the same in every build.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>KoinInit</code>
+| <code>03:5e97</code>
+| <code>03:5e97</code>
+| <code>03:5e97</code>
+| <code>03:5e97</code>
+| <code>03:5e97</code>
+|-
+| <code>KoinUpdate</code>
+| <code>03:5ea7</code>
+| <code>03:5ea7</code>
+| <code>03:5ea7</code>
+| <code>03:5ea7</code>
+| <code>03:5ea7</code>
+|-
+| <code>KoinAnim</code>
+| <code>03:5f7c</code>
+| <code>03:5f7c</code>
+| <code>03:5f7c</code>
+| <code>03:5f7c</code>
+| <code>03:5f7c</code>
+|-
+| <code>KoinDefeatAnim</code>
+| <code>03:5f83</code>
+| <code>03:5f83</code>
+| <code>03:5f83</code>
+| <code>03:5f83</code>
+| <code>03:5f83</code>
+|}
+
+== See also ==
+
+* [[Koin]]
+* [[Collision (technical)|Collision]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Enemies]]

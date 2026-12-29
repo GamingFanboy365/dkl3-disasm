@@ -1,0 +1,172 @@
+[[File:DKL3 Steel Keg.png|thumb|left|The Steel Keg, standing and rolling]]
+A '''Steel Keg''' is a metal barrel that does not break when it hits an enemy. In ''[[Donkey Kong Land III]]'' it is mostly used to win a [[DK Coin]] from [[Koin]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Steel Keg
+!
+|-
+| Use
+| Throw it at enemies or over Koin
+|-
+| Bounces back
+| Once, from a wall
+|-
+| Number
+| 45 in levels, 4 in bonus stages
+|}
+
+== How it works ==
+
+Hold B to pick the keg up and let go to throw it. It rolls over the ground and knocks out every enemy in its way. When it meets a wall it turns around and rolls back. At the second wall it drops off the screen. In water it falls away as well.
+
+Koin holds the DK Coin like a shield and always faces the Kongs. The keg has to come from behind, so it is thrown over Koin against the wall on the other side.
+
+== Levels ==
+
+Every level with a Koin has at least one Steel Keg. The three underwater reef levels have none.
+
+{| class="wikitable"
+|-
+! Level
+! style="text-align: right;"| In the level
+! style="text-align: right;"| Bonus stage 1
+|-
+| [[Red Wharf]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Ford Knocks]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+|-
+| [[Total Rekoil]]
+| style="text-align: right;"| 4
+| style="text-align: right;"| 1
+|-
+| [[Koco Channel]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Liftshaft Lottery]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+|-
+| [[Minky Mischief]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Jetty Jitters]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Black Ice Blitz]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Riverbank Riot]]
+| style="text-align: right;"| 4
+| style="text-align: right;"| -
+|-
+| [[Miller Instinct]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Rocketeer Rally]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Vertigo Verge]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+|-
+| [[Polar Pitfalls]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Surface Tension]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+|-
+| [[Tundra Blunda]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Redwood Rampage]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Jungle Jeopardy]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Footloose Falls]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Karbine Kaos]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Simian Shimmy]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Rockface Chase]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 3
+|-
+| [[Tropical Tightropes]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Clifftop Critters]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+|-
+| [[Rickety Rapids]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Bazuka Bombard]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+|-
+| [[Ugly Ducting]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Stalagmite Frights]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Whiplash Dash]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Kuchuka Karnage]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Haunted Hollows]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Rainforest Rumble]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Barrel Boulevard]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Ghoulish Grotto]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|}
+
+== See also ==
+
+* [[Steel Keg (technical)]]
+
+[[Category:Barrels]]

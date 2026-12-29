@@ -1,0 +1,232 @@
+'''Redwood Rampage''' is stage <code>$10</code> in the code of ''Donkey Kong Land III''. This page lists what the ROM stores about it. For a description of the level, see [[Redwood Rampage]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Redwood Rampage
+!
+|-
+| World
+| [[Blackforest Plateau (technical)|Blackforest Plateau]], map point 8
+|-
+| Level ID
+| <code>$10</code>
+|-
+| Header
+| <code>LevelHeader_RedwoodRampage</code>, <code>10:4227</code>
+|-
+| Map
+| <code>Map_RedwoodRampage</code>, <code>17:6487</code>
+|-
+| Size
+| 55 x 39 blocks (1760 x 1248 pixels)
+|-
+| Tileset
+| <code>Tree</code>
+|-
+| Song
+| <code>$0E</code>, <code>SONG_TREE</code>
+|-
+| Flags
+| <code>$00</code>
+|-
+| Water line
+| none
+|-
+| Start
+| (3,3)
+|-
+| Checkpoint
+| (31,10)
+|-
+| Deadly depth
+| <code>$0500</code> pixels
+|}
+
+Positions are blocks of 32 x 32 pixels, counted from the top left corner, starting at (0,0). All data is for US v1.0.
+
+== Items ==
+
+{| class="wikitable"
+|-
+! Item
+! Where
+|-
+| Letter K
+| (4,8)
+|-
+| Letter O
+| (24,6)
+|-
+| Letter N
+| (35,2)
+|-
+| Letter G
+| (41,20)
+|-
+| DK coin
+| (16,10), on Koin's lid
+|-
+| Extra life balloon
+| (9,11), (39,12)
+|-
+| Single bananas
+| 76
+|}
+
+== Enemies ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Bristles
+| style="text-align: right;"| 2
+| (49,7), (17,35)
+|-
+| Buzz
+| style="text-align: right;"| 9
+| (36,3), (44,9), (40,18), (44,19), (12,22), (44,23), (12,24), (12,30), (12,32)
+|-
+| Buzz (vertical)
+| style="text-align: right;"| 10
+| (31,3), (8,6), (3,8), (35,11), (43,13), (25,14), (37,14), (19,25), (36,26), (39,27)
+|-
+| Koin
+| style="text-align: right;"| 1
+| (16,10)
+|-
+| Minky
+| style="text-align: right;"| 9
+| (29,13), (27,16), (29,18), (5,22), (29,23), (3,24), (27,27), (29,31), (27,34)
+|-
+| Nid
+| style="text-align: right;"| 3
+| (19,11), (20,15), (7,17)
+|-
+| Sneek
+| style="text-align: right;"| 5
+| (11,3), (20,19), (8,27), (20,29), (44,29)
+|}
+
+== Barrels and other objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Animal Barrel
+| style="text-align: right;"| 1
+| (33,4) Squawks
+|-
+| Bonus Barrel
+| style="text-align: right;"| 2
+| (5,19) bonus stage 1; (41,24) bonus stage 2, hidden
+|-
+| DK Barrel
+| style="text-align: right;"| 2
+| (8,2), (37,6)
+|-
+| Goal Flag
+| style="text-align: right;"| 1
+| (52,7)
+|-
+| No Animal Sign
+| style="text-align: right;"| 2
+| (48,7), (29,11)
+|-
+| Star Barrel
+| style="text-align: right;"| 1
+| (31,10)
+|-
+| Steel Keg
+| style="text-align: right;"| 1
+| (15,9)
+|}
+
+== Bonus stages ==
+
+{| class="wikitable"
+|-
+! Stage
+! Goal
+! style="text-align: right;"| Time
+! Size
+! Entrance
+! Bonus coin
+|-
+| <code>RedwoodRampage_Bonus1</code>
+| Find the Token
+| style="text-align: right;"| 30
+| 14 x 28
+| (5,19)
+| (12,19)
+|-
+| <code>RedwoodRampage_Bonus2</code>
+| Bash the Baddies (8)
+| style="text-align: right;"| 40
+| 14 x 26
+| (41,24) hidden
+| (12,24)
+|}
+
+The time is counted in steps of 64 frames, a little over a second each.
+
+* Bonus stage 1 holds: 8 Minky.
+* Bonus stage 2 holds: 3 Buzz, 5 Buzz (vertical), 1 Extra Life Balloon.
+
+== Differences between versions ==
+
+* '''English prototype to v1.0:''' Sneek at (36,23) removed; a Buzz moved down one block; 2 blocks.
+* '''Bonus stage 1, English prototype to v1.0:''' one block.
+* The Japanese versions have the same map and objects as v1.1.
+* The Japanese name is レッドウッドで大あばれ (&quot;Rampage in the Redwoods&quot;).
+
+{| class="wikitable"
+|-
+! Build
+! Header
+! Map
+|-
+| US v1.0
+| <code>10:4227</code>
+| <code>17:6487</code>
+|-
+| US v1.1
+| <code>10:4227</code>
+| <code>17:64a0</code>
+|-
+| English prototype
+| <code>10:4227</code>
+| <code>17:6486</code>
+|-
+| Japanese prototype
+| <code>10:4227</code>
+| <code>17:64a0</code>
+|-
+| Japanese release
+| <code>10:4229</code>
+| <code>17:64a0</code>
+|}
+
+== Notes ==
+
+* Bonus stage 2 asks for eight Buzzes but has no Barrel. A Buzz is only defeated by thrown objects and shots, so the stage depends on entering it as Squawks. The animal form is kept in <code>wCharacterBeforeBonus</code> when a bonus stage starts.
+* The two No Animal Signs enclose the part for Squawks: (29,11) lies before the Animal Barrel, (48,7) before the goal.
+
+== Pictures ==
+
+<code>python3 tools/extract_assets.py --only levels us</code> writes the map to <code>assets/us/levels/main/16_RedwoodRampage.png</code>.
+
+== See also ==
+
+* [[Redwood Rampage]], the player's article
+* [[Level format (technical)|Level format]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Levels]]
+[[Category:Blackforest Plateau]]

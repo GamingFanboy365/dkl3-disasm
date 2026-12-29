@@ -1,0 +1,122 @@
+'''Colors''' come from three systems: the grey shades of the Game Boy, the palettes sent to a Super Game Boy, and the color palettes of the Japanese Game Boy Color release.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Color and palettes
+!
+|-
+| Game Boy
+| <code>SetBGP</code> <code>00:3909</code>, <code>SetOBP0</code>, <code>SetOBP1</code>
+|-
+| Super Game Boy
+| <code>SGBPalettePointers</code>, <code>04:4283</code>
+|-
+| Game Boy Color, levels
+| <code>LevelPalettePointers</code>, <code>10:4b39</code> (<code>jp</code>)
+|-
+| Game Boy Color, sprites
+| <code>06:7e60</code>, <code>SpritePaletteTable</code> <code>06:7ea0</code> (<code>jp</code>)
+|-
+| Format of a color
+| RGB555, low byte first
+|}
+
+== Game Boy ==
+
+A palette byte holds four shades of 2 bits, color 0 in the lowest bits. 0 is white, 3 is black.
+
+{| class="wikitable"
+|-
+! Register
+! style="text-align: right;"| Value
+! Colors 0 to 3
+|-
+| Background, levels
+| style="text-align: right;"| <code>$1B</code>
+| Black, dark, light, white
+|-
+| Sprites 0
+| style="text-align: right;"| <code>$6C</code>
+| Clear, black, dark, light
+|-
+| Sprites 1
+| style="text-align: right;"| <code>$1C</code>
+| Clear, black, light, white
+|-
+| Background during pause and below the water line
+| style="text-align: right;"| <code>$6F</code>
+| Black, black, dark, light
+|}
+
+Nearly all sprites use the first sprite palette. [[Minky (technical)|Minky]] and the [[Crumbling Platform (technical)|crumbling platform]] use the second.
+
+When a screen appears, <code>BlankPalettes</code> first sets all colors to black. <code>wBlankTimer</code> counts five frames, and <code>UpdateFadeIn</code> then sets the palettes above.
+
+If the game runs on a Super Game Boy, <code>SetBGP</code>, <code>SetOBP0</code> and <code>SetOBP1</code> write the complement of the value. Color 0 is then the lightest, and the packets have their colors in that order.
+
+== Changes inside a frame ==
+
+The status bar has its own background palette. The STAT interrupt (<code>00:360d</code>) fires at its first line, turns the sprites off and writes <code>hHudPalette</code>.
+
+In Haunted Hollows and Ugly Ducting, header flag bit 6 asks for a second change at the water line. K. Rool Duel has the bit too, but no water. The same interrupt then switches to <code>$6F</code> there and sets itself up again for the status bar. <code>UpdateWaterlinePalette</code> computes the line each frame.
+
+== Super Game Boy ==
+
+62 entries give a palette for each level, world map and menu, see [[Super Game Boy (technical)|Super Game Boy]].
+
+== Game Boy Color ==
+
+A color is a 16-bit number: red in bits 0-4, green in 5-9, blue in 10-14. To get 8 bits per part, a value v can be turned into v x 255 / 31.
+
+{| class="wikitable"
+|-
+! Data
+! Place
+! Contents
+|-
+| Tileset attributes
+| Banks <code>20</code>, <code>21</code>
+| One byte per tile of each block; bits 0-2 are the palette
+|-
+| Tileset palettes
+| From <code>21:4ffb</code>
+| 12 x 64 bytes: 8 palettes of 4 colors. The first is Coral
+|-
+| Screen palettes
+| From <code>21:52fb</code>
+| 64 bytes per screen
+|-
+| Screen attributes
+| Bank <code>22</code>
+| Width, height, then one byte per tile
+|-
+| Sprite palettes
+| <code>06:7e60</code>
+| 8 palettes
+|-
+| Sprite to palette
+| <code>06:7ea0</code>
+| One byte per sprite
+|-
+| White
+| <code>21:5c3b</code>
+| Used to blank the screen
+|}
+
+<code>LoadBGPalettes</code> writes 64 bytes to the background palettes, and <code>CopyAttributeMap</code> fills VRAM bank 1. Below the water line only one color is changed instead of a whole palette.
+
+== Differences between versions ==
+
+* The four Game Boy builds share the values above.
+* US v1.1 moves the colored area of the title one row down on the Super Game Boy.
+* The Japanese release has no Super Game Boy data.
+
+== See also ==
+
+* [[Super Game Boy (technical)|Super Game Boy]]
+* [[Tileset format (technical)|Tileset format]]
+* [[Donkey Kong GB: Dinky Kong & Dixie Kong (technical)|Donkey Kong GB]]
+
+[[Category:Technical]]
+[[Category:Formats]]
+[[Category:Engine]]

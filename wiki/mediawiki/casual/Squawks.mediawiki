@@ -1,0 +1,100 @@
+[[File:DKL3 Squawks.png|thumb|left|Squawks flying and spitting]]
+'''Squawks''' is a parrot and one of the four [[Animal Friends|animal friends]] in ''[[Donkey Kong Land III]]''. Squawks is the only friend that can fly, and spits eggs at enemies.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Squawks
+!
+|-
+| Kind
+| Parrot
+|-
+| Attack
+| Egg
+|-
+| Animal Barrels
+| 9, and 2 in bonus stages
+|-
+| Name in Japan
+| スコークス
+|}
+
+== Moves ==
+
+{| class="wikitable"
+|-
+! Move
+! Buttons
+|-
+| Fly
+| Left or Right, faster with B held
+|-
+| Flap up
+| A, again and again to climb
+|-
+| Sink faster
+| Down
+|-
+| Spit an egg
+| B
+|}
+
+Without a press of A Squawks slowly sinks. The egg flies forward in an arc and defeats many enemies. Squawks cannot defeat an enemy by landing on it, so the egg is the only attack.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! style="text-align: right;"| In the level
+! style="text-align: right;"| Bonus stage 2
+|-
+| [[Minky Mischief]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+|-
+| [[Miller Instinct]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+|-
+| [[Redwood Rampage]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Ugly Ducting]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 1
+|-
+| [[Kuchuka Karnage]]
+| style="text-align: right;"| -
+| style="text-align: right;"| 1
+|-
+| [[Rainforest Rumble]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Ghoulish Grotto]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| スコークス
+| Squawks
+|}
+
+The Japanese name of [[Miller Instinct]] is スコークスのすいしゃごや, &quot;Squawks's Water Mill&quot;.
+
+== See also ==
+
+* [[Squawks (technical)]]
+
+[[Category:Animal friends]]

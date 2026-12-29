@@ -1,0 +1,127 @@
+[[File:DKL3 Bear.png|thumb|left|Bear behind the counter]]
+'''Bear''' is the shopkeeper in ''[[Donkey Kong Land III]]''. Each of the six worlds has a [[Sheepy Shop]], and Bear stands behind the counter in all of them. The bear has dark fur with a light chest and keeps pointing at the customers. The cast list at the end of the game simply says &quot;BEAR&quot;.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bear
+!
+|-
+| Role
+| Shopkeeper
+|-
+| Found in
+| [[Sheepy Shop]]
+|-
+| Sells
+| Hints, teleport trips, card games
+|-
+| Takes
+| [[Bear Coin|Bear Coins]]
+|-
+| Name in Japan
+| クマさん
+|}
+
+== What Bear says ==
+
+Bear greets the Kongs with &quot;If it isn't my big bad Kong pals! Great to see you!&quot; or &quot;You are quite a way from home. What gives?&quot; Then the offers follow one after another, and each can be answered with Yes or No.
+
+{| class="wikitable"
+|-
+! Offer
+! Price
+! What it does
+|-
+| Hint
+| 2 Bear Coins
+| &quot;Can I tempt you to spend 2 coins on some useful info?&quot; Bear names a level and says where something is hidden.
+|-
+| Teleport
+| 5 Bear Coins
+| &quot;5 coins will buy you a test drive in my new teleport...&quot; It takes the Kongs to the map of the [[Northern Kremisphere]]. Bear offers it only after Barbos in [[Barbos's Bastion]] is beaten.
+|-
+| Card game
+| First game free, then 5 Bear Coins
+| See below.
+|}
+
+If the Kongs cannot pay, Bear says &quot;Sorry chimps, your credit won't stretch that far&quot; or &quot;Uh-oh. Looks like you've blown your bank balance.&quot;
+
+== Hints ==
+
+There are two hints in each world. Bear gives them in turn.
+
+{| class="wikitable"
+|-
+! World
+! Levels
+|-
+| [[Cape Codswallop]]
+| [[Total Rekoil]], [[Koco Channel]]
+|-
+| [[Primate Plains]]
+| [[Coral Quarrel]], [[Miller Instinct]]
+|-
+| [[Blackforest Plateau]]
+| [[Tundra Blunda]], [[Surface Tension]]
+|-
+| [[Great Ape Lakes]]
+| [[Deep Reef Grief]], [[Karbine Kaos]]
+|-
+| [[Tin Can Valley]]
+| [[Rickety Rapids]], [[Clifftop Critters]]
+|-
+| [[The Lost World|Lost World]]
+| [[Whiplash Dash]], [[Haunted Hollows]]
+|}
+
+== Card game ==
+
+Bear invites the Kongs to the [[Card matching game|card-matching game]] only after seeing enough [[Bonus Coin|Bonus Coins]]. The coins are shown, not paid.
+
+{| class="wikitable"
+|-
+! Shop in
+! style="text-align: right;"| Bonus Coins needed
+|-
+| [[Cape Codswallop]]
+| style="text-align: right;"| 8
+|-
+| [[Primate Plains]]
+| style="text-align: right;"| 21
+|-
+| [[Blackforest Plateau]]
+| style="text-align: right;"| 32
+|-
+| [[Great Ape Lakes]]
+| style="text-align: right;"| 45
+|-
+| [[Tin Can Valley]]
+| style="text-align: right;"| 60
+|-
+| [[The Lost World|Lost World]]
+| style="text-align: right;"| 77
+|}
+
+The first game in each shop is free. &quot;Hey, I gotta make a living too!&quot; says Bear about the 5 Bear Coins for every later game. A win gives a [[Watch|watch]], and beating the record time gives five Bear Coins and a [[Cheat codes|title screen code]].
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| クマさん
+| Mr. Bear
+|}
+
+In Japan the shop is called クマさんのお店, &quot;Mr. Bear's Shop&quot;.
+
+== See also ==
+
+* [[Bear (technical)]]
+
+[[Category:Characters]]

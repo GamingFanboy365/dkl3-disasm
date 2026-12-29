@@ -3,7 +3,7 @@ DEF sA000                    EQU $a000
 DEF sA050                    EQU $a050
 DEF sA0A0                    EQU $a0a0
 DEF sWorkSave                EQU $a300 ; current game, same layout as a save file
-DEF sMapFlags                EQU $a30d ; 7 bytes, one per map: bit 0 boss cleared, 1 all DK coins, 6 everything complete
+DEF sMapFlags                EQU $a30d ; 7 bytes, one per map: bit 0 boss beaten (lost again at the next UpdateWorldCompletionFlags), 1 all DK coins, 6 everything complete
 DEF sBestCardTime            EQU $a315 ; BCD seconds, default $31
 DEF sShopFlags               EQU $a316 ; 6 bytes, one per world: bit 0 card game played, 1 DK coin won, 6 watch won
 DEF sLevelFlags              EQU $a31c ; $2a bytes, one per level: bit 0 cleared, 1 DK coin, 3-5 bonus stages, 6 all bonuses, 7 cleared as Kiddy/Dixie
@@ -62,9 +62,9 @@ DEF wHintToggle              EQU $c5bc ; alternates between the two hints of a w
 DEF wTimeAttackSavePtr       EQU $c5bd ; big-endian SRAM address: $A350, $A383 or $A3B6
 DEF wLostWorldGateFlags      EQU $c5bf ; bit 1 = 35 DK coin check passed, bit 0 = Last Stand check passed
 IF _ENGLISH
-DEF wParticleType            EQU $c5c0 ; falling particles from the level header: 0 snow, 1 leaves, $FF none (reused by the card game)
+DEF wParticleType            EQU $c5c0 ; falling particles from the level header: 0 snow, 1 rain, $FF none (reused by the card game)
 ELIF _JAPANESE
-DEF wParticleType            EQU $c5c1 ; falling particles from the level header: 0 snow, 1 leaves, $FF none (reused by the card game)
+DEF wParticleType            EQU $c5c1 ; falling particles from the level header: 0 snow, 1 rain, $FF none (reused by the card game)
 ENDC
 DEF wTextPrintState_JPProto  EQU $c5c0
 DEF wTextPrintState_JP       EQU $c5c0
@@ -502,7 +502,7 @@ DEF wMapPathTable            EQU $df98 ; big-endian pointer for the current map
 DEF wDF99                    EQU $df99
 DEF wMapNodeTable            EQU $df9a ; big-endian pointer for the current map
 DEF wDF9B                    EQU $df9b
-DEF wLevelWind               EQU $df9c ; wind in levels $1B-$1D, chosen by player X (05:4B78); signed value added to the player's target X velocity in the air and on the ground
+DEF wRopeSpeed               EQU $df9c ; speed of the moving ropes in levels $1B-$1D, chosen by player X (05:4b78); signed, added to the target X velocity while the player is on a rope; menus
 DEF wScreenFlashes           EQU $df9d ; remaining screen flashes (Ugly Ducting and Haunted Hollows)
 DEF wUnusedPlayerCounter     EQU $df9f ; incremented on every player update, never read
 DEF wDFA1                    EQU $dfa1

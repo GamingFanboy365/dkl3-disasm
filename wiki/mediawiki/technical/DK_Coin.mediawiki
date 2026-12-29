@@ -1,0 +1,235 @@
+The '''DK Coin''' is the coin object, type <code>$14</code>, with parameter 2. For a description, see [[DK Coin]]; for the object itself, see [[Bear Coin (technical)|Bear Coin]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! DK Coin
+!
+|-
+| Object type
+| <code>$14</code>, <code>OBJTYPE_COIN</code>, parameter 2
+|-
+| Start routine
+| <code>CoinInit</code>, <code>03:4ac2</code>
+|-
+| Update routine
+| <code>CoinUpdate</code>, <code>03:4b1f</code>
+|-
+| Sprites
+| <code>$38</code>; owned <code>$7E</code>, frame 0
+|-
+| Counter
+| <code>hFFB5</code>, BCD
+|-
+| Flag in a level
+| bit 1 of the level byte (<code>hFFE9</code>, <code>sLevelFlags</code>)
+|-
+| Flag in a shop
+| bit 1 of <code>sShopFlags</code>
+|}
+
+== Positions ==
+
+{| class="wikitable"
+|-
+! Level
+! Position
+! Carried by
+|-
+| [[Red Wharf (technical)|Red Wharf]]
+| (149,2)
+| [[Koin (technical)|Koin]]
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| (66,23)
+| none, placed as an object
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| (184,6)
+| Koin
+|-
+| [[Total Rekoil (technical)|Total Rekoil]]
+| (4,38)
+| Koin
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| (24,3)
+| Koin
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| (64,12)
+| Koin
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| (33,65)
+| none, placed as an object
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| (67,11)
+| Koin
+|-
+| [[Jetty Jitters (technical)|Jetty Jitters]]
+| (4,4)
+| Koin
+|-
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| (227,5)
+| Koin
+|-
+| [[Riverbank Riot (technical)|Riverbank Riot]]
+| (9,5)
+| Koin
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| (9,95)
+| Koin
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| (3,2)
+| Koin
+|-
+| [[Vertigo Verge (technical)|Vertigo Verge]]
+| (22,68)
+| Koin
+|-
+| [[Polar Pitfalls (technical)|Polar Pitfalls]]
+| (130,8)
+| Koin
+|-
+| [[Surface Tension (technical)|Surface Tension]]
+| (160,6)
+| Koin
+|-
+| [[Tundra Blunda (technical)|Tundra Blunda]]
+| (210,4)
+| Koin
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| (16,10)
+| Koin
+|-
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]]
+| (222,5)
+| Koin
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| (47,2)
+| Koin
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| (36,9)
+| none, placed as an object
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| (7,37)
+| Koin
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]]
+| (22,17)
+| Koin
+|-
+| [[Rockface Chase (technical)|Rockface Chase]]
+| (17,18)
+| Koin
+|-
+| [[Tropical Tightropes (technical)|Tropical Tightropes]]
+| (2,3)
+| Koin
+|-
+| [[Clifftop Critters (technical)|Clifftop Critters]]
+| (21,27)
+| Koin
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| (74,3)
+| Koin
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| (13,8)
+| Koin
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| (37,26)
+| Koin
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| (29,18)
+| Koin
+|-
+| [[Whiplash Dash (technical)|Whiplash Dash]]
+| (76,8)
+| Koin
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| (81,12)
+| Koin
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| (32,35)
+| Koin
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| (221,2)
+| Koin
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| (39,32)
+| Koin
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| (55,9)
+| Koin
+|}
+
+== Where the number is tested ==
+
+{| class="wikitable"
+|-
+! Test
+! style="text-align: right;"| Number
+! Routine
+|-
+| Gate to the Lost World
+| style="text-align: right;"| at least 35
+| <code>ShowLostWorldScreen</code>, <code>03:7694</code>
+|-
+| K. Rool's Last Stand
+| style="text-align: right;"| exactly 42, and 6 watches
+| <code>WorldMapLoop_2</code>, <code>02:5c19</code>
+|}
+
+Once opened, the gate stays open for other files until the power is switched off, because the flag <code>$C5BF</code> belongs to no file. See [[Glitches (technical)|Glitches]]. The Japanese release clears it.
+
+== Differences between builds ==
+
+The English prototype asks for the watches only at the last boss, not for the DK Coins.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>CoinInit</code>
+| <code>03:4ac2</code>
+| <code>03:4ac2</code>
+| <code>03:4ac7</code>
+| <code>03:4ac2</code>
+| <code>03:4ac2</code>
+|-
+| <code>CoinUpdate</code>
+| <code>03:4b1f</code>
+| <code>03:4b1f</code>
+| <code>03:4b24</code>
+| <code>03:4b1f</code>
+| <code>03:4b1f</code>
+|}
+
+== See also ==
+
+* [[DK Coin]]
+
+[[Category:Technical]]
+[[Category:Items]]

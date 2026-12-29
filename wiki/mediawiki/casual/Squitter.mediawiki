@@ -1,0 +1,90 @@
+[[File:DKL3 Squitter.png|thumb|left|Squitter]]
+'''Squitter''' is a spider and one of the four [[Animal Friends|animal friends]] in ''[[Donkey Kong Land III]]''. Squitter shoots webs that hit enemies and can also be turned into platforms.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Squitter
+!
+|-
+| Kind
+| Spider
+|-
+| Attack
+| Web, jump
+|-
+| Animal Barrels
+| 4, and 1 in a bonus stage
+|-
+| Name in Japan
+| スクイッター
+|}
+
+== Moves ==
+
+{| class="wikitable"
+|-
+! Move
+! Buttons
+|-
+| Run
+| Left or Right. There is only one speed
+|-
+| Jump
+| A, higher when held
+|-
+| Shoot a web
+| B; with Up or Down to aim higher or lower
+|-
+| Make a web platform
+| Select while the web is flying
+|}
+
+=== Web platforms ===
+
+A web that flies through the air hits enemies. When Select is pressed in time, it stops and opens into a platform that Squitter can stand on. The platform lasts between five and six seconds, blinks and disappears. Only one can exist at a time. By jumping from one web platform to the next, Squitter can climb or cross gaps.
+
+Water hurts Squitter.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! style="text-align: right;"| In the level
+! style="text-align: right;"| Bonus stage 2
+|-
+| [[Koco Channel]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Karbine Kaos]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Stalagmite Frights]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+|-
+| [[Haunted Hollows]]
+| style="text-align: right;"| -
+| style="text-align: right;"| 1
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| スクイッター
+| Squitter
+|}
+
+== See also ==
+
+* [[Squitter (technical)]]
+
+[[Category:Animal friends]]

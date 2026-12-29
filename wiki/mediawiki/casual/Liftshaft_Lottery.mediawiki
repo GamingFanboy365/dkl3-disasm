@@ -1,0 +1,105 @@
+[[File:DKL3 Liftshaft Lottery.png|thumb|left|The whole level with its enemies and items]]
+'''Liftshaft Lottery''' is the sixth and last regular level of [[Cape Codswallop]] in ''[[Donkey Kong Land III]]''. It is a tall mill whose floors are joined by shafts with moving platforms.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Liftshaft Lottery
+!
+|-
+| World
+| [[Cape Codswallop]]
+|-
+| Setting
+| Mill
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| Yes
+|-
+| Animal friends
+| None
+|-
+| Next level
+| [[Barbos's Bastion]]
+|}
+
+== Overview ==
+
+The Kongs start at the bottom left. Each floor leads to a shaft at its other end, where [[Moving Platform|platforms]] move up and down: first on the right side, then on the left. A room with four hanging [[Rope|ropes]] leads up to the [[Star Barrel]]. The second half goes down once more, across to a tall shaft on the far right, and then back to the left along the top floor. The [[Goal Flag|goal flag]] is on the left side, at the foot of the last shaft.
+
+The enemies are [[Kobble|Kobbles]], [[Sneek|Sneeks]], [[Re-Koil|Re-Koils]], [[Bristles]], [[Buzz|Buzzes]] and, in the second half, [[Krusha|Krushas]].
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| On the first floor, above three Kobbles that walk close together
+|-
+| O
+| On the left, above a [[Barrel Cannon]] that shoots straight up
+|-
+| N
+| On the way left from the shaft on the far right, above the sloping bridge
+|-
+| G
+| On the top floor, above a sloping bridge
+|}
+
+=== DK Coin ===
+
+[[Koin]] is in a small room at the top of the shaft on the far right. Ride the highest moving platform instead of leaving the shaft to the left. A [[Steel Keg]] stands on the right side of the room; throw it so that it bounces off the wall behind Koin.
+
+=== Bear Coins ===
+
+* At the left end of the first floor, left of the start
+* Below the room with four ropes, at the right end of the floor
+* After the Star Barrel, high on the left of the shaft with two ropes
+* In the last shaft, just left of the goal flag
+
+== Bonus stages ==
+
+# '''Collect the Stars!''' (35 seconds) At the top of the first shaft on the left, go right instead of left. The [[Bonus Barrel]] is at the end of that corridor, past two Re-Koils. In the stage, climb five ropes between five Buzzes to collect all 33 stars.
+# '''Find the Token!''' (30 seconds) In the last shaft, before going down to the goal, two invisible Barrel Cannons on the left side above the upper platform shoot the Kongs up into the Bonus Barrel. In the stage, go right, climb the rope and come back left on the upper floor. The [[Bonus Coin]] is in the top left corner.
+
+== Warp Barrel ==
+
+The invisible [[Warp Barrel]] is on the right side of the second floor, high above the Steel Keg next to the first shaft. It leads to a small room with bananas and an [[Extra Life Balloon|extra life balloon]], and from there to the goal.
+
+== Enemies ==
+
+* [[Booty Bird]] (2)
+* [[Bristles]] (6)
+* [[Buzz]] (11)
+* [[Kobble]] (6)
+* [[Koin]] (1)
+* [[Krusha]] (2)
+* [[Re-Koil]] (9)
+* [[Sneek]] (6)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| 命がけのリフト
+| Lift at the Risk of Your Life
+|}
+
+== See also ==
+
+* [[Liftshaft Lottery (technical)]]
+
+[[Category:Levels]]
+[[Category:Cape Codswallop]]

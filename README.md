@@ -41,6 +41,11 @@ contents between the real data, which mean nothing and are copied from your own 
 - [Bugs, cheat codes and hidden details](docs/bugs_and_quirks.md)
 - [Editing graphics and maps](docs/editing_assets.md)
 
+## Wiki
+
+[wiki/](wiki/README.md) has articles about the game, its levels, characters, enemies, items and modes. Each subject has a players'
+article and a technical one, in Markdown and in MediaWiki markup.
+
 ## Asset extractor
 
 `make assets` turns your own ROMs into pictures and editable data for all five builds, in `assets/VERSION/`:
@@ -69,7 +74,8 @@ Those pictures are for viewing. To **change** graphics or maps and build them in
 | `src/ram.asm` | RAM, HRAM and SRAM symbols |
 | `data/` | Editable graphics and maps, unpacked from your ROM by `make` (ignored by git) |
 | `include/` | Version switches, hardware registers, macros |
-| `tools/` | ROM setup, asset extraction and progress measurement |
+| `tools/` | ROM setup, asset extraction, progress measurement and the wiki converter |
+| `docs/`, `wiki/` | Documents about the ROMs, and the wiki |
 
 Where builds differ, the source says so with `IF _REVA`, `IF _JAPANESE` and similar blocks, so searching for `IF ` finds
 every revisional and regional change. The switches are defined in `include/version.inc`.

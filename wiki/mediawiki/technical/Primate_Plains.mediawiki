@@ -1,0 +1,274 @@
+'''Primate Plains''' is map 1 of ''Donkey Kong Land III'', counted from 0. This page lists the tables that make up its map screen. For a description of the world, see [[Primate Plains]]. The map engine is the same for all worlds and is described in [[Northern Kremisphere (technical)]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Primate Plains
+!
+|-
+| World number
+| 1 in <code>$FFAE</code> (<code>$FFAD</code> in the Japanese release)
+|-
+| Map points
+| 9
+|-
+| Contents of the points
+| <code>MapNodesPrimatePlains</code>, <code>02:6359</code>
+|-
+| Coordinates
+| <code>MapNodeCoordsPrimatePlains</code>, <code>02:62db</code>
+|-
+| Links
+| <code>MapLinksPrimatePlains</code>, <code>02:61a5</code>
+|-
+| Automatic walk
+| <code>MapAutoWalkPrimatePlains</code>, <code>02:6288</code>
+|-
+| Paths
+| <code>MapPathsPrimatePlains</code>, <code>02:6470</code>
+|-
+| Tiles
+| <code>WorldMapTiles_PrimatePlains</code>, <code>1b:4abb</code>
+|-
+| Tilemap
+| <code>WorldMapTilemap_PrimatePlains</code>, <code>1b:7360</code>
+|-
+| Animation
+| <code>AnimateMapWorld1</code>, <code>05:64c6</code>
+|-
+| Name text
+| <code>Name_PrimatePlains</code>, <code>02:6c7f</code>
+|-
+| Song
+| <code>$04</code>, <code>SONG_WORLD_MAP</code>
+|}
+
+All addresses are for US v1.0.
+
+== Map points ==
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Point
+! Content
+! Byte
+! X, Y
+! style="text-align: right;"| Up
+! style="text-align: right;"| Down
+! style="text-align: right;"| Left
+! style="text-align: right;"| Right
+! Automatic walk
+|-
+| style="text-align: right;"| 0
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| <code>$81</code>
+| 238, 250
+| style="text-align: right;"| -
+| style="text-align: right;"| +1
+| style="text-align: right;"| +1
+| style="text-align: right;"| -
+| left
+|-
+| style="text-align: right;"| 1
+| [[Minky Mischief (technical)|Minky Mischief]]
+| <code>$8F</code>
+| 230, 66
+| style="text-align: right;"| -1
+| style="text-align: right;"| +1
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| down
+|-
+| style="text-align: right;"| 2
+| [[Jetty Jitters (technical)|Jetty Jitters]]
+| <code>$8E</code>
+| 167, 92
+| style="text-align: right;"| +1
+| style="text-align: right;"| -1
+| style="text-align: right;"| +1
+| style="text-align: right;"| -1
+| left
+|-
+| style="text-align: right;"| 3
+| [[Wrinkly Refuge (technical)|Wrinkly Refuge]]
+| <code>$FD</code>
+| 141, 34
+| style="text-align: right;"| -
+| style="text-align: right;"| -1
+| style="text-align: right;"| +1
+| style="text-align: right;"| -
+| left
+|-
+| style="text-align: right;"| 4
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| <code>$89</code>
+| 111, 31
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| +1
+| style="text-align: right;"| -1
+| left
+|-
+| style="text-align: right;"| 5
+| [[Sheepy Shop (technical)|Sheepy Shop]]
+| <code>$FE</code>
+| 85, 62
+| style="text-align: right;"| -1
+| style="text-align: right;"| +1
+| style="text-align: right;"| -1
+| style="text-align: right;"| +1
+| down
+|-
+| style="text-align: right;"| 6
+| [[Riverbank Riot (technical)|Riverbank Riot]]
+| <code>$87</code>
+| 24, 63
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -1
+| style="text-align: right;"| +1
+| right
+|-
+| style="text-align: right;"| 7
+| [[Miller Instinct (technical)|Miller Instinct]]
+| <code>$85</code>
+| 62, 18
+| style="text-align: right;"| +1
+| style="text-align: right;"| -1
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| up
+|-
+| style="text-align: right;"| 8
+| [[Bleak Magic (technical)|Bleak Magic]]
+| <code>$A5</code>
+| 71, 8
+| style="text-align: right;"| -
+| style="text-align: right;"| -1
+| style="text-align: right;"| -1
+| style="text-align: right;"| -
+| none
+|}
+
+* The content byte is <code>$80</code> plus the level ID, <code>$FD</code> for Wrinkly Refuge or <code>$FE</code> for the Sheepy Shop. <code>$FF</code> ends the list.
+* X and Y are pixels on the 256 pixels wide map.
+* A link is the step that is added to the point number when that direction is pressed. A dash means that the direction does nothing.
+* The automatic walk is the direction that the game presses by itself after a level was completed in full for the first time.
+
+== Paths ==
+
+Each path leads from one point to the next. Walking back uses the same path in reverse. The map moves the Kong two steps per picture frame, so a walk lasts half as many frames as there are steps.
+
+{| class="wikitable"
+|-
+! Path
+! style="text-align: right;"| Segments
+! style="text-align: right;"| Steps
+! Way in pixels (X, Y)
+|-
+| 0 to 1
+| style="text-align: right;"| 5
+| style="text-align: right;"| 150
+| -7, +75
+|-
+| 1 to 2
+| style="text-align: right;"| 7
+| style="text-align: right;"| 197
+| -65, +28
+|-
+| 2 to 3
+| style="text-align: right;"| 9
+| style="text-align: right;"| 214
+| -26, -61
+|-
+| 3 to 4
+| style="text-align: right;"| 1
+| style="text-align: right;"| 64
+| -31, -3
+|-
+| 4 to 5
+| style="text-align: right;"| 5
+| style="text-align: right;"| 127
+| -26, +33
+|-
+| 5 to 6
+| style="text-align: right;"| 12
+| style="text-align: right;"| 309
+| -61, +2
+|-
+| 6 to 7
+| style="text-align: right;"| 7
+| style="text-align: right;"| 171
+| +39, -47
+|-
+| 7 to 8
+| style="text-align: right;"| 2
+| style="text-align: right;"| 31
+| +9, -11
+|}
+
+The list before the first path has a pointer of its own but belongs to no point. Nothing uses it.
+
+== Shop settings ==
+
+* '''Bonus Coins needed for the card game:''' 21, from <code>BonusCoinRequirements</code>, <code>02:6fa9</code> (BCD, one byte per world).
+* '''Hints:''' <code>HintCoralQuarrel</code>, <code>02:763a</code>, and <code>HintMillerInstinct</code>, <code>02:766f</code>.
+
+== Differences between versions ==
+
+* The points, coordinates, links and walk directions are the same in all five builds. Only their addresses differ.
+* The Japanese name is クレミス大へいげん (&quot;Great Plains of Kremis&quot;).
+* The animated tiles exist only in the three English builds.
+* The Japanese release has a color version of the map: <code>AttributeMap_WorldMap1</code>, <code>22:638b</code>, and <code>ScreenPalettes_WorldMap1</code>, <code>21:58bb</code>.
+
+{| class="wikitable"
+|-
+! Build
+! Points
+! Coordinates
+! Paths
+! Tiles
+|-
+| US v1.0
+| <code>02:6359</code>
+| <code>02:62db</code>
+| <code>02:6470</code>
+| <code>1b:4abb</code>
+|-
+| US v1.1
+| <code>02:6359</code>
+| <code>02:62db</code>
+| <code>02:6470</code>
+| <code>1b:4abc</code>
+|-
+| English prototype
+| <code>02:6343</code>
+| <code>02:62c5</code>
+| <code>02:645a</code>
+| <code>1b:4abb</code>
+|-
+| Japanese prototype
+| <code>02:634c</code>
+| <code>02:62ce</code>
+| <code>02:6463</code>
+| <code>1b:4abb</code>
+|-
+| Japanese release
+| <code>02:637f</code>
+| <code>02:6301</code>
+| <code>02:6496</code>
+| <code>1b:4abb</code>
+|}
+
+== Pictures ==
+
+<code>python3 tools/extract_assets.py --only screens us</code> writes the map to <code>assets/us/screens/WorldMap_PrimatePlains.png</code>.
+
+== See also ==
+
+* [[Primate Plains]], the player's article
+* [[Northern Kremisphere (technical)|Northern Kremisphere]], the map engine
+* [[Save data (technical)|Save data]]
+
+[[Category:Technical]]
+[[Category:Worlds]]
+[[Category:Primate Plains]]

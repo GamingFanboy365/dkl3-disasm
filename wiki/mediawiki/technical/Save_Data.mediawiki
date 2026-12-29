@@ -1,0 +1,151 @@
+The cartridge keeps three '''save files''' in 8 KiB of battery-backed RAM. Each file is stored three times.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Save data
+!
+|-
+| Files
+| <code>$A000</code>, <code>$A050</code>, <code>$A0A0</code>
+|-
+| Copies
+| The same addresses + <code>$100</code> and + <code>$200</code>
+|-
+| Size of a file
+| <code>$50</code> bytes
+|-
+| Write
+| <code>WriteSaveFile</code>, <code>02:7d92</code>
+|-
+| Check at power-on
+| <code>VerifySaveFiles</code>, <code>03:759e</code>
+|-
+| Erase
+| <code>EraseSaveFile</code>, <code>02:7e0a</code>
+|}
+
+== Map of the save RAM ==
+
+{| class="wikitable"
+|-
+! Address
+! Contents
+|-
+| <code>$A000</code>-<code>$A0EF</code>
+| Files 1 to 3
+|-
+| <code>$A100</code>-<code>$A1EF</code>
+| First copy
+|-
+| <code>$A200</code>-<code>$A2EF</code>
+| Second copy
+|-
+| <code>$A300</code>-<code>$A34F</code>
+| File in use
+|-
+| <code>$A350</code>-<code>$A3E8</code>
+| [[Time Attack (technical)|Time Attack]] blocks, 3 x <code>$33</code> bytes
+|-
+| <code>$A400</code>-
+| List of objects of the loaded level, not saved data
+|}
+
+The RAM is opened by writing <code>$0A</code> to <code>$0000</code> and closed by writing 0.
+
+== A file ==
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Offset
+! style="text-align: right;"| Size
+! Contents
+|-
+| style="text-align: right;"| <code>$00</code>
+| style="text-align: right;"| 2
+| Checksum: sum of the other 78 bytes, high byte first
+|-
+| style="text-align: right;"| <code>$02</code>
+| style="text-align: right;"| 1
+| Leading Kong: 0 Kiddy, 1 Dixie
+|-
+| style="text-align: right;"| <code>$03</code>
+| style="text-align: right;"| 1
+| 1 if the partner is present
+|-
+| style="text-align: right;"| <code>$04</code>
+| style="text-align: right;"| 1
+| World
+|-
+| style="text-align: right;"| <code>$05</code>
+| style="text-align: right;"| 1
+| Point on the world map
+|-
+| style="text-align: right;"| <code>$06</code>
+| style="text-align: right;"| 3
+| Playing time: hours, minutes, seconds, BCD
+|-
+| style="text-align: right;"| <code>$09</code>
+| style="text-align: right;"| 1
+| [[Bear Coin (technical)|Bear Coins]], BCD
+|-
+| style="text-align: right;"| <code>$0A</code>
+| style="text-align: right;"| 1
+| [[Bonus Coin (technical)|Bonus Coins]], BCD
+|-
+| style="text-align: right;"| <code>$0B</code>
+| style="text-align: right;"| 1
+| [[DK Coin (technical)|DK Coins]], BCD
+|-
+| style="text-align: right;"| <code>$0C</code>
+| style="text-align: right;"| 1
+| [[Watch (technical)|Watches]], BCD; <code>$12</code> after the last fight
+|-
+| style="text-align: right;"| <code>$0D</code>
+| style="text-align: right;"| 7
+| One byte per map: bit 0 boss beaten, 1 all DK Coins, 6 everything done
+|-
+| style="text-align: right;"| <code>$14</code>
+| style="text-align: right;"| 1
+| Not used by the code that was read
+|-
+| style="text-align: right;"| <code>$15</code>
+| style="text-align: right;"| 1
+| Best time of the [[Card matching game (technical)|card game]], BCD seconds, <code>$31</code> at first
+|-
+| style="text-align: right;"| <code>$16</code>
+| style="text-align: right;"| 6
+| One byte per [[Sheepy Shop (technical)|shop]]: bit 0 game played, 1 DK Coin won, 6 watch won
+|-
+| style="text-align: right;"| <code>$1C</code>
+| style="text-align: right;"| 42
+| One byte per level, see [[Completion (technical)|Completion]]
+|-
+| style="text-align: right;"| <code>$46</code>
+| style="text-align: right;"| 10
+| Not used by the code that was read
+|}
+
+Bytes <code>$02</code> to <code>$0C</code> are a copy of <code>$FFAC</code>-<code>$FFB6</code>. Lives and bananas are not saved; <code>InitPlaySession</code> (<code>05:63d0</code>) starts every file with 5 lives.
+
+== Checks ==
+
+At power-on <code>VerifySaveFiles</code> tests each file with <code>CheckSaveChecksum</code> (<code>03:75fc</code>). If the sum is wrong, the two copies are tried in turn and a good one is copied back. If all three are bad, the file is set to zeros. At the end both copies are written again from the file.
+
+The Time Attack blocks have their own check byte and no copies.
+
+== Erasing ==
+
+<code>EraseSaveFile</code> fills the file with zeros. It also changes the check byte of the Time Attack block on purpose, so that the default times return.
+
+== Differences between versions ==
+
+* '''English prototype:''' erasing leaves the Time Attack block valid, and its check byte uses the constant <code>$4F</code> instead of <code>$57</code>. A Time Attack record from one of the two is therefore not valid in the other.
+* '''Japanese release:''' the variables in high RAM are one byte lower (<code>$FFAB</code>-<code>$FFB5</code>). The file is the same.
+
+== See also ==
+
+* [[Wrinkly Refuge (technical)|Wrinkly Refuge]]
+* [[RAM map (technical)|RAM map]]
+
+[[Category:Technical]]
+[[Category:Formats]]

@@ -1,0 +1,185 @@
+The '''goal flag''' is object type <code>$21</code>. For a description, see [[Goal Flag]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Goal flag
+!
+|-
+| Object type
+| <code>$21</code>, <code>OBJTYPE_GOAL_FLAG</code>
+|-
+| Start routine
+| <code>GoalFlagInit</code>, <code>03:5720</code>
+|-
+| Update routine
+| <code>GoalFlagUpdate</code>, <code>03:572f</code>
+|-
+| Sprites
+| <code>$0E</code>; complete level <code>$0B</code>
+|-
+| Hit box
+| <code>hitbox 2, 2, 6, 0</code> for both sprites
+|}
+
+== Touching the flag ==
+
+<code>GoalFlagUpdate</code> ignores the contact in the carrying states <code>$1A</code>-<code>$1F</code> and <code>$22</code>, and while <code>wOnPlatform</code> is set. Otherwise it
+
+* starts <code>GoalFlagRaiseAnim</code>, or <code>GoalFlagCompletedRaiseAnim</code> when bits 1, 3 and 4 of the level byte <code>hFFE9</code> are all set (mask <code>$1A</code>: DK Coin and both bonus stages);
+* sets <code>wPlayerLeaving</code> to 2, which makes the player walk off; not in level <code>$04</code>, Liftshaft Lottery;
+* puts the player into state <code>$18</code> with no speed;
+* sets <code>hCheckpointLevel</code> to <code>$FF</code>, so the checkpoint is gone;
+* plays song <code>$1A</code> and sets <code>wLevelEndTimer</code> to <code>$41</code> (65) frames.
+
+== Positions ==
+
+All flags have parameter 1.
+
+{| class="wikitable"
+|-
+! Level
+! Position
+|-
+| [[Red Wharf (technical)|Red Wharf]]
+| (149,6)
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| (69,58)
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| (188,5)
+|-
+| [[Total Rekoil (technical)|Total Rekoil]]
+| (3,6)
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| (161,5)
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| (5,22)
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| (2,5)
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| (75,16)
+|-
+| [[Jetty Jitters (technical)|Jetty Jitters]]
+| (207,5)
+|-
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| (222,4)
+|-
+| [[Riverbank Riot (technical)|Riverbank Riot]]
+| (203,11)
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| (4,6)
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| (23,3)
+|-
+| [[Vertigo Verge (technical)|Vertigo Verge]]
+| (32,97)
+|-
+| [[Polar Pitfalls (technical)|Polar Pitfalls]]
+| (206,4)
+|-
+| [[Surface Tension (technical)|Surface Tension]]
+| (200,5)
+|-
+| [[Tundra Blunda (technical)|Tundra Blunda]]
+| (205,3)
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| (52,7)
+|-
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]]
+| (232,5)
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| (2,6)
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| (66,72)
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| (68,37)
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]]
+| (2,4)
+|-
+| [[Rockface Chase (technical)|Rockface Chase]]
+| (3,9)
+|-
+| [[Tropical Tightropes (technical)|Tropical Tightropes]]
+| (209,7)
+|-
+| [[Clifftop Critters (technical)|Clifftop Critters]]
+| (9,114)
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| (70,4)
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| (2,6)
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| (46,5)
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| (98,34)
+|-
+| [[Whiplash Dash (technical)|Whiplash Dash]]
+| (183,4)
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| (77,12)
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| (2,4)
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| (217,3)
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| (2,76)
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| (67,65)
+|}
+
+== Differences between builds ==
+
+A third, chequered flag (<code>Sprite_UnusedChequeredFlag</code>, <code>0c:7080</code>) exists in the ROM and is never used.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>GoalFlagInit</code>
+| <code>03:5720</code>
+| <code>03:5720</code>
+| <code>03:5725</code>
+| <code>03:5720</code>
+| <code>03:5720</code>
+|-
+| <code>GoalFlagUpdate</code>
+| <code>03:572f</code>
+| <code>03:572f</code>
+| <code>03:5734</code>
+| <code>03:572f</code>
+| <code>03:572f</code>
+|}
+
+== See also ==
+
+* [[Goal Flag]]
+
+[[Category:Technical]]
+[[Category:Items]]

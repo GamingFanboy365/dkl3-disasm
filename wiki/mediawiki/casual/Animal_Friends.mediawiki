@@ -1,0 +1,130 @@
+[[File:DKL3 Animal Friends.png|thumb|left|The pictures on the Animal Barrels. The snake at the end is not used.]]
+'''Animal friends''' are the four animals that the Kongs can turn into in ''[[Donkey Kong Land III]]'': [[Ellie]] the elephant, [[Enguarde]] the swordfish, [[Squawks]] the parrot and [[Squitter]] the spider.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Animal friends
+!
+|-
+| Number
+| 4
+|-
+| Found in
+| [[Animal Barrel|Animal Barrels]]
+|-
+| End at
+| [[No Animal Sign]]
+|}
+
+== How they work ==
+
+A Kong who touches an Animal Barrel becomes the animal painted on it. The Kongs do not ride the animal; the player controls the animal itself. An animal cannot climb [[Rope|ropes]] and cannot pick up barrels.
+
+An animal can take a hit as long as both Kongs are there: the partner is lost, but the animal stays. Without a partner a hit costs a life. Touching a barrel of the same animal again brings the partner back, just as a [[DK Barrel]] does.
+
+The change ends at a No Animal Sign, a post with a crossed-out circle. Behind it the Kongs are back in their own shape.
+
+== The four animals ==
+
+{| class="wikitable"
+|-
+! Animal
+! Moves by
+! B button
+! Barrels in levels
+! Barrels in bonus stages
+|-
+| [[Ellie]]
+| Running and jumping
+| Sprays water
+| 4
+| -
+|-
+| [[Enguarde]]
+| Swimming
+| Nothing special (A is the stab)
+| 6
+| 2
+|-
+| [[Squawks]]
+| Flying
+| Spits an egg
+| 9
+| 2
+|-
+| [[Squitter]]
+| Running and jumping
+| Shoots a web
+| 4
+| 1
+|}
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! Animal
+|-
+| [[Seabed Shanty]]
+| Enguarde, Enguarde (bonus stage)
+|-
+| [[Ford Knocks]]
+| Enguarde
+|-
+| [[Koco Channel]]
+| Enguarde (bonus stage), Squitter
+|-
+| [[Barbos's Bastion]]
+| Enguarde
+|-
+| [[Coral Quarrel]]
+| Enguarde
+|-
+| [[Minky Mischief]]
+| Squawks
+|-
+| [[Miller Instinct]]
+| Squawks
+|-
+| [[Redwood Rampage]]
+| Squawks
+|-
+| [[Footloose Falls]]
+| Ellie
+|-
+| [[Deep Reef Grief]]
+| Enguarde
+|-
+| [[Karbine Kaos]]
+| Squitter
+|-
+| [[Rickety Rapids]]
+| Ellie
+|-
+| [[Ugly Ducting]]
+| Squawks, Squawks (bonus stage)
+|-
+| [[Stalagmite Frights]]
+| Squitter
+|-
+| [[Kuchuka Karnage]]
+| Squawks (bonus stage)
+|-
+| [[Haunted Hollows]]
+| Squitter (bonus stage)
+|-
+| [[Rainforest Rumble]]
+| Ellie, Squawks
+|-
+| [[Ghoulish Grotto]]
+| Squawks
+|}
+
+The [[Toboggan|toboggan]] works in a similar way, but it is a vehicle and not an animal. The game also has leftovers of a fifth animal, a snake, that no level uses. See [[Unused content|Unused Content]].
+
+== See also ==
+
+* [[Animal Friends (technical)]]
+
+[[Category:Animal friends]]

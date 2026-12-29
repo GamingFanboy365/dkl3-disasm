@@ -1,0 +1,288 @@
+The '''No Animal Sign''' is object type <code>$1E</code>. A second type, <code>$2D</code>, does the same without a picture. For a description, see [[No Animal Sign]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! No Animal Sign
+!
+|-
+| Object types
+| <code>$1E</code>, <code>OBJTYPE_NO_ANIMAL_SIGN</code>; <code>$2D</code>, <code>OBJTYPE_INVISIBLE_NO_ANIMAL_SIGN</code>
+|-
+| Start routines
+| <code>NoAnimalSignInit</code>, <code>03:55a8</code>; <code>InvisibleNoAnimalSignInit</code>, <code>03:559f</code>
+|-
+| Update routine
+| <code>NoAnimalSignUpdate</code>, <code>03:55d0</code>
+|-
+| Sprite
+| <code>$72</code>, frame 1 for the invisible type
+|}
+
+== Parameters ==
+
+{| class="wikitable"
+|-
+! Byte
+! Meaning
+! Placed
+|-
+| 0
+| side to pass: 0 or 1
+| 0: 44, 1: 10
+|-
+| 1
+| object to create as a reward, <code>$FF</code> none
+| always <code>$FF</code>
+|-
+| 2
+| parameter for the reward
+| 0
+|-
+| 3
+| only this character, 0 any
+| always 0
+|}
+
+== How it works ==
+
+<code>NoAnimalSignUpdate</code> does not use the normal contact test. It compares the distances and acts when the player is less than 10 pixels past the sign on the side given by parameter 0 and at about the same height. Characters 0 and 1 are ignored, and so is the defeat state <code>$14</code>.
+
+It then plays sound <code>$0E</code>, clears the time of safety and calls <code>ChangeCharacter</code> with <code>hFFAC</code>. Each sign works once.
+
+The code can also create a reward object. No sign in the game uses this.
+
+== Positions ==
+
+{| class="wikitable"
+|-
+! Level
+! Stage
+! Side
+! Position
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| level
+| 0
+| (39,22), (21,68)
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| warp room
+| 0
+| (8,5)
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| level
+| 1
+| (85,10)
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| level
+| 0
+| (71,3)
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| level
+| 1
+| (132,6)
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| bonus stage 1
+| 0
+| (36,10)
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| level
+| 0
+| (4,4)
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| level
+| 0
+| (27,26), (63,42)
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| bonus stage 2
+| 0
+| (3,13)
+|-
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| level
+| 0
+| (218,4)
+|-
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| bonus stage 2
+| 0
+| (41,4)
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| level
+| 1
+| (12,21), (22,21), (23,102)
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| bonus stage 1
+| 0
+| (3,3), (23,10)
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| level
+| 0
+| (48,7), (29,11)
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| level
+| 0
+| (25,67)
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| level
+| 0
+| (53,39)
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| bonus stage 2
+| 0
+| (6,3)
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| level
+| 0
+| (61,23)
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| level
+| 0
+| (33,42)
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| level
+| 0
+| (14,7), (38,21)
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| level
+| 0
+| (48,8), (35,19), (37,27)
+|-
+| [[Whiplash Dash (technical)|Whiplash Dash]]
+| level
+| 0
+| (70,9), (182,10)
+|-
+| [[Whiplash Dash (technical)|Whiplash Dash]]
+| bonus stage 2
+| 1
+| (26,6)
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| bonus stage 2
+| 1
+| (10,7)
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| bonus stage 2
+| 0
+| (37,6)
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| level
+| 1
+| (205,3), (4,4), (14,4)
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| level
+| 0
+| (26,34), (39,47)
+|}
+
+Invisible type:
+
+{| class="wikitable"
+|-
+! Level
+! Stage
+! Position
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| warp room
+| (8,4)
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| level
+| (85,8)
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| level
+| (132,2), (132,4)
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| bonus stage 1
+| (36,7)
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| bonus stage 2
+| (3,10), (4,13)
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| level
+| (22,19)
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| level
+| (53,38), (53,40)
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| level
+| (61,20)
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| level
+| (48,5), (35,16)
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| level
+| (26,31)
+|}
+
+== Differences between builds ==
+
+An invisible sign was added at (61,20) in Karbine Kaos after the English prototype.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>NoAnimalSignInit</code>
+| <code>03:55a8</code>
+| <code>03:55a8</code>
+| <code>03:55ad</code>
+| <code>03:55a8</code>
+| <code>03:55a8</code>
+|-
+| <code>InvisibleNoAnimalSignInit</code>
+| <code>03:559f</code>
+| <code>03:559f</code>
+| <code>03:55a4</code>
+| <code>03:559f</code>
+| <code>03:559f</code>
+|-
+| <code>NoAnimalSignUpdate</code>
+| <code>03:55d0</code>
+| <code>03:55d0</code>
+| <code>03:55d5</code>
+| <code>03:55d0</code>
+| <code>03:55d0</code>
+|}
+
+== See also ==
+
+* [[No Animal Sign]]
+
+[[Category:Technical]]
+[[Category:Objects]]

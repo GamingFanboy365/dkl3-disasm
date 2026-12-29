@@ -1,0 +1,109 @@
+[[File:DKL3 Karbine Kaos.png|thumb|left|The whole level with its enemies and items]]
+'''Karbine Kaos''' is the fourth level of [[Great Ape Lakes]]. It takes place in a factory, where [[Karbine|Karbines]] shoot fireballs at [[Rope|ropes]]. [[Squitter]] can be used in the first half.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Karbine Kaos
+!
+|-
+| World
+| [[Great Ape Lakes]]
+|-
+| Setting
+| Factory
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| No
+|-
+| Animal friends
+| [[Squitter]]
+|-
+| Next level
+| [[Simian Shimmy]]
+|}
+
+== Overview ==
+
+The Kongs start at the top left. A [[Barrel Cannon]] lifts them to a long rope over glowing vats, with three Karbines above it. Behind the vats, an [[Animal Barrel]] changes them into Squitter, whose webs can be used as platforms.
+
+The way then drops down on the right and turns back to the left. [[Bazuka|Bazukas]] and [[Re-Koil|Re-Koils]] guard the halls in the middle. The [[Star Barrel]] stands there too. In a shaft on the left, two [[Moving Platform|moving platforms]] lead down to the lowest floor. From there the Kongs go right again, past a second rope with four Karbines, to the [[Goal Flag|goal flag]].
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| On the first long rope, between the first two Karbines
+|-
+| O
+| In the shaft on the right, between two invisible Barrel Cannons that shoot the Kongs down
+|-
+| N
+| On the lowest floor, next to the Barrel Cannon that points up to the second rope
+|-
+| G
+| In the air shortly before the goal
+|}
+
+=== DK Coin ===
+
+[[Koin]] stands in a small room at the bottom left. Leave the shaft with the moving platforms to the left, past a Bazuka. The [[Steel Keg]] is on a ledge at the left wall. Take it down over the ledges and throw it so that it bounces off the wall and hits Koin from behind. A Barrel Cannon in the room shoots the Kongs back up.
+
+=== Bear Coins ===
+
+* In the air near the start, above the way down to the first [[Kobble|Kobbles]].
+* On a small ledge on the right wall, past the Squitter barrel, at the right end of the first rope.
+* On a ledge at the right wall, at the top of the shaft with the letter O.
+
+=== Extra life ===
+
+Low over the glowing vat just before the Squitter barrel.
+
+== Hint from Bear ==
+
+For 2 Bear Coins, [[Bear]] says in the [[Sheepy Shop]] of this world: &quot;Karbine Kaos, you will need help with this one.&quot; The help is Squitter. The Japanese color release says it more plainly: go up with Squitter.
+
+== Bonus stages ==
+
+# '''Find the Token!''' (30 seconds) The [[Bonus Barrel]] is at the top right, on a floor above the hall with the three Kobbles. Use Squitter's webs to climb up through the open space, along a line of bananas. A Bazuka stands in front of the barrel. In the stage, cross a wide row of glowing vats with three [[Buzz|Buzzes]] to the [[Bonus Coin]] on the other side.
+# '''Collect the Stars!''' (20 seconds) The Bonus Barrel is at the left end of the second long rope. Take the Barrel Cannon beside the letter N up to the rope and climb left, past two Karbines. In the stage, use six Barrel Cannons, which the player can turn, to collect the nine stars.
+
+== Enemies ==
+
+* [[Bazuka]] (3)
+* [[Bristles]] (2)
+* [[Buzz]] (2)
+* [[Karbine]] (7)
+* [[Kobble]] (6)
+* [[Koin]] (1)
+* [[Krumple]] (1)
+* [[Re-Koil]] (4)
+* [[Sneek]] (4)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| ファイアーボール カービン
+| Fireball Karbine
+|}
+
+== See also ==
+
+* [[Karbine Kaos (technical)]]
+
+[[Category:Levels]]
+[[Category:Great Ape Lakes]]

@@ -1,0 +1,234 @@
+'''Jungle Jeopardy''' is stage <code>$1B</code> in the code of ''Donkey Kong Land III''. This page lists what the ROM stores about it. For a description of the level, see [[Jungle Jeopardy]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Jungle Jeopardy
+!
+|-
+| World
+| [[Great Ape Lakes (technical)|Great Ape Lakes]], map point 1
+|-
+| Level ID
+| <code>$1B</code>
+|-
+| Header
+| <code>LevelHeader_JungleJeopardy</code>, <code>10:436c</code>
+|-
+| Map
+| <code>Map_JungleJeopardy</code>, <code>17:6964</code>
+|-
+| Size
+| 233 x 10 blocks (7456 x 320 pixels)
+|-
+| Tileset
+| <code>Jungle</code>
+|-
+| Song
+| <code>$13</code>, <code>SONG_JUNGLE</code>
+|-
+| Flags
+| <code>$00</code>
+|-
+| Water line
+| none
+|-
+| Start
+| (2,4)
+|-
+| Checkpoint
+| (134,5)
+|-
+| Deadly depth
+| <code>$0160</code> pixels
+|}
+
+Positions are blocks of 32 x 32 pixels, counted from the top left corner, starting at (0,0). All data is for US v1.0.
+
+== Items ==
+
+{| class="wikitable"
+|-
+! Item
+! Where
+|-
+| Letter K
+| (27,3)
+|-
+| Letter O
+| (124,3)
+|-
+| Letter N
+| (154,3)
+|-
+| Letter G
+| (179,3)
+|-
+| Bear coin
+| (101,1)
+|-
+| DK coin
+| (222,5), on Koin's lid
+|-
+| Banana bunch
+| (126,1)
+|-
+| Single bananas
+| 37
+|}
+
+== Enemies ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Bristles
+| style="text-align: right;"| 9
+| (90,3), (81,4), (85,4), (74,5), (167,5), (173,5), (214,5), (218,5), (68,6)
+|-
+| Buzz (vertical)
+| style="text-align: right;"| 9
+| (53,1), (60,1), (124,1), (110,2), (114,2), (117,2), (50,3), (56,3), (226,4)
+|-
+| Kobble
+| style="text-align: right;"| 1
+| (31,5)
+|-
+| Koin
+| style="text-align: right;"| 1
+| (222,5)
+|-
+| Krusha
+| style="text-align: right;"| 2
+| (42,5), (100,5)
+|-
+| Nik Nak
+| style="text-align: right;"| 1
+| (193,6)
+|-
+| Re-Koil
+| style="text-align: right;"| 3
+| (178,4), (159,5), (207,6)
+|-
+| Sneek
+| style="text-align: right;"| 12
+| (17,3), (22,3), (149,4), (151,4), (182,4), (186,5), (110,6), (202,6), (115,7), (131,7), (122,8), (143,8)
+|}
+
+== Barrels and other objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Barrel Cannon
+| style="text-align: right;"| 11
+| (144,6), (146,9) hidden, (150,9) hidden, (155,9) hidden, (160,9) hidden, (166,9) hidden, (173,9) hidden, (180,9) hidden, (187,9) hidden, (190,9) hidden, (193,9) hidden
+|-
+| Bonus Barrel
+| style="text-align: right;"| 2
+| (53,8) bonus stage 1; (197,9) bonus stage 2
+|-
+| DK Barrel
+| style="text-align: right;"| 2
+| (4,3), (140,7)
+|-
+| Goal Flag
+| style="text-align: right;"| 1
+| (232,5)
+|-
+| Star Barrel
+| style="text-align: right;"| 1
+| (134,5)
+|-
+| Steel Keg
+| style="text-align: right;"| 1
+| (229,5)
+|}
+
+== Bonus stages ==
+
+{| class="wikitable"
+|-
+! Stage
+! Goal
+! style="text-align: right;"| Time
+! Size
+! Entrance
+! Bonus coin
+|-
+| <code>JungleJeopardy_Bonus1</code>
+| Collect the Stars (18)
+| style="text-align: right;"| 20
+| 31 x 9
+| (53,8)
+| (30,6)
+|-
+| <code>JungleJeopardy_Bonus2</code>
+| Find the Token
+| style="text-align: right;"| 30
+| 35 x 7
+| (197,9)
+| (34,4)
+|}
+
+The time is counted in steps of 64 frames, a little over a second each.
+
+* Bonus stage 1 holds: 3 Buzz (vertical).
+* Bonus stage 2 holds: 2 Bazuka, 5 Crumbling Platform.
+
+== Differences between versions ==
+
+* '''Bonus stage 2, English prototype to v1.0:''' Bazuka moved from (24,4) to (32,4) and turned round.
+* The Japanese versions have the same map and objects as v1.1.
+* The Japanese name is きけんなジャングル (&quot;Dangerous Jungle&quot;).
+
+{| class="wikitable"
+|-
+! Build
+! Header
+! Map
+|-
+| US v1.0
+| <code>10:436c</code>
+| <code>17:6964</code>
+|-
+| US v1.1
+| <code>10:436c</code>
+| <code>17:697d</code>
+|-
+| English prototype
+| <code>10:436c</code>
+| <code>17:6961</code>
+|-
+| Japanese prototype
+| <code>10:436c</code>
+| <code>17:697d</code>
+|-
+| Japanese release
+| <code>10:436e</code>
+| <code>17:697d</code>
+|}
+
+== Notes ==
+
+* Only the Barrel Cannon at (144,6) is drawn. The other ten, all in row 9, are hidden until a Kong touches them.
+* The cannon at (146,9) starts a chain that runs right under the ground and ends in the Bonus Barrel at (197,9). The one at (193,9), at the bottom of the last gap, is the last link of the chain, so falling into that gap leads to the same Bonus Barrel. Both ways were tested in an emulator.
+
+== Pictures ==
+
+<code>python3 tools/extract_assets.py --only levels us</code> writes the map to <code>assets/us/levels/main/27_JungleJeopardy.png</code>.
+
+== See also ==
+
+* [[Jungle Jeopardy]], the player's article
+* [[Level format (technical)|Level format]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Levels]]
+[[Category:Great Ape Lakes]]

@@ -1,0 +1,50 @@
+[[File:DKL3 KONG Letters.png|thumb|left|One of the letters]]
+The '''KONG Letters''' are the four letters K, O, N and G. Every normal level of ''[[Donkey Kong Land III]]'' has one set, and collecting all four in one level gives an extra life.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! KONG Letters
+!
+|-
+| Effect
+| All four give an extra life
+|-
+| Number
+| 4 in each of the 36 levels, 144 in all
+|-
+| Not found in
+| Boss levels and bonus stages
+|}
+
+== How it works ==
+
+A letter that has been collected is shown on the screen for about two seconds, together with the others found so far. The letters are usually placed in order, K near the start and G near the end. They can be taken in any order.
+
+The letters are kept when the Kongs break the [[Star Barrel]] in the middle of the level. After losing a life past that point, the letters that were taken before the barrel do not have to be found again.
+
+== Letters carried by birds ==
+
+In three levels one letter is not lying around. A [[Booty Bird]] carries it and drops it when defeated.
+
+{| class="wikitable"
+|-
+! Level
+! Letter
+|-
+| [[Koco Channel]]
+| N
+|-
+| [[Footloose Falls]]
+| N
+|-
+| [[Simian Shimmy]]
+| O
+|}
+
+The other 141 letters are in plain view or hidden along the way. The pages of the [[Donkey Kong Land III|levels]] say where.
+
+== See also ==
+
+* [[KONG Letters (technical)]]
+
+[[Category:Items]]

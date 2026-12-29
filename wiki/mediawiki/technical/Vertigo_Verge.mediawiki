@@ -1,0 +1,227 @@
+'''Vertigo Verge''' is stage <code>$12</code> in the code of ''Donkey Kong Land III''. This page lists what the ROM stores about it. For a description of the level, see [[Vertigo Verge]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Vertigo Verge
+!
+|-
+| World
+| [[Blackforest Plateau (technical)|Blackforest Plateau]], map point 2
+|-
+| Level ID
+| <code>$12</code>
+|-
+| Header
+| <code>LevelHeader_VertigoVerge</code>, <code>10:4272</code>
+|-
+| Map
+| <code>Map_VertigoVerge</code>, <code>1a:4d38</code>
+|-
+| Size
+| 38 x 99 blocks (1216 x 3168 pixels)
+|-
+| Tileset
+| <code>Cliff</code>
+|-
+| Song
+| <code>$0F</code>, <code>SONG_CLIFF</code>
+|-
+| Flags
+| <code>$00</code>
+|-
+| Water line
+| none
+|-
+| Start
+| (2,5)
+|-
+| Checkpoint
+| (9,60)
+|-
+| Deadly depth
+| <code>$0C60</code> pixels
+|}
+
+Positions are blocks of 32 x 32 pixels, counted from the top left corner, starting at (0,0). All data is for US v1.0.
+
+== Items ==
+
+{| class="wikitable"
+|-
+! Item
+! Where
+|-
+| Letter K
+| (23,27)
+|-
+| Letter O
+| (11,44)
+|-
+| Letter N
+| (14,74)
+|-
+| Letter G
+| (15,80)
+|-
+| Bear coin
+| (30,24)
+|-
+| DK coin
+| (22,68), on Koin's lid
+|-
+| Single bananas
+| 137
+|}
+
+== Enemies ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Buzz
+| style="text-align: right;"| 2
+| (16,61), (9,80)
+|-
+| Buzz (vertical)
+| style="text-align: right;"| 8
+| (9,8), (10,12), (11,34), (16,34), (21,34), (18,44), (15,69), (35,71)
+|-
+| Klasp
+| style="text-align: right;"| 6
+| (33,14), (32,18), (33,21), (35,79), (13,87), (17,87)
+|-
+| Kobble
+| style="text-align: right;"| 7
+| (25,13), (27,13), (13,17), (15,17), (24,75), (13,81), (17,81)
+|-
+| Koin
+| style="text-align: right;"| 1
+| (22,68)
+|-
+| Krumple
+| style="text-align: right;"| 6
+| (14,39), (22,39), (8,51), (12,51), (16,51), (25,97)
+|-
+| Krusha
+| style="text-align: right;"| 2
+| (20,75), (32,85)
+|-
+| Sneek
+| style="text-align: right;"| 7
+| (10,38), (26,41), (10,43), (4,55), (4,59), (18,91), (18,95)
+|}
+
+== Barrels and other objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Bonus Barrel
+| style="text-align: right;"| 2
+| (10,34) bonus stage 1; (10,96) bonus stage 2
+|-
+| DK Barrel
+| style="text-align: right;"| 2
+| (9,5), (15,60)
+|-
+| Goal Flag
+| style="text-align: right;"| 1
+| (32,97)
+|-
+| Star Barrel
+| style="text-align: right;"| 1
+| (9,60)
+|-
+| Steel Keg
+| style="text-align: right;"| 2
+| (27,43), (16,64)
+|}
+
+== Bonus stages ==
+
+{| class="wikitable"
+|-
+! Stage
+! Goal
+! style="text-align: right;"| Time
+! Size
+! Entrance
+! Bonus coin
+|-
+| <code>VertigoVerge_Bonus1</code>
+| Collect the Stars (11)
+| style="text-align: right;"| 30
+| 14 x 11
+| (10,34)
+| (11,9)
+|-
+| <code>VertigoVerge_Bonus2</code>
+| Find the Token
+| style="text-align: right;"| 20
+| 20 x 17
+| (10,96)
+| (3,15)
+|}
+
+The time is counted in steps of 64 frames, a little over a second each.
+
+* Bonus stage 1 holds: 3 Klasp.
+* Bonus stage 2 holds: 4 Buzz, 2 Klasp, 1 Sneek.
+
+== Differences between versions ==
+
+* '''Bonus stage 1, English prototype to v1.0:''' one of four Klasps removed, one moved; bonus coin moved.
+* '''Bonus stage 2, English prototype to v1.0:''' bonus coin moved one block; one block redrawn.
+* The Japanese versions have the same map and objects as v1.1.
+* The Japanese name is クラクラがけっぷち (&quot;Dizzy Cliff Edge&quot;).
+
+{| class="wikitable"
+|-
+! Build
+! Header
+! Map
+|-
+| US v1.0
+| <code>10:4272</code>
+| <code>1a:4d38</code>
+|-
+| US v1.1
+| <code>10:4272</code>
+| <code>1a:4d38</code>
+|-
+| English prototype
+| <code>10:4272</code>
+| <code>1a:4d39</code>
+|-
+| Japanese prototype
+| <code>10:4272</code>
+| <code>1a:4d38</code>
+|-
+| Japanese release
+| <code>10:4274</code>
+| <code>1a:4d38</code>
+|}
+
+== Notes ==
+
+* The level uses the rain particle effect.
+
+== Pictures ==
+
+<code>python3 tools/extract_assets.py --only levels us</code> writes the map to <code>assets/us/levels/main/18_VertigoVerge.png</code>.
+
+== See also ==
+
+* [[Vertigo Verge]], the player's article
+* [[Level format (technical)|Level format]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Levels]]
+[[Category:Blackforest Plateau]]

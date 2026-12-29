@@ -1,0 +1,53 @@
+[[File:DKL3 Wrinkly Kong.png|thumb|left|Wrinkly in the armchair]]
+'''Wrinkly Kong''' saves the game in ''[[Donkey Kong Land III]]''. Wrinkly is an old Kong with glasses who sits in an armchair in the [[Wrinkly Refuge]]. There is one refuge in each of the six worlds.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Wrinkly Kong
+!
+|-
+| Role
+| Saves the game
+|-
+| Found in
+| [[Wrinkly Refuge]]
+|-
+| Price
+| Free
+|-
+| Name in Japan
+| リンクリー
+|}
+
+== Saving ==
+
+After a greeting the player chooses between Save and Leave. Saving costs nothing and can be done as often as wanted. The save goes into the file that was picked at the start of the game.
+
+== What Wrinkly says ==
+
+* &quot;Why, if it isn't Donkey - or is it Funky? No, Diddy!&quot; Wrinkly gets every name wrong, because neither Kong in this game is any of these three.
+* &quot;Tea's ready - I'll save your game while you drink it.&quot;
+* After saving: &quot;Keep an eye out for those Kremlins.&quot;
+
+The [[Credits|cast list]] at the end calls this character just &quot;WRINKLY&quot;.
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| リンクリー
+| Wrinkly
+|}
+
+The refuge is called リンクリーのかくれが, &quot;Wrinkly's Hideaway&quot;. The Japanese versions have only the greeting with the wrong names and leave out the line about tea.
+
+== See also ==
+
+* [[Wrinkly Kong (technical)]]
+
+[[Category:Characters]]

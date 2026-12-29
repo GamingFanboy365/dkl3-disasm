@@ -1,0 +1,219 @@
+A '''rope''' is not an object but part of the map. Two flags in the collision table of a tileset mark it. For a description, see [[Rope]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Rope
+!
+|-
+| Horizontal rope
+| <code>COL_ROPE_H</code>, <code>$08</code>
+|-
+| Vertical rope
+| <code>COL_ROPE_V</code>, <code>$10</code>
+|-
+| Top of a rope
+| <code>COL_ROPE_TOP</code>, <code>$80</code>, in no tileset
+|-
+| Grabbing
+| <code>CheckRopes</code>, <code>00:0af4</code>
+|-
+| Vertical
+| <code>CheckVerticalRope</code>, <code>00:0b41</code>
+|-
+| Horizontal
+| <code>CheckHorizontalRope</code>, <code>00:0b94</code>
+|}
+
+== Grabbing ==
+
+<code>CheckRopes</code> runs only for characters 0 and 1, not when the player is already on a rope, and not in the states from <code>$19</code> up or in the defeat state <code>$14</code>.
+
+* A vertical rope puts the player into state <code>$8A</code>, moves X to the middle of the rope and clears both speeds. In six tree and cliff levels (<code>$0F</code>-<code>$14</code>) the rope is at another place in the 16 pixel cell. The test for a narrow grab zone there always passes, so the whole cell counts.
+* A horizontal rope needs a Y speed that is not upward and feet within 6 pixels of the rope. The state is <code>$8F</code>. The code picks the address of the X speed but never writes to it, so the sideways speed is not cleared.
+
+== Climbing ==
+
+{| class="wikitable"
+|-
+! Movement
+! Value
+! With B
+|-
+| Up and down
+| <code>$0F</code>, 0.9 pixels per frame
+| <code>$19</code>, 1.6
+|-
+| Along a horizontal rope
+| <code>$0F</code>, 0.9
+| <code>$1E</code>, 1.9
+|-
+| Jump off, sideways
+| <code>$28</code>, 2.5
+|
+|}
+
+The climbing states are <code>$0A</code>-<code>$10</code>; see the state table of [[Dixie Kong (technical)|Dixie Kong]].
+
+== Moving ropes ==
+
+In the three jungle levels (<code>$1B</code> to <code>$1D</code>) the horizontal ropes can move. <code>UpdateRopeSpeed</code> (<code>05:4b78</code>) looks up the player's column in <code>RopeSpeedData</code> (<code>05:4be6</code>) and stores a signed speed in <code>wRopeSpeed</code>. <code>UpdatePlayerXVelocity</code> adds it to the target speed as long as bit 2 of <code>wPlayerPhysics</code> (on a rope) is set, so the player drifts without pressing anything. <code>AnimateRopeTiles</code> scrolls the rope's tile in the same direction.
+
+{| class="wikitable"
+|-
+! Stage
+! Speed by column (16 = 1 pixel per frame)
+|-
+| Jungle Jeopardy
+| up to 10: 0; up to 80: 30; after that: 35
+|-
+| Jungle Jeopardy, bonus stage 1
+| up to 10: 30; after that: 35
+|-
+| Tropical Tightropes
+| up to 10: 15; up to 80: 25; after that: 40
+|-
+| Rainforest Rumble
+| up to 10: 0; after that: 10 (the level has no rope)
+|-
+| The other bonus stages of these levels
+| -30 (to the left)
+|}
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! In the level
+! In bonus stage 1
+! In bonus stage 2
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| horizontal
+| -
+| -
+|-
+| [[Total Rekoil (technical)|Total Rekoil]]
+| vertical
+| -
+| -
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| vertical
+| vertical
+| vertical
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| vertical
+| -
+| vertical
+|-
+| [[Jetty Jitters (technical)|Jetty Jitters]]
+| horizontal
+| -
+| -
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| vertical
+| vertical
+| -
+|-
+| [[Vertigo Verge (technical)|Vertigo Verge]]
+| horizontal and vertical
+| horizontal
+| horizontal and vertical
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| vertical
+| vertical
+| -
+|-
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]]
+| horizontal
+| horizontal
+| -
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| horizontal
+| -
+| -
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]]
+| vertical
+| vertical
+| vertical
+|-
+| [[Rockface Chase (technical)|Rockface Chase]]
+| horizontal and vertical
+| -
+| horizontal and vertical
+|-
+| [[Tropical Tightropes (technical)|Tropical Tightropes]]
+| horizontal
+| horizontal
+| -
+|-
+| [[Clifftop Critters (technical)|Clifftop Critters]]
+| horizontal and vertical
+| -
+| vertical
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| horizontal
+| -
+| -
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| -
+| horizontal
+| -
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| horizontal
+| -
+| -
+|}
+
+The table was made from the maps and collision flags of US v1.0.
+
+== Differences between builds ==
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>CheckRopes</code>
+| <code>00:0af4</code>
+| <code>00:0af4</code>
+| <code>00:0af4</code>
+| <code>00:0b25</code>
+| <code>00:0ad6</code>
+|-
+| <code>CheckVerticalRope</code>
+| <code>00:0b41</code>
+| <code>00:0b41</code>
+| <code>00:0b41</code>
+| <code>00:0b72</code>
+| <code>00:0b23</code>
+|-
+| <code>CheckHorizontalRope</code>
+| <code>00:0b94</code>
+| <code>00:0b94</code>
+| <code>00:0b94</code>
+| <code>00:0bc5</code>
+| <code>00:0b76</code>
+|}
+
+== See also ==
+
+* [[Rope]]
+* [[Collision (technical)|Collision]]
+* [[Player engine (technical)|Player Engine]]
+
+[[Category:Technical]]
+[[Category:Objects]]

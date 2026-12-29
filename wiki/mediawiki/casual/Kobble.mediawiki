@@ -1,0 +1,133 @@
+[[File:DKL3 Kobble.png|thumb|left|The drawings of Kobble in the game]]
+'''Kobble''' is a stocky, hunched Kremling with strong arms and one of the simplest enemies of ''[[Donkey Kong Land III]]''.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Kobble
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| Jumping on it, rolling or spinning into it, a thrown barrel, or an attack of an animal friend
+|-
+| First level
+| [[Red Wharf]]
+|-
+| Appears in
+| 19 levels
+|}
+
+== Behavior ==
+
+A Kobble walks slowly in one direction and turns round at a wall or at the edge of its platform. It does not react to the Kongs. Kobbles never appear in bonus stages.
+
+== How to beat it ==
+
+Every normal attack works: a jump, a roll, a spin, a thrown [[Barrel|barrel]] or an animal friend.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! World
+! Number
+|-
+| [[Red Wharf]]
+| [[Cape Codswallop]]
+| 9
+|-
+| [[Ford Knocks]]
+| [[Cape Codswallop]]
+| 3
+|-
+| [[Total Rekoil]]
+| [[Cape Codswallop]]
+| 8
+|-
+| [[Liftshaft Lottery]]
+| [[Cape Codswallop]]
+| 6
+|-
+| [[Jetty Jitters]]
+| [[Primate Plains]]
+| 9
+|-
+| [[Riverbank Riot]]
+| [[Primate Plains]]
+| 2
+|-
+| [[Rocketeer Rally]]
+| [[Blackforest Plateau]]
+| 13
+|-
+| [[Vertigo Verge]]
+| [[Blackforest Plateau]]
+| 7
+|-
+| [[Jungle Jeopardy]]
+| [[Great Ape Lakes]]
+| 1
+|-
+| [[Footloose Falls]]
+| [[Great Ape Lakes]]
+| 6
+|-
+| [[Karbine Kaos]]
+| [[Great Ape Lakes]]
+| 6
+|-
+| [[Rockface Chase]]
+| [[Great Ape Lakes]]
+| 8
+|-
+| [[Clifftop Critters]]
+| [[Tin Can Valley]]
+| 4
+|-
+| [[Rickety Rapids]]
+| [[Tin Can Valley]]
+| 4
+|-
+| [[Bazuka Bombard]]
+| [[Tin Can Valley]]
+| 3
+|-
+| [[Ugly Ducting]]
+| [[Tin Can Valley]]
+| 4
+|-
+| [[Kuchuka Karnage]]
+| [[The Lost World]]
+| 1
+|-
+| [[Barrel Boulevard]]
+| [[The Lost World]]
+| 2
+|-
+| [[Ghoulish Grotto]]
+| [[The Lost World]]
+| 3
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| コブル
+| Kobble
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Kobble (technical)]]
+
+[[Category:Enemies]]

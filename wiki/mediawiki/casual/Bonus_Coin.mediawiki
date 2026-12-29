@@ -1,0 +1,59 @@
+[[File:DKL3 Bonus Coin.png|thumb|left|A spinning Bonus Coin]]
+A '''Bonus Coin''' is the prize of a [[Bonus stage|bonus stage]] in ''[[Donkey Kong Land III]]''. The coin has a large B on it.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bonus Coin
+!
+|-
+| Found in
+| Bonus stages, boss fights
+|-
+| Number in bonus stages
+| 72
+|-
+| Used for
+| The first [[Card matching game|card game]] in each shop
+|}
+
+== How to get one ==
+
+Each of the 36 normal levels has two bonus stages, and each stage has one coin. In &quot;Find the Token!&quot; the coin is there from the start and only has to be reached in time. In the other two kinds of stage it appears after all [[Star|stars]] are collected or all enemies are beaten. Taking the coin ends the stage.
+
+A coin that the player already has is shown crossed out. It still ends the stage, but does not count again. The bosses leave a Bonus Coin too when they are beaten for the first time.
+
+== What it is for ==
+
+[[Bear]] offers the first card game in a shop only to players who can show enough Bonus Coins. The coins are not spent.
+
+{| class="wikitable"
+|-
+! Shop in
+! Coins needed
+|-
+| [[Cape Codswallop]]
+| 8
+|-
+| [[Primate Plains]]
+| 21
+|-
+| [[Blackforest Plateau]]
+| 32
+|-
+| [[Great Ape Lakes]]
+| 45
+|-
+| [[Tin Can Valley]]
+| 60
+|-
+| [[The Lost World|Lost World]]
+| 77
+|}
+
+A level with both Bonus Coins and the [[DK Coin]] gets a different [[Goal Flag|goal flag]]. Bonus Coins also count for the [[Completion|completion]] of the file.
+
+== See also ==
+
+* [[Bonus Coin (technical)]]
+
+[[Category:Items]]

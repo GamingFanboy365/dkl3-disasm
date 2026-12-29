@@ -1,0 +1,151 @@
+The '''main loop''' is a set of nested loops in bank <code>00</code>: title, file select, world map, and inside them the loop that runs a level frame by frame.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Main loop
+!
+|-
+| Start
+| <code>Start</code>, <code>00:0150</code>
+|-
+| Cold start
+| <code>ColdBootInit</code>, <code>00:37a3</code>
+|-
+| Level loop
+| <code>LevelLoop</code>, <code>00:031b</code>
+|-
+| Drawing
+| <code>UpdateScreen</code>, <code>00:338a</code>
+|-
+| Joypad
+| <code>ReadJoypad</code>, <code>00:386b</code>
+|-
+| Random numbers
+| <code>Random</code>, <code>00:380d</code>
+|}
+
+== From power-on to a level ==
+
+# <code>ColdBootInit</code> turns the screen off, clears work, high and video memory, sets the palettes and copies the OAM DMA routine to <code>$FF80</code>.
+# <code>InitGame</code> (<code>00:0156</code>) checks the [[Save data (technical)|save files]] and looks for a [[Super Game Boy (technical)|Super Game Boy]].
+# <code>SoftReset</code> (<code>00:0169</code>): copyright and title screen. A restart with A, B, Select and Start begins here.
+# <code>FileSelect</code> (<code>00:019f</code>), then <code>StartFile</code> (<code>00:01b2</code>). A file with [[Time Attack (technical)|Time Attack]] shows its menu first.
+# <code>EnterWorldMap</code> (<code>00:01c2</code>) and <code>WorldMapLoop</code> (<code>00:01c9</code>). Choosing a point gives a level, a shop or a refuge.
+# <code>PlayLevel</code> (<code>00:022d</code>) loads and runs the level until the Kongs leave it.
+# If the last fight was won, <code>GameBeaten</code> (<code>00:020c</code>) runs the ending. Otherwise the game goes back to the map.
+
+== A stage ==
+
+<code>StartStage</code> (<code>00:02d2</code>) prepares the first picture, starts the song and enters <code>LevelLoop</code>. The loop ends when <code>wExitLevel</code> is set. <code>wExitCode</code> then decides:
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| <code>wExitCode</code>
+! Next
+|-
+| style="text-align: right;"| <code>$FF</code>
+| <code>LeaveNormalLevel</code> (<code>00:040e</code>), or <code>LoseLife</code> (<code>00:041d</code>) if the level was not finished
+|-
+| style="text-align: right;"| 0-2
+| <code>EnterBonusStage</code> with this number
+|-
+| style="text-align: right;"| 3
+| <code>LeaveBonusStage</code>, back to the parent level
+|}
+
+A normal exit always leads back to the world map, also after a lost life. If the same level is chosen again, it starts at its [[Star Barrel (technical)|Star Barrel]] if that was broken. With no lives left the game over screen follows, then the title.
+
+== One frame ==
+
+The order in <code>LevelLoopBody</code> (<code>00:033e</code>):
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Step
+! Routines
+|-
+| style="text-align: right;"| 1
+| <code>ClearOamBuffer</code>, <code>ReadJoypad</code>, <code>HandleControlLock</code>
+|-
+| style="text-align: right;"| 2
+| <code>AnimateLevelTiles</code>, <code>UpdatePartnerIcon</code>
+|-
+| style="text-align: right;"| 3
+| <code>UpdateSound</code>, <code>PlayQueuedSfx</code>
+|-
+| style="text-align: right;"| 4
+| <code>UpdateBananaHud</code>, <code>UpdateItemCounterPopup</code>, <code>UpdateKongLetters</code>
+|-
+| style="text-align: right;"| 5
+| <code>UpdatePlayer</code>, <code>UpdateCamera</code>, <code>DrawPlayer</code>: see [[Player engine (technical)|Player engine]]
+|-
+| style="text-align: right;"| 6
+| <code>UpdateObjects</code>, <code>ProcessSpriteTileQueue</code>, <code>DrawObjects</code>: see [[Object system (technical)|Object system]]
+|-
+| style="text-align: right;"| 7
+| <code>UpdateHazardTouch</code>, <code>UpdateWeather</code>, <code>UpdateBubbles</code>, <code>UpdateBonusTimer</code>
+|-
+| style="text-align: right;"| 8
+| <code>UpdateScreen</code>
+|-
+| style="text-align: right;"| 9
+| <code>TickPlatformTimer</code>, <code>UpdateGameTimer</code>, <code>HandleSquitterWebShot</code>
+|-
+| style="text-align: right;"| 10
+| <code>HandlePause</code>, <code>TickDeathTimer</code>, <code>TickExitTimer</code>, <code>UpdateFadeIn</code>, <code>CheckTagPartner</code>, <code>TickFrameCounters</code>
+|}
+
+If a frame took too long, <code>RunCatchUpFrame</code> (<code>00:052d</code>) repeats the logic once without drawing. It does so when the screen is already at line <code>$20</code> or later (<code>$08</code> in the Japanese release).
+
+== Drawing ==
+
+There is no timer or VBlank routine that does work. The program itself waits for the right screen line.
+
+<code>UpdateScreen</code> first waits for the line where the status bar begins. From there to the end of VBlank it
+
+* starts the OAM DMA for the sprites,
+* copies up to a limited number of tiles from the transfer queue at <code>$C301</code>,
+* draws the new row or column of the map if the camera moved.
+
+The queue has 6 bytes per entry: a flag, the bank, the target and the source. The copy code is in RAM at <code>$C3C0</code>. It is one long run without a loop and uses the stack pointer to read. The game patches its addresses before each use.
+
+<code>wGfxPhase</code> counts 0, 1, 2 and spreads the uploads for player and objects over three frames.
+
+== Interrupts ==
+
+{| class="wikitable"
+|-
+! Vector
+! Use
+|-
+| VBlank, <code>$40</code>
+| Only turns the sprites on again
+|-
+| STAT, <code>$48</code>
+| At the status bar: sprites off, other palette. At the water line: other palette
+|-
+| Timer, serial, joypad
+| Not used
+|}
+
+== Random numbers ==
+
+<code>Random</code> mixes four bytes at <code>$DEA6</code>. <code>SeedRandom</code> sets them from one byte, <code>wRandomSeed</code>. The world map, the card game and the blinking Barrel Cannon each choose a seed of their own.
+
+== Demo ==
+
+After 26 x 64 frames on the title screen a level is played by itself. The demo data in bank <code>14</code> is a list of pairs: buttons held and number of frames. <code>ReadJoypad</code> takes its input from there.
+
+== Differences between versions ==
+
+* The Japanese release switches to double speed at the start (<code>EnableDoubleSpeed</code>, <code>22:777a</code>) and shows a notice on other systems.
+* The empty routine <code>StubFrameHook</code> is called every frame in the other four builds.
+* The English prototype checks the Time Attack blocks at power-on, the other builds at the file select.
+
+== See also ==
+
+* [[RAM map (technical)|RAM map]]
+* [[ROM map (technical)|ROM map]]
+
+[[Category:Technical]]
+[[Category:Engine]]

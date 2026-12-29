@@ -1,0 +1,186 @@
+'''Krumple''' is an enemy object of ''[[Donkey Kong Land III]]''. For a description of the enemy in play, see [[Krumple]]. How objects work in general is described in [[Object system (technical)|Object System]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Krumple
+!
+|-
+| Object type
+| <code>OBJ_KRUMPLE</code> (<code>$2C</code>)
+|-
+| Sprite
+| <code>SPR_KRUMPLE</code> (<code>$16</code>)
+|-
+| Set up
+| <code>KrumpleInit</code>, <code>03:5bcc</code>
+|-
+| Every frame
+| <code>KrumpleUpdate</code>, <code>03:5be9</code>
+|-
+| Hit type
+| Changes
+|}
+
+== How it works ==
+
+<code>KrumpleUpdate</code> runs the shared horizontal patrol at 10/16 pixel per frame. <code>KrumpleSetHitType</code> (<code>03:5c37</code>) then picks the hit type for this frame:
+
+{| class="wikitable"
+|-
+! Situation
+! Hit type
+|-
+| Kiddy or Ellie, falling onto it
+| <code>2</code>, beaten
+|-
+| Dixie, or an animal other than Ellie with Dixie as the leading Kong, in the air
+| <code>6</code>, pushed off without damage
+|-
+| Rolling or spinning on the ground
+| <code>E</code>, pushed back without damage
+|-
+| Any other contact on the ground
+| <code>5</code>, hurts
+|}
+
+Tested in the emulator with Dixie, Kiddy, Ellie and Squitter.
+
+== Hit type ==
+
+Changes with the player, see above. The types are explained in [[Collision (technical)|Collision]].
+
+== Parameters ==
+
+Four bytes: facing, mode, left bound, right bound. Bounds are blocks of 32 pixels relative to the block where the enemy starts.
+
+{| class="wikitable"
+|-
+! Parameters after the facing
+! Meaning
+! Main levels
+! Bonus stages
+|-
+| <code>$01, $FF, $01</code>
+| patrols from 1 block to the left to 1 block to the right
+| 48
+| 1
+|}
+
+== Where it is used ==
+
+Counted from the level data of US v1.0: 48 in 14 main levels, 1 in 1 bonus stage.
+
+{| class="wikitable"
+|-
+! Level
+! Number
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| 1
+|-
+| [[Vertigo Verge (technical)|Vertigo Verge]]
+| 6
+|-
+| [[Surface Tension (technical)|Surface Tension]]
+| 4
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| 2
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| 1
+|-
+| [[Rockface Chase (technical)|Rockface Chase]]
+| 1
+|-
+| [[Clifftop Critters (technical)|Clifftop Critters]]
+| 5
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| 6
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| 4
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| 4
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| 5
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| 1
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| 2
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| 6
+|}
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Jetty Jitters (technical)|Jetty Jitters]], bonus stage 1
+| 1
+|}
+
+== Differences between the builds ==
+
+No difference in behavior between the five builds is known. From v1.0 on, all placements are the same in every build.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>KrumpleInit</code>
+| <code>03:5bcc</code>
+| <code>03:5bcc</code>
+| <code>03:5bcc</code>
+| <code>03:5bcc</code>
+| <code>03:5bcc</code>
+|-
+| <code>KrumpleUpdate</code>
+| <code>03:5be9</code>
+| <code>03:5be9</code>
+| <code>03:5be9</code>
+| <code>03:5be9</code>
+| <code>03:5be9</code>
+|-
+| <code>KrumpleAnim</code>
+| <code>03:5c05</code>
+| <code>03:5c05</code>
+| <code>03:5c05</code>
+| <code>03:5c05</code>
+| <code>03:5c05</code>
+|-
+| <code>KrumpleTurnAnim</code>
+| <code>03:5c19</code>
+| <code>03:5c19</code>
+| <code>03:5c19</code>
+| <code>03:5c19</code>
+| <code>03:5c19</code>
+|-
+| <code>KrumpleDefeatAnim</code>
+| <code>03:5c26</code>
+| <code>03:5c26</code>
+| <code>03:5c26</code>
+| <code>03:5c26</code>
+| <code>03:5c26</code>
+|}
+
+== See also ==
+
+* [[Krumple]]
+* [[Collision (technical)|Collision]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Enemies]]

@@ -1,0 +1,178 @@
+'''Bazza''' is an enemy object of ''[[Donkey Kong Land III]]''. For a description of the enemy in play, see [[Bazza]]. How objects work in general is described in [[Object system (technical)|Object System]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bazza
+!
+|-
+| Object type
+| <code>OBJ_BAZZA</code> (<code>$23</code>), <code>OBJ_BAZZA_SPAWNER</code> (<code>$26</code>)
+|-
+| Sprite
+| <code>SPR_BAZZA</code> (<code>$09</code>)
+|-
+| Set up
+| <code>BazzaInit</code>, <code>03:5910</code>
+|-
+| Every frame
+| <code>BazzaUpdate</code>, <code>03:593e</code>
+|-
+| Hit type
+| <code>2</code>
+|}
+
+== How it works ==
+
+No Bazza is placed in a level directly. The levels hold an invisible <code>OBJ_BAZZA_SPAWNER</code>, which counts frames and makes a Bazza each time the counter and the interval mask have no bit in common: every 64 frames for <code>$3F</code>, 128 for <code>$7F</code>, 256 for <code>$FF</code>.
+
+<code>BazzaUpdate</code> moves the fish at 26/16 pixels per frame and counts its lifetime down by one each frame. At zero the object is removed without an animation. A lifetime of 90 frames is a way of about 146 pixels (confirmed in the emulator).
+
+== Hit type ==
+
+<code>2</code>: hurts, unless a Kong jumps on it or rolls or spins into it. A swimming Kong has no attack, so every contact hurts. The types are explained in [[Collision (technical)|Collision]].
+
+== Parameters ==
+
+Five bytes for the spawner: facing, lifetime of each Bazza in frames (two bytes, high byte first), interval mask, first count.
+
+{| class="wikitable"
+|-
+! Parameters after the facing
+! Meaning
+! Main levels
+! Bonus stages
+|-
+| <code>$00, $46, $7F</code>
+| lives 70 frames, one every 128 frames
+| 11
+| 0
+|-
+| <code>$00, $5A, $7F</code>
+| lives 90 frames, one every 128 frames
+| 4
+| 0
+|-
+| <code>$00, $5A, $FF</code>
+| lives 90 frames, one every 256 frames
+| 4
+| 0
+|-
+| <code>$00, $6E, $FF</code>
+| lives 110 frames, one every 256 frames
+| 3
+| 0
+|-
+| <code>$00, $82, $FF</code>
+| lives 130 frames, one every 256 frames
+| 3
+| 0
+|-
+| <code>$00, $D0, $3F</code>
+| lives 208 frames, one every 64 frames
+| 2
+| 0
+|-
+| <code>$00, $82, $7F</code>
+| lives 130 frames, one every 128 frames
+| 2
+| 0
+|-
+| <code>$00, $FA, $FF</code>
+| lives 250 frames, one every 256 frames
+| 1
+| 0
+|-
+| <code>$00, $FF, $FF</code>
+| lives 255 frames, one every 256 frames
+| 1
+| 0
+|-
+| <code>$00, $6E, $7F</code>
+| lives 110 frames, one every 128 frames
+| 1
+| 0
+|}
+
+== Where it is used ==
+
+Counted from the level data of US v1.0: 32 in 3 main levels, none in bonus stages.
+
+{| class="wikitable"
+|-
+! Level
+! Number
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| 8
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| 9
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| 15
+|}
+
+== Differences between the builds ==
+
+No difference in behavior between the five builds is known. From v1.0 on, all placements are the same in every build.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>BazzaInit</code>
+| <code>03:5910</code>
+| <code>03:5910</code>
+| <code>03:5915</code>
+| <code>03:5910</code>
+| <code>03:5910</code>
+|-
+| <code>BazzaUpdate</code>
+| <code>03:593e</code>
+| <code>03:593e</code>
+| <code>03:5943</code>
+| <code>03:593e</code>
+| <code>03:593e</code>
+|-
+| <code>BazzaSpawnerInit</code>
+| <code>03:58a8</code>
+| <code>03:58a8</code>
+| <code>03:58ad</code>
+| <code>03:58a8</code>
+| <code>03:58a8</code>
+|-
+| <code>BazzaSpawnerUpdate</code>
+| <code>03:58ce</code>
+| <code>03:58ce</code>
+| <code>03:58d3</code>
+| <code>03:58ce</code>
+| <code>03:58ce</code>
+|-
+| <code>BazzaAnim</code>
+| <code>03:5980</code>
+| <code>03:5980</code>
+| <code>03:5985</code>
+| <code>03:5980</code>
+| <code>03:5980</code>
+|-
+| <code>BazzaDefeatAnim</code>
+| <code>03:598c</code>
+| <code>03:598c</code>
+| <code>03:5991</code>
+| <code>03:598c</code>
+| <code>03:598c</code>
+|}
+
+== See also ==
+
+* [[Bazza]]
+* [[Collision (technical)|Collision]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Enemies]]

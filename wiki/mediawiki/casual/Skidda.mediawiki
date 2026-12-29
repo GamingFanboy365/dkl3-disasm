@@ -1,0 +1,83 @@
+[[File:DKL3 Skidda.png|thumb|left|The drawings of Skidda in the game]]
+'''Skidda''' is a Kremling that skates over ice and snow with its arms stretched out. It appears in only three levels, all of them wintry.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Skidda
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| Jumping on it, rolling or spinning into it, a thrown barrel, or an attack of an animal friend
+|-
+| First level
+| [[Black Ice Blitz]]
+|-
+| Appears in
+| 3 levels, 2 bonus stages
+|}
+
+== Behavior ==
+
+A Skidda slides to and fro on a short stretch of ice. It is slower than a [[Sneek]] and pays no attention to the Kongs.
+
+== How to beat it ==
+
+Every normal attack works: a jump, a roll, a spin, a thrown [[Barrel|barrel]] or an animal friend. The ice makes it harder to stop in time, so jump early.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! World
+! Number
+|-
+| [[Black Ice Blitz]]
+| [[Primate Plains]]
+| 2
+|-
+| [[Polar Pitfalls]]
+| [[Blackforest Plateau]]
+| 11
+|-
+| [[Tundra Blunda]]
+| [[Blackforest Plateau]]
+| 8
+|}
+
+=== Bonus stages ===
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Polar Pitfalls]], bonus stage 1
+| 1
+|-
+| [[Polar Pitfalls]], bonus stage 2
+| 3
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| スキッダ
+| Skidda
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Skidda (technical)]]
+
+[[Category:Enemies]]

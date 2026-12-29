@@ -1,0 +1,256 @@
+'''Sneek''' is an enemy object of ''[[Donkey Kong Land III]]''. For a description of the enemy in play, see [[Sneek]]. How objects work in general is described in [[Object system (technical)|Object System]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Sneek
+!
+|-
+| Object type
+| <code>OBJ_SNEEK</code> (<code>$01</code>)
+|-
+| Sprite
+| <code>SPR_SNEEK</code> (<code>$18</code>)
+|-
+| Set up
+| <code>SneekInit</code>, <code>03:422d</code>
+|-
+| Every frame
+| <code>SneekUpdate</code>, <code>03:423a</code>
+|-
+| Hit type
+| <code>2</code>
+|}
+
+== How it works ==
+
+<code>SneekUpdate</code> checks for a defeat and then runs the shared horizontal patrol. The Sneek walks at 15/16 pixel per frame. When it has to turn, the turn animation plays and the direction changes.
+
+== Hit type ==
+
+<code>2</code>: hurts, unless a Kong jumps on it or rolls or spins into it. The types are explained in [[Collision (technical)|Collision]].
+
+== Parameters ==
+
+Four bytes: facing, mode, left bound, right bound. Bounds are blocks of 32 pixels relative to the block where the enemy starts.
+
+{| class="wikitable"
+|-
+! Parameters after the facing
+! Meaning
+! Main levels
+! Bonus stages
+|-
+| <code>$03, $00, $00</code>
+| turns only at walls and edges
+| 74
+| 7
+|-
+| <code>$02, $FF, $01</code>
+| patrols from 1 block to the left to 1 block to the right, and turns at walls and edges
+| 38
+| 0
+|-
+| <code>$01, $FF, $01</code>
+| patrols from 1 block to the left to 1 block to the right
+| 23
+| 3
+|-
+| <code>$01, $FF, $00</code>
+| patrols from 1 block to the left to the starting block
+| 12
+| 1
+|-
+| <code>$00, $00, $00</code>
+| no bounds: turns at walls, walks off edges
+| 11
+| 0
+|-
+| <code>$01, $FE, $02</code>
+| patrols from 2 blocks to the left to 2 blocks to the right
+| 1
+| 0
+|}
+
+== Where it is used ==
+
+Counted from the level data of US v1.0: 159 in 29 main levels, 11 in 7 bonus stages.
+
+{| class="wikitable"
+|-
+! Level
+! Number
+|-
+| [[Red Wharf (technical)|Red Wharf]]
+| 6
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| 10
+|-
+| [[Total Rekoil (technical)|Total Rekoil]]
+| 6
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| 6
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| 6
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| 4
+|-
+| [[Jetty Jitters (technical)|Jetty Jitters]]
+| 7
+|-
+| [[Riverbank Riot (technical)|Riverbank Riot]]
+| 3
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| 6
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| 7
+|-
+| [[Vertigo Verge (technical)|Vertigo Verge]]
+| 7
+|-
+| [[Polar Pitfalls (technical)|Polar Pitfalls]]
+| 3
+|-
+| [[Surface Tension (technical)|Surface Tension]]
+| 2
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| 5
+|-
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]]
+| 12
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| 5
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| 4
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]]
+| 14
+|-
+| [[Rockface Chase (technical)|Rockface Chase]]
+| 2
+|-
+| [[Tropical Tightropes (technical)|Tropical Tightropes]]
+| 4
+|-
+| [[Clifftop Critters (technical)|Clifftop Critters]]
+| 3
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| 5
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| 1
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| 6
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| 4
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| 4
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| 12
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| 3
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| 2
+|}
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Red Wharf (technical)|Red Wharf]], bonus stage 1
+| 1
+|-
+| [[Ford Knocks (technical)|Ford Knocks]], bonus stage 2
+| 4
+|-
+| [[Total Rekoil (technical)|Total Rekoil]], bonus stage 1
+| 1
+|-
+| [[Vertigo Verge (technical)|Vertigo Verge]], bonus stage 2
+| 1
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]], bonus stage 2
+| 1
+|-
+| [[Clifftop Critters (technical)|Clifftop Critters]], bonus stage 2
+| 1
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]], bonus stage 2
+| 2
+|}
+
+== Differences between the builds ==
+
+Placement, English prototype to v1.0: two Sneeks in Ford Knocks were moved, one at (36,23) in Redwood Rampage was removed, the one in the first bonus stage of Total Rekoil was changed, and the second bonus stage of Ford Knocks has four instead of five.
+
+No difference in behavior between the five builds is known. From v1.0 on, all placements are the same in every build.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>SneekInit</code>
+| <code>03:422d</code>
+| <code>03:422d</code>
+| <code>03:422d</code>
+| <code>03:422d</code>
+| <code>03:422d</code>
+|-
+| <code>SneekUpdate</code>
+| <code>03:423a</code>
+| <code>03:423a</code>
+| <code>03:423a</code>
+| <code>03:423a</code>
+| <code>03:423a</code>
+|-
+| <code>SneekAnim</code>
+| <code>03:4248</code>
+| <code>03:4248</code>
+| <code>03:4248</code>
+| <code>03:4248</code>
+| <code>03:4248</code>
+|-
+| <code>SneekTurnAnim</code>
+| <code>03:425a</code>
+| <code>03:425a</code>
+| <code>03:425a</code>
+| <code>03:425a</code>
+| <code>03:425a</code>
+|-
+| <code>SneekDefeatAnim</code>
+| <code>03:4266</code>
+| <code>03:4266</code>
+| <code>03:4266</code>
+| <code>03:4266</code>
+| <code>03:4266</code>
+|}
+
+== See also ==
+
+* [[Sneek]]
+* [[Collision (technical)|Collision]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Enemies]]

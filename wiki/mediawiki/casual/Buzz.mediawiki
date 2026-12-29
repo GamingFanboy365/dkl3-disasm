@@ -1,0 +1,249 @@
+[[File:DKL3 Buzz.png|thumb|left|The drawings of Buzz in the game]]
+'''Buzz''' is a bee with a round saw blade for a body. It is the most common enemy of ''[[Donkey Kong Land III]]''.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Buzz
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| A thrown barrel or a shot from an animal friend
+|-
+| First level
+| [[Ford Knocks]]
+|-
+| Appears in
+| 28 levels, 24 bonus stages
+|}
+
+== Behavior ==
+
+A Buzz never leaves its place in the air. Some fly up and down, some fly from side to side, and many just hover on the spot. They pay no attention to the Kongs. Many are placed in narrow shafts or beside [[Rope|ropes]], where the Kongs have to time their way past them.
+
+== How to beat it ==
+
+The saw hurts from every side. Jumping on a Buzz, Kiddy's roll and Dixie's ponytail spin and even the body of an animal friend only hurt the attacker: this is also true for [[Ellie]], [[Squitter]] and [[Enguarde]]. Only something thrown or shot beats it: a [[Barrel|barrel]], Ellie's water, Squitter's web or the eggs of [[Squawks]]. It is usually best to avoid a Buzz.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! World
+! Number
+|-
+| [[Ford Knocks]]
+| [[Cape Codswallop]]
+| 5
+|-
+| [[Total Rekoil]]
+| [[Cape Codswallop]]
+| 3
+|-
+| [[Liftshaft Lottery]]
+| [[Cape Codswallop]]
+| 11
+|-
+| [[Minky Mischief]]
+| [[Primate Plains]]
+| 32
+|-
+| [[Black Ice Blitz]]
+| [[Primate Plains]]
+| 8
+|-
+| [[Riverbank Riot]]
+| [[Primate Plains]]
+| 11
+|-
+| [[Miller Instinct]]
+| [[Primate Plains]]
+| 27
+|-
+| [[Rocketeer Rally]]
+| [[Blackforest Plateau]]
+| 8
+|-
+| [[Vertigo Verge]]
+| [[Blackforest Plateau]]
+| 10
+|-
+| [[Polar Pitfalls]]
+| [[Blackforest Plateau]]
+| 2
+|-
+| [[Surface Tension]]
+| [[Blackforest Plateau]]
+| 11
+|-
+| [[Redwood Rampage]]
+| [[Blackforest Plateau]]
+| 19
+|-
+| [[Jungle Jeopardy]]
+| [[Great Ape Lakes]]
+| 9
+|-
+| [[Footloose Falls]]
+| [[Great Ape Lakes]]
+| 12
+|-
+| [[Karbine Kaos]]
+| [[Great Ape Lakes]]
+| 2
+|-
+| [[Simian Shimmy]]
+| [[Great Ape Lakes]]
+| 5
+|-
+| [[Rockface Chase]]
+| [[Great Ape Lakes]]
+| 7
+|-
+| [[Tropical Tightropes]]
+| [[Tin Can Valley]]
+| 29
+|-
+| [[Clifftop Critters]]
+| [[Tin Can Valley]]
+| 20
+|-
+| [[Rickety Rapids]]
+| [[Tin Can Valley]]
+| 23
+|-
+| [[Bazuka Bombard]]
+| [[Tin Can Valley]]
+| 4
+|-
+| [[Ugly Ducting]]
+| [[Tin Can Valley]]
+| 19
+|-
+| [[Stalagmite Frights]]
+| [[Tin Can Valley]]
+| 28
+|-
+| [[Whiplash Dash]]
+| [[The Lost World]]
+| 17
+|-
+| [[Kuchuka Karnage]]
+| [[The Lost World]]
+| 4
+|-
+| [[Rainforest Rumble]]
+| [[The Lost World]]
+| 16
+|-
+| [[Barrel Boulevard]]
+| [[The Lost World]]
+| 6
+|-
+| [[Ghoulish Grotto]]
+| [[The Lost World]]
+| 18
+|}
+
+=== Bonus stages ===
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Total Rekoil]], bonus stage 1
+| 1
+|-
+| [[Liftshaft Lottery]], bonus stage 1
+| 5
+|-
+| [[Liftshaft Lottery]], bonus stage 2
+| 1
+|-
+| [[Minky Mischief]], bonus stage 2
+| 6
+|-
+| [[Jetty Jitters]], bonus stage 1
+| 2
+|-
+| [[Black Ice Blitz]], bonus stage 2
+| 1
+|-
+| [[Riverbank Riot]], bonus stage 1
+| 6
+|-
+| [[Miller Instinct]], bonus stage 1
+| 1
+|-
+| [[Vertigo Verge]], bonus stage 2
+| 4
+|-
+| [[Surface Tension]], bonus stage 2
+| 3
+|-
+| [[Tundra Blunda]], bonus stage 1
+| 3
+|-
+| [[Redwood Rampage]], bonus stage 2
+| 8
+|-
+| [[Jungle Jeopardy]], bonus stage 1
+| 3
+|-
+| [[Karbine Kaos]], bonus stage 1
+| 3
+|-
+| [[Simian Shimmy]], bonus stage 2
+| 4
+|-
+| [[Rockface Chase]], bonus stage 1
+| 3
+|-
+| [[Tropical Tightropes]], bonus stage 1
+| 3
+|-
+| [[Tropical Tightropes]], bonus stage 2
+| 10
+|-
+| [[Rickety Rapids]], bonus stage 1
+| 1
+|-
+| [[Ugly Ducting]], bonus stage 2
+| 5
+|-
+| [[Stalagmite Frights]], bonus stage 2
+| 5
+|-
+| [[Whiplash Dash]], bonus stage 2
+| 2
+|-
+| [[Haunted Hollows]], bonus stage 2
+| 9
+|-
+| [[Rainforest Rumble]], bonus stage 1
+| 3
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| バズ
+| Buzz
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Buzz (technical)]]
+
+[[Category:Enemies]]

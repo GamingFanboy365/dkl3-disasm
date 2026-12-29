@@ -1,0 +1,81 @@
+[[File:DKL3 Wrinkly Refuge.png|thumb|left|Inside the refuge]]
+The '''Wrinkly Refuge''' is the home of [[Wrinkly Kong]] and the place to save the game. There is one in each of the six worlds.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Wrinkly Refuge
+!
+|-
+| Found in
+| All six worlds
+|-
+| Owner
+| [[Wrinkly Kong]]
+|-
+| Used for
+| Saving, free of charge
+|}
+
+== Overview ==
+
+Wrinkly greets the Kongs with one of two lines. In one of them Wrinkly mixes them up with other members of the family: &quot;WHY, IF IT ISN'T DONKEY - OR IS IT FUNKY? NO, DIDDY!&quot; The other offers tea. The menu has two choices, SAVE and LEAVE. After saving, Wrinkly says &quot;KEEP AN EYE OUT FOR THOSE KREMLINS.&quot;
+
+Saving costs nothing and can be repeated.
+
+== What is saved ==
+
+* Cleared levels, found bonus stages and coins
+* The numbers of Bear Coins, Bonus Coins, DK Coins and Watches
+* The playing time, the position on the map, the leading Kong and whether both Kongs are together
+* The best time in the [[Card matching game|card game]] and what was won in the [[Sheepy Shop|Sheepy Shops]]
+
+Lives and bananas are not saved. A file always starts with five lives.
+
+The game also saves by itself after the last fight against [[Baron K. Roolenstein]]. Times in [[Time Attack]] are stored without a visit to Wrinkly.
+
+== Where to find it ==
+
+Each refuge is a point on the map of its world, between two levels:
+
+{| class="wikitable"
+|-
+! World
+! After the level
+|-
+| [[Cape Codswallop]]
+| [[Seabed Shanty]]
+|-
+| [[Primate Plains]]
+| [[Jetty Jitters]]
+|-
+| [[Blackforest Plateau]]
+| [[Surface Tension]]
+|-
+| [[Great Ape Lakes]]
+| [[Deep Reef Grief]]
+|-
+| [[Tin Can Valley]]
+| [[Bazuka Bombard]]
+|-
+| [[The Lost World|Lost World]]
+| [[Rainforest Rumble]]
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| リンクリーのかくれが
+| Wrinkly's Hideaway
+|}
+
+== See also ==
+
+* [[Wrinkly Refuge (technical)]]
+
+[[Category:Places and modes]]

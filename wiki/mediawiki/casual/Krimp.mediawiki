@@ -1,0 +1,122 @@
+[[File:DKL3 Krimp.png|thumb|left|The drawings of Krimp in the game]]
+'''Krimp''' is a small Kremling that walks on four legs and has a large, snapping jaw.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Krimp
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| Jumping on it, a thrown barrel, an attack of an animal friend, or rolling or spinning into it from behind
+|-
+| First level
+| [[Koco Channel]]
+|-
+| Appears in
+| 12 levels, 3 bonus stages
+|}
+
+== Behavior ==
+
+A Krimp walks to and fro on a short stretch of ground, snapping its jaw all the time. It does not chase the Kongs.
+
+== How to beat it ==
+
+From the front, the jaw stops Kiddy's roll and Dixie's ponytail spin: the Kong is hurt. Jump on the Krimp instead, or throw a [[Barrel|barrel]]. From behind, rolling and spinning work.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! World
+! Number
+|-
+| [[Koco Channel]]
+| [[Cape Codswallop]]
+| 2
+|-
+| [[Black Ice Blitz]]
+| [[Primate Plains]]
+| 7
+|-
+| [[Polar Pitfalls]]
+| [[Blackforest Plateau]]
+| 4
+|-
+| [[Surface Tension]]
+| [[Blackforest Plateau]]
+| 5
+|-
+| [[Tundra Blunda]]
+| [[Blackforest Plateau]]
+| 5
+|-
+| [[Tropical Tightropes]]
+| [[Tin Can Valley]]
+| 3
+|-
+| [[Clifftop Critters]]
+| [[Tin Can Valley]]
+| 1
+|-
+| [[Ugly Ducting]]
+| [[Tin Can Valley]]
+| 3
+|-
+| [[Stalagmite Frights]]
+| [[Tin Can Valley]]
+| 1
+|-
+| [[Whiplash Dash]]
+| [[The Lost World]]
+| 3
+|-
+| [[Haunted Hollows]]
+| [[The Lost World]]
+| 3
+|-
+| [[Rainforest Rumble]]
+| [[The Lost World]]
+| 2
+|}
+
+=== Bonus stages ===
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Black Ice Blitz]], bonus stage 2
+| 2
+|-
+| [[Polar Pitfalls]], bonus stage 2
+| 1
+|-
+| [[Rockface Chase]], bonus stage 1
+| 2
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| クリンプ
+| Krimp
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Krimp (technical)]]
+
+[[Category:Enemies]]

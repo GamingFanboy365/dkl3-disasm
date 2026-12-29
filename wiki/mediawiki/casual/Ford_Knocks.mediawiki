@@ -1,0 +1,114 @@
+[[File:DKL3 Ford Knocks.png|thumb|left|The whole level with its enemies and items]]
+'''Ford Knocks''' is the third level of [[Cape Codswallop]] in ''[[Donkey Kong Land III]]''. Like [[Red Wharf]], it takes place on wooden piers above shallow water.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Ford Knocks
+!
+|-
+| World
+| [[Cape Codswallop]]
+|-
+| Setting
+| Wooden pier
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| Yes
+|-
+| Animal friends
+| [[Enguarde]]
+|-
+| Next level
+| [[Total Rekoil]]
+|}
+
+== Overview ==
+
+The level runs from left to right. The Kongs cross separate piers, a long row of [[Rope|ropes]] stretched between poles, two tall piers and another row of piers and ropes. The [[Star Barrel]] stands right after the ropes.
+
+[[Sneek|Sneeks]] and [[Kobble|Kobbles]] walk on the planks, [[Knik-Knak|Knik-Knaks]] fly over the first gaps, and [[Buzz|Buzzes]] hover between the ropes. Falling off is not dangerous, because the water can be swum in, but many [[Lurchin|Lurchins]] and some [[Koco|Kocos]] wait there.
+
+An [[Animal Barrel]] under the first pier turns the Kongs into [[Enguarde]]. The ride below the level lasts until a [[No Animal Sign]] under the ropes.
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| Underwater, just right of the Animal Barrel under the first pier
+|-
+| O
+| High in the air after the last rope, above a [[Barrel Cannon]] that shoots straight up
+|-
+| N
+| In the air above the end of the ramp that leads down from the tall piers
+|-
+| G
+| Above the right half of the long rope in the second part of the level
+|}
+
+=== DK Coin ===
+
+[[Koin]] stands in a hollow in the pier just before the goal. Take the [[Steel Keg]] from the raised edge on the left and throw it over Koin, so that it bounces off the far wall and hits Koin from behind.
+
+=== Bear Coins ===
+
+* On the lower of two ropes that hang one above the other
+* In the air above the small pier after the long rope
+* Past the [[Goal Flag|goal flag]], at the right edge of the level, with a [[Banana|bunch of bananas]]
+
+=== Extra lives ===
+
+* Under the roof of the hut in the first part of the level, near a Steel Keg
+* In the gap between the two tall piers
+
+== Bonus stages ==
+
+# '''Bash the Baddies!''' (15 seconds) Jump onto the roof of the first hut, where a Kobble walks. The Barrel Cannon in the air to the right of the roof shoots the Kongs up into the [[Bonus Barrel]]. In the stage, defeat the two [[Booty Bird|Booty Birds]] with the barrels.
+# '''Bash the Baddies!''' (15 seconds) After the Star Barrel, drop into the gap between the two tall piers. The Bonus Barrel is in the water at the bottom. In the stage, defeat the four Sneeks.
+
+== Warp Barrel ==
+
+The invisible [[Warp Barrel]] is below the pier that follows the second Knik-Knak, near the left end and above the water. It leads to a small room with bananas, and from there to the end of the level.
+
+=== Hidden cannons ===
+
+Next to the second Bonus Barrel, a row of invisible Barrel Cannons starts at the bottom of the water. They pass the Kongs on below the next piers. The last one is visible and shoots them up toward the long rope.
+
+== Enemies ==
+
+* [[Buzz]] (5)
+* [[Knik-Knak]] (2)
+* [[Kobble]] (3)
+* [[Koco]] (4)
+* [[Koin]] (1)
+* [[Lurchin]] (9)
+* [[Sneek]] (10)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| フォードノックス
+| Ford Knocks
+|}
+
+== See also ==
+
+* [[Ford Knocks (technical)]]
+
+[[Category:Levels]]
+[[Category:Cape Codswallop]]

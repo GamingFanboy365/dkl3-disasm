@@ -1,0 +1,146 @@
+'''Minky''' is an enemy object of ''[[Donkey Kong Land III]]''. For a description of the enemy in play, see [[Minky]]. How objects work in general is described in [[Object system (technical)|Object System]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Minky
+!
+|-
+| Object type
+| <code>OBJ_MINKY</code> (<code>$34</code>), <code>OBJ_MINKY_ACORN</code> (<code>$36</code>)
+|-
+| Sprite
+| <code>SPR_MINKY</code> (<code>$13</code>)
+|-
+| Set up
+| <code>MinkyInit</code>, <code>03:5f90</code>
+|-
+| Every frame
+| <code>MinkyUpdate</code>, <code>03:5fad</code>
+|-
+| Hit type
+| <code>0</code>; acorn <code>4</code>
+|}
+
+== How it works ==
+
+<code>MinkyUpdate</code> counts frames. Each time the counter and the interval mask <code>$3F</code> have no bit in common, which is every 64 frames, it looks at bit 2 of <code>wPlayerPhysics</code> (&quot;on a rope&quot;). Only if the bit is set does it make an <code>OBJ_MINKY_ACORN</code> and play the throwing animation.
+
+The acorn flies at 40/16 pixels per frame in the direction in which the Minky faces. Its fall speed grows by 1/16 every second frame. A timer of 20, counted every second frame, removes it after about 40 frames.
+
+Tested in the emulator: no acorn within 300 frames next to a standing Kong, one every 64 frames next to a Kong on a rope in Simian Shimmy.
+
+== Hit type ==
+
+Minky <code>0</code> (no contact at all); acorn <code>4</code> (hurts, unless a Kong rolls or spins into it). The types are explained in [[Collision (technical)|Collision]].
+
+== Parameters ==
+
+Two bytes: facing, interval mask.
+
+{| class="wikitable"
+|-
+! Parameters after the facing
+! Meaning
+! Main levels
+! Bonus stages
+|-
+| <code>$3F</code>
+| checks every 64 frames
+| 26
+| 8
+|}
+
+== Where it is used ==
+
+Counted from the level data of US v1.0: 26 in 3 main levels, 8 in 1 bonus stage.
+
+{| class="wikitable"
+|-
+! Level
+! Number
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| 6
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| 9
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]]
+| 11
+|}
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]], bonus stage 1
+| 8
+|}
+
+== Differences between the builds ==
+
+Placement, English prototype to v1.0: a Minky in Minky Mischief was moved up one block; in Simian Shimmy the one at (31,15) was removed and another moved down two blocks.
+
+No difference in behavior between the five builds is known. From v1.0 on, all placements are the same in every build.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>MinkyInit</code>
+| <code>03:5f90</code>
+| <code>03:5f90</code>
+| <code>03:5f90</code>
+| <code>03:5f90</code>
+| <code>03:5f90</code>
+|-
+| <code>MinkyUpdate</code>
+| <code>03:5fad</code>
+| <code>03:5fad</code>
+| <code>03:5fad</code>
+| <code>03:5fad</code>
+| <code>03:5fad</code>
+|-
+| <code>MinkyAcornInit</code>
+| <code>03:6023</code>
+| <code>03:6023</code>
+| <code>03:6023</code>
+| <code>03:6023</code>
+| <code>03:6023</code>
+|-
+| <code>MinkyAcornUpdate</code>
+| <code>03:6061</code>
+| <code>03:6061</code>
+| <code>03:6061</code>
+| <code>03:6061</code>
+| <code>03:6061</code>
+|-
+| <code>MinkyAnim</code>
+| <code>03:5fea</code>
+| <code>03:5fea</code>
+| <code>03:5fea</code>
+| <code>03:5fea</code>
+| <code>03:5fea</code>
+|-
+| <code>MinkyThrowAnim</code>
+| <code>03:5ff1</code>
+| <code>03:5ff1</code>
+| <code>03:5ff1</code>
+| <code>03:5ff1</code>
+| <code>03:5ff1</code>
+|}
+
+== See also ==
+
+* [[Minky]]
+* [[Collision (technical)|Collision]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Enemies]]

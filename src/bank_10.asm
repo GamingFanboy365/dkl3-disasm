@@ -1394,7 +1394,7 @@ LevelPalettePointers:
 	farptr_le GBCBlockAttributes_River
 	farptr_le GBCPalettes_River
 	farptr_le GBCBlockAttributes_Coral
-	farptr_le Padding_21
+	farptr_le GBCPalettes_Coral
 	farptr_le GBCBlockAttributes_Tree
 	farptr_le GBCPalettes_Tree
 	farptr_le GBCBlockAttributes_Cliff

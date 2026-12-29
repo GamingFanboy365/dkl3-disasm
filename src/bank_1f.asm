@@ -212,7 +212,7 @@ CollectibleSpinFrames:
 BonusStarTiles:
 	asset "BonusStarTiles"
 
-; uncompressed 2bpp; 7 icons x 4 tiles (16x16), indexed by character $DF00 (0-6: Kiddy, Dixie, Ellie, Squawks, Enguarde, Squitter, and the unused Rattly), copied to $8e20 (05:46af)
+; uncompressed 2bpp; 7 icons x 4 tiles (16x16), indexed by character $DF00 (0-6: Kiddy, Dixie, Ellie, Squawks, Enguarde, Squitter, and an unused snake), copied to $8e20 (05:46af)
 HudCharacterIconTiles:
 	asset "HudCharacterIconTiles"
 
@@ -2112,7 +2112,7 @@ TextCardsLost:
 	db $0f, $10, $11, $ff, $fe, $00, $00, $84, $32, $2c, $16, $2c, $1d, $0f, $50, $74
 	db $5d, $60, $64, $0b, $12, $16, $81, $ff
 
-; text: layout, $fe, glyph codes, $ff: コイン5枚で@また / プレーできるよ / ぼくだって生活かかっているんだよ!
+; text: layout, $fe, glyph codes, $ff: コイン5枚で@また / プレイできるよ / ぼくだって生活かかっているんだよ!
 TextPlayAgain:
 	db $00, $01, $02, $03, $04, $05, $06, $07, $08, $ff, $09, $0a, $0b, $0c, $0d, $0e
 	db $0f, $ff, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1a, $1b, $1c, $1d
@@ -2179,7 +2179,7 @@ HintTundraBlunda:
 	db $0e, $0f, $10, $ff, $fe, $5d, $60, $cb, $60, $17, $15, $2a, $4d, $4f, $76, $53
 	db $05, $25, $87, $15, $89, $08, $ff
 
-; text: layout, $fe, glyph codes, $ff: ひょうめんのドキドキ / KOをかくまえに / おちろ
+; text: layout, $fe, glyph codes, $ff: ひょうめんのドキドキ / Oをとるまえに / おちろ
 HintSurfaceTension:
 	db $00, $01, $02, $03, $04, $05, $06, $07, $08, $09, $ff, $0a, $0b, $0c, $0d, $0e
 	db $0f, $10, $ff, $11, $12, $13, $ff, $fe, $19, $42, $02, $20, $2c, $17, $68, $47
@@ -2191,14 +2191,14 @@ HintDeepReefGrief:
 	db $0e, $0f, $10, $11, $12, $ff, $fe, $a1, $17, $20, $01, $29, $7d, $17, $a4, $a5
 	db $17, $13, $09, $29, $2b, $88, $15, $1d, $2d, $28, $ff
 
-; text: layout, $fe, glyph codes, $ff: ファイアーボール@カービン / これはちょっと / むずかしいよ
+; text: layout, $fe, glyph codes, $ff: ファイアーボール@カービン / スクイッターで / 上にいけ
 HintKarbineKaos:
 	db $00, $01, $02, $03, $04, $05, $06, $07, $08, $09, $0a, $0b, $0c, $ff, $0d, $0e
 	db $0f, $10, $11, $12, $13, $ff, $14, $15, $16, $17, $ff, $fe, $56, $70, $44, $43
 	db $76, $6c, $76, $5c, $cf, $46, $76, $6a, $60, $4d, $48, $44, $73, $4f, $76, $38
 	db $85, $15, $01, $08, $ff
 
-; text: layout, $fe, glyph codes, $ff: ながれに気をつけろ / ほしがみえるまえに / ころべ
+; text: layout, $fe, glyph codes, $ff: ながれに気をつけろ / ほしがみえるまえに / おちろ
 HintRicketyRapids:
 	db $00, $01, $02, $03, $04, $05, $06, $07, $08, $ff, $09, $0a, $0b, $0c, $0d, $0e
 	db $0f, $10, $11, $ff, $12, $13, $14, $ff, $fe, $14, $2d, $28, $15, $ba, $2b, $11
@@ -2299,7 +2299,7 @@ TextKRoolBeaten:
 	db $2c, $33, $25, $28, $2c, $81, $22, $3f, $05, $01, $14, $4a, $60, $61, $0f, $10
 	db $15, $1d, $0f, $22, $25, $28, $10, $1d, $3f, $0f, $ff
 
-; text: layout, $fe, glyph codes, $ff: この時計をもってきな / でもおれのタイムにはかてないけどね
+; text: layout, $fe, glyph codes, $ff: この時計をもってきな / おれのタイムにはかてないだろうがな
 TextKRoolWatches:
 	db $00, $01, $02, $03, $04, $05, $06, $07, $08, $09, $ff, $0a, $0b, $0c, $0d, $0e
 	db $0f, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1a, $ff, $fe, $09, $17
@@ -2338,7 +2338,7 @@ TextLostWorldGate1:
 	db $ac, $ff, $ad, $ae, $af, $b0, $b1, $b2, $b3, $b4, $b5, $b6, $b7, $b8, $b9, $ff
 	db $ba, $bb, $bc, $bd, $be, $bf, $c0, $ff, $fe
 
-; text block: glyph codes, $ff, tile rows, $fe: じょうできだ@みくびっていたようだなロストワールドへよく来たつかまえられるもんなら、つかまえてみな
+; text block: glyph codes, $ff, tile rows, $fe: じょうできだ@みくびっていたようだなロストワールドへよく来たたどりつけるもんなら、たどりついてみな
 TextLostWorldGate2:
 	db $33, $42, $02, $38, $06, $37, $cf, $1e, $07, $3b, $3f, $12, $01, $0f, $24, $02
 	db $37, $14, $5e, $4d, $53, $5f, $76, $5c, $68, $1b, $24, $07, $b5, $0f, $0f, $39

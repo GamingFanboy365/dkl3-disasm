@@ -22,6 +22,7 @@ make us
 ## Tiles and sprites
 
 - Use the four greys of the file: white is colour 0, black is colour 3. Other colours turn into the nearest grey.
+  The game chooses the shade each colour number gets on screen. The title screen, for example, shows them reversed.
 - Keep the picture size. The order of a sprite's pieces is the order in its `sprite_frame` table; the extractor's
   `sprites/NAME/layout.json` shows where each piece goes.
 - Any PNG editor works, as long as it saves without interlacing and with 8 bits per channel or less.

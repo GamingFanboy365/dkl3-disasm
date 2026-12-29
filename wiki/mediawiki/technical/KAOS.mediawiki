@@ -1,0 +1,226 @@
+'''KAOS''' is the boss object of [[Krazy Kaos (technical)|Krazy Kaos]] in ''[[Donkey Kong Land III]]''. For a description of the fight in play, see [[KAOS]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! KAOS
+!
+|-
+| Object number
+| <code>OBJ_KAOS</code> (<code>$4D</code>)
+|-
+| Sprite
+| <code>SPR_KAOS</code> (<code>$64</code>)
+|-
+| Set up
+| <code>KaosInit</code>, <code>05:75b8</code>
+|-
+| Every frame
+| <code>KaosUpdate</code>, <code>05:75d2</code>
+|-
+| Script
+| <code>KaosScript</code>, <code>05:77f6</code>
+|-
+| Hits
+| 3
+|}
+
+== Script ==
+
+All bosses share one engine. <code>BossSetScript</code> (<code>05:7d2c</code>) starts a script, and <code>BossRunState</code> (<code>05:7d4c</code>) reads it two bytes at a time: a state and its parameter. When a state is finished, it writes <code>$0F</code> into the state field, and the next pair is read. Waiting times count every second frame.
+
+{| class="wikitable"
+|-
+! State
+! Routine
+! What it does
+|-
+| 0
+| <code>KaosWait</code>
+| waits
+|-
+| 1
+| <code>KaosFireFromCenter</code>
+| makes the flame, facing by parameter
+|-
+| 2
+| <code>KaosFireFromSide</code>
+| makes a bar, 14 pixels to the left or right and 8 down
+|-
+| 3
+| <code>KaosDefeat</code>
+| defeat
+|-
+| 4
+| <code>KaosPatrolPathB</code>
+| flies path B
+|-
+| 5
+| <code>KaosPatrolPathA</code>
+| flies path A
+|-
+| 6
+| <code>BossScriptJump</code>
+| goes back to the start of the round
+|-
+| 7
+| <code>KaosFinalPath</code>
+| last flight
+|}
+
+== How it works ==
+
+<code>KaosCheckHit</code> works only while KAOS is not on a path. In each frame it sets the hit type from the player's height: <code>3</code> if the player is above, <code>5</code> if not. A jump then counts as a hit. The count is kept in <code>wBossShotSpeed</code> and picks the next script from <code>KaosPhaseScripts</code>.
+
+The flame (<code>KaosFlameInit</code>) has hit type <code>6</code> and lasts 36 frames. The bar (<code>KaosBarInit</code>) has type <code>8</code>, a platform, and lasts 84 frames: it slides out for 36, is at full length for 12 and slides back.
+
+=== Rounds ===
+
+Waiting times count every second frame.
+
+{| class="wikitable"
+|-
+! Hits taken
+! Script
+|-
+| 0
+| both flames, pause, both flames, path A, bars and one flame, bars and the other flame, path A; repeated
+|-
+| 1
+| wait 100; path B, both flames, path A, bars and one flame, bars and the other flame, path A; repeated from path B
+|-
+| 2
+| wait 100, path B; both flames, path A, bars and one flame, bars and the other flame, path A, with shorter pauses; repeated from the flames
+|-
+| 3
+| wait 100, path B, wait 40, last path, defeat
+|}
+
+Tested in the emulator (US v1.0) by placing the Kong above KAOS: the third jump leads to the end of the fight. A normal jump from the floor onto a fully extended bar was also done there; it takes good timing. That the flame does no damage was only read in the code.
+
+At the end, <code>BossDefeated</code> (<code>05:79ee</code>) marks the stage as completed, starts song <code>$1A</code> and makes an <code>OBJ_COIN</code> at the place of the player: a Bonus Coin the first time, a Bear Coin if bit 6 of the save flags for this stage is already set.
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! Number
+! Sprite
+|-
+| <code>OBJ_KAOS</code>
+| <code>$4D</code>
+| <code>SPR_KAOS</code>
+|-
+| <code>OBJ_KAOS_FLAME</code>
+| <code>$4E</code>
+| <code>SPR_KAOS_FLAME</code>
+|-
+| <code>OBJ_KAOS_BAR</code>
+| <code>$4F</code>
+| <code>SPR_KAOS_BAR</code>
+|}
+
+== Where it is used ==
+
+One in [[Krazy Kaos (technical)|Krazy Kaos]]; no parameters are used.
+
+== Differences between the builds ==
+
+The English builds and the Japanese prototype have no upper limit for the hit count; the Japanese Color release ignores hits from the third on. In a test in US v1.0 a fourth jump was forced by placing the Kong above KAOS in the pause before the last path. The game took it as a hit, read a script pointer past the end of the list, and the fight had not ended when the test was stopped about 4900 frames later. Whether a player can reach KAOS in this pause without such help is not known.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>KaosInit</code>
+| <code>05:75b8</code>
+| <code>05:75b8</code>
+| <code>05:758f</code>
+| <code>05:7303</code>
+| <code>05:727d</code>
+|-
+| <code>KaosUpdate</code>
+| <code>05:75d2</code>
+| <code>05:75d2</code>
+| <code>05:75a9</code>
+| <code>05:731d</code>
+| <code>05:7297</code>
+|-
+| <code>KaosStateTable</code>
+| <code>05:75e8</code>
+| <code>05:75e8</code>
+| <code>05:75bf</code>
+| <code>05:7333</code>
+| <code>05:72ad</code>
+|-
+| <code>KaosCheckHit</code>
+| <code>05:76b3</code>
+| <code>05:76b3</code>
+| <code>05:768a</code>
+| <code>05:73fe</code>
+| <code>05:7378</code>
+|-
+| <code>KaosPhaseScripts</code>
+| <code>05:772d</code>
+| <code>05:772d</code>
+| <code>05:7704</code>
+| <code>05:7478</code>
+| <code>05:73f5</code>
+|-
+| <code>KaosScript</code>
+| <code>05:77f6</code>
+| <code>05:77f6</code>
+| <code>05:77cd</code>
+| <code>05:7541</code>
+| <code>05:74be</code>
+|-
+| <code>KaosPathA</code>
+| <code>05:776b</code>
+| <code>05:776b</code>
+| <code>05:7742</code>
+| <code>05:74b6</code>
+| <code>05:7433</code>
+|-
+| <code>KaosPathB</code>
+| <code>05:77e7</code>
+| <code>05:77e7</code>
+| <code>05:77be</code>
+| <code>05:7532</code>
+| <code>05:74af</code>
+|-
+| <code>KaosPathFinal</code>
+| <code>05:77a2</code>
+| <code>05:77a2</code>
+| <code>05:7779</code>
+| <code>05:74ed</code>
+| <code>05:746a</code>
+|-
+| <code>KaosFlameInit</code>
+| <code>03:6c15</code>
+| <code>03:6c15</code>
+| <code>03:6c15</code>
+| <code>03:6c17</code>
+| <code>03:6c17</code>
+|-
+| <code>KaosBarInit</code>
+| <code>03:6c3b</code>
+| <code>03:6c3b</code>
+| <code>03:6c3b</code>
+| <code>03:6c3d</code>
+| <code>03:6c3d</code>
+|}
+
+== See also ==
+
+* [[KAOS]]
+* [[Krazy Kaos (technical)]]
+* [[Enemies (technical)]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Bosses]]

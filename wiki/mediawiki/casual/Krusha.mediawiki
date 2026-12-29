@@ -1,0 +1,109 @@
+[[File:DKL3 Krusha.png|thumb|left|The drawings of Krusha in the game]]
+'''Krusha''' is an enemy that hides in a barrel. From a distance it cannot be told from a normal [[Barrel|barrel]]; when a Kong comes near, arms, feet and a grinning face appear and the barrel starts to run.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Krusha
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| Cannot be beaten while it runs; hides when jumped on and can then be picked up and thrown
+|-
+| First level
+| [[Liftshaft Lottery]]
+|-
+| Appears in
+| 12 levels
+|}
+
+== Behavior ==
+
+A sleeping Krusha looks like a barrel lying about. As soon as a Kong is within about three blocks to the side, it wakes up, which takes a little more than half a second. Then it runs at the Kong and picks up speed.
+
+Krusha does no harm: a Kong who runs into it is only thrown back. The danger is what lies behind the Kongs, such as a gap.
+
+== How to get past ==
+
+Jumping on Krusha sends it back into its barrel for almost three seconds. During that time it can be picked up, carried and thrown just like a normal barrel. A thrown Krusha beats other enemies and breaks in the process, which also gets rid of it. Rolling or spinning into Krusha pushes both sides back.
+
+If nobody picks it up, Krusha wakes again when a Kong is still close.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! World
+! Number
+|-
+| [[Liftshaft Lottery]]
+| [[Cape Codswallop]]
+| 2
+|-
+| [[Vertigo Verge]]
+| [[Blackforest Plateau]]
+| 2
+|-
+| [[Tundra Blunda]]
+| [[Blackforest Plateau]]
+| 5
+|-
+| [[Jungle Jeopardy]]
+| [[Great Ape Lakes]]
+| 2
+|-
+| [[Footloose Falls]]
+| [[Great Ape Lakes]]
+| 6
+|-
+| [[Rockface Chase]]
+| [[Great Ape Lakes]]
+| 1
+|-
+| [[Clifftop Critters]]
+| [[Tin Can Valley]]
+| 2
+|-
+| [[Rickety Rapids]]
+| [[Tin Can Valley]]
+| 4
+|-
+| [[Bazuka Bombard]]
+| [[Tin Can Valley]]
+| 2
+|-
+| [[Kuchuka Karnage]]
+| [[The Lost World]]
+| 1
+|-
+| [[Haunted Hollows]]
+| [[The Lost World]]
+| 1
+|-
+| [[Barrel Boulevard]]
+| [[The Lost World]]
+| 1
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| クルーシャ
+| Krusha
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Krusha (technical)]]
+
+[[Category:Enemies]]

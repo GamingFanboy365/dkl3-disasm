@@ -1,0 +1,96 @@
+[[File:DKL3 Stalagmite Frights.png|thumb|left|The whole level with its enemies and items]]
+'''Stalagmite Frights''' is the sixth level of [[Tin Can Valley]] in ''[[Donkey Kong Land III]]''. It is set in a large cave and is the first level with [[Blinking Barrel Cannon|Blinking Barrel Cannons]], which keep appearing and disappearing.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Stalagmite Frights
+!
+|-
+| World
+| [[Tin Can Valley]]
+|-
+| Setting
+| Cave
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| No
+|-
+| Animal friends
+| [[Squitter]]
+|-
+| Next level
+| [[K. Rool Duel]]
+|}
+
+== Overview ==
+
+The Kongs start at the left. A [[Booster Barrel]] lifts them to the upper cave, where [[Barrel Cannon|Barrel Cannons]] lead to an [[Animal Barrel|animal barrel]] for Squitter. As Squitter, they cross the wide gaps to the right on webs, past many [[Buzz]] and [[Re-Koil|Re-Koils]]. The [[Star Barrel]] and a second Squitter barrel are at the far right. From there the path turns back left, drops to the bottom of the cave, and runs right again to the goal. In this last part the Kongs jump between Blinking Barrel Cannons over Buzz. Blinking Barrel Cannons can only be used while they are visible.
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| In the upper cave, to the left of the Booster Barrel's top
+|-
+| O
+| In a dip, during the first Squitter part
+|-
+| N
+| In the upper left corner of the second Squitter part
+|-
+| G
+| In a hole in the ceiling close to the goal
+|}
+
+=== DK Coin ===
+
+[[Koin]] stands in a chamber in the middle of the left half. Near the end of the second Squitter part, climb the shaft with webs to get there. A [[No Animal Sign]] turns Squitter back into the Kongs, who can then throw the [[Steel Keg]] over Koin so that it bounces back and hits Koin from behind.
+
+=== Bear Coins ===
+
+* In the second Squitter part, soon after the Star Barrel.
+
+== Bonus stages ==
+
+# '''Find the Token!''' (20 seconds) The [[Bonus Barrel]] is high in the upper cave. After the letter O, climb the shaft on the right with webs, then go back left along the top. In the stage, pass six [[Kopter|Kopters]] to reach the [[Bonus Coin]] at the right.
+# '''Find the Token!''' (30 seconds) In the shaft that leads down to the bottom of the cave, avoid the cannon that fires down and go left instead. Two more Barrel Cannons at the left edge lead up to the Bonus Barrel. In the stage, use Barrel Cannons and Blinking Barrel Cannons to pass five Buzzes and reach the coin at the top left.
+
+== Enemies ==
+
+* [[Bristles]] (7)
+* [[Buzz]] (28)
+* [[Koin]] (1)
+* [[Krimp]] (1)
+* [[Krumple]] (4)
+* [[Kuchuka]] (1)
+* [[Re-Koil]] (11)
+* [[Sneek]] (6)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| おばけタルのどうくつ
+| Cave of the Ghost Barrels
+|}
+
+== See also ==
+
+* [[Stalagmite Frights (technical)]]
+
+[[Category:Levels]]
+[[Category:Tin Can Valley]]

@@ -1,0 +1,376 @@
+[[File:DKL3 Enemies.png|thumb|left|The drawings of Krumple, one of the enemies]]
+'''Enemies''' are the creatures and machines that stand in the way of [[Dixie Kong|Dixie]] and [[Kiddy Kong|Kiddy]] in ''[[Donkey Kong Land III]]''. There are 24 kinds, and five bosses. The cast list in the [[Credits|credits]] calls them the &quot;baddies&quot;. Many of them are Kremlings, the reptiles led by [[Baron K. Roolenstein]].
+
+== Ways to beat an enemy ==
+
+* '''Jump on it.''' The Kong bounces off its back.
+* '''Roll or spin into it.''' Kiddy rolls, Dixie spins with her ponytail. Both work only on the ground.
+* '''Throw something.''' A [[Barrel|barrel]] or [[Steel Keg]] beats almost everything that can be beaten.
+* '''Use an animal friend.''' [[Ellie]], [[Squitter]] and [[Squawks]] shoot, and [[Enguarde]] stabs with the bill. Ellie and Squitter can also jump on enemies.
+
+A Kong who is swimming has none of these attacks and is hurt by every contact with an enemy. When a Kong is hurt, the partner takes over; without a partner, a life is lost.
+
+== List of enemies ==
+
+The columns show what beats an enemy.
+
+{| class="wikitable"
+|-
+! Enemy
+! Description
+! Jump
+! Roll or spin
+! Thrown barrel
+! Animal friend
+|-
+| [[Sneek]]
+| Rat that walks to and fro
+| Yes
+| Yes
+| Yes
+| Yes
+|-
+| [[Re-Koil]]
+| Kremling that hops on its tail
+| Yes
+| Yes
+| Yes
+| Yes
+|-
+| [[Buzz]]
+| Bee with a saw blade; hovers or flies on a fixed line
+| No
+| No
+| Yes
+| Shots only
+|-
+| [[Knik-Knak]]
+| Beetle that hovers in place
+| Yes
+| Yes
+| Yes
+| Yes
+|-
+| [[Krimp]]
+| Kremling on four legs with a snapping jaw
+| Yes
+| From behind
+| Yes
+| Yes
+|-
+| [[Skidda]]
+| Kremling that skates on ice
+| Yes
+| Yes
+| Yes
+| Yes
+|-
+| [[Kobble]]
+| Stocky Kremling that walks to and fro
+| Yes
+| Yes
+| Yes
+| Yes
+|-
+| [[Koco]]
+| Small fish
+| From the air
+| Not in water
+| Yes
+| Yes
+|-
+| [[Booty Bird]]
+| Hovering bird that carries an item
+| Yes
+| Yes
+| Yes
+| Yes
+|-
+| [[Krusha]]
+| Runs at the Kongs in its barrel and pushes them
+| Hides
+| No
+| Hides
+| Shots, while hidden
+|-
+| [[Kuchuka]]
+| Barrel that throws bombs
+| No
+| No
+| No
+| No
+|-
+| [[Bounty Bass]]
+| Round, puffed-up fish
+| From the air
+| Not in water
+| Yes
+| Yes
+|-
+| [[Lurchin]]
+| Sea urchin that opens and closes
+| From the air, while open
+| Not in water
+| Yes
+| Shots; stab while open
+|-
+| [[Bazza]]
+| Fast fish that keeps coming
+| From the air
+| Not in water
+| Yes
+| Yes
+|-
+| [[Klasp]]
+| Kremling in a barrel that hangs from a rope
+| No
+| No
+| Yes
+| Shots only
+|-
+| [[Bristles]]
+| Hedgehog
+| No
+| From the front
+| Yes
+| Shots only
+|-
+| [[Nid]]
+| Harmless trampoline
+| No
+| No
+| No
+| No
+|-
+| [[Krumple]]
+| Huge Kremling
+| Kiddy only
+| No
+| Yes
+| Shots, or Ellie's jump
+|-
+| [[Lemguin]]
+| Penguin that slides on its belly and keeps coming
+| Yes
+| From behind
+| Yes
+| Yes
+|-
+| [[Minky]]
+| Monkey that throws acorns at Kongs on ropes
+| No
+| No
+| No
+| No
+|-
+| [[Kopter]]
+| Spinning Kremling that sinks through the air
+| Yes
+| No
+| Yes
+| Yes
+|-
+| [[Bazuka]]
+| Kremling that shoots barrels from a cannon
+| No
+| No
+| No
+| No
+|-
+| [[Karbine]]
+| Flying Kremling that shoots fireballs downward
+| No
+| No
+| No
+| No
+|-
+| [[Koin]]
+| Kremling with a shield that guards a DK Coin
+| No
+| No
+| Steel Keg from behind
+| No
+|}
+
+&quot;Hides&quot; means that Krusha draws back into its barrel for a few seconds. Kuchuka, Nid, Minky, Bazuka and Karbine cannot be beaten at all. Of these, Kuchuka, Minky, Bazuka and Karbine are dangerous only through what they throw or shoot.
+
+== Bosses ==
+
+Each world ends with a boss.
+
+{| class="wikitable"
+|-
+! Boss
+! Stage
+! World
+! Hits needed
+|-
+| [[Barbos]]
+| [[Barbos's Bastion]]
+| [[Cape Codswallop]]
+| 3
+|-
+| [[Bleak]]
+| [[Bleak Magic]]
+| [[Primate Plains]]
+| 4
+|-
+| [[Arich]]
+| [[Arich Attack]]
+| [[Blackforest Plateau]]
+| 4
+|-
+| [[KAOS]]
+| [[Krazy Kaos]]
+| [[Great Ape Lakes]]
+| 3
+|-
+| [[Baron K. Roolenstein]]
+| [[K. Rool Duel]]
+| [[Tin Can Valley]]
+| 4
+|-
+| [[Baron K. Roolenstein]]
+| [[K. Rool's Last Stand]]
+| [[The Lost World]]
+| 4
+|}
+
+== Numbers ==
+
+How often each enemy appears in the levels and bonus stages. For Bazza and Lemguin, the places they come from are counted.
+
+{| class="wikitable"
+|-
+! Enemy
+! In levels
+! Number of levels
+! In bonus stages
+|-
+| [[Buzz]]
+| 366
+| 28
+| 92
+|-
+| [[Sneek]]
+| 159
+| 29
+| 11
+|-
+| [[Lurchin]]
+| 140
+| 9
+| 15
+|-
+| [[Kobble]]
+| 99
+| 19
+| 0
+|-
+| [[Bristles]]
+| 92
+| 20
+| 0
+|-
+| [[Koco]]
+| 90
+| 10
+| 20
+|-
+| [[Re-Koil]]
+| 75
+| 16
+| 16
+|-
+| [[Klasp]]
+| 58
+| 6
+| 5
+|-
+| [[Krumple]]
+| 48
+| 14
+| 1
+|-
+| [[Bounty Bass]]
+| 44
+| 7
+| 5
+|-
+| [[Krimp]]
+| 39
+| 12
+| 5
+|-
+| [[Knik-Knak]]
+| 36
+| 12
+| 10
+|-
+| [[Karbine]]
+| 34
+| 4
+| 2
+|-
+| [[Koin]]
+| 33
+| 33
+| 0
+|-
+| [[Bazza]]
+| 32
+| 3
+| 0
+|-
+| [[Krusha]]
+| 29
+| 12
+| 0
+|-
+| [[Minky]]
+| 26
+| 3
+| 8
+|-
+| [[Skidda]]
+| 21
+| 3
+| 4
+|-
+| [[Bazuka]]
+| 16
+| 5
+| 7
+|-
+| [[Kuchuka]]
+| 13
+| 4
+| 8
+|-
+| [[Kopter]]
+| 9
+| 5
+| 9
+|-
+| [[Nid]]
+| 8
+| 3
+| 4
+|-
+| [[Booty Bird]]
+| 7
+| 5
+| 6
+|-
+| [[Lemguin]]
+| 6
+| 2
+| 3
+|}
+
+== See also ==
+
+* [[Animal Friends|Animal friends]]
+* [[Enemies (technical)]]
+
+[[Category:Enemies]]

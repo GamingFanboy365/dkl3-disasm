@@ -1,0 +1,46 @@
+[[File:DKL3 Watch.png|thumb|left|The spinning watch, with its back]]
+A '''watch''' is a prize for winning the [[Card matching game|card-matching game]] in ''[[Donkey Kong Land III]]''. There are six pocket watches, one in the [[Sheepy Shop]] of each world.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Watch
+!
+|-
+| Number
+| 6
+|-
+| Found in
+| [[Sheepy Shop]]
+|-
+| Used for
+| [[K. Rool's Last Stand]], [[Time Attack]]
+|}
+
+== How to get one ==
+
+[[Bear]] lets the Kongs play cards after seeing enough [[Bonus Coin|Bonus Coins]]. Finding all ten pairs before the time is up wins the watch of that shop. Each shop gives its watch only once.
+
+== What they are for ==
+
+The final battle, [[K. Rool's Last Stand]], can only be entered with all six watches and all 42 [[DK Coin|DK Coins]].
+
+After that fight K. Rool says: &quot;Take my six watches and see if you can beat the time trial.&quot; The time trial is the [[Time Attack]] mode.
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| 時計
+| Watch, clock
+|}
+
+== See also ==
+
+* [[Watch (technical)]]
+
+[[Category:Items]]

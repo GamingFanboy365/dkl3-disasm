@@ -1,0 +1,154 @@
+[[File:DKL3 Bear Coin.png|thumb|left|A spinning Bear Coin]]
+'''Bear Coins''' are the money of ''[[Donkey Kong Land III]]''. [[Bear]] takes them in the [[Sheepy Shop]]. The coin shows the head of a bear.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bear Coin
+!
+|-
+| Used for
+| Hints, teleport trips and card games
+|-
+| Number in levels
+| 78
+|-
+| Most that can be held
+| 99
+|}
+
+== What it buys ==
+
+{| class="wikitable"
+|-
+! Offer
+! Price
+|-
+| A hint about a hidden place
+| 2
+|-
+| A trip with the teleport
+| 5
+|-
+| Another round of the [[Card matching game|card-matching game]]
+| 5
+|}
+
+Bear Coins can also be won in the card game. Some pairs hold one, and beating the record time gives five.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! style="text-align: right;"| Number
+|-
+| [[Red Wharf]]
+| style="text-align: right;"| 2
+|-
+| [[Seabed Shanty]]
+| style="text-align: right;"| 6
+|-
+| [[Ford Knocks]]
+| style="text-align: right;"| 3
+|-
+| [[Total Rekoil]]
+| style="text-align: right;"| 1
+|-
+| [[Koco Channel]]
+| style="text-align: right;"| 3
+|-
+| [[Liftshaft Lottery]]
+| style="text-align: right;"| 4
+|-
+| [[Coral Quarrel]]
+| style="text-align: right;"| 2
+|-
+| [[Minky Mischief]]
+| style="text-align: right;"| 1
+|-
+| [[Jetty Jitters]]
+| style="text-align: right;"| 3
+|-
+| [[Black Ice Blitz]]
+| style="text-align: right;"| 1
+|-
+| [[Riverbank Riot]]
+| style="text-align: right;"| 3
+|-
+| [[Miller Instinct]]
+| style="text-align: right;"| 1
+|-
+| [[Rocketeer Rally]]
+| style="text-align: right;"| 2
+|-
+| [[Vertigo Verge]]
+| style="text-align: right;"| 1
+|-
+| [[Polar Pitfalls]]
+| style="text-align: right;"| 2
+|-
+| [[Surface Tension]]
+| style="text-align: right;"| 2
+|-
+| [[Tundra Blunda]]
+| style="text-align: right;"| 1
+|-
+| [[Jungle Jeopardy]]
+| style="text-align: right;"| 1
+|-
+| [[Footloose Falls]]
+| style="text-align: right;"| 1
+|-
+| [[Deep Reef Grief]]
+| style="text-align: right;"| 1
+|-
+| [[Karbine Kaos]]
+| style="text-align: right;"| 3
+|-
+| [[Simian Shimmy]]
+| style="text-align: right;"| 1
+|-
+| [[Rockface Chase]]
+| style="text-align: right;"| 4
+|-
+| [[Tropical Tightropes]]
+| style="text-align: right;"| 3
+|-
+| [[Clifftop Critters]]
+| style="text-align: right;"| 6
+|-
+| [[Rickety Rapids]]
+| style="text-align: right;"| 1
+|-
+| [[Bazuka Bombard]]
+| style="text-align: right;"| 2
+|-
+| [[Ugly Ducting]]
+| style="text-align: right;"| 4
+|-
+| [[Stalagmite Frights]]
+| style="text-align: right;"| 1
+|-
+| [[Kuchuka Karnage]]
+| style="text-align: right;"| 2
+|-
+| [[Haunted Hollows]]
+| style="text-align: right;"| 3
+|-
+| [[Rainforest Rumble]]
+| style="text-align: right;"| 1
+|-
+| [[Barrel Boulevard]]
+| style="text-align: right;"| 5
+|-
+| [[Ghoulish Grotto]]
+| style="text-align: right;"| 1
+|}
+
+There are none in [[Redwood Rampage]] and [[Whiplash Dash]], nor in bonus stages and boss levels.
+
+== See also ==
+
+* [[Bear Coin (technical)]]
+
+[[Category:Items]]

@@ -1,0 +1,181 @@
+'''Koco''' is an enemy object of ''[[Donkey Kong Land III]]''. For a description of the enemy in play, see [[Koco]]. How objects work in general is described in [[Object system (technical)|Object System]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Koco
+!
+|-
+| Object type
+| <code>OBJ_KOCO</code> (<code>$16</code>)
+|-
+| Sprite
+| <code>SPR_KOCO</code> (<code>$02</code>)
+|-
+| Set up
+| <code>KocoInit</code>, <code>03:4bf7</code>
+|-
+| Every frame
+| <code>KocoUpdate</code>, <code>03:4c0c</code>
+|-
+| Hit type
+| <code>2</code>
+|}
+
+== How it works ==
+
+<code>KocoUpdate</code> runs the shared horizontal patrol at 10/16 pixel per frame.
+
+A second type, <code>OBJ_KOCO_VERTICAL</code> (<code>$17</code>), was meant to swim up and down. It is not used in any level, and its update routine lacks the call that would move it: it appears and can be beaten, but stays in place.
+
+== Hit type ==
+
+<code>2</code>: hurts, unless a Kong jumps on it or rolls or spins into it. A swimming Kong has no attack, so every contact hurts. The types are explained in [[Collision (technical)|Collision]].
+
+== Parameters ==
+
+Four bytes: facing, mode, left bound, right bound. Bounds are blocks of 32 pixels relative to the block where the enemy starts.
+
+{| class="wikitable"
+|-
+! Parameters after the facing
+! Meaning
+! Main levels
+! Bonus stages
+|-
+| <code>$01, $FF, $01</code>
+| patrols from 1 block to the left to 1 block to the right
+| 82
+| 18
+|-
+| <code>$01, $FE, $02</code>
+| patrols from 2 blocks to the left to 2 blocks to the right
+| 6
+| 2
+|-
+| <code>$00, $00, $00</code>
+| no bounds: turns at walls, walks off edges
+| 2
+| 0
+|}
+
+== Where it is used ==
+
+Counted from the level data of US v1.0: 90 in 10 main levels, 20 in 6 bonus stages.
+
+{| class="wikitable"
+|-
+! Level
+! Number
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| 17
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| 4
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| 16
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| 11
+|-
+| [[Jetty Jitters (technical)|Jetty Jitters]]
+| 1
+|-
+| [[Riverbank Riot (technical)|Riverbank Riot]]
+| 8
+|-
+| [[Surface Tension (technical)|Surface Tension]]
+| 4
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| 8
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| 10
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| 11
+|}
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Red Wharf (technical)|Red Wharf]], bonus stage 1
+| 1
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]], bonus stage 1
+| 3
+|-
+| [[Koco Channel (technical)|Koco Channel]], bonus stage 1
+| 7
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]], bonus stage 2
+| 2
+|-
+| [[Surface Tension (technical)|Surface Tension]], bonus stage 2
+| 5
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]], bonus stage 2
+| 2
+|}
+
+== Differences between the builds ==
+
+No difference in behavior between the five builds is known. From v1.0 on, all placements are the same in every build.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>KocoInit</code>
+| <code>03:4bf7</code>
+| <code>03:4bf7</code>
+| <code>03:4bfc</code>
+| <code>03:4bf7</code>
+| <code>03:4bf7</code>
+|-
+| <code>KocoUpdate</code>
+| <code>03:4c0c</code>
+| <code>03:4c0c</code>
+| <code>03:4c11</code>
+| <code>03:4c0c</code>
+| <code>03:4c0c</code>
+|-
+| <code>KocoAnim</code>
+| <code>03:4c29</code>
+| <code>03:4c29</code>
+| <code>03:4c2e</code>
+| <code>03:4c29</code>
+| <code>03:4c29</code>
+|-
+| <code>KocoTurnAnim</code>
+| <code>03:4c3b</code>
+| <code>03:4c3b</code>
+| <code>03:4c40</code>
+| <code>03:4c3b</code>
+| <code>03:4c3b</code>
+|-
+| <code>KocoDefeatAnim</code>
+| <code>03:4c48</code>
+| <code>03:4c48</code>
+| <code>03:4c4d</code>
+| <code>03:4c48</code>
+| <code>03:4c48</code>
+|}
+
+== See also ==
+
+* [[Koco]]
+* [[Collision (technical)|Collision]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Enemies]]

@@ -1,0 +1,176 @@
+A '''tileset''' is the scenery of a level: up to 256 tiles and a list of blocks (metatiles) made of 4 x 4 tiles, each with its solid edges. There are 12.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Tileset format
+!
+|-
+| Tiles
+| <code>LevelTilesetPointers</code>, <code>10:4acb</code>
+|-
+| Blocks
+| <code>LevelMetatilePointers</code>, <code>10:4aef</code>
+|-
+| Loaders
+| <code>LoadTileset</code>, <code>00:3340</code>; <code>LoadMetatilePointers</code>, <code>00:3319</code>
+|-
+| Block size
+| 32 x 32 pixels
+|-
+| Python
+| <code>Rom.tileset</code> and <code>Rom.block</code> in <code>tools/dkl3/rom.py</code>
+|}
+
+== The twelve tilesets ==
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| No.
+! Name in the source
+! Scenery
+! style="text-align: right;"| Default object y
+! Animated tiles
+|-
+| style="text-align: right;"| 0
+| Mill
+| Mill
+| style="text-align: right;"| 0
+|
+|-
+| style="text-align: right;"| 1
+| Snow
+| Snow and ice
+| style="text-align: right;"| 12
+|
+|-
+| style="text-align: right;"| 2
+| Stilt
+| Wooden pier
+| style="text-align: right;"| 12
+|
+|-
+| style="text-align: right;"| 3
+| River
+| River bank
+| style="text-align: right;"| 18
+|
+|-
+| style="text-align: right;"| 4
+| Coral
+| Reef
+| style="text-align: right;"| 12
+|
+|-
+| style="text-align: right;"| 5
+| Tree
+| Giant trees
+| style="text-align: right;"| 18
+|
+|-
+| style="text-align: right;"| 6
+| Cliff
+| Rock face
+| style="text-align: right;"| 12
+|
+|-
+| style="text-align: right;"| 7
+| Falls
+| Waterfalls
+| style="text-align: right;"| 12
+| Yes
+|-
+| style="text-align: right;"| 8
+| Cave
+| Caves
+| style="text-align: right;"| 12
+|
+|-
+| style="text-align: right;"| 9
+| Jungle
+| Jungle
+| style="text-align: right;"| 12
+| Yes
+|-
+| style="text-align: right;"| 10
+| Machine
+| Factory
+| style="text-align: right;"| 0
+|
+|-
+| style="text-align: right;"| 11
+| Tube
+| Pipes
+| style="text-align: right;"| 24
+|
+|}
+
+The names come from this project. The course names of [[Time Attack (technical)|Time Attack]] use the same words.
+
+== Tiles ==
+
+The pointer is three bytes: bank, address high, address low. The tiles are Huffman packed, see [[Compression (technical)|Compression]]. They are unpacked to <code>$9000</code>; tiles <code>$80</code> and up land at <code>$8800</code>.
+
+A tile is 16 bytes in the usual Game Boy form: two bytes per row, the first with the low bits of the eight pixels, the second with the high bits, leftmost pixel in bit 7.
+
+== Blocks ==
+
+The second table has 6 bytes per tileset:
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Offset
+! Contents
+|-
+| style="text-align: right;"| 0
+| Address of the tile numbers, '''low''' byte first
+|-
+| style="text-align: right;"| 2
+| Their bank
+|-
+| style="text-align: right;"| 3
+| Bank of the solid edges
+|-
+| style="text-align: right;"| 4
+| Their address, high byte first
+|}
+
+The tile numbers are not stored block by block. They are split into 16 planes, each <code>$100</code> bytes after the one before. Plane 0 holds the top left tile of every block, plane 1 the tile to its right, plane 4 the first tile of the second row, and so on. For the 16 tiles of block m:
+
+<syntaxhighlight lang="python">page = address & 0xFF00
+low = (address + m) & 0xFF
+tiles = [byte(bank, page + 0x100 * i + low) for i in range(16)]</syntaxhighlight>
+Several tilesets share the pages of one bank side by side. In bank <code>11</code>, for example, the Stilt blocks start at <code>4000</code> and the Tree blocks at <code>407f</code>.
+
+== Solid edges ==
+
+Four bytes for each block: shape and flags of the left half, shape and flags of the right half. [[Collision (technical)|Collision]] explains them. Their number tells how many blocks a tileset has.
+
+== Animated tiles ==
+
+<code>MetatileSetAnimTypes</code> in bank <code>1f</code> gives 1 for Falls and 2 for Jungle. <code>AnimateLevelTiles</code> then replaces some tiles while the level runs. All other tilesets stand still.
+
+== Color in the Japanese release ==
+
+A third table, <code>LevelPalettePointers</code> (<code>10:4b39</code>), has 6 bytes per tileset: a little-endian address and a bank for the attributes, then the same for the palettes.
+
+* '''Attributes:''' 16 planes like those of the tile numbers. Each byte is the attribute byte of a tile; its low three bits are the palette.
+* '''Palettes:''' 64 bytes, eight palettes of four colors.
+
+== Tools ==
+
+<code>python3 tools/extract_assets.py --only metatiles us</code> draws all blocks and writes their tile numbers and edges. The files in <code>data/VERSION/metatiles/</code> can be edited, see Editing graphics and maps.
+
+== Differences between versions ==
+
+* US v1.1 made two snow blocks solid (<code>$33</code> and <code>$3E</code>).
+* 32 blocks of the Tree, River and Machine sets have other edges in the English prototype.
+* The pictures are the same in all builds. Only the Japanese release has colors.
+
+== See also ==
+
+* [[Level format (technical)|Level format]]
+* [[Collision (technical)|Collision]]
+* [[Color and palettes (technical)|Color and palettes]]
+
+[[Category:Technical]]
+[[Category:Formats]]

@@ -1,0 +1,67 @@
+The '''watch''' is a reward of the card game. It is never placed in a level. For a description, see [[Watch]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Watch
+!
+|-
+| Counter
+| <code>hFFB6</code>, BCD
+|-
+| Flag
+| bit 6 of <code>sShopFlags</code>, one byte per world, <code>$A316</code>
+|-
+| Sprite
+| <code>$46</code>, 8 frames
+|-
+| Reward object
+| type <code>$49</code>, <code>RewardItemInit</code>, <code>03:6aed</code>
+|}
+
+When all ten pairs are matched and bit 6 of the shop byte is clear, the value <code>$8A</code> is added to the list of rewards. The reward object then shows sprite <code>$46</code>.
+
+<code>WorldMapLoop_2</code> (<code>02:5c19</code>) tests for six watches before K. Rool's Last Stand. After the ending the counter is set to <code>$12</code>, so a later test for exactly six fails. K. Rool's text for a player who is ready can then no longer appear.
+
+== The small watch coin ==
+
+The coin object has a fourth form, parameter 3, with sprite <code>$39</code>: a small spinning coin with clock hands. No level contains it. Placed by hand in Jungle Jeopardy it could be collected and added one to the watch counter, so watches were probably once found in levels. See [[Unused content (technical)|Unused Content]].
+
+== Differences between builds ==
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>RewardItemInit</code>
+| <code>03:6aed</code>
+| <code>03:6aed</code>
+| <code>03:6aed</code>
+| <code>03:6aef</code>
+| <code>03:6aef</code>
+|-
+| <code>RewardItemUpdate</code>
+| <code>03:6b1f</code>
+| <code>03:6b1f</code>
+| <code>03:6b1f</code>
+| <code>03:6b21</code>
+| <code>03:6b21</code>
+|-
+| <code>CoinInit</code>
+| <code>03:4ac2</code>
+| <code>03:4ac2</code>
+| <code>03:4ac7</code>
+| <code>03:4ac2</code>
+| <code>03:4ac2</code>
+|}
+
+== See also ==
+
+* [[Watch]]
+
+[[Category:Technical]]
+[[Category:Items]]

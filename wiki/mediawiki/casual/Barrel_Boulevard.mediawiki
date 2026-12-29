@@ -1,0 +1,108 @@
+[[File:DKL3 Barrel Boulevard.png|thumb|left|The whole level with its enemies and items]]
+'''Barrel Boulevard''' is the fifth level of [[The Lost World]] in ''[[Donkey Kong Land III]]''. The Kongs work their way down through a factory, from the top to the bottom left.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Barrel Boulevard
+!
+|-
+| World
+| [[The Lost World]]
+|-
+| Setting
+| Factory
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| No
+|-
+| Animal friends
+| None
+|-
+| Next level
+| [[Ghoulish Grotto]]
+|}
+
+== Overview ==
+
+The path goes down from floor to floor, turning right and left. [[Bazuka|Bazukas]] fire barrels along the upper floors, [[Bristles]] roll along the floors, and five [[Karbine|Karbines]] shoot from above; one of them moves up and down with the Kongs. [[Rope|Ropes]] with [[Klasp|Klasps]] cross the vats, and [[Moving Platform|moving platforms]] help over other gaps. The [[Star Barrel]] stands at the left side, a little above the middle.
+
+From the left wall near the start, a [[Barrel Cannon]] that cannot be seen sends the Kongs up to the very top. A row of further cannons carries them right and down again. They come out lower down, past the first Bazuka, and pick up a Bear Coin and an extra life balloon on the way.
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| In a dip in the floor, after the first Bazuka
+|-
+| O
+| On a ledge past the third Bazuka
+|-
+| N
+| In the shaft at the right side
+|-
+| G
+| By a Barrel Cannon at the left side, near the end
+|}
+
+=== DK Coin ===
+
+[[Koin]] stands in a dead end below the floor, in the upper half of the level. Bring the [[Steel Keg]] from the ledge above and throw it over Koin, so that it bounces back and hits Koin from behind. The Barrel Cannon next to Koin brings the Kongs back up.
+
+=== Bear Coins ===
+
+* On the path of unseen Barrel Cannons at the top, near an extra life balloon.
+* At the left end of a rope over the vats, below the Star Barrel.
+* On a ledge at the left side of the lower half.
+* Two on the ledges of the right shaft near the end.
+
+=== Extra life balloons ===
+
+* Near the top, on the path of unseen Barrel Cannons.
+
+== Bonus stages ==
+
+# '''Collect the Stars!''' (20 seconds) The [[Bonus Barrel]] is high above the ledge with the letter O, over a gap. A barrel fired by the third Bazuka can bounce the Kongs up high enough to float over to it. In the stage, use four [[Booster Barrel|Booster Barrels]] to collect all 16 stars.
+# '''Find the Token!''' (20 seconds) Instead of crossing the rope with the Karbines after the letter N, go down the right shaft to the bottom. Then go left over two ropes with Klasps to the Bonus Barrel. In the stage, find the way through eight Barrel Cannons to the [[Bonus Coin]] at the right.
+
+== Enemies ==
+
+* [[Bazuka]] (4)
+* [[Bristles]] (7)
+* [[Buzz]] (6)
+* [[Karbine]] (5)
+* [[Klasp]] (4)
+* [[Kobble]] (2)
+* [[Koin]] (1)
+* [[Krumple]] (2)
+* [[Krusha]] (1)
+* [[Re-Koil]] (5)
+* [[Sneek]] (3)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| タルストリート
+| Barrel Street
+|}
+
+== See also ==
+
+* [[Barrel Boulevard (technical)]]
+
+[[Category:Levels]]
+[[Category:The Lost World]]

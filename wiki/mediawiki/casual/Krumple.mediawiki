@@ -1,0 +1,124 @@
+[[File:DKL3 Krumple.png|thumb|left|The drawings of Krumple in the game]]
+'''Krumple''' is a huge, muscular Kremling with a big belly. It is too strong for [[Dixie Kong|Dixie]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Krumple
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| Kiddy or Ellie jumping on it, a thrown barrel, or a shot from an animal friend
+|-
+| First level
+| [[Rocketeer Rally]]
+|-
+| Appears in
+| 14 levels, 1 bonus stage
+|}
+
+== Behavior ==
+
+A Krumple walks slowly to and fro on a stretch of three blocks. It does not chase the Kongs, but on a narrow path it is hard to get past.
+
+== How to beat it ==
+
+[[Kiddy Kong|Kiddy]] beats a Krumple by jumping on it. When Dixie tries the same, she bounces off without beating it. Rolling and spinning into it only pushes the Kong back. [[Ellie]] is heavy enough to jump on it as well, while other animal friends need their shots. A thrown [[Barrel|barrel]] works for everyone.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! World
+! Number
+|-
+| [[Rocketeer Rally]]
+| [[Blackforest Plateau]]
+| 1
+|-
+| [[Vertigo Verge]]
+| [[Blackforest Plateau]]
+| 6
+|-
+| [[Surface Tension]]
+| [[Blackforest Plateau]]
+| 4
+|-
+| [[Footloose Falls]]
+| [[Great Ape Lakes]]
+| 2
+|-
+| [[Karbine Kaos]]
+| [[Great Ape Lakes]]
+| 1
+|-
+| [[Rockface Chase]]
+| [[Great Ape Lakes]]
+| 1
+|-
+| [[Clifftop Critters]]
+| [[Tin Can Valley]]
+| 5
+|-
+| [[Rickety Rapids]]
+| [[Tin Can Valley]]
+| 6
+|-
+| [[Bazuka Bombard]]
+| [[Tin Can Valley]]
+| 4
+|-
+| [[Stalagmite Frights]]
+| [[Tin Can Valley]]
+| 4
+|-
+| [[Haunted Hollows]]
+| [[The Lost World]]
+| 5
+|-
+| [[Rainforest Rumble]]
+| [[The Lost World]]
+| 1
+|-
+| [[Barrel Boulevard]]
+| [[The Lost World]]
+| 2
+|-
+| [[Ghoulish Grotto]]
+| [[The Lost World]]
+| 6
+|}
+
+=== Bonus stages ===
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Jetty Jitters]], bonus stage 1
+| 1
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| クランプル
+| Krumple
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Krumple (technical)]]
+
+[[Category:Enemies]]

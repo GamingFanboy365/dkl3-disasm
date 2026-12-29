@@ -1,0 +1,122 @@
+[[File:DKL3 Knik-Knak.png|thumb|left|The drawings of Knik-Knak in the game]]
+'''Knik-Knak''' is a flying beetle. The cast list at the end of ''[[Donkey Kong Land III]]'' writes the name NIKNAK.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Knik-Knak
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| Jumping on it, rolling or spinning into it, a thrown barrel, or an attack of an animal friend
+|-
+| First level
+| [[Ford Knocks]]
+|-
+| Appears in
+| 12 levels, 2 bonus stages
+|-
+| Name in the cast list
+| NIKNAK
+|}
+
+== Behavior ==
+
+A Knik-Knak hovers in one place and flaps its wings. It does not move toward the Kongs. Since it stays in place and a Kong bounces off its back, it can serve as a stepping stone.
+
+== How to beat it ==
+
+A jump on its back beats a Knik-Knak and lets the Kong bounce up. Barrels, rolling, spinning and the attacks of animal friends work as well. Touching it in any other way hurts.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! World
+! Number
+|-
+| [[Ford Knocks]]
+| [[Cape Codswallop]]
+| 2
+|-
+| [[Koco Channel]]
+| [[Cape Codswallop]]
+| 4
+|-
+| [[Black Ice Blitz]]
+| [[Primate Plains]]
+| 4
+|-
+| [[Riverbank Riot]]
+| [[Primate Plains]]
+| 9
+|-
+| [[Rocketeer Rally]]
+| [[Blackforest Plateau]]
+| 2
+|-
+| [[Tundra Blunda]]
+| [[Blackforest Plateau]]
+| 8
+|-
+| [[Jungle Jeopardy]]
+| [[Great Ape Lakes]]
+| 1
+|-
+| [[Simian Shimmy]]
+| [[Great Ape Lakes]]
+| 1
+|-
+| [[Rockface Chase]]
+| [[Great Ape Lakes]]
+| 1
+|-
+| [[Bazuka Bombard]]
+| [[Tin Can Valley]]
+| 1
+|-
+| [[Kuchuka Karnage]]
+| [[The Lost World]]
+| 1
+|-
+| [[Rainforest Rumble]]
+| [[The Lost World]]
+| 2
+|}
+
+=== Bonus stages ===
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Riverbank Riot]], bonus stage 2
+| 6
+|-
+| [[Surface Tension]], bonus stage 1
+| 4
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| ニックナック
+| Knick-knack
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Knik-Knak (technical)]]
+
+[[Category:Enemies]]

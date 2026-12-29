@@ -1,0 +1,52 @@
+[[File:DKL3 Barrel.png|thumb|left|The wooden barrel, standing and rolling]]
+A '''barrel''' is a plain wooden barrel that the Kongs in ''[[Donkey Kong Land III]]'' can pick up and throw. It is rare: there is one in a level and five in bonus stages.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Barrel
+!
+|-
+| Use
+| Throw it at an enemy
+|-
+| Breaks
+| On the first enemy or wall
+|-
+| Number
+| 1 in levels, 5 in bonus stages
+|}
+
+== How it works ==
+
+Hold B next to the barrel to pick it up and let go of B to throw it. Holding Down while letting go of B puts it back on the ground. The Kongs can walk and jump with it. While it is carried, it also works as a shield in front: an enemy that runs into it is hit, and the barrel breaks.
+
+A thrown barrel lands and rolls on until it meets an enemy or a wall, and then breaks into pieces. In water it falls away.
+
+The [[Steel Keg]] is used in the same way, but does not break. [[Animal Friends|Animal friends]] cannot pick up barrels.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! style="text-align: right;"| In the level
+! style="text-align: right;"| Bonus stage 1
+|-
+| [[Red Wharf]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Ford Knocks]]
+| style="text-align: right;"| -
+| style="text-align: right;"| 2
+|-
+| [[Tundra Blunda]]
+| style="text-align: right;"| -
+| style="text-align: right;"| 3
+|}
+
+== See also ==
+
+* [[Barrel (technical)]]
+
+[[Category:Barrels]]

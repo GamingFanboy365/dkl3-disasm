@@ -1,0 +1,289 @@
+'''Baron K. Roolenstein''' is called <code>KRool</code> in the source. One object with two sets of scripts is used for both fights, in the [[K. Rool Duel (technical)|K. Rool Duel]] (stage <code>$28</code>) and in [[K. Rool's Last Stand (technical)|K. Rool's Last Stand]] (stage <code>$29</code>) of ''[[Donkey Kong Land III]]''. For a description of the fights in play, see [[Baron K. Roolenstein]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Baron K. Roolenstein
+!
+|-
+| Object number
+| <code>OBJ_K_ROOL</code> (<code>$52</code>)
+|-
+| Sprite
+| <code>SPR_BARON_K_ROOLENSTEIN</code> (<code>$69</code>)
+|-
+| Set up
+| <code>KRoolInit</code>, <code>05:6d76</code>
+|-
+| Every frame
+| <code>KRoolUpdate</code>, <code>05:6da7</code>
+|-
+| Scripts
+| <code>KRoolDuelScript</code>, <code>05:7162</code>; <code>KRoolLastStandScript</code>, <code>05:701a</code>
+|-
+| Hits
+| 4 in each fight
+|}
+
+== Script ==
+
+All bosses share one engine. <code>BossSetScript</code> (<code>05:7d2c</code>) starts a script, and <code>BossRunState</code> (<code>05:7d4c</code>) reads it two bytes at a time: a state and its parameter. When a state is finished, it writes <code>$0F</code> into the state field, and the next pair is read. Waiting times count every second frame.
+
+{| class="wikitable"
+|-
+! State
+! Routine
+! What it does
+|-
+| 0
+| <code>KRoolWait</code>
+| waits
+|-
+| 1
+| <code>BossScriptJump</code>
+| goes back to the start of the round
+|-
+| 2
+| <code>KRoolDash</code>
+| flies across the room at 40/16 pixels per frame
+|-
+| 3
+| <code>KRoolMoveToHeight</code>
+| moves to the Y position in the parameter
+|-
+| 4
+| <code>KRoolFireStraight</code>
+| lightning; the parameter is the speed
+|-
+| 5
+| <code>KRoolSpawnBarrel</code>
+| makes a wooden barrel if there is none
+|-
+| 6
+| <code>KRoolBounceAway</code>
+| thrown around the room until he leaves it at the top
+|-
+| 7
+| <code>KRoolDefeat</code>
+| defeat
+|-
+| 8
+| <code>KRoolHurt</code>
+| hurt animation
+|-
+| 9
+| <code>KRoolFireLobbed</code>
+| bomb; the parameter is the X speed
+|}
+
+== How it works ==
+
+K. Rool has hit type <code>5</code>. <code>KRoolCheckHit</code> counts a hit from a thrown object only while <code>wBossVulnerable</code> is 1. <code>KRoolSpawnBarrel</code> sets it when it makes a barrel, and the hit clears it. The barrel appears at (240,216) in the Duel and at (176,224) in the Last Stand. The number of hits, kept in <code>$DF92</code>, picks the next script from one of two lists, by the stage number.
+
+The lightning flies straight, without gravity. The bombs start with a Y speed of -40/16, fall with gravity and explode on the ground. Both have hit type <code>5</code>.
+
+=== Duel ===
+
+Y is the height of the flight in pixels; the floor is at 219. Speeds are in 1/16 pixel per frame. Each round is repeated until a hit is counted.
+
+{| class="wikitable"
+|-
+! Hits taken
+! Script
+|-
+| 0
+| dash at Y 174, bolt 50, dash, bolt 50, barrel, dash
+|-
+| 1
+| dash at Y 174; bolts 50 at Y 174, 40 at Y 190, 30 at Y 206; the same again; barrel
+|-
+| 2
+| two dashes at Y 174; bolts 40, 30, 20 at Y 206; barrel
+|-
+| 3
+| dash at Y 174; bolts 40 at Y 174, 50 and 50 at Y 206, 40 at Y 174; the same again; dash, barrel
+|-
+| 4
+| defeat
+|}
+
+=== Last Stand ===
+
+The floor is at Y 231.
+
+{| class="wikitable"
+|-
+! Hits taken
+! Script
+|-
+| 0
+| dash at Y 190 and at Y 222; bombs 30, 20; dash at Y 174; bombs 30, 20; barrel; dash
+|-
+| 1
+| dash at Y 190; bombs 30, 40, 17, 50, 60; dash at Y 222; the same five bombs; barrel
+|-
+| 2
+| dash at Y 206 and at Y 222; bolts 35, 35 at Y 222, 40, 40 at Y 190, 35, 35 at Y 222; dash; the same six bolts; barrel; two dashes
+|-
+| 3
+| dash at Y 190; bomb 40; bombs 50, 20 at Y 174; bomb 30 at Y 190; dash at Y 174; bomb 30; bolts 50, 30 at Y 222; bomb 40; dash; barrel
+|-
+| 4
+| bombs 40, 50; dash at Y 222; bombs 40, 50; wait 100; defeat
+|}
+
+Tested in the emulator (US v1.0) with barrels thrown at K. Rool after each barrel had appeared: in both stages the fight ended after the fourth hit. A Kong who stood still on the floor of the Duel was not hit within 1500 frames of the first round. The contents of the later rounds were read from the scripts.
+
+At the end, <code>BossDefeated</code> (<code>05:79ee</code>) marks the stage as completed, starts song <code>$1A</code> and makes an <code>OBJ_COIN</code> at the place of the player: a Bonus Coin the first time, a Bear Coin if bit 6 of the save flags for this stage is already set.
+
+== Entering the Last Stand ==
+
+<code>WorldMapLoop_2</code> and <code>ShowLostWorldScreen</code> check for six watches and exactly 42 DK Coins. The answers are <code>TextFinalNeedCoins</code> and <code>TextFinalReady</code>.
+
+== Objects ==
+
+{| class="wikitable"
+|-
+! Object
+! Number
+! Sprite
+|-
+| <code>OBJ_K_ROOL</code>
+| <code>$52</code>
+| <code>SPR_BARON_K_ROOLENSTEIN</code>
+|-
+| <code>OBJ_K_ROOL_LIGHTNING</code>
+| <code>$53</code>
+| <code>SPR_LIGHTNING</code>
+|-
+| <code>OBJ_K_ROOL_BOMB</code>
+| <code>$55</code>
+| <code>SPR_BOMB</code>
+|-
+| <code>OBJ_BARON_K_ROOLENSTEIN</code>
+| <code>$56</code>
+| <code>SPR_BARON_K_ROOLENSTEIN</code>
+|}
+
+<code>OBJ_BARON_K_ROOLENSTEIN</code> is the figure in the talk after the last fight. It only plays a talking animation and flies off at the end.
+
+== Unused ==
+
+Two animation scripts, <code>KRoolAnim1_Unused</code> (<code>05:7288</code>) and <code>KRoolAnim2_Unused</code> (<code>05:728f</code>), are never started.
+
+== Differences between the builds ==
+
+* The cast list has KROOL in the English prototype, K.ROOL in US v1.0 and v1.1, and クルール in the Japanese builds.
+* The English prototype asks only for the six watches before the Last Stand, in its text and in its code. The Japanese prototype has a text that names only the watches, but its code wants the 42 DK Coins as well.
+* The first unused animation script is missing in the English prototype.
+* No difference in the fights is known.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>KRoolInit</code>
+| <code>05:6d76</code>
+| <code>05:6d76</code>
+| <code>05:6d4d</code>
+| <code>05:6ac1</code>
+| <code>05:6a3b</code>
+|-
+| <code>KRoolUpdate</code>
+| <code>05:6da7</code>
+| <code>05:6da7</code>
+| <code>05:6d7e</code>
+| <code>05:6af2</code>
+| <code>05:6a6c</code>
+|-
+| <code>KRoolStateTable</code>
+| <code>05:6dbd</code>
+| <code>05:6dbd</code>
+| <code>05:6d94</code>
+| <code>05:6b08</code>
+| <code>05:6a82</code>
+|-
+| <code>KRoolCheckHit</code>
+| <code>05:6fb4</code>
+| <code>05:6fb4</code>
+| <code>05:6f8b</code>
+| <code>05:6cff</code>
+| <code>05:6c79</code>
+|-
+| <code>KRoolSpawnBarrel</code>
+| <code>05:6f5e</code>
+| <code>05:6f5e</code>
+| <code>05:6f35</code>
+| <code>05:6ca9</code>
+| <code>05:6c23</code>
+|-
+| <code>KRoolDash</code>
+| <code>05:6efb</code>
+| <code>05:6efb</code>
+| <code>05:6ed2</code>
+| <code>05:6c46</code>
+| <code>05:6bc0</code>
+|-
+| <code>KRoolDuelPhaseScripts</code>
+| <code>05:7006</code>
+| <code>05:7006</code>
+| <code>05:6fdd</code>
+| <code>05:6d51</code>
+| <code>05:6ccb</code>
+|-
+| <code>KRoolDuelScript</code>
+| <code>05:7162</code>
+| <code>05:7162</code>
+| <code>05:7139</code>
+| <code>05:6ead</code>
+| <code>05:6e27</code>
+|-
+| <code>KRoolLastStandPhaseScripts</code>
+| <code>05:7010</code>
+| <code>05:7010</code>
+| <code>05:6fe7</code>
+| <code>05:6d5b</code>
+| <code>05:6cd5</code>
+|-
+| <code>KRoolLastStandScript</code>
+| <code>05:701a</code>
+| <code>05:701a</code>
+| <code>05:6ff1</code>
+| <code>05:6d65</code>
+| <code>05:6cdf</code>
+|-
+| <code>KRoolLightningInit</code>
+| <code>03:6c69</code>
+| <code>03:6c69</code>
+| <code>03:6c69</code>
+| <code>03:6c6b</code>
+| <code>03:6c6b</code>
+|-
+| <code>KRoolBombInit</code>
+| <code>03:64d4</code>
+| <code>03:64d4</code>
+| <code>03:64d4</code>
+| <code>03:64d4</code>
+| <code>03:64d4</code>
+|-
+| <code>BaronKRoolensteinInit</code>
+| <code>03:67cf</code>
+| <code>03:67cf</code>
+| <code>03:67cf</code>
+| <code>03:67cf</code>
+| <code>03:67cf</code>
+|}
+
+== See also ==
+
+* [[Baron K. Roolenstein]]
+* [[Enemies (technical)]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Bosses]]
+[[Category:Characters]]

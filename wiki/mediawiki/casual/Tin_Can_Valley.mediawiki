@@ -1,0 +1,128 @@
+[[File:DKL3 Tin Can Valley.png|thumb|left|The map of the world]]
+'''Tin Can Valley''' is the fifth world of ''[[Donkey Kong Land III]]'', after [[Great Ape Lakes]]. Large pipes and a smoking factory stand between its trees and waterfalls. [[Baron K. Roolenstein]] waits at its end, and beating the Baron there shows the ending of the game.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Tin Can Valley
+!
+|-
+| Number
+| World 5
+|-
+| Levels
+| 6 and a boss stage
+|-
+| Boss
+| [[Baron K. Roolenstein]]
+|-
+| Previous world
+| [[Great Ape Lakes]]
+|-
+| Next world
+| [[The Lost World]]
+|}
+
+== Overview ==
+
+The path starts at the top left, passes a waterfall and curves around a pond to a factory. It then runs along the bottom of the map, into a pipe and out again, and up to a cave in the rock. It ends at one more pipe on the right, where K. Rool waits. The levels are played in a fixed order. After the fourth level come two stops in a row: [[Bear|Bear's]] [[Sheepy Shop]] and [[Wrinkly Refuge]], where the game can be saved.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| #
+! Level
+! Setting
+! style="text-align: right;"| Bonus stages
+! Animal friends
+|-
+| style="text-align: right;"| 1
+| [[Tropical Tightropes]]
+| Jungle
+| style="text-align: right;"| 2
+| None
+|-
+| style="text-align: right;"| 2
+| [[Clifftop Critters]]
+| Cliff in the rain
+| style="text-align: right;"| 2
+| None
+|-
+| style="text-align: right;"| 3
+| [[Rickety Rapids]]
+| Waterfalls
+| style="text-align: right;"| 2
+| [[Ellie]]
+|-
+| style="text-align: right;"| 4
+| [[Bazuka Bombard]]
+| Factory
+| style="text-align: right;"| 2
+| None
+|-
+| style="text-align: right;"|
+| [[Sheepy Shop]]
+|
+| style="text-align: right;"|
+|
+|-
+| style="text-align: right;"|
+| [[Wrinkly Refuge]]
+|
+| style="text-align: right;"|
+|
+|-
+| style="text-align: right;"| 5
+| [[Ugly Ducting]]
+| Pipes, partly under water
+| style="text-align: right;"| 2
+| [[Squawks]]
+|-
+| style="text-align: right;"| 6
+| [[Stalagmite Frights]]
+| Cave
+| style="text-align: right;"| 2
+| [[Squitter]]
+|-
+| style="text-align: right;"| 7
+| [[K. Rool Duel]]
+| Pipe chamber
+| style="text-align: right;"| Boss
+| None
+|}
+
+== Collectibles ==
+
+* '''[[Bonus Coin|Bonus Coins]]:''' 12, two in each level, and one more for beating the boss.
+* '''[[DK Coin|DK Coins]]:''' 6 in the levels, all carried by [[Koin]], and one more as a prize in Bear's shop.
+* '''[[Watch]]:''' 1, a prize in Bear's shop.
+* '''[[Bear Coin|Bear Coins]]:''' 17 lie in the levels.
+
+== Sheepy Shop ==
+
+Bear sells hints about bonus stages in Rickety Rapids and Clifftop Critters. The first round of the [[Card matching game|card matching game]] in this shop is only offered to players who have 60 Bonus Coins. That is every Bonus Coin that can be collected before the shop: all from the first four worlds, bosses included, and those from the first four levels here.
+
+== After the boss ==
+
+Beating K. Rool opens the way to The Lost World on the [[Northern Kremisphere|map of all worlds]]. K. Rool only lets the Kongs in with 35 DK Coins. That is all of them from the first five worlds, including the five prizes in Bear's shops.
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| ブリキのけいこく
+| Tin Valley
+|}
+
+== See also ==
+
+* [[Tin Can Valley (technical)]]
+* [[Northern Kremisphere]], the map of all worlds
+
+[[Category:Worlds]]
+[[Category:Tin Can Valley]]

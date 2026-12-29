@@ -1,0 +1,226 @@
+[[File:DKL3 Banana.png|thumb|left|A banana bunch from several sides]]
+A '''banana''' is the most common item in ''[[Donkey Kong Land III]]''. Collecting 100 of them gives an extra life.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Banana
+!
+|-
+| Effect
+| 100 bananas give an extra life
+|-
+| Single bananas
+| 3,354 in levels, 340 in bonus stages and warp rooms
+|-
+| Bunches
+| 17 in levels, 1 in a bonus stage
+|-
+| Value of a bunch
+| 10 bananas
+|}
+
+== How it works ==
+
+Bananas float in the air, often in groups that show the way or point to something hidden. Touching one adds it to the counter, which slides onto the screen for a moment. When the counter would reach 100, it goes back to 0 and the player gets a life.
+
+A '''banana bunch''' is worth ten bananas. Some [[Booty Bird|Booty Birds]] carry one too and drop it when they are defeated. There are 10 such birds.
+
+In a [[Bonus stage|bonus stage]] where stars are collected, the counter shows the [[Star|stars]] that are left. Afterwards the old number of bananas comes back.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! style="text-align: right;"| Number of bananas
+! style="text-align: right;"| Number of bunches
+! style="text-align: right;"| Bonus stages and warp room
+|-
+| [[Red Wharf]]
+| style="text-align: right;"| 44
+| style="text-align: right;"| 1
+| style="text-align: right;"| 27
+|-
+| [[Seabed Shanty]]
+| style="text-align: right;"| 214
+| style="text-align: right;"| -
+| style="text-align: right;"| 18
+|-
+| [[Ford Knocks]]
+| style="text-align: right;"| 73
+| style="text-align: right;"| 4
+| style="text-align: right;"| 12
+|-
+| [[Total Rekoil]]
+| style="text-align: right;"| 93
+| style="text-align: right;"| -
+| style="text-align: right;"| 9
+|-
+| [[Koco Channel]]
+| style="text-align: right;"| 80
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Liftshaft Lottery]]
+| style="text-align: right;"| 155
+| style="text-align: right;"| -
+| style="text-align: right;"| 41
+|-
+| [[Coral Quarrel]]
+| style="text-align: right;"| 193
+| style="text-align: right;"| -
+| style="text-align: right;"| 12
+|-
+| [[Minky Mischief]]
+| style="text-align: right;"| 112
+| style="text-align: right;"| -
+| style="text-align: right;"| 18
+|-
+| [[Jetty Jitters]]
+| style="text-align: right;"| 82
+| style="text-align: right;"| 1
+| style="text-align: right;"| 36
+|-
+| [[Black Ice Blitz]]
+| style="text-align: right;"| 94
+| style="text-align: right;"| -
+| style="text-align: right;"| 6
+|-
+| [[Riverbank Riot]]
+| style="text-align: right;"| 93
+| style="text-align: right;"| 2
+| style="text-align: right;"| 14
+|-
+| [[Miller Instinct]]
+| style="text-align: right;"| 83
+| style="text-align: right;"| -
+| style="text-align: right;"| 5
+|-
+| [[Rocketeer Rally]]
+| style="text-align: right;"| 126
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Vertigo Verge]]
+| style="text-align: right;"| 137
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Polar Pitfalls]]
+| style="text-align: right;"| 59
+| style="text-align: right;"| -
+| style="text-align: right;"| 21
+|-
+| [[Surface Tension]]
+| style="text-align: right;"| 87
+| style="text-align: right;"| -
+| style="text-align: right;"| 14
+|-
+| [[Tundra Blunda]]
+| style="text-align: right;"| 41
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Redwood Rampage]]
+| style="text-align: right;"| 76
+| style="text-align: right;"| -
+| style="text-align: right;"| 8
+|-
+| [[Jungle Jeopardy]]
+| style="text-align: right;"| 37
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Footloose Falls]]
+| style="text-align: right;"| 98
+| style="text-align: right;"| -
+| style="text-align: right;"| 3
+|-
+| [[Deep Reef Grief]]
+| style="text-align: right;"| 153
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Karbine Kaos]]
+| style="text-align: right;"| 76
+| style="text-align: right;"| -
+| style="text-align: right;"| 4
+|-
+| [[Simian Shimmy]]
+| style="text-align: right;"| 77
+| style="text-align: right;"| -
+| style="text-align: right;"| 25
+|-
+| [[Rockface Chase]]
+| style="text-align: right;"| 151
+| style="text-align: right;"| -
+| style="text-align: right;"| 18
+|-
+| [[Tropical Tightropes]]
+| style="text-align: right;"| 32
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Clifftop Critters]]
+| style="text-align: right;"| 92
+| style="text-align: right;"| -
+| style="text-align: right;"| 3
+|-
+| [[Rickety Rapids]]
+| style="text-align: right;"| 90
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Bazuka Bombard]]
+| style="text-align: right;"| 97
+| style="text-align: right;"| -
+| style="text-align: right;"| 18
+|-
+| [[Ugly Ducting]]
+| style="text-align: right;"| 61
+| style="text-align: right;"| 3
+| style="text-align: right;"| -
+|-
+| [[Stalagmite Frights]]
+| style="text-align: right;"| 87
+| style="text-align: right;"| -
+| style="text-align: right;"| 5
+|-
+| [[Whiplash Dash]]
+| style="text-align: right;"| 64
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Kuchuka Karnage]]
+| style="text-align: right;"| 94
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Haunted Hollows]]
+| style="text-align: right;"| 59
+| style="text-align: right;"| 2
+| style="text-align: right;"| 9
+|-
+| [[Rainforest Rumble]]
+| style="text-align: right;"| 5
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Barrel Boulevard]]
+| style="text-align: right;"| 151
+| style="text-align: right;"| -
+| style="text-align: right;"| 14
+|-
+| [[Ghoulish Grotto]]
+| style="text-align: right;"| 88
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|}
+
+The bunches carried by Booty Birds are not in this table.
+
+== See also ==
+
+* [[Banana (technical)]]
+
+[[Category:Items]]

@@ -1,0 +1,82 @@
+Five versions of ''[[Donkey Kong Land III]]'' are known: two English releases, one Japanese release, and one prototype in each language. This page lists the '''version differences''' a player can see.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Version differences
+!
+|-
+| English releases
+| First release, second release
+|-
+| Japanese release
+| [[Donkey Kong GB: Dinky Kong & Dixie Kong|Donkey Kong GB]]
+|-
+| Prototypes
+| One English, one Japanese
+|}
+
+== First and second English release ==
+
+The quickest way to tell them apart is the title screen. The first release shows &quot;DONKEY KONG&quot; and below it &quot;LAND III&quot; in small letters. The second shows &quot;DONKEY KONG LAND&quot; on one line with a large &quot;III&quot;.
+
+{| class="wikitable"
+|-
+! Change
+! First release
+! Second release
+|-
+| [[Tundra Blunda]]
+| The map ends right at the last [[Steel Keg]]
+| A little more ground and a drop after it
+|-
+| Snow below steep slopes
+| Not solid
+| Solid
+|-
+| [[Credits]]
+| May be skipped by accident
+| Always shown
+|-
+| [[Arich]]
+| Rolling into the swooping spider is safe
+| It hurts
+|-
+| [[Time Attack]]
+| A slower time can replace the record
+| Fixed
+|}
+
+== English prototype ==
+
+The prototype is almost finished. It differs in many small ways:
+
+* [[K. Rool's Last Stand]] asks only for the six [[Watch|Watches]], not for the [[DK Coin|DK Coins]].
+* [[Tropical Tightropes]] has no letters N and G, and [[Kuchuka Karnage]] has no O and G. No extra life can be won with [[KONG Letters]] there.
+* 20 levels and 15 [[Bonus stage|bonus stages]] have single enemies, barrels or bananas in other places.
+* [[Barrel Boulevard]] is a little taller.
+* The time to beat in the last Time Attack course is one second shorter.
+* A few lines of text are different.
+
+== Japanese versions ==
+
+Both Japanese versions build on the second English release and have all its corrections. Their levels are the same.
+
+* The text is Japanese and appears letter by letter. Most levels have new names.
+* The world maps do not move.
+* [[Bear]] and [[Wrinkly Kong]] have a few lines less.
+* The Time Attack menu does not show the last time.
+* The credits name the Japanese translators.
+
+The Japanese '''prototype''' is for the original Game Boy and is called &quot;DONKEY KONG LAND 2&quot;. The '''release''' became ''Donkey Kong GB: Dinky Kong &amp; Dixie Kong''. It has full color, runs only on the Game Boy Color and has a new title screen. Four of [[Sheepy Shop|Bear's hints]] were rewritten, and the gate to the [[The Lost World|Lost World]] no longer stays open for other save files.
+
+== What never changed ==
+
+The enemies, bosses, characters, songs and sound effects are the same in all five versions. So are the [[Cheat codes|cheat codes]] and the number of [[Bonus Coin|Bonus Coins]] Bear asks for.
+
+== See also ==
+
+* [[Version differences (technical)]]
+* [[Glitches]]
+* [[Unused content]]
+
+[[Category:Game]]

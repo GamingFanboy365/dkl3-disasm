@@ -1,0 +1,114 @@
+'''Barbos's Bastion''' is stage <code>$24</code> in the code of ''Donkey Kong Land III''. This page lists what the ROM stores about it. For a description of the level, see [[Barbos's Bastion]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Barbos's Bastion
+!
+|-
+| World
+| [[Cape Codswallop (technical)|Cape Codswallop]], map point 9
+|-
+| Level ID
+| <code>$24</code>
+|-
+| Header
+| <code>LevelHeader_BarbosBastion</code>, <code>10:41f5</code>
+|-
+| Map
+| <code>Map_BarbosBastion</code>, <code>16:6423</code>
+|-
+| Size
+| 9 x 7 blocks (288 x 224 pixels)
+|-
+| Tileset
+| <code>Coral</code>
+|-
+| Song
+| <code>$1B</code>, <code>SONG_BOSS</code>
+|-
+| Flags
+| <code>$00</code>
+|-
+| Water line
+| none
+|-
+| Start
+| (3,3)
+|-
+| Deadly depth
+| <code>$0120</code> pixels
+|}
+
+Positions are blocks of 32 x 32 pixels, counted from the top left corner, starting at (0,0). All data is for US v1.0.
+
+== Boss and enemies ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Barbos
+| style="text-align: right;"| 1
+| (8,4)
+|}
+
+== Barrels and other objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Animal Barrel
+| style="text-align: right;"| 1
+| (3,3) Enguarde
+|}
+
+== Differences between versions ==
+
+* The map and its objects are the same in all five builds.
+* The Japanese name is みさきのばんにん バーボス (&quot;Guardian of the Cape, Barbos&quot;).
+
+{| class="wikitable"
+|-
+! Build
+! Header
+! Map
+|-
+| US v1.0
+| <code>10:41f5</code>
+| <code>16:6423</code>
+|-
+| US v1.1
+| <code>10:41f5</code>
+| <code>16:6423</code>
+|-
+| English prototype
+| <code>10:41f5</code>
+| <code>16:6422</code>
+|-
+| Japanese prototype
+| <code>10:41f5</code>
+| <code>16:6423</code>
+|-
+| Japanese release
+| <code>10:41f7</code>
+| <code>16:6423</code>
+|}
+
+== Pictures ==
+
+<code>python3 tools/extract_assets.py --only levels us</code> writes the map to <code>assets/us/levels/main/36_BarbosBastion.png</code>.
+
+== See also ==
+
+* [[Barbos's Bastion]], the player's article
+* [[Level format (technical)|Level format]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Levels]]
+[[Category:Cape Codswallop]]

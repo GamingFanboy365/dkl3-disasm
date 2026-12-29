@@ -1,0 +1,118 @@
+'''Text''' is stored in two ways: as plain ASCII in the English builds, and as numbers of characters from a kana font in the Japanese ones.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Text format
+!
+|-
+| Converter, English
+| <code>ConvertText</code>, <code>00:0684</code>
+|-
+| Character table
+| <code>TextCharMap</code>, <code>00:06aa</code>
+|-
+| Fonts, English
+| From <code>1f:4bf4</code>
+|-
+| Printer, Japanese
+| <code>TypeTextChar_JP</code>, <code>1f:5600</code>
+|-
+| Font, Japanese release
+| <code>JapaneseFont</code>, <code>1f:6700</code>, 212 characters
+|-
+| Python
+| <code>tools/dkl3/text.py</code>
+|}
+
+== English builds ==
+
+A text is a number of lines, each ended by <code>$FF</code>. Texts in dialogue begin with a byte that gives the number of lines; it is always below <code>$20</code>, so it cannot be mistaken for a letter. Names of levels have no such byte and always two lines.
+
+<pre>Name_SheepyShop   02:692e   &quot;  SHEEPY&quot; $FF &quot;   SHOP&quot; $FF
+TextSellTeleport  02:78d8   $03 &quot;  5 COINS WILL BUY&quot; $FF &quot;YOU A TEST DRIVE IN&quot; $FF &quot; MY NEW TELEPORT...&quot; $FF</pre>
+<code>ConvertText</code> turns each character into a tile number. It looks up the ASCII code minus <code>$20</code> in <code>TextCharMap</code> and adds the number of the first font tile, which the caller gives in C.
+
+{| class="wikitable"
+|-
+! Characters
+! Value in the table
+|-
+| <code>A</code>-<code>Z</code>
+| <code>$00</code>-<code>$19</code>
+|-
+| <code>0</code>-<code>9</code>
+| <code>$1A</code>-<code>$23</code>
+|-
+| <code>/</code> <code>!</code> <code>%</code> <code>'</code> <code>,</code> <code>.</code> <code>-</code>
+| <code>$24</code> <code>$25</code> <code>$26</code> <code>$27</code> <code>$28</code> <code>$29</code> <code>$2A</code>
+|-
+| <code>:</code> <code>;</code> <code>?</code> <code>@</code> <code>_</code>
+| <code>$2B</code> <code>$2C</code> <code>$2D</code> <code>$2E</code> <code>$2F</code>
+|-
+| Space and all others
+| <code>$FF</code>: leave the tile as it is
+|-
+| <code>#</code>
+| <code>$FE</code>: write tile 0, which is empty
+|}
+
+There are only capital letters. <code>@</code> stands for the copyright sign.
+
+The font is not packed: letters at <code>1f:4bf4</code>, digits at <code>1f:4d94</code>, punctuation at <code>1f:4e34</code>. <code>LoadLetterTiles</code> (<code>00:3724</code>) and <code>LoadPunctuationTiles</code> (<code>00:3754</code>) copy it to where a screen needs it.
+
+Level names are in bank <code>02</code> from <code>02:692e</code>, shop texts after them, K. Rool's texts in bank <code>03</code>, and the credits in bank <code>05</code> with their own [[Credits (technical)|script]].
+
+== Japanese builds ==
+
+Each text brings a list of the characters it uses, so that only those are copied to VRAM. All texts are in bank <code>1f</code> from <code>1f:5c26</code>, names from <code>1f:5804</code>.
+
+'''Dialogue and names:'''
+
+{| class="wikitable"
+|-
+! Part
+! Contents
+|-
+| Layout
+| One byte per character: its position in the list below. <code>$FF</code> begins a new line
+|-
+| <code>$FE</code>
+| End of the layout
+|-
+| List
+| Numbers of the characters in the font, each once
+|-
+| <code>$FF</code>
+| End
+|}
+
+<pre>Name_SheepyShop   1f:5804   00 01 02 03 04 05 06 FF FE  48 57 0A 2C 17 04 8A FF</pre>
+This is クマさんのお店: seven different characters, used in order.
+
+'''Whole menus''', such as the course list, turn this around. First comes the list of characters, ended by <code>$FF</code>. Then follow rows of finished tile numbers, separated by <code>$FF</code> and ended by <code>$FE</code>.
+
+A character n is the 16-byte tile at font + 16 x n. <code>GLYPHS</code> in <code>tools/dkl3/text.py</code> tells which character each number means. Two of them, 209 and 210, could not be read as letters.
+
+<code>TypeTextChar_JP</code> shows one character at a time, <code>DrawWholeText_JP</code> (<code>1f:56e8</code>) a whole text at once.
+
+== Pictures with text ==
+
+The headings of the file select screen in the Japanese builds, the logos and the pictures before bonus stages are tiles, not text.
+
+== Tools ==
+
+<code>python3 tools/extract_assets.py --only text us jp</code> writes all texts to <code>text/text.txt</code>. For some short English records in the middle of code, such as <code>Text_GameCompleted</code>, the file goes on into program bytes after the last <code>$FF</code> of the text.
+
+== Differences between versions ==
+
+* Five English texts differ between the prototype and US v1.0.
+* Eleven Japanese texts differ between the prototype and the release.
+* The document quotes them.
+
+== See also ==
+
+* [[Compression (technical)|Compression]]
+* [[Sheepy Shop (technical)|Sheepy Shop]]
+
+[[Category:Technical]]
+[[Category:Formats]]

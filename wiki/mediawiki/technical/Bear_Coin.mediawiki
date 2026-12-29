@@ -1,0 +1,240 @@
+The '''Bear Coin''' is the coin object, type <code>$14</code>, with parameter 0. The [[Bonus Coin (technical)|Bonus Coin]], the [[DK Coin (technical)|DK Coin]] and the small [[Watch (technical)|watch]] coin use the same object. For a description, see [[Bear Coin]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bear Coin
+!
+|-
+| Object type
+| <code>$14</code>, <code>OBJTYPE_COIN</code>
+|-
+| Start routine
+| <code>CoinInit</code>, <code>03:4ac2</code>
+|-
+| Update routine
+| <code>CoinUpdate</code>, <code>03:4b1f</code>
+|-
+| Sprite
+| <code>$36</code> + parameter 0
+|-
+| Counter
+| <code>hFFB3</code>, BCD, at most 99
+|}
+
+== The coin object ==
+
+{| class="wikitable"
+|-
+! Parameter 0
+! Coin
+! Sprite
+! style="text-align: right;"| Counter
+! Flag in <code>hFFE9</code>
+|-
+| 0
+| Bear Coin
+| <code>$36</code>
+| style="text-align: right;"| <code>hFFB3</code>
+| none
+|-
+| 1
+| Bonus Coin
+| <code>$37</code>
+| style="text-align: right;"| <code>hFFB4</code>
+| bits 3-5, bit 2 for a boss
+|-
+| 2
+| DK Coin
+| <code>$38</code>
+| style="text-align: right;"| <code>hFFB5</code>
+| bit 1
+|-
+| 3
+| small watch coin, never placed
+| <code>$39</code>
+| style="text-align: right;"| <code>hFFB6</code>
+| none
+|}
+
+A touched coin plays sound <code>$09</code> and flies to the status bar. A Bonus Coin or DK Coin that is already owned is shown crossed out (sprite <code>$7E</code>) and becomes object type <code>$11</code>. No flag is kept for Bear Coins, so they are there again the next time the level is entered (read in the code).
+
+== Positions ==
+
+{| class="wikitable"
+|-
+! Level
+! Stage
+! Position
+|-
+| [[Red Wharf (technical)|Red Wharf]]
+| level
+| (139,1), (1,3)
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| level
+| (61,10), (4,16), (55,18), (53,27), (32,28), (67,38)
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| level
+| (190,4), (164,5), (89,6)
+|-
+| [[Total Rekoil (technical)|Total Rekoil]]
+| level
+| (40,24)
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| level
+| (74,6), (9,11), (121,11)
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| level
+| (2,20), (50,22), (24,36), (2,66)
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| level
+| (43,39), (55,55)
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| level
+| (42,21)
+|-
+| [[Jetty Jitters (technical)|Jetty Jitters]]
+| level
+| (120,2), (121,2), (7,9)
+|-
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| level
+| (56,10)
+|-
+| [[Riverbank Riot (technical)|Riverbank Riot]]
+| level
+| (73,1), (33,15), (89,16)
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| level
+| (10,30)
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| level
+| (1,42), (1,82)
+|-
+| [[Vertigo Verge (technical)|Vertigo Verge]]
+| level
+| (30,24)
+|-
+| [[Polar Pitfalls (technical)|Polar Pitfalls]]
+| level
+| (56,1), (56,2)
+|-
+| [[Surface Tension (technical)|Surface Tension]]
+| level
+| (24,12), (132,12)
+|-
+| [[Tundra Blunda (technical)|Tundra Blunda]]
+| level
+| (154,6)
+|-
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]]
+| level
+| (101,1)
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| level
+| (3,38)
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| level
+| (59,3)
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| level
+| (11,3), (45,5), (65,11)
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]]
+| level
+| (43,26)
+|-
+| [[Rockface Chase (technical)|Rockface Chase]]
+| level
+| (46,3), (39,39), (42,39), (6,61)
+|-
+| [[Tropical Tightropes (technical)|Tropical Tightropes]]
+| level
+| (162,3), (225,6), (114,7)
+|-
+| [[Clifftop Critters (technical)|Clifftop Critters]]
+| level
+| (22,2), (3,58), (14,58), (3,59), (30,70), (14,85)
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| level
+| (2,47)
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| level
+| (69,23), (30,52)
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| level
+| (3,5), (3,27), (45,42), (2,44)
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| level
+| (81,20)
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| level
+| (56,11), (58,11)
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| level
+| (41,6), (46,49), (56,52)
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| level
+| (93,4)
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| level
+| (42,6), (16,39), (23,53), (29,67), (29,70)
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| level
+| (12,29)
+|}
+
+== Differences between builds ==
+
+The English prototype has four Bear Coins in Tropical Tightropes (v1.0: 3). Karbine Kaos got its third coin in v1.0.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>CoinInit</code>
+| <code>03:4ac2</code>
+| <code>03:4ac2</code>
+| <code>03:4ac7</code>
+| <code>03:4ac2</code>
+| <code>03:4ac2</code>
+|-
+| <code>CoinUpdate</code>
+| <code>03:4b1f</code>
+| <code>03:4b1f</code>
+| <code>03:4b24</code>
+| <code>03:4b1f</code>
+| <code>03:4b1f</code>
+|}
+
+== See also ==
+
+* [[Bear Coin]]
+* [[Sheepy Shop (technical)|Sheepy Shop]]
+
+[[Category:Technical]]
+[[Category:Items]]

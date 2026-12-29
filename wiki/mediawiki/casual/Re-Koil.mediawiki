@@ -1,0 +1,150 @@
+[[File:DKL3 Re-Koil.png|thumb|left|The drawings of Re-Koil in the game]]
+'''Re-Koil''' is a thin Kremling that bounces on its coiled tail as if it were a spring. The level [[Total Rekoil]] plays on its name.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Re-Koil
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| Jumping on it, rolling or spinning into it, a thrown barrel, or an attack of an animal friend
+|-
+| First level
+| [[Total Rekoil]]
+|-
+| Appears in
+| 16 levels, 6 bonus stages
+|-
+| Name in the cast list
+| REKOIL
+|}
+
+== Behavior ==
+
+A Re-Koil is always hopping, with a short stop on the ground between two jumps. Most hop back and forth: one jump to one side, the next one back. The others jump up and down on the same spot. A jump is about one and a half blocks high.
+
+== How to beat it ==
+
+Jump on it, roll or spin into it, or use a barrel or an animal friend. Touching it hurts, also from below while it is in the air.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! World
+! Number
+|-
+| [[Total Rekoil]]
+| [[Cape Codswallop]]
+| 9
+|-
+| [[Liftshaft Lottery]]
+| [[Cape Codswallop]]
+| 9
+|-
+| [[Miller Instinct]]
+| [[Primate Plains]]
+| 5
+|-
+| [[Jungle Jeopardy]]
+| [[Great Ape Lakes]]
+| 3
+|-
+| [[Footloose Falls]]
+| [[Great Ape Lakes]]
+| 2
+|-
+| [[Karbine Kaos]]
+| [[Great Ape Lakes]]
+| 4
+|-
+| [[Rockface Chase]]
+| [[Great Ape Lakes]]
+| 4
+|-
+| [[Tropical Tightropes]]
+| [[Tin Can Valley]]
+| 6
+|-
+| [[Clifftop Critters]]
+| [[Tin Can Valley]]
+| 2
+|-
+| [[Rickety Rapids]]
+| [[Tin Can Valley]]
+| 2
+|-
+| [[Bazuka Bombard]]
+| [[Tin Can Valley]]
+| 3
+|-
+| [[Stalagmite Frights]]
+| [[Tin Can Valley]]
+| 11
+|-
+| [[Kuchuka Karnage]]
+| [[The Lost World]]
+| 2
+|-
+| [[Haunted Hollows]]
+| [[The Lost World]]
+| 5
+|-
+| [[Barrel Boulevard]]
+| [[The Lost World]]
+| 5
+|-
+| [[Ghoulish Grotto]]
+| [[The Lost World]]
+| 3
+|}
+
+=== Bonus stages ===
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Total Rekoil]], bonus stage 1
+| 2
+|-
+| [[Total Rekoil]], bonus stage 2
+| 1
+|-
+| [[Koco Channel]], bonus stage 1
+| 2
+|-
+| [[Liftshaft Lottery]], bonus stage 2
+| 4
+|-
+| [[Bazuka Bombard]], bonus stage 2
+| 2
+|-
+| [[Ghoulish Grotto]], bonus stage 2
+| 5
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| リコイル
+| Recoil
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Re-Koil (technical)]]
+
+[[Category:Enemies]]

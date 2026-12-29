@@ -1,0 +1,282 @@
+This page lists the 32 '''ROM banks''' of ''Donkey Kong Land III'' with their contents. The numbers are for US v1.0 and were computed from the symbol file.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! ROM map
+!
+|-
+| Size
+| 32 banks of 16,384 bytes
+|-
+| Bank <code>00</code>
+| Always visible at <code>$0000</code>-<code>$3FFF</code>
+|-
+| Banks <code>01</code>-<code>1f</code>
+| Visible at <code>$4000</code>-<code>$7FFF</code>
+|-
+| Bank switch
+| Write the number to <code>$2000</code>
+|-
+| Free space
+| 38,116 bytes at the ends of the banks
+|}
+
+== Conventions ==
+
+* An address is written <code>bank:address</code>, for example <code>17:4001</code>.
+* The first byte of most banks is the number of that bank. The code reads it back at <code>$4000</code> to remember which bank is in use.
+* Pointers are mostly big-endian, high byte first. A far pointer is the bank followed by such an address. A few tables use little-endian pointers; the macro names in the source end in <code>_le</code>.
+* &quot;Free&quot; is the space behind the last data. In the English builds it holds leftovers or padding, not always zeros.
+
+== Banks ==
+
+{| class="wikitable"
+|-
+! Bank
+! Contents
+! style="text-align: right;"| Used
+! style="text-align: right;"| Free
+|-
+| <code>00</code>
+| Interrupts, main loop, [[Collision (technical)|collision]], object core, stage loader, [[Compression (technical)|unpacking]]; Huffman tree at <code>3d00</code>-<code>3fff</code>
+| style="text-align: right;"| 16,384
+| style="text-align: right;"| -
+|-
+| <code>01</code>
+| [[Sound engine (technical)|Sound engine]], all songs in use, sound effects
+| style="text-align: right;"| 15,922
+| style="text-align: right;"| 462
+|-
+| <code>02</code>
+| [[Player engine (technical)|Player]] states, world map, [[Sheepy Shop (technical)|Bear]], [[Wrinkly Refuge (technical)|Wrinkly]], texts, save and file select screens
+| style="text-align: right;"| 16,383
+| style="text-align: right;"| 1
+|-
+| <code>03</code>
+| Init and update code of the [[Object system (technical)|objects]], completion, K. Rool screens, game over
+| style="text-align: right;"| 15,016
+| style="text-align: right;"| 1,368
+|-
+| <code>04</code>
+| [[Super Game Boy (technical)|Super Game Boy]] code, packets, palettes, border
+| style="text-align: right;"| 9,667
+| style="text-align: right;"| 6,717
+|-
+| <code>05</code>
+| Title, contact reactions, status bar, camera, pause, [[Time Attack (technical)|Time Attack]], [[Card matching game (technical)|card game]], [[Credits (technical)|credits]], bosses
+| style="text-align: right;"| 16,093
+| style="text-align: right;"| 291
+|-
+| <code>06</code>
+| [[Metasprite format (technical)|Sprite table]]; sprites: Barbos, Crumbling Platform, Koin, Booster Barrel, Steerable Barrel, Kopter, Arich's shot, Arich
+| style="text-align: right;"| 15,968
+| style="text-align: right;"| 416
+|-
+| <code>07</code>
+| Sprites: Baron K. Roolenstein, Skidda, Krimp, Kiddy, Karbine, fireball, Bear, Sneek
+| style="text-align: right;"| 16,160
+| style="text-align: right;"| 224
+|-
+| <code>08</code>
+| Sprites: Re-Koil, acorn and egg, Buzz, Animal Barrels, No Animal Sign, Kiddy, Bazza, Bounty Bass
+| style="text-align: right;"| 16,256
+| style="text-align: right;"| 128
+|-
+| <code>09</code>
+| Sprites: unused figure, DK Barrel, Dixie, Knik-Knak, Star Barrel, splash, Bonus and Warp Barrel, unused dust, Nid, Squawks
+| style="text-align: right;"| 16,064
+| style="text-align: right;"| 320
+|-
+| <code>0a</code>
+| Sprites: Dixie, Squitter
+| style="text-align: right;"| 16,288
+| style="text-align: right;"| 96
+|-
+| <code>0b</code>
+| Sprites: Squitter, Dixie, KONG Letters, Bear Coin, unused watch coin, DK Coin, Bonus Coin, banana bunch, balloon, puff, Barrel Cannon
+| style="text-align: right;"| 15,680
+| style="text-align: right;"| 704
+|-
+| <code>0c</code>
+| Sprites: unused TNT barrel, Dixie, barrel pieces, web, coin outlines, unused flag, Bristles
+| style="text-align: right;"| 15,648
+| style="text-align: right;"| 736
+|-
+| <code>0d</code>
+| Sprites: Kiddy, barrel, Minky, moving platform, Lemguin
+| style="text-align: right;"| 16,320
+| style="text-align: right;"| 64
+|-
+| <code>0e</code>
+| Sprites: lightning, Kiddy, Krumple, Dixie on the toboggan, Kiddy on the toboggan
+| style="text-align: right;"| 16,352
+| style="text-align: right;"| 32
+|-
+| <code>0f</code>
+| Sprites: Kiddy, Enguarde, unused marked barrels, unused parrot, goal flag, KAOS, KAOS's flame, KAOS's bar
+| style="text-align: right;"| 16,320
+| style="text-align: right;"| 64
+|-
+| <code>10</code>
+| [[Level format (technical)|Level]] and [[Bonus stage format (technical)|bonus]] headers, pointer tables, object layouts and groups, [[Collision (technical)|collision]] of the metatiles, one map
+| style="text-align: right;"| 15,911
+| style="text-align: right;"| 473
+|-
+| <code>11</code>
+| [[Tileset format (technical)|Metatiles]]: Stilt, Tree, River, Jungle, Falls, Cliff, Cave, Mill, Snow
+| style="text-align: right;"| 16,340
+| style="text-align: right;"| 44
+|-
+| <code>12</code>
+| Tileset graphics: Mill, Snow, Cave, Stilt, Coral, Jungle
+| style="text-align: right;"| 15,669
+| style="text-align: right;"| 715
+|-
+| <code>13</code>
+| Tileset graphics: Falls, Cliff, Machine, River, Tree, Tube
+| style="text-align: right;"| 16,262
+| style="text-align: right;"| 122
+|-
+| <code>14</code>
+| Lost World map; copyright, card game, game over, title and bonus screens; map icons; demo recordings
+| style="text-align: right;"| 16,203
+| style="text-align: right;"| 181
+|-
+| <code>15</code>
+| Metatiles: Machine, Coral, Tube
+| style="text-align: right;"| 4,091
+| style="text-align: right;"| 12,293
+|-
+| <code>16</code>
+| Maps: Seabed Shanty, Coral Quarrel, Deep Reef Grief, Barbos's Bastion, Total Rekoil, Liftshaft Lottery, Miller Instinct, Barrel Boulevard, Riverbank Riot
+| style="text-align: right;"| 16,359
+| style="text-align: right;"| 25
+|-
+| <code>17</code>
+| Maps: Red Wharf, Ford Knocks, Jetty Jitters, Black Ice Blitz, Polar Pitfalls, Tundra Blunda, Minky Mischief, Redwood Rampage, Arich Attack, Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble, Whiplash Dash, and 10 bonus or warp rooms
+| style="text-align: right;"| 16,228
+| style="text-align: right;"| 156
+|-
+| <code>18</code>
+| Maps: Rocketeer Rally, Footloose Falls, Rickety Rapids, Simian Shimmy, Stalagmite Frights, and 60 bonus or warp rooms
+| style="text-align: right;"| 16,139
+| style="text-align: right;"| 245
+|-
+| <code>19</code>
+| Sprites: Ellie, unused rhinoceros, Blinking Barrel Cannon, Bazuka, Wrinkly, unused arrow, Ellie's water shot
+| style="text-align: right;"| 16,128
+| style="text-align: right;"| 256
+|-
+| <code>1a</code>
+| Maps: Haunted Hollows, Ghoulish Grotto, Vertigo Verge, Rockface Chase, Clifftop Critters, Surface Tension, Koco Channel, Karbine Kaos, Kuchuka Karnage, Bazuka Bombard, Krazy Kaos, Bleak Magic, K. Rool Duel, K. Rool's Last Stand, and 8 bonus or warp rooms
+| style="text-align: right;"| 15,967
+| style="text-align: right;"| 417
+|-
+| <code>1b</code>
+| World map tiles and tilemaps, title tilemap
+| style="text-align: right;"| 16,332
+| style="text-align: right;"| 52
+|-
+| <code>1c</code>
+| Five [[Unused content (technical)|unused songs]]; tiles and tilemaps of menus
+| style="text-align: right;"| 16,102
+| style="text-align: right;"| 282
+|-
+| <code>1d</code>
+| Sprites: Klasp, second goal flag, Krusha, toboggan, Kuchuka, bomb, Watch
+| style="text-align: right;"| 16,160
+| style="text-align: right;"| 224
+|-
+| <code>1e</code>
+| Sprites: Kobble, Kiddy, Koco, Booty Bird, Lurchin, box platform, Steel Keg, Bleak
+| style="text-align: right;"| 16,352
+| style="text-align: right;"| 32
+|-
+| <code>1f</code>
+| Object definitions, slope tables, animated tiles, fonts, status bar tiles, sprite hit boxes
+| style="text-align: right;"| 5,408
+| style="text-align: right;"| 10,976
+|}
+
+Bank <code>00</code> also has a small gap between the interrupt vectors and the header.
+
+== Fixed addresses in bank <code>00</code> ==
+
+{| class="wikitable"
+|-
+! Address
+! Contents
+|-
+| <code>0040</code>
+| VBlank interrupt
+|-
+| <code>0048</code>
+| STAT interrupt
+|-
+| <code>0100</code>-<code>014f</code>
+| Cartridge header
+|-
+| <code>0150</code>
+| <code>Start</code>
+|-
+| <code>3d00</code>, <code>3e00</code>, <code>3f00</code>
+| Huffman tree: child for 0, child for 1, flags
+|}
+
+== Other builds ==
+
+* '''US v1.1 and the prototypes''' have the same division. Addresses move by a few bytes.
+* '''Japanese release:''' 64 banks. These differ:
+
+{| class="wikitable"
+|-
+! Bank
+! Contents
+! style="text-align: right;"| Used
+! style="text-align: right;"| Free
+|-
+| <code>04</code>
+| Empty
+| style="text-align: right;"| 0
+| style="text-align: right;"| 16,384
+|-
+| <code>1f</code>
+| As above, plus the kana font and all Japanese text from <code>5600</code>
+| style="text-align: right;"| 13,376
+| style="text-align: right;"| 3,008
+|-
+| <code>20</code>
+| Color attributes of the metatiles in bank <code>11</code>
+| style="text-align: right;"| 16,340
+| style="text-align: right;"| 44
+|-
+| <code>21</code>
+| Color attributes of the metatiles in bank <code>15</code>, tileset and screen palettes
+| style="text-align: right;"| 7,291
+| style="text-align: right;"| 9,093
+|-
+| <code>22</code>
+| Attribute maps of the screens, status bar attributes, double speed switch
+| style="text-align: right;"| 14,235
+| style="text-align: right;"| 2,149
+|-
+| <code>23</code>
+| Title screen, notice for older systems
+| style="text-align: right;"| 11,938
+| style="text-align: right;"| 4,446
+|-
+| <code>24</code>
+| Logo screen
+| style="text-align: right;"| 6,338
+| style="text-align: right;"| 10,046
+|}
+
+Banks <code>25</code> to <code>3f</code> are empty.
+
+== See also ==
+
+* [[RAM map (technical)|RAM map]]
+* [[Donkey Kong Land III (technical)]]
+
+[[Category:Technical]]
+[[Category:Formats]]

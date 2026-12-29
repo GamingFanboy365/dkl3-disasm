@@ -1,0 +1,808 @@
+A '''bonus stage''' is loaded like a level but from a second set of tables, and it returns to the level it came from. The rules for players are on [[Bonus stage]], the bytes of a header on [[Bonus stage format (technical)|Bonus stage format]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bonus stage
+!
+|-
+| Stages
+| 72, and 6 warp rooms
+|-
+| Headers
+| <code>BonusHeaderPointers</code>, <code>10:447f</code>
+|-
+| Enter
+| <code>EnterBonusStage</code>, <code>00:049c</code>
+|-
+| Rules
+| <code>LoadBonusRules</code>, <code>00:31df</code>
+|-
+| Goal picture
+| <code>BonusStageIntroScreen</code>, <code>05:61fc</code>
+|-
+| Clock
+| <code>UpdateBonusTimer</code>, <code>05:47f4</code>
+|-
+| Leave
+| <code>LeaveBonusStage</code>, <code>00:043d</code>
+|-
+| Song
+| <code>$07</code>, intro picture <code>$06</code>
+|}
+
+== Entering ==
+
+A level header names up to three bonus stages. A [[Bonus Barrel (technical)|Bonus Barrel]] holds the index 0, 1 or 2 and ends the level loop with that number as <code>wExitCode</code>. <code>EnterBonusStage</code> stores it in <code>hBonusIndex</code>, keeps the level number in <code>hParentLevel</code>, reads the stage number from the header copy and sets bit 7 of the level number, so that the loader takes the bonus tables.
+
+<code>LoadBonusRules</code> copies three header bytes to <code>$C5EC</code>-<code>$C5EE</code>: type, time, count.
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| <code>$C5EC</code>
+! Meaning
+|-
+| style="text-align: right;"| 0
+| Find the Token
+|-
+| style="text-align: right;"| 1
+| Collect the Stars
+|-
+| style="text-align: right;"| 2
+| Bash the Baddies
+|-
+| style="text-align: right;"| 3
+| Warp room
+|-
+| style="text-align: right;"| <code>$FE</code>
+| Back from a bonus stage
+|-
+| style="text-align: right;"| <code>$FF</code>
+| Normal level
+|}
+
+== Rules ==
+
+* '''Time.''' The timer is BCD and falls once every 64 frames. At 0 the failure jingle (<code>$09</code>) plays and the stage ends.
+* '''Stars.''' Stars are the loose bananas of a normal level with another picture. They use the banana counter, so the player's bananas are set aside in <code>hSavedBananas</code> and put back on leaving.
+* '''Baddies.''' <code>DespawnObject</code> (<code>00:2596</code>) subtracts one from <code>$C5EE</code> for each enemy that is defeated.
+* '''The coin.''' <code>BonusStageCoinInit</code> (<code>03:4a10</code>) places the coin, but it stays hidden until <code>$C5EE</code> is 0. For &quot;Find the Token&quot; that is so from the start. Taking it sets <code>wStageCleared</code>, plays song <code>$08</code> and ends the stage with exit code 3.
+* '''A coin that is already owned''' gets type <code>$11</code> and the outline sprite <code>$7E</code>. It still ends the stage but adds nothing.
+* '''Hits and falls''' end the stage without a lost life (<code>HurtPlayer</code>, <code>05:514e</code>).
+
+== Leaving ==
+
+If the stage was won, <code>LeaveBonusStage</code> sets bit 3, 4 or 5 of <code>hLevelFlags</code>. When the number of set bits equals the number of stages in the level, bit 6 is set too. <code>ReturnFromBonusStage</code> (<code>00:046f</code>) loads the level again and puts the Kongs at start position 2 + index. An animal is turned back into the Kong that entered.
+
+== Warp rooms ==
+
+The six warp rooms use the same tables. Their type is 3: there is no goal picture, no clock and no coin. An invisible [[Warp Barrel (technical)|exit trigger]] ends them, and the level goes on at start position 4. The time field holds 10 and is not used.
+
+== All stages ==
+
+Time is in units of 64 frames. All numbers are decimal here; the ROM stores time and count in BCD.
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| ID
+! Level
+! No.
+! Type
+! style="text-align: right;"| Time
+! style="text-align: right;"| Count
+! Size
+! Header
+|-
+| style="text-align: right;"| <code>$00</code>
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| 1
+| Baddies
+| style="text-align: right;"| 30
+| style="text-align: right;"| 5
+| 21 x 14
+| <code>10:4661</code>
+|-
+| style="text-align: right;"| <code>$01</code>
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| 2
+| Stars
+| style="text-align: right;"| 30
+| style="text-align: right;"| 42
+| 24 x 14
+| <code>10:466f</code>
+|-
+| style="text-align: right;"| <code>$02</code>
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| 1
+| Token
+| style="text-align: right;"| 20
+| style="text-align: right;"| -
+| 33 x 7
+| <code>10:467d</code>
+|-
+| style="text-align: right;"| <code>$03</code>
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| 2
+| Stars
+| style="text-align: right;"| 20
+| style="text-align: right;"| 12
+| 22 x 11
+| <code>10:468b</code>
+|-
+| style="text-align: right;"| <code>$04</code>
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| 1
+| Stars
+| style="text-align: right;"| 30
+| style="text-align: right;"| 32
+| 19 x 14
+| <code>10:4699</code>
+|-
+| style="text-align: right;"| <code>$05</code>
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| 2
+| Token
+| style="text-align: right;"| 40
+| style="text-align: right;"| -
+| 19 x 17
+| <code>10:46a7</code>
+|-
+| style="text-align: right;"| <code>$06</code>
+| [[Total Rekoil (technical)|Total Rekoil]]
+| 1
+| Baddies
+| style="text-align: right;"| 20
+| style="text-align: right;"| 4
+| 23 x 7
+| <code>10:451b</code>
+|-
+| style="text-align: right;"| <code>$07</code>
+| [[Total Rekoil (technical)|Total Rekoil]]
+| 2
+| Stars
+| style="text-align: right;"| 20
+| style="text-align: right;"| 22
+| 22 x 9
+| <code>10:4529</code>
+|-
+| style="text-align: right;"| <code>$08</code>
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| 1
+| Stars
+| style="text-align: right;"| 35
+| style="text-align: right;"| 33
+| 18 x 15
+| <code>10:4537</code>
+|-
+| style="text-align: right;"| <code>$09</code>
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| 2
+| Token
+| style="text-align: right;"| 30
+| style="text-align: right;"| -
+| 24 x 15
+| <code>10:4545</code>
+|-
+| style="text-align: right;"| <code>$0A</code>
+| [[Miller Instinct (technical)|Miller Instinct]]
+| 1
+| Stars
+| style="text-align: right;"| 30
+| style="text-align: right;"| 36
+| 27 x 11
+| <code>10:4553</code>
+|-
+| style="text-align: right;"| <code>$0B</code>
+| [[Miller Instinct (technical)|Miller Instinct]]
+| 2
+| Token
+| style="text-align: right;"| 20
+| style="text-align: right;"| -
+| 15 x 12
+| <code>10:4561</code>
+|-
+| style="text-align: right;"| <code>$0C</code>
+| [[Koco Channel (technical)|Koco Channel]]
+| 1
+| Token
+| style="text-align: right;"| 20
+| style="text-align: right;"| -
+| 41 x 12
+| <code>10:45ff</code>
+|-
+| style="text-align: right;"| <code>$0D</code>
+| [[Koco Channel (technical)|Koco Channel]]
+| 2
+| Stars
+| style="text-align: right;"| 35
+| style="text-align: right;"| 30
+| 30 x 10
+| <code>10:460d</code>
+|-
+| style="text-align: right;"| <code>$0E</code>
+| [[Riverbank Riot (technical)|Riverbank Riot]]
+| 1
+| Token
+| style="text-align: right;"| 20
+| style="text-align: right;"| -
+| 32 x 9
+| <code>10:461b</code>
+|-
+| style="text-align: right;"| <code>$0F</code>
+| [[Riverbank Riot (technical)|Riverbank Riot]]
+| 2
+| Baddies
+| style="text-align: right;"| 25
+| style="text-align: right;"| 6
+| 19 x 13
+| <code>10:4629</code>
+|-
+| style="text-align: right;"| <code>$10</code>
+| [[Surface Tension (technical)|Surface Tension]]
+| 1
+| Baddies
+| style="text-align: right;"| 15
+| style="text-align: right;"| 4
+| 23 x 10
+| <code>10:4637</code>
+|-
+| style="text-align: right;"| <code>$11</code>
+| [[Surface Tension (technical)|Surface Tension]]
+| 2
+| Token
+| style="text-align: right;"| 25
+| style="text-align: right;"| -
+| 28 x 12
+| <code>10:4645</code>
+|-
+| style="text-align: right;"| <code>$12</code>
+| [[Polar Pitfalls (technical)|Polar Pitfalls]]
+| 1
+| Token
+| style="text-align: right;"| 15
+| style="text-align: right;"| -
+| 29 x 8
+| <code>10:46c3</code>
+|-
+| style="text-align: right;"| <code>$13</code>
+| [[Polar Pitfalls (technical)|Polar Pitfalls]]
+| 2
+| Baddies
+| style="text-align: right;"| 15
+| style="text-align: right;"| 4
+| 30 x 13
+| <code>10:46d1</code>
+|-
+| style="text-align: right;"| <code>$14</code>
+| [[Tundra Blunda (technical)|Tundra Blunda]]
+| 1
+| Baddies
+| style="text-align: right;"| 25
+| style="text-align: right;"| 3
+| 25 x 9
+| <code>10:46df</code>
+|-
+| style="text-align: right;"| <code>$15</code>
+| [[Tundra Blunda (technical)|Tundra Blunda]]
+| 2
+| Token
+| style="text-align: right;"| 20
+| style="text-align: right;"| -
+| 36 x 11
+| <code>10:46ed</code>
+|-
+| style="text-align: right;"| <code>$16</code>
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| 2
+| Stars
+| style="text-align: right;"| 10
+| style="text-align: right;"| 18
+| 43 x 8
+| <code>10:46fb</code>
+|-
+| style="text-align: right;"| <code>$17</code>
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| 1
+| Token
+| style="text-align: right;"| 15
+| style="text-align: right;"| -
+| 22 x 9
+| <code>10:4709</code>
+|-
+| style="text-align: right;"| <code>$18</code>
+| [[Red Wharf (technical)|Red Wharf]]
+| 1
+| Token
+| style="text-align: right;"| 15
+| style="text-align: right;"| -
+| 25 x 8
+| <code>10:458b</code>
+|-
+| style="text-align: right;"| <code>$19</code>
+| [[Red Wharf (technical)|Red Wharf]]
+| 2
+| Stars
+| style="text-align: right;"| 15
+| style="text-align: right;"| 15
+| 15 x 12
+| <code>10:4599</code>
+|-
+| style="text-align: right;"| <code>$1A</code>
+| [[Ford Knocks (technical)|Ford Knocks]]
+| 1
+| Baddies
+| style="text-align: right;"| 15
+| style="text-align: right;"| 2
+| 25 x 10
+| <code>10:45a7</code>
+|-
+| style="text-align: right;"| <code>$1B</code>
+| [[Ford Knocks (technical)|Ford Knocks]]
+| 2
+| Baddies
+| style="text-align: right;"| 15
+| style="text-align: right;"| 4
+| 20 x 6
+| <code>10:45b7</code>
+|-
+| style="text-align: right;"| <code>$1C</code>
+| [[Jetty Jitters (technical)|Jetty Jitters]]
+| 1
+| Token
+| style="text-align: right;"| 20
+| style="text-align: right;"| -
+| 34 x 11
+| <code>10:45c7</code>
+|-
+| style="text-align: right;"| <code>$1D</code>
+| [[Jetty Jitters (technical)|Jetty Jitters]]
+| 2
+| Stars
+| style="text-align: right;"| 40
+| style="text-align: right;"| 63
+| 33 x 13
+| <code>10:45d5</code>
+|-
+| style="text-align: right;"| <code>$1E</code>
+| [[Minky Mischief (technical)|Minky Mischief]]
+| 1
+| Stars
+| style="text-align: right;"| 20
+| style="text-align: right;"| 22
+| 13 x 21
+| <code>10:4717</code>
+|-
+| style="text-align: right;"| <code>$1F</code>
+| [[Minky Mischief (technical)|Minky Mischief]]
+| 2
+| Token
+| style="text-align: right;"| 40
+| style="text-align: right;"| -
+| 25 x 16
+| <code>10:4725</code>
+|-
+| style="text-align: right;"| <code>$20</code>
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| 1
+| Token
+| style="text-align: right;"| 30
+| style="text-align: right;"| -
+| 14 x 28
+| <code>10:4733</code>
+|-
+| style="text-align: right;"| <code>$21</code>
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| 2
+| Baddies
+| style="text-align: right;"| 40
+| style="text-align: right;"| 8
+| 14 x 26
+| <code>10:4741</code>
+|-
+| style="text-align: right;"| <code>$22</code>
+| [[Simian Shimmy (technical)|Simian Shimmy]]
+| 1
+| Stars
+| style="text-align: right;"| 20
+| style="text-align: right;"| 27
+| 16 x 16
+| <code>10:474f</code>
+|-
+| style="text-align: right;"| <code>$23</code>
+| [[Simian Shimmy (technical)|Simian Shimmy]]
+| 2
+| Token
+| style="text-align: right;"| 40
+| style="text-align: right;"| -
+| 23 x 17
+| <code>10:475d</code>
+|-
+| style="text-align: right;"| <code>$24</code>
+| [[Vertigo Verge (technical)|Vertigo Verge]]
+| 1
+| Stars
+| style="text-align: right;"| 30
+| style="text-align: right;"| 11
+| 14 x 11
+| <code>10:476b</code>
+|-
+| style="text-align: right;"| <code>$25</code>
+| [[Vertigo Verge (technical)|Vertigo Verge]]
+| 2
+| Token
+| style="text-align: right;"| 20
+| style="text-align: right;"| -
+| 20 x 17
+| <code>10:4779</code>
+|-
+| style="text-align: right;"| <code>$26</code>
+| [[Rockface Chase (technical)|Rockface Chase]]
+| 1
+| Baddies
+| style="text-align: right;"| 20
+| style="text-align: right;"| 5
+| 44 x 10
+| <code>10:4787</code>
+|-
+| style="text-align: right;"| <code>$27</code>
+| [[Rockface Chase (technical)|Rockface Chase]]
+| 2
+| Stars
+| style="text-align: right;"| 20
+| style="text-align: right;"| 27
+| 20 x 15
+| <code>10:4795</code>
+|-
+| style="text-align: right;"| <code>$28</code>
+| [[Clifftop Critters (technical)|Clifftop Critters]]
+| 1
+| Stars
+| style="text-align: right;"| 20
+| style="text-align: right;"| 8
+| 14 x 11
+| <code>10:47a3</code>
+|-
+| style="text-align: right;"| <code>$29</code>
+| [[Clifftop Critters (technical)|Clifftop Critters]]
+| 2
+| Token
+| style="text-align: right;"| 30
+| style="text-align: right;"| -
+| 13 x 23
+| <code>10:47b1</code>
+|-
+| style="text-align: right;"| <code>$2A</code>
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| 1
+| Stars
+| style="text-align: right;"| 40
+| style="text-align: right;"| 8
+| 14 x 23
+| <code>10:47bf</code>
+|-
+| style="text-align: right;"| <code>$2B</code>
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| 2
+| Stars
+| style="text-align: right;"| 25
+| style="text-align: right;"| 6
+| 12 x 26
+| <code>10:47cd</code>
+|-
+| style="text-align: right;"| <code>$2C</code>
+| [[Footloose Falls (technical)|Footloose Falls]]
+| 1
+| Stars
+| style="text-align: right;"| 35
+| style="text-align: right;"| 18
+| 18 x 19
+| <code>10:47db</code>
+|-
+| style="text-align: right;"| <code>$2D</code>
+| [[Footloose Falls (technical)|Footloose Falls]]
+| 2
+| Token
+| style="text-align: right;"| 20
+| style="text-align: right;"| -
+| 10 x 20
+| <code>10:47e9</code>
+|-
+| style="text-align: right;"| <code>$2E</code>
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| 1
+| Token
+| style="text-align: right;"| 30
+| style="text-align: right;"| -
+| 16 x 22
+| <code>10:47f7</code>
+|-
+| style="text-align: right;"| <code>$2F</code>
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| 2
+| Stars
+| style="text-align: right;"| 20
+| style="text-align: right;"| 6
+| 12 x 22
+| <code>10:4805</code>
+|-
+| style="text-align: right;"| <code>$30</code>
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| 1
+| Token
+| style="text-align: right;"| 20
+| style="text-align: right;"| -
+| 30 x 9
+| <code>10:4813</code>
+|-
+| style="text-align: right;"| <code>$31</code>
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| 2
+| Token
+| style="text-align: right;"| 30
+| style="text-align: right;"| -
+| 22 x 15
+| <code>10:4821</code>
+|-
+| style="text-align: right;"| <code>$32</code>
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| 1
+| Stars
+| style="text-align: right;"| 20
+| style="text-align: right;"| 12
+| 29 x 9
+| <code>10:482f</code>
+|-
+| style="text-align: right;"| <code>$33</code>
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| 2
+| Baddies
+| style="text-align: right;"| 40
+| style="text-align: right;"| 9
+| 45 x 11
+| <code>10:483d</code>
+|-
+| style="text-align: right;"| <code>$34</code>
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| 1
+| Stars
+| style="text-align: right;"| 20
+| style="text-align: right;"| 20
+| 15 x 25
+| <code>10:484b</code>
+|-
+| style="text-align: right;"| <code>$35</code>
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| 2
+| Baddies
+| style="text-align: right;"| 30
+| style="text-align: right;"| 5
+| 34 x 11
+| <code>10:4859</code>
+|-
+| style="text-align: right;"| <code>$36</code>
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]]
+| 1
+| Stars
+| style="text-align: right;"| 20
+| style="text-align: right;"| 18
+| 31 x 9
+| <code>10:4867</code>
+|-
+| style="text-align: right;"| <code>$37</code>
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]]
+| 2
+| Token
+| style="text-align: right;"| 30
+| style="text-align: right;"| -
+| 35 x 7
+| <code>10:4875</code>
+|-
+| style="text-align: right;"| <code>$38</code>
+| [[Tropical Tightropes (technical)|Tropical Tightropes]]
+| 1
+| Stars
+| style="text-align: right;"| 35
+| style="text-align: right;"| 9
+| 28 x 9
+| <code>10:4883</code>
+|-
+| style="text-align: right;"| <code>$39</code>
+| [[Tropical Tightropes (technical)|Tropical Tightropes]]
+| 2
+| Token
+| style="text-align: right;"| 15
+| style="text-align: right;"| -
+| 37 x 7
+| <code>10:4891</code>
+|-
+| style="text-align: right;"| <code>$3A</code>
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| 1
+| Stars
+| style="text-align: right;"| 20
+| style="text-align: right;"| 12
+| 23 x 15
+| <code>10:489f</code>
+|-
+| style="text-align: right;"| <code>$3B</code>
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| 2
+| Stars
+| style="text-align: right;"| 20
+| style="text-align: right;"| 4
+| 20 x 14
+| <code>10:48ad</code>
+|-
+| style="text-align: right;"| <code>$3C</code>
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| 1
+| Token
+| style="text-align: right;"| 30
+| style="text-align: right;"| -
+| 25 x 9
+| <code>10:48bb</code>
+|-
+| style="text-align: right;"| <code>$3D</code>
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| 2
+| Stars
+| style="text-align: right;"| 20
+| style="text-align: right;"| 9
+| 21 x 8
+| <code>10:48c9</code>
+|-
+| style="text-align: right;"| <code>$3E</code>
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| 1
+| Stars
+| style="text-align: right;"| 20
+| style="text-align: right;"| 11
+| 13 x 34
+| <code>10:48d7</code>
+|-
+| style="text-align: right;"| <code>$3F</code>
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| 2
+| Baddies
+| style="text-align: right;"| 20
+| style="text-align: right;"| 6
+| 26 x 14
+| <code>10:48e5</code>
+|-
+| style="text-align: right;"| <code>$40</code>
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| 1
+| Stars
+| style="text-align: right;"| 20
+| style="text-align: right;"| 18
+| 32 x 7
+| <code>10:48f3</code>
+|-
+| style="text-align: right;"| <code>$41</code>
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| 2
+| Stars
+| style="text-align: right;"| 20
+| style="text-align: right;"| 13
+| 14 x 27
+| <code>10:4901</code>
+|-
+| style="text-align: right;"| <code>$42</code>
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| 1
+| Stars
+| style="text-align: right;"| 20
+| style="text-align: right;"| 16
+| 21 x 13
+| <code>10:490f</code>
+|-
+| style="text-align: right;"| <code>$43</code>
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| 2
+| Token
+| style="text-align: right;"| 20
+| style="text-align: right;"| -
+| 21 x 13
+| <code>10:491d</code>
+|-
+| style="text-align: right;"| <code>$44</code>
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| 1
+| Stars
+| style="text-align: right;"| 30
+| style="text-align: right;"| 19
+| 16 x 18
+| <code>10:492b</code>
+|-
+| style="text-align: right;"| <code>$45</code>
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| 2
+| Baddies
+| style="text-align: right;"| 20
+| style="text-align: right;"| 5
+| 16 x 12
+| <code>10:4939</code>
+|-
+| style="text-align: right;"| <code>$46</code>
+| [[Whiplash Dash (technical)|Whiplash Dash]]
+| 1
+| Stars
+| style="text-align: right;"| 35
+| style="text-align: right;"| 9
+| 22 x 6
+| <code>10:4947</code>
+|-
+| style="text-align: right;"| <code>$47</code>
+| [[Whiplash Dash (technical)|Whiplash Dash]]
+| 2
+| Stars
+| style="text-align: right;"| 10
+| style="text-align: right;"| 15
+| 30 x 8
+| <code>10:4955</code>
+|-
+| style="text-align: right;"| <code>$48</code>
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| warp
+| Warp room
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| 21 x 7
+| <code>10:46b5</code>
+|-
+| style="text-align: right;"| <code>$49</code>
+| [[Total Rekoil (technical)|Total Rekoil]]
+| warp
+| Warp room
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| 16 x 6
+| <code>10:456f</code>
+|-
+| style="text-align: right;"| <code>$4A</code>
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| warp
+| Warp room
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| 21 x 7
+| <code>10:457d</code>
+|-
+| style="text-align: right;"| <code>$4B</code>
+| [[Koco Channel (technical)|Koco Channel]]
+| warp
+| Warp room
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| 12 x 6
+| <code>10:4653</code>
+|-
+| style="text-align: right;"| <code>$4C</code>
+| [[Red Wharf (technical)|Red Wharf]]
+| warp
+| Warp room
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| 14 x 6
+| <code>10:45e3</code>
+|-
+| style="text-align: right;"| <code>$4D</code>
+| [[Ford Knocks (technical)|Ford Knocks]]
+| warp
+| Warp room
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| 11 x 9
+| <code>10:45f1</code>
+|}
+
+== Differences between versions ==
+
+15 bonus stages of the English prototype differ, for example Ford Knocks 2 with five Sneeks instead of four. In the prototype the Kong who entered always comes back in the lead. The later four builds have the same 78 stages. See [[Version differences (technical)|Version differences]].
+
+== See also ==
+
+* [[Bonus stage]]
+* [[Bonus stage format (technical)|Bonus stage format]]
+
+[[Category:Technical]]
+[[Category:Places and modes]]

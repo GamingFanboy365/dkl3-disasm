@@ -1,0 +1,84 @@
+[[File:DKL3 Card matching game.png|thumb|left|The table and the time bar]]
+The '''card matching game''' is a memory game that [[Bear]] offers in the [[Sheepy Shop]]. Twenty cards lie face down, and the player has to find the ten pairs before the time runs out.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Card matching game
+!
+|-
+| Played at
+| [[Sheepy Shop]]
+|-
+| Cards
+| 20, in 5 columns and 4 rows
+|-
+| Price
+| First game free, then 5 [[Bear Coin|Bear Coins]]
+|-
+| Best prizes
+| [[DK Coin]], [[Watch]]
+|}
+
+== Rules ==
+
+Move the cursor with the D-pad and turn a card with A. If the second card matches the first, both stay open. If not, they turn back after about a second. A bar shows the time that is left. The time gets shorter from world to world:
+
+{| class="wikitable"
+|-
+! World
+! style="text-align: right;"| Time in seconds
+|-
+| [[Cape Codswallop]]
+| style="text-align: right;"| 75
+|-
+| [[Primate Plains]]
+| style="text-align: right;"| 72
+|-
+| [[Blackforest Plateau]]
+| style="text-align: right;"| 66
+|-
+| [[Great Ape Lakes]]
+| style="text-align: right;"| 60
+|-
+| [[Tin Can Valley]]
+| style="text-align: right;"| 53
+|-
+| [[The Lost World|Lost World]]
+| style="text-align: right;"| 53
+|}
+
+== Prizes ==
+
+Four of the ten pairs carry a prize. A pair that has been found counts even if the time runs out afterwards.
+
+{| class="wikitable"
+|-
+! Pair
+! Prize
+|-
+| Banana bunch
+| 10 [[Banana|bananas]]
+|-
+| Balloon
+| An [[Extra Life Balloon|extra life]]
+|-
+| Bear Coin
+| One Bear Coin
+|-
+| DK Coin
+| One DK Coin, once in each shop
+|}
+
+Finding all ten pairs also wins a Watch, once in each shop. That makes 6 DK Coins and 6 Watches in the whole game, and all of them are needed for [[K. Rool's Last Stand]].
+
+== Best time ==
+
+The game keeps the best time of each save file. In a new file the time to beat is 31 seconds. For a new record Bear gives five Bear Coins and tells a secret: one of the [[Cheat codes|cheat codes]] for the title screen.
+
+With that code the card game can be started from the title screen. It is then only for fun: nothing can be won.
+
+== See also ==
+
+* [[Card matching game (technical)]]
+
+[[Category:Places and modes]]

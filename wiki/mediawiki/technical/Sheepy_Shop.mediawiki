@@ -1,0 +1,125 @@
+The '''Sheepy Shop''' is a menu screen driven by a small script language. For prices and hints, see [[Sheepy Shop]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Sheepy Shop
+!
+|-
+| Main routine
+| <code>SheepyShopMain</code>, <code>02:6e2c</code>
+|-
+| Script commands
+| <code>ShopScriptOps</code>, <code>02:6fca</code>
+|-
+| Bonus Coins needed
+| <code>BonusCoinRequirements</code>, <code>02:6fa9</code>
+|-
+| Map node
+| <code>$FE</code> in the node tables
+|-
+| Save flags
+| <code>sShopFlags</code>, <code>$A316</code> + world
+|-
+| Song
+| <code>$05</code>, <code>SONG_BEAR_SHOP</code>
+|}
+
+== Entering ==
+
+A world map node of <code>$FE</code> stands for Bear and <code>$FD</code> for Wrinkly. The map loop clears bit 7 and swaps the two values before it stores them in <code>hFFA6</code>, so Bear's shop runs as <code>$FD</code> and the refuge as <code>$FE</code>.
+
+<code>SheepyShopMain</code> picks one of three scripts:
+
+# <code>ShopScript_PlayAgain</code>, if bit 0 of the shop's flags is set: the free game has been played.
+# <code>ShopScript_OfferCards</code>, if <code>hFFB4</code> is at least the world's entry in <code>BonusCoinRequirements</code>.
+# <code>ShopScript_NotEnoughBonusCoins</code> otherwise.
+
+The six requirements are stored in BCD: <code>$08 $21 $32 $45 $60 $77</code>. The highest needs all 72 stage coins and the five coins of the bosses. <code>BossDefeated</code> (<code>05:79ee</code>) spawns a Bonus Coin the first time a boss falls and a Bear Coin afterwards.
+
+== Script commands ==
+
+A script is a list of command bytes with their data. The pointer is <code>wShopScriptPtr</code>.
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Command
+! Meaning
+|-
+| style="text-align: right;"| 0
+| Show one of several texts, chosen at random
+|-
+| style="text-align: right;"| 1
+| Show a text
+|-
+| style="text-align: right;"| 2
+| Show a menu text; a byte <code>$80</code>-<code>$84</code> selects the kind of choice
+|-
+| style="text-align: right;"| 3
+| Show the hint of this world
+|-
+| style="text-align: right;"| 4
+| End of the script
+|-
+| style="text-align: right;"| 5
+| Teleport to the overworld map
+|-
+| style="text-align: right;"| 6
+| Skip the next command
+|-
+| style="text-align: right;"| 7
+| Hand out the prizes of the card game
+|-
+| style="text-align: right;"| 8
+| Text with the seconds of the last game
+|-
+| style="text-align: right;"| 9
+| Check for a new best time
+|-
+| style="text-align: right;"| <code>$0A</code>
+| Skip if the teleport is not available
+|-
+| style="text-align: right;"| <code>$0B</code>
+| Text with the number of Bonus Coins needed
+|}
+
+A text stays for 180 counts of <code>wTextTimer</code>, which falls every other frame, or about six seconds. A goes on, Left leaves. <code>hShopNoSkip</code> blocks Left right after a card game.
+
+== Prices ==
+
+<code>hFFB3</code> (Bear Coins) is BCD. A card game and the teleport cost 5, a hint costs 2. The free first game skips the subtraction, but both paths check the Bonus Coins. If there are too few coins, the script jumps to a refusal.
+
+The teleport is offered when bit 0 of <code>$A340</code>, the level flags of Barbos's Bastion, is set.
+
+== Save flags ==
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Bit of <code>sShopFlags</code>
+! Meaning
+|-
+| style="text-align: right;"| 0
+| A card game has been played here
+|-
+| style="text-align: right;"| 1
+| DK Coin won
+|-
+| style="text-align: right;"| 6
+| Watch won
+|}
+
+Bits 1 and 6 match the bits of the level flags for &quot;DK Coin&quot; and &quot;all bonus stages&quot;, so the world map can draw the same two icons for shops and levels.
+
+== Differences between versions ==
+
+* The requirements are the same in all five builds. The Japanese builds have a second table with the digits split up for printing.
+* The Japanese builds have one refusal text instead of two.
+* Four hints differ between the Japanese prototype and the Japanese release. The document lists them.
+
+== See also ==
+
+* [[Sheepy Shop]]
+* [[Card matching game (technical)|Card matching game]]
+* [[Save data (technical)|Save data]]
+
+[[Category:Technical]]
+[[Category:Places and modes]]

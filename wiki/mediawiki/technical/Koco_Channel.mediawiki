@@ -1,0 +1,249 @@
+'''Koco Channel''' is stage <code>$06</code> in the code of ''Donkey Kong Land III''. This page lists what the ROM stores about it. For a description of the level, see [[Koco Channel]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Koco Channel
+!
+|-
+| World
+| [[Cape Codswallop (technical)|Cape Codswallop]], map point 7
+|-
+| Level ID
+| <code>$06</code>
+|-
+| Header
+| <code>LevelHeader_KocoChannel</code>, <code>10:415f</code>
+|-
+| Map
+| <code>Map_KocoChannel</code>, <code>1a:625f</code>
+|-
+| Size
+| 162 x 13 blocks (5184 x 416 pixels)
+|-
+| Tileset
+| <code>River</code>
+|-
+| Song
+| <code>$0C</code>, <code>SONG_RIVER</code>
+|-
+| Flags
+| <code>$00</code>
+|-
+| Water line
+| row 8
+|-
+| Start
+| (2,7)
+|-
+| Checkpoint
+| (77,10)
+|-
+| Deadly depth
+| <code>$01C0</code> pixels
+|}
+
+Positions are blocks of 32 x 32 pixels, counted from the top left corner, starting at (0,0). All data is for US v1.0.
+
+== Items ==
+
+{| class="wikitable"
+|-
+! Item
+! Where
+|-
+| Letter K
+| (12,5)
+|-
+| Letter O
+| (50,5)
+|-
+| Letter N
+| (96,2), carried by a Booty Bird
+|-
+| Letter G
+| (147,6)
+|-
+| Bear coin
+| (74,6), (9,11), (121,11)
+|-
+| DK coin
+| (24,3), on Koin's lid
+|-
+| Extra life balloon
+| (63,2) (hidden), (119,11) (hidden), (123,11)
+|-
+| Banana bunch
+| (3,6)
+|-
+| Single bananas
+| 80
+|}
+
+== Enemies ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Booty Bird
+| style="text-align: right;"| 1
+| (96,2)
+|-
+| Koco
+| style="text-align: right;"| 16
+| (149,9), (9,10), (38,10), (57,10), (72,10), (83,10), (127,10), (133,10), (145,10), (152,10), (30,11), (68,11), (88,11), (125,11), (137,11), (141,11)
+|-
+| Koin
+| style="text-align: right;"| 1
+| (24,3)
+|-
+| Krimp
+| style="text-align: right;"| 2
+| (120,3), (128,5)
+|-
+| Nik Nak
+| style="text-align: right;"| 4
+| (105,2), (16,3), (14,5), (62,5)
+|-
+| Sneek
+| style="text-align: right;"| 6
+| (114,2), (85,3), (34,6), (49,6), (51,6), (104,6)
+|}
+
+== Barrels and other objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Animal Barrel
+| style="text-align: right;"| 1
+| (91,6) Squitter
+|-
+| Barrel Cannon
+| style="text-align: right;"| 1
+| (78,5)
+|-
+| Bonus Barrel
+| style="text-align: right;"| 3
+| (12,2) warp room, hidden; (70,3) bonus stage 1; (129,11) bonus stage 2
+|-
+| DK Barrel
+| style="text-align: right;"| 3
+| (27,1), (25,10), (96,10)
+|-
+| Goal Flag
+| style="text-align: right;"| 1
+| (161,5)
+|-
+| Invisible No Animal Sign
+| style="text-align: right;"| 2
+| (132,2), (132,4)
+|-
+| No Animal Sign
+| style="text-align: right;"| 2
+| (71,3), (132,6)
+|-
+| Star Barrel
+| style="text-align: right;"| 1
+| (77,10)
+|-
+| Steel Keg
+| style="text-align: right;"| 1
+| (20,2)
+|}
+
+== Bonus stages ==
+
+{| class="wikitable"
+|-
+! Stage
+! Goal
+! style="text-align: right;"| Time
+! Size
+! Entrance
+! Bonus coin
+|-
+| <code>KocoChannel_Bonus1</code>
+| Find the Token
+| style="text-align: right;"| 20
+| 41 x 12
+| (70,3)
+| (40,4)
+|-
+| <code>KocoChannel_Bonus2</code>
+| Collect the Stars (30)
+| style="text-align: right;"| 35
+| 30 x 10
+| (129,11)
+| (29,2)
+|-
+| <code>KocoChannel_Warp</code>
+| Warp room
+| style="text-align: right;"| none
+| 12 x 6
+| (12,2) hidden
+| none
+|}
+
+The time is counted in steps of 64 frames, a little over a second each.
+
+* Bonus stage 1 holds: 1 Animal Barrel, 1 Invisible No Animal Sign, 7 Koco, 1 No Animal Sign, 2 Re-Koil.
+* Bonus stage 2 holds: no objects besides the coin.
+* The warp room holds: 1 DK Barrel, 1 Exit Trigger.
+
+== Differences between versions ==
+
+* The map and its objects are the same in all five builds.
+* The Japanese name is ココのすいろ (&quot;Koco's Waterway&quot;).
+
+{| class="wikitable"
+|-
+! Build
+! Header
+! Map
+|-
+| US v1.0
+| <code>10:415f</code>
+| <code>1a:625f</code>
+|-
+| US v1.1
+| <code>10:415f</code>
+| <code>1a:625f</code>
+|-
+| English prototype
+| <code>10:415f</code>
+| <code>1a:6259</code>
+|-
+| Japanese prototype
+| <code>10:415f</code>
+| <code>1a:625f</code>
+|-
+| Japanese release
+| <code>10:4161</code>
+| <code>1a:625f</code>
+|}
+
+== Notes ==
+
+* The letter N is not placed as a letter object. The Booty Bird at (96,2) carries it.
+* Two invisible No Animal Signs at (132,4) and (132,2) are stacked above the visible one at (132,6).
+* The extra life balloons at (63,2) and (119,11) are invisible (bit 7 of their first argument). The one at (123,11) is not.
+
+== Pictures ==
+
+<code>python3 tools/extract_assets.py --only levels us</code> writes the map to <code>assets/us/levels/main/06_KocoChannel.png</code>.
+
+== See also ==
+
+* [[Koco Channel]], the player's article
+* [[Level format (technical)|Level format]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Levels]]
+[[Category:Cape Codswallop]]

@@ -1,0 +1,322 @@
+The '''player engine''' moves the character that the player controls. Seven characters share it: Kiddy, Dixie, the four animal friends, and the toboggan with its riders.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Player engine
+!
+|-
+| Every frame
+| <code>UpdatePlayer</code>, <code>00:06ec</code>
+|-
+| Player data
+| <code>$DF00</code>-<code>$DF30</code>
+|-
+| State tables
+| <code>CharacterStateTables</code>, <code>02:4001</code>
+|-
+| Constants
+| <code>CharacterParams</code>, <code>02:4021</code>, 8 bytes each
+|-
+| Animation
+| <code>UpdatePlayerAnim</code>, <code>00:1308</code>
+|-
+| Being hurt
+| <code>HurtPlayer</code>, <code>05:514e</code>
+|-
+| Camera
+| <code>UpdateCamera</code>, <code>05:542f</code>
+|}
+
+== Characters ==
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| No.
+! Character
+! State routines
+|-
+| style="text-align: right;"| 0
+| [[Kiddy Kong (technical)|Kiddy Kong]]
+| <code>02:4a0b</code>
+|-
+| style="text-align: right;"| 1
+| [[Dixie Kong (technical)|Dixie Kong]]
+| <code>02:4ce6</code>
+|-
+| style="text-align: right;"| 2
+| [[Ellie (technical)|Ellie]]
+| <code>02:4436</code>
+|-
+| style="text-align: right;"| 3
+| [[Squawks (technical)|Squawks]]
+| <code>02:4061</code>
+|-
+| style="text-align: right;"| 4
+| [[Enguarde (technical)|Enguarde]]
+| <code>02:4258</code>
+|-
+| style="text-align: right;"| 5
+| [[Squitter (technical)|Squitter]]
+| <code>02:46c5</code>
+|-
+| style="text-align: right;"| 7
+| [[Toboggan (technical)|Toboggan]]
+| <code>02:4838</code>
+|}
+
+Each has a table of routines, one per state, and a table of animation scripts. An [[Animal Barrel (technical)|Animal Barrel]] or a toboggan changes the character by loading other tables. Number 6 is empty.
+
+== Order in a frame ==
+
+# Test the touch with objects, and thrown objects with each other.
+# Work out whether the player is under water.
+# Turn the joypad around if the player faces left. The state routines only know &quot;forward&quot; and &quot;back&quot;.
+# Call the routine of the current state.
+# If the state has changed, start its animation. Then run the animation.
+# React to what was touched.
+# Change the speeds, move, test the map.
+
+== States ==
+
+Byte <code>$DF13</code> is the state. Bit 7 is set for one frame when it has just been entered.
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| State
+! Meaning
+! style="text-align: right;"| State
+! Meaning
+|-
+| style="text-align: right;"| <code>$00</code>
+| Standing
+| style="text-align: right;"| <code>$14</code>
+| Hurt
+|-
+| style="text-align: right;"| <code>$01</code>
+| Turning
+| style="text-align: right;"| <code>$15</code>
+| Bouncing off
+|-
+| style="text-align: right;"| <code>$02</code>
+| Walking
+| style="text-align: right;"| <code>$16</code>
+| Knocked back
+|-
+| style="text-align: right;"| <code>$03</code>
+| Running
+| style="text-align: right;"| <code>$17</code>
+| In a barrel
+|-
+| style="text-align: right;"| <code>$04</code>
+| Attack: roll or hair spin
+| style="text-align: right;"| <code>$18</code>
+| Shot out
+|-
+| style="text-align: right;"| <code>$05</code>
+| Jumping
+| style="text-align: right;"| <code>$19</code>
+| Picking up
+|-
+| style="text-align: right;"| <code>$06</code>
+| Falling
+| style="text-align: right;"| <code>$1A</code>-<code>$1D</code>
+| Carrying: stand, walk, jump, fall
+|-
+| style="text-align: right;"| <code>$07</code>
+| Landing
+| style="text-align: right;"| <code>$1E</code>
+| Throwing
+|-
+| style="text-align: right;"| <code>$08</code>
+| Sliding
+| style="text-align: right;"| <code>$1F</code>
+| Putting down
+|-
+| style="text-align: right;"| <code>$09</code>
+| Helicopter spin (Dixie)
+| style="text-align: right;"| <code>$21</code>
+| Sliding, carrying
+|-
+| style="text-align: right;"| <code>$0A</code>-<code>$0D</code>
+| On a rope: wait, up, down, turn
+| style="text-align: right;"| <code>$22</code>
+| Landing, carrying
+|-
+| style="text-align: right;"| <code>$0E</code>
+| Leaving a rope
+| style="text-align: right;"| <code>$23</code>, <code>$24</code>
+| Swimming, turning in water
+|-
+| style="text-align: right;"| <code>$0F</code>, <code>$10</code>
+| On a horizontal rope: wait, move
+| style="text-align: right;"| <code>$2B</code>, <code>$2E</code>
+| Changing the Kong
+|-
+| style="text-align: right;"| <code>$12</code>, <code>$13</code>
+| Ducking, standing up
+| style="text-align: right;"| <code>$2D</code>
+| Rising
+|}
+
+For an animal friend some of the numbers mean something else that fits it.
+
+== Speed ==
+
+Speeds are in 1/16 pixel per frame.
+
+{| class="wikitable"
+|-
+!
+! style="text-align: right;"| Speed
+! style="text-align: right;"| Pixels per frame
+|-
+| Walking
+| style="text-align: right;"| <code>$19</code>
+| style="text-align: right;"| 1.6
+|-
+| Running (B held)
+| style="text-align: right;"| <code>$23</code>
+| style="text-align: right;"| 2.2
+|-
+| Roll or hair spin, at most
+| style="text-align: right;"| <code>$32</code>
+| style="text-align: right;"| 3.1
+|-
+| Falling, at most
+| style="text-align: right;"| <code>$46</code>
+| style="text-align: right;"| 4.4
+|}
+
+The x speed moves toward its target by a part of the gap in each frame. The part comes from <code>CharacterParams</code>, with separate values for ground, air and ice. Each value has a shift in its low nibble, 3 for 1/8. The high nibble is a mask that makes the change happen only in some frames. On ice Dixie's value is <code>$08</code>: almost no change, so she slides for longer than Kiddy with <code>$03</code>.
+
+The y speed grows by at most 4 per frame when falling and shrinks by at most 3 when rising. After a jump a timer runs; while it runs and A is held, there is no gravity. That is why holding A gives a higher jump.
+
+After walking off an edge there is a short time in which a jump still works: 20 frames for Kiddy, 5 for Dixie.
+
+== Being hurt ==
+
+* In a bonus stage it ends the stage.
+* With a partner, the partner takes over. The hurt Kong flies away as an object of its own. The new leader cannot be hurt for 75 frames.
+* An animal friend stays. Only the partner is lost.
+* Without a partner, the player loses a life.
+
+Select changes the two Kongs (<code>CheckTagPartner</code>, <code>00:05a4</code>). It works only when standing still or swimming.
+
+== Animation ==
+
+The scripts have the same form as those of the [[Object system (technical)|objects]], with some more commands:
+
+{| class="wikitable"
+|-
+! Byte
+! Arguments
+! Meaning
+|-
+| <code>86</code>
+|
+| Mark the animation as finished and stay at this picture
+|-
+| <code>87</code>
+| distance
+| Wait until the floor is near
+|-
+| <code>88</code>, <code>89</code>
+| speed
+| Target speed y, x
+|-
+| <code>92</code>
+| distance, state
+| Enter a state when the floor is this near
+|-
+| <code>94</code>
+| n
+| If A has been held for 5 frames, wait n frames
+|-
+| <code>95</code>, <code>96</code>
+|
+| Stop at this picture
+|-
+| <code>9B</code>
+| 0 or 1
+| Hide or show the player, and stop
+|-
+| <code>9D</code>
+| frames
+| Set the jump timer
+|}
+
+<code>99</code>, <code>9A</code>, <code>9E</code> and <code>9F</code> exist only for objects.
+
+== Important bytes ==
+
+{| class="wikitable"
+|-
+! Address
+! Contents
+|-
+| <code>$DF00</code>
+| Character
+|-
+| <code>$DF05</code>
+| X, high byte first
+|-
+| <code>$DF07</code>
+| Y, high byte first
+|-
+| <code>$DF09</code>
+| 0 facing right, 1 left
+|-
+| <code>$DF0E</code>
+| Target speed x, y
+|-
+| <code>$DF10</code>
+| Speed x, y
+|-
+| <code>$DF12</code>
+| Bit 0 collides with the map, 1 gravity, 2 on a rope, 3 the rope is horizontal, 4 falling on enemies, 5 rolling, 6 protected
+|-
+| <code>$DF13</code>
+| State
+|-
+| <code>$DF15</code>
+| [[Collision (technical)|Contact]] with the map
+|-
+| <code>$DF27</code>
+| Jump timer
+|-
+| <code>$DF28</code>
+| Slot of the carried object
+|-
+| <code>$DF2A</code>
+| 1 under water
+|-
+| <code>$DF30</code>
+| Frames without damage
+|}
+
+<code>$FFAC</code> holds the leading Kong and <code>$FFAD</code> whether there is a partner.
+
+== Camera ==
+
+<code>UpdateCamera</code> keeps the player in view and moves by at most 4 pixels per frame.
+
+== Unused states ==
+
+A wall cling, a snap to an object and sticky surfaces have code but no level uses them. See [[Unused content (technical)|Unused content]].
+
+== Differences between versions ==
+
+* The egg of Squawks appears 11 pixels further forward since US v1.0.
+* In the English prototype the Kong who entered a bonus stage always comes back after a failure. Since US v1.0 this happens only if the player is an animal.
+* In the Japanese release the high RAM variables are one byte lower.
+* The document has the details.
+
+== See also ==
+
+* [[Collision (technical)|Collision]]
+* [[Object system (technical)|Object system]]
+* [[Dixie Kong (technical)|Dixie Kong]]
+* [[Kiddy Kong (technical)|Kiddy Kong]]
+
+[[Category:Technical]]
+[[Category:Engine]]

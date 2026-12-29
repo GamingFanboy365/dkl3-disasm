@@ -1,0 +1,122 @@
+'''Bear''' is an object with no logic of its own. The object only plays an animation; the shop itself is a script run by <code>SheepyShopMain</code> in bank <code>$02</code>. For a description, see [[Bear]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bear
+!
+|-
+| Object type
+| <code>$47</code>, <code>OBJTYPE_BEAR</code>
+|-
+| Start routine
+| <code>BearInit</code>, <code>03:6813</code>
+|-
+| Animation
+| <code>BearAnim</code>, <code>03:6829</code>
+|-
+| Sprite
+| <code>$45</code>, 5 frames
+|-
+| Shop
+| <code>SheepyShopMain</code>, <code>02:6e2c</code>
+|-
+| Shop flags
+| <code>sShopFlags</code>, <code>$A316</code>, one byte per world
+|}
+
+== Animation ==
+
+<code>BearAnim</code> moves the arm through frames 0-4 and back, eight times with 6 ticks per frame and three times with 3 ticks, and repeats.
+
+== Shop script ==
+
+<code>SheepyShopMain</code> picks one of three scripts:
+
+{| class="wikitable"
+|-
+! Condition
+! Script
+! Offer
+|-
+| Bit 0 of the shop flags set (card game already played)
+| <code>ShopScript_PlayAgain</code>
+| another game for 5 Bear Coins
+|-
+| Fewer Bonus Coins than needed
+| <code>ShopScript_NotEnoughBonusCoins</code>
+| tells how many coins Bear wants to see
+|-
+| Enough Bonus Coins
+| <code>ShopScript_OfferCards</code>
+| the free first game
+|}
+
+<code>BonusCoinRequirements</code> (<code>02:6fa9</code>) holds the needed number for each world in BCD: <code>$08</code>, <code>$21</code>, <code>$32</code>, <code>$45</code>, <code>$60</code>, <code>$77</code>. The last value is all 72 coins from bonus stages plus one from each of the five earlier bosses.
+
+<code>ShopOp_SkipIfNoTeleport</code> (<code>02:7020</code>) skips the teleport offer as long as <code>sA340</code>, the level flags of Barbos's Bastion, shows the boss as not beaten. <code>ShopOp_Teleport</code> makes the same test again and has a text for the case, &quot;Sorry Kongs. It's stopped working. Try again later.&quot; The skip comes first, so this text cannot be reached by reading the code.
+
+{| class="wikitable"
+|-
+! Bit in <code>sShopFlags</code>
+! Meaning
+|-
+| 0
+| card game played
+|-
+| 1
+| [[DK Coin (technical)|DK Coin]] won here
+|-
+| 6
+| [[Watch (technical)|watch]] won here
+|}
+
+== Differences between builds ==
+
+In the Japanese versions Bear stands still for a moment before the animation starts, and one refusal text replaces the two English ones.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>BearInit</code>
+| <code>03:6813</code>
+| <code>03:6813</code>
+| <code>03:6813</code>
+| <code>03:6813</code>
+| <code>03:6813</code>
+|-
+| <code>BearAnim</code>
+| <code>03:6829</code>
+| <code>03:6829</code>
+| <code>03:6829</code>
+| <code>03:6829</code>
+| <code>03:6829</code>
+|-
+| <code>SheepyShopMain</code>
+| <code>02:6e2c</code>
+| <code>02:6e2c</code>
+| <code>02:6e17</code>
+| <code>02:6a93</code>
+| <code>02:6ae2</code>
+|-
+| <code>BonusCoinRequirements</code>
+| <code>02:6fa9</code>
+| <code>02:6fa9</code>
+| <code>02:6f94</code>
+| <code>02:6c2a</code>
+| <code>02:6c96</code>
+|}
+
+== See also ==
+
+* [[Bear]]
+* [[Sheepy Shop (technical)|Sheepy Shop]]
+* [[Card matching game (technical)|Card-Matching Game]]
+
+[[Category:Technical]]
+[[Category:Characters]]

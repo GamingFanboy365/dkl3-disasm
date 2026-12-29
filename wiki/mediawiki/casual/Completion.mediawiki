@@ -1,0 +1,101 @@
+'''Completion''' is the percentage that shows how much of the game a save file has finished. It is shown on the file select screen. The highest possible value is 103%.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Completion
+!
+|-
+| Highest value
+| 103%
+|-
+| Shown on
+| File select screen
+|}
+
+== What counts ==
+
+{| class="wikitable"
+|-
+! Goal
+! style="text-align: right;"| Number
+! style="text-align: right;"| Each
+! style="text-align: right;"| Together
+|-
+| Normal level cleared
+| style="text-align: right;"| 36
+| style="text-align: right;"| 1%
+| style="text-align: right;"| 36%
+|-
+| [[DK Coin]] in a level
+| style="text-align: right;"| 36
+| style="text-align: right;"| 0.5%
+| style="text-align: right;"| 18%
+|-
+| [[Bonus stage]] cleared
+| style="text-align: right;"| 72
+| style="text-align: right;"| 0.25%
+| style="text-align: right;"| 18%
+|-
+| Boss beaten, up to [[K. Rool Duel]]
+| style="text-align: right;"| 5
+| style="text-align: right;"| 2%
+| style="text-align: right;"| 10%
+|-
+| [[K. Rool's Last Stand]] won
+| style="text-align: right;"| 1
+| style="text-align: right;"| 4%
+| style="text-align: right;"| 4%
+|-
+| [[Watch]] won in a [[Sheepy Shop]]
+| style="text-align: right;"| 6
+| style="text-align: right;"| 1%
+| style="text-align: right;"| 6%
+|-
+| DK Coin won in a Sheepy Shop
+| style="text-align: right;"| 6
+| style="text-align: right;"| 0.5%
+| style="text-align: right;"| 3%
+|-
+| Watches received from [[Baron K. Roolenstein]] at the end
+| style="text-align: right;"| 1
+| style="text-align: right;"| 2%
+| style="text-align: right;"| 2%
+|-
+| '''Total without Time Attack'''
+| style="text-align: right;"|
+| style="text-align: right;"|
+| style="text-align: right;"| '''97%'''
+|-
+| [[Time Attack]] course beaten
+| style="text-align: right;"| 12
+| style="text-align: right;"| 0.5%
+| style="text-align: right;"| 6%
+|-
+| '''Total'''
+| style="text-align: right;"|
+| style="text-align: right;"|
+| style="text-align: right;"| '''103%'''
+|}
+
+The Time Attack courses are added only when everything else is done.
+
+[[KONG Letters]], [[Bear Coin|Bear Coins]] and [[Banana|bananas]] do not count.
+
+== What opens what ==
+
+* '''35 DK Coins''' open the [[The Lost World|Lost World]]. That is every DK Coin of the first five worlds: 30 in levels and 5 in shops.
+* '''42 DK Coins and 6 Watches''' open K. Rool's Last Stand.
+* '''Winning K. Rool's Last Stand''' opens Time Attack.
+
+== Signs of a finished level ==
+
+* On the world map, an exclamation mark behind the name of a cleared level means that all its bonus stages are done.
+* A small coin behind the name means that the DK Coin has been found. The same two signs are used for the Sheepy Shops, where the exclamation mark stands for the Watch.
+* The [[Goal Flag|goal flag]] that rises at the end of a level has a different picture when the DK Coin and both bonus stages of the level are done.
+
+== See also ==
+
+* [[Completion (technical)]]
+
+[[Category:Places and modes]]
+[[Category:Game]]

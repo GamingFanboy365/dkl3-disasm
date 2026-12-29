@@ -1,5 +1,6 @@
 build/
 assets/
+wiki/pictures/
 data/
 baseroms/
 *.gb

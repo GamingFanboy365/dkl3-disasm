@@ -1,0 +1,278 @@
+A '''star''' is a [[Banana (technical)|banana]] with another picture. Both are entries of the list <code>wCollectibles</code>. For a description, see [[Star]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Star
+!
+|-
+| List
+| <code>wCollectibles</code>, <code>$C200</code>, 20 slots of 8 bytes
+|-
+| Creation
+| <code>SpawnCollectible</code>, <code>00:2436</code>
+|-
+| Touch test
+| <code>CheckCollectibles</code>, <code>00:14cb</code>
+|-
+| Rule byte
+| <code>wC5EC</code> = 1
+|-
+| Stars left
+| <code>wC5EE</code>, BCD
+|}
+
+<code>LoadBonusRules</code> (<code>00:31df</code>) reads three bytes of the stage header: the kind of stage, the time and the number, the last two in BCD. Kind 1 means stars. Each collected star takes one from <code>wC5EE</code>, and at 0 the Bonus Coin becomes active. When the stage is left, <code>hFFAB</code>, the number of bananas, is restored from <code>hSavedBananas</code>.
+
+In every one of the 33 stages the number in the header is the same as the number of stars in the map.
+
+== Stages ==
+
+{| class="wikitable"
+|-
+! Level
+! style="text-align: right;"| Bonus stage
+! style="text-align: right;"| Stars
+! style="text-align: right;"| Seconds
+! style="text-align: right;"| Count of map cells
+|-
+| [[Red Wharf (technical)|Red Wharf]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 15
+| style="text-align: right;"| 15
+| style="text-align: right;"| 6
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 42
+| style="text-align: right;"| 30
+| style="text-align: right;"| 14
+|-
+| [[Total Rekoil (technical)|Total Rekoil]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 22
+| style="text-align: right;"| 20
+| style="text-align: right;"| 7
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 30
+| style="text-align: right;"| 35
+| style="text-align: right;"| 10
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 33
+| style="text-align: right;"| 35
+| style="text-align: right;"| 11
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 12
+| style="text-align: right;"| 20
+| style="text-align: right;"| 4
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 22
+| style="text-align: right;"| 20
+| style="text-align: right;"| 8
+|-
+| [[Jetty Jitters (technical)|Jetty Jitters]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 63
+| style="text-align: right;"| 40
+| style="text-align: right;"| 14
+|-
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 18
+| style="text-align: right;"| 10
+| style="text-align: right;"| 6
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 36
+| style="text-align: right;"| 30
+| style="text-align: right;"| 11
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 8
+| style="text-align: right;"| 40
+| style="text-align: right;"| 8
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 6
+| style="text-align: right;"| 25
+| style="text-align: right;"| 6
+|-
+| [[Vertigo Verge (technical)|Vertigo Verge]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 11
+| style="text-align: right;"| 30
+| style="text-align: right;"| 7
+|-
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 18
+| style="text-align: right;"| 20
+| style="text-align: right;"| 6
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 18
+| style="text-align: right;"| 35
+| style="text-align: right;"| 3
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 32
+| style="text-align: right;"| 30
+| style="text-align: right;"| 12
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 9
+| style="text-align: right;"| 20
+| style="text-align: right;"| 9
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 27
+| style="text-align: right;"| 20
+| style="text-align: right;"| 8
+|-
+| [[Rockface Chase (technical)|Rockface Chase]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 27
+| style="text-align: right;"| 20
+| style="text-align: right;"| 15
+|-
+| [[Tropical Tightropes (technical)|Tropical Tightropes]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 9
+| style="text-align: right;"| 35
+| style="text-align: right;"| 7
+|-
+| [[Clifftop Critters (technical)|Clifftop Critters]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 8
+| style="text-align: right;"| 20
+| style="text-align: right;"| 8
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 6
+| style="text-align: right;"| 20
+| style="text-align: right;"| 6
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 11
+| style="text-align: right;"| 20
+| style="text-align: right;"| 11
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 19
+| style="text-align: right;"| 30
+| style="text-align: right;"| 13
+|-
+| [[Whiplash Dash (technical)|Whiplash Dash]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 9
+| style="text-align: right;"| 35
+| style="text-align: right;"| 3
+|-
+| [[Whiplash Dash (technical)|Whiplash Dash]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 15
+| style="text-align: right;"| 10
+| style="text-align: right;"| 5
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 18
+| style="text-align: right;"| 20
+| style="text-align: right;"| 6
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 13
+| style="text-align: right;"| 20
+| style="text-align: right;"| 5
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 12
+| style="text-align: right;"| 20
+| style="text-align: right;"| 4
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 12
+| style="text-align: right;"| 20
+| style="text-align: right;"| 10
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 4
+| style="text-align: right;"| 20
+| style="text-align: right;"| 4
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 16
+| style="text-align: right;"| 20
+| style="text-align: right;"| 8
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 20
+| style="text-align: right;"| 20
+| style="text-align: right;"| 20
+|}
+
+One second here is 64 frames.
+
+== Differences between builds ==
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>SpawnCollectible</code>
+| <code>00:2436</code>
+| <code>00:2436</code>
+| <code>00:2430</code>
+| <code>00:2467</code>
+| <code>00:2421</code>
+|-
+| <code>CheckCollectibles</code>
+| <code>00:14cb</code>
+| <code>00:14cb</code>
+| <code>00:14c4</code>
+| <code>00:14fc</code>
+| <code>00:14b1</code>
+|-
+| <code>LoadBonusRules</code>
+| <code>00:31df</code>
+| <code>00:31df</code>
+| <code>00:31d9</code>
+| <code>00:3210</code>
+| <code>00:3094</code>
+|}
+
+== See also ==
+
+* [[Star]]
+* [[Bonus stage format (technical)|Bonus Stage Format]]
+
+[[Category:Technical]]
+[[Category:Items]]

@@ -1,0 +1,146 @@
+'''Super Game Boy''' support fills bank <code>04</code>: packet code, 62 palettes, six attribute packets and the border. What a player sees is on [[Super Game Boy]]. This page was read from the code and data. It was not seen running, because the emulator used has no Super Game Boy.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Super Game Boy
+!
+|-
+| Detection
+| <code>InitSGB</code>, <code>04:40a2</code>
+|-
+| Send a packet
+| <code>SendSGBPacket</code>, <code>04:4118</code>
+|-
+| Border
+| <code>LoadSGBBorder</code>, <code>04:41c7</code>
+|-
+| Palettes
+| <code>SGBPalettePointers</code>, <code>04:4283</code>
+|-
+| Result of the detection
+| <code>hPlainGameBoy</code>, <code>$FFA1</code>: 0 on a Super Game Boy
+|}
+
+== Detection ==
+
+<code>InitSGB</code> sends <code>MLT_REQ</code> for two players and reads the joypad port. If the port shows a second controller number, the system is a Super Game Boy and <code>hPlainGameBoy</code> becomes 0. Then one player is set again. A Super Game Boy also gets eight <code>DATA_SND</code> packets with patches for its system software, a <code>PAL_PRI</code> packet and an <code>ICON_EN</code> packet.
+
+All other routines return at once if <code>hPlainGameBoy</code> is not 0.
+
+== Packets ==
+
+<code>SendSGBPacket</code> sends 16 bytes over <code>rP1</code>, lowest bit first, and fills missing bytes with zeros. A stored packet is a length byte and the packet without its padding. The macros <code>sgb_packet</code>, <code>sgb_palettes</code> and <code>sgb_data_snd</code> in <code>include/data.inc</code> write this form.
+
+== Border ==
+
+<code>LoadSGBBorder</code> freezes the screen (<code>MASK_EN</code>) and makes three transfers with <code>SGBTransferTiles</code>: <code>CHR_TRN</code> 0 and 1 for the tiles and <code>PCT_TRN</code> for the map and palettes. Each block is Huffman packed. It is unpacked to <code>$9000</code> and shown as a 20 x 13 tile picture, because the Super Game Boy reads it from the screen.
+
+{| class="wikitable"
+|-
+! Data
+! Address
+|-
+| <code>SGBBorderTiles0</code>
+| <code>04:47a2</code>
+|-
+| <code>SGBBorderTiles1</code>
+| <code>04:5414</code>
+|-
+| <code>SGBBorderMap</code>
+| <code>04:5ffe</code>
+|}
+
+== Palettes ==
+
+Each entry is a <code>PAL01</code> packet: color 0, which both palettes share, then three colors each for palettes 0 and 1.
+
+{| class="wikitable"
+|-
+! Index
+! Used for
+|-
+| <code>$00</code>-<code>$05</code>
+| Title and menu screens
+|-
+| <code>$06</code>-<code>$2F</code>
+| Level number + 6
+|-
+| <code>$30</code>-<code>$37</code>
+| World maps
+|-
+| <code>$38</code>
+| K. Rool's screen
+|-
+| <code>$39</code>-<code>$3D</code>
+| Picture before a bonus stage, by type
+|}
+
+In levels palette 1 is the status bar: (16,0,0), (24,0,0), (31,22,0).
+
+== Attributes ==
+
+Six packets in <code>SGBAttributePointers</code> decide which palette covers which part.
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Packet
+! Command
+! Effect
+|-
+| style="text-align: right;"| 0
+| <code>ATTR_BLK</code>
+| Palette 0 everywhere
+|-
+| style="text-align: right;"| 1
+| <code>ATTR_BLK</code>
+| Palette 1 for the top 12 rows, palette 0 below
+|-
+| style="text-align: right;"| 2
+| <code>ATTR_DIV</code>
+| Palette 0 above row 16, palette 1 from there on: the status bar
+|-
+| style="text-align: right;"| 3
+| <code>ATTR_BLK</code>
+| Palette 2 for the 2 x 2 tiles in the lower right corner
+|-
+| style="text-align: right;"| 4
+| <code>ATTR_DIV</code>
+| The same split at row 15
+|-
+| style="text-align: right;"| 5
+| <code>ATTR_BLK</code>
+| Like packet 3, one row higher
+|}
+
+The title has a map of its own: <code>SGBAttributeMap_Title</code> (<code>04:4748</code>), 20 x 18 cells of 2 bits. <code>SendSGBAttributeMap</code> builds an <code>ATTR_CHR</code> command of six packets from it.
+
+== Shades ==
+
+<code>SetBGP</code> (<code>00:3909</code>) stores the complement of a background palette when <code>hPlainGameBoy</code> is 0. The Super Game Boy palettes are ordered to fit.
+
+== Differences between versions ==
+
+{| class="wikitable"
+|-
+! Build
+! Difference
+|-
+| US v1.1
+| The title's attribute map starts at row 8 instead of 7
+|-
+| Japanese prototype
+| Same code and data
+|-
+| Japanese release
+| Nothing left; header flag <code>$00</code>, bank <code>04</code> empty
+|}
+
+<code>SGBPacket_UnusedDataSend</code> (<code>04:409b</code>) is never sent.
+
+== See also ==
+
+* [[Super Game Boy]]
+* [[Color and palettes (technical)|Color and palettes]]
+
+[[Category:Technical]]
+[[Category:Game]]

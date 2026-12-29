@@ -1,0 +1,52 @@
+[[File:DKL3 Crumbling Platform.png|thumb|left|The platform breaking up]]
+A '''crumbling platform''' is a small piece of rock that breaks apart soon after someone stands on it. In ''[[Donkey Kong Land III]]'' most of them are in [[Footloose Falls]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Crumbling platform
+!
+|-
+| Effect
+| Falls away shortly after it is touched
+|-
+| Holds for
+| Less than half a second
+|-
+| Number
+| 30 in levels, 14 in bonus stages
+|}
+
+== How it works ==
+
+The platform looks like a rough block. When a Kong lands on it, it starts to crumble. After about 0.4 seconds it sinks slowly while it breaks up, and about half a second later it is gone. It carries the Kongs until then.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! style="text-align: right;"| In the level
+! style="text-align: right;"| Bonus stage 1
+! style="text-align: right;"| Bonus stage 2
+|-
+| [[Jungle Jeopardy]]
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| 5
+|-
+| [[Footloose Falls]]
+| style="text-align: right;"| 30
+| style="text-align: right;"| 3
+| style="text-align: right;"| 2
+|-
+| [[Rickety Rapids]]
+| style="text-align: right;"| -
+| style="text-align: right;"| 4
+| style="text-align: right;"| -
+|}
+
+== See also ==
+
+* [[Crumbling Platform (technical)]]
+
+[[Category:Objects]]

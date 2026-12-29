@@ -1,0 +1,147 @@
+'''Kuchuka''' is an enemy object of ''[[Donkey Kong Land III]]''. For a description of the enemy in play, see [[Kuchuka]]. How objects work in general is described in [[Object system (technical)|Object System]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Kuchuka
+!
+|-
+| Object type
+| <code>OBJ_KUCHUKA</code> (<code>$3D</code>), <code>OBJ_KUCHUKA_BOMB</code> (<code>$3E</code>)
+|-
+| Sprite
+| <code>SPR_KUCHUKA</code> (<code>$1F</code>)
+|-
+| Set up
+| <code>KuchukaInit</code>, <code>03:6476</code>
+|-
+| Every frame
+| <code>KuchukaUpdate</code>, <code>03:648e</code>
+|-
+| Hit type
+| <code>0</code>; bomb <code>5</code>
+|}
+
+== How it works ==
+
+Kuchuka runs a fixed animation loop. At one point of the loop <code>KuchukaUpdate</code> makes an <code>OBJ_KUCHUKA_BOMB</code>. Measured in the emulator, the loop is 189 frames long.
+
+The bomb (<code>KuchukaBombInit</code>) starts with an X speed of 35/16 pixels per frame, which falls to 20/16, and a Y speed of -67/16, with normal gravity. On level ground it lands after 48 frames, 71 pixels away. When it touches the ground, <code>KuchukaBombUpdate</code> stops it, plays the explosion and sets hit type <code>0</code>, so the explosion does no harm.
+
+Kuchuka throws to the right with facing 1, and to the left with facing 0.
+
+== Hit type ==
+
+Kuchuka <code>0</code> (no contact at all); bomb <code>5</code> (always hurts). The types are explained in [[Collision (technical)|Collision]].
+
+== Parameters ==
+
+One byte: facing.
+
+== Where it is used ==
+
+Counted from the level data of US v1.0: 13 in 4 main levels, 8 in 3 bonus stages.
+
+{| class="wikitable"
+|-
+! Level
+! Number
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| 1
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| 2
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| 4
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| 6
+|}
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Whiplash Dash (technical)|Whiplash Dash]], bonus stage 1
+| 3
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]], bonus stage 1
+| 1
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]], bonus stage 1
+| 4
+|}
+
+== Differences between the builds ==
+
+No difference in behavior between the five builds is known. From v1.0 on, all placements are the same in every build.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>KuchukaInit</code>
+| <code>03:6476</code>
+| <code>03:6476</code>
+| <code>03:6476</code>
+| <code>03:6476</code>
+| <code>03:6476</code>
+|-
+| <code>KuchukaUpdate</code>
+| <code>03:648e</code>
+| <code>03:648e</code>
+| <code>03:648e</code>
+| <code>03:648e</code>
+| <code>03:648e</code>
+|-
+| <code>KuchukaBombInit</code>
+| <code>03:6521</code>
+| <code>03:6521</code>
+| <code>03:6521</code>
+| <code>03:6521</code>
+| <code>03:6521</code>
+|-
+| <code>KuchukaBombUpdate</code>
+| <code>03:653b</code>
+| <code>03:653b</code>
+| <code>03:653b</code>
+| <code>03:653b</code>
+| <code>03:653b</code>
+|-
+| <code>KuchukaAnim</code>
+| <code>03:64b4</code>
+| <code>03:64b4</code>
+| <code>03:64b4</code>
+| <code>03:64b4</code>
+| <code>03:64b4</code>
+|-
+| <code>KuchukaBombAnim</code>
+| <code>03:655f</code>
+| <code>03:655f</code>
+| <code>03:655f</code>
+| <code>03:655f</code>
+| <code>03:655f</code>
+|-
+| <code>BombExplodeAnim</code>
+| <code>03:656e</code>
+| <code>03:656e</code>
+| <code>03:656e</code>
+| <code>03:656e</code>
+| <code>03:656e</code>
+|}
+
+== See also ==
+
+* [[Kuchuka]]
+* [[Collision (technical)|Collision]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Enemies]]

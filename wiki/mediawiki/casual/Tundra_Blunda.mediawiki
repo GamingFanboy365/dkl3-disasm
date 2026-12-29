@@ -1,0 +1,100 @@
+[[File:DKL3 Tundra Blunda.png|thumb|left|The whole level with its enemies and items]]
+'''Tundra Blunda''' is the fifth level of [[Blackforest Plateau]]. It is a snowy level with slippery ground, where [[Lemguin|Lemguins]] slide out of holes in the snow.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Tundra Blunda
+!
+|-
+| World
+| [[Blackforest Plateau]]
+|-
+| Setting
+| Snowy mountain
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| No
+|-
+| Animal friends
+| None
+|-
+| Next level
+| [[Redwood Rampage]]
+|}
+
+== Overview ==
+
+The path leads to the right past wooden huts and across a few gaps. [[Skidda|Skiddas]] and [[Krimp|Krimps]] guard the first half, and [[Krusha|Krushas]] hide in barrels. Lemguins keep coming out of five dark holes in the ground. In the second half, [[Knik-Knak|Knik-Knaks]] fly over the two widest gaps, where the Kongs can bounce on them to get across.
+
+The [[Star Barrel]] is halfway through the level, next to one of the holes. The path continues for a short way behind the [[Goal Flag|goal flag]].
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| On the path in front of the first hut to the right of the start, below a Skidda on the roof
+|-
+| O
+| In the dip after two huts that stand close together, shortly before the Star Barrel
+|-
+| N
+| In the second of two small hollows after the first wide gap
+|-
+| G
+| On the path in front of the last hut
+|}
+
+=== DK Coin ===
+
+[[Koin]] stands in a hollow behind the goal flag. The [[Steel Keg]] is on the right side of the hollow, at the end of the level. Throw it so that it bounces back and hits Koin from behind.
+
+=== Bear Coin ===
+
+In the first of the two small hollows after the first wide gap, under a Knik-Knak.
+
+== Hint from Bear ==
+
+For 2 Bear Coins, [[Bear]] says in the [[Sheepy Shop]] of this world: &quot;Tundra Blunda, from the start go to the left.&quot; It points to the first bonus stage.
+
+== Bonus stages ==
+
+# '''Bash the Baddies!''' (25 seconds) From the start, go left over the gap. An invisible [[Bonus Barrel]] floats right above the roof of the hut; jump up from the roof to enter it. In the stage, throw the three [[Barrel|barrels]] at the three [[Buzz|Buzzes]].
+# '''Find the Token!''' (20 seconds) An invisible [[Barrel Cannon]] floats high in the air at the second gap to the right of the start, just after a hut with a Skidda on the roof. It fires to the left into an invisible Bonus Barrel. In the stage, run right over the slopes past three Lemguin holes.
+
+== Enemies ==
+
+* [[Knik-Knak]] (8)
+* [[Koin]] (1)
+* [[Krimp]] (5)
+* [[Krusha]] (5)
+* [[Lemguin]] (from 5 holes in the ground)
+* [[Skidda]] (8)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| レンギンのにわ
+| Lemguin's Garden
+|}
+
+== See also ==
+
+* [[Tundra Blunda (technical)]]
+
+[[Category:Levels]]
+[[Category:Blackforest Plateau]]

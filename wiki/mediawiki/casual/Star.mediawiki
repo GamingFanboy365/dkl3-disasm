@@ -1,0 +1,208 @@
+'''Stars''' are found in the &quot;Collect the Stars!&quot; [[Bonus stage|bonus stages]] of ''[[Donkey Kong Land III]]''. All stars in the stage must be collected before the time runs out.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Star
+!
+|-
+| Found in
+| 33 of the 72 bonus stages
+|-
+| Total number
+| 621
+|-
+| Fewest in a stage
+| 4
+|-
+| Most in a stage
+| 63
+|}
+
+== How it works ==
+
+The counter on the screen shows how many stars are left. When it reaches zero, the [[Bonus Coin]] can be taken, and that ends the stage. Stars are not used for anything else. The number of [[Banana|bananas]] does not change in such a stage.
+
+The stars on a [[Star Barrel]] have nothing to do with these.
+
+== Stages ==
+
+{| class="wikitable"
+|-
+! Level
+! style="text-align: right;"| Bonus stage
+! style="text-align: right;"| Stars
+! style="text-align: right;"| Seconds
+|-
+| [[Red Wharf]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 15
+| style="text-align: right;"| 15
+|-
+| [[Seabed Shanty]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 42
+| style="text-align: right;"| 30
+|-
+| [[Total Rekoil]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 22
+| style="text-align: right;"| 20
+|-
+| [[Koco Channel]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 30
+| style="text-align: right;"| 35
+|-
+| [[Liftshaft Lottery]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 33
+| style="text-align: right;"| 35
+|-
+| [[Coral Quarrel]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 12
+| style="text-align: right;"| 20
+|-
+| [[Minky Mischief]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 22
+| style="text-align: right;"| 20
+|-
+| [[Jetty Jitters]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 63
+| style="text-align: right;"| 40
+|-
+| [[Black Ice Blitz]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 18
+| style="text-align: right;"| 10
+|-
+| [[Miller Instinct]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 36
+| style="text-align: right;"| 30
+|-
+| [[Rocketeer Rally]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 8
+| style="text-align: right;"| 40
+|-
+| [[Rocketeer Rally]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 6
+| style="text-align: right;"| 25
+|-
+| [[Vertigo Verge]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 11
+| style="text-align: right;"| 30
+|-
+| [[Jungle Jeopardy]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 18
+| style="text-align: right;"| 20
+|-
+| [[Footloose Falls]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 18
+| style="text-align: right;"| 35
+|-
+| [[Deep Reef Grief]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 32
+| style="text-align: right;"| 30
+|-
+| [[Karbine Kaos]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 9
+| style="text-align: right;"| 20
+|-
+| [[Simian Shimmy]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 27
+| style="text-align: right;"| 20
+|-
+| [[Rockface Chase]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 27
+| style="text-align: right;"| 20
+|-
+| [[Tropical Tightropes]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 9
+| style="text-align: right;"| 35
+|-
+| [[Clifftop Critters]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 8
+| style="text-align: right;"| 20
+|-
+| [[Rickety Rapids]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 6
+| style="text-align: right;"| 20
+|-
+| [[Bazuka Bombard]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 11
+| style="text-align: right;"| 20
+|-
+| [[Ugly Ducting]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 19
+| style="text-align: right;"| 30
+|-
+| [[Whiplash Dash]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 9
+| style="text-align: right;"| 35
+|-
+| [[Whiplash Dash]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 15
+| style="text-align: right;"| 10
+|-
+| [[Kuchuka Karnage]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 18
+| style="text-align: right;"| 20
+|-
+| [[Kuchuka Karnage]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 13
+| style="text-align: right;"| 20
+|-
+| [[Haunted Hollows]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 12
+| style="text-align: right;"| 20
+|-
+| [[Rainforest Rumble]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 12
+| style="text-align: right;"| 20
+|-
+| [[Rainforest Rumble]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| 4
+| style="text-align: right;"| 20
+|-
+| [[Barrel Boulevard]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 16
+| style="text-align: right;"| 20
+|-
+| [[Ghoulish Grotto]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| 20
+| style="text-align: right;"| 20
+|}
+
+A second of the bonus clock is slightly longer than a real one.
+
+== See also ==
+
+* [[Star (technical)]]
+
+[[Category:Items]]

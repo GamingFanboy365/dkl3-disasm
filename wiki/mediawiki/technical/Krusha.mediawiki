@@ -1,0 +1,177 @@
+'''Krusha''' is an enemy object of ''[[Donkey Kong Land III]]''. For a description of the enemy in play, see [[Krusha]]. How objects work in general is described in [[Object system (technical)|Object System]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Krusha
+!
+|-
+| Object type
+| <code>OBJ_KRUSHA</code> (<code>$1A</code>)
+|-
+| Sprite
+| <code>SPR_KRUSHA</code> (<code>$07</code>)
+|-
+| Set up
+| <code>KrushaInit</code>, <code>03:4d34</code>
+|-
+| Every frame
+| <code>KrushaUpdate</code>, <code>03:4d62</code>
+|-
+| Hit type
+| Changes
+|}
+
+== How it works ==
+
+<code>KrushaUpdate</code> has a phase byte in the extra object data and changes the hit type with it.
+
+{| class="wikitable"
+|-
+! Phase
+! What happens
+! Hit type for a Kong
+! Hit type for an animal
+|-
+| 0
+| Hidden. The rest timer runs down; at zero, a player within 90 pixels to the side starts phase 1
+| <code>9</code>, can be carried
+| <code>7</code>, no effect, but shots break it
+|-
+| 1
+| Rises, 36 frames
+| <code>0</code>
+| <code>0</code>
+|-
+| 3
+| Runs toward the player, up to 35/16 pixels per frame
+| <code>E</code>, bounce or push
+| <code>E</code>
+|-
+| 2
+| Draws back into the barrel
+| <code>0</code>
+| <code>0</code>
+|}
+
+A jump on it, or a thrown object, starts phase 2. After that the rest timer is set to 80. It counts every second frame, so the Krusha can be picked up for about 160 frames. While it is carried, the timer is held at 80 again; thrown, it behaves like <code>OBJ_WOODEN_BARREL</code>, with a speed of 65/16 and hit type <code>D</code>.
+
+Tested in the emulator: waking at 80 pixels but not at 100, the push without damage, hiding after a jump, picking it up, and beating a Sneek with a thrown Krusha.
+
+== Hit type ==
+
+Changes with the phase, see above. The types are explained in [[Collision (technical)|Collision]].
+
+== Parameters ==
+
+None are used.
+
+== Where it is used ==
+
+Counted from the level data of US v1.0: 29 in 12 main levels, none in bonus stages.
+
+{| class="wikitable"
+|-
+! Level
+! Number
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| 2
+|-
+| [[Vertigo Verge (technical)|Vertigo Verge]]
+| 2
+|-
+| [[Tundra Blunda (technical)|Tundra Blunda]]
+| 5
+|-
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]]
+| 2
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| 6
+|-
+| [[Rockface Chase (technical)|Rockface Chase]]
+| 1
+|-
+| [[Clifftop Critters (technical)|Clifftop Critters]]
+| 2
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| 4
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| 2
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| 1
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| 1
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| 1
+|}
+
+== Differences between the builds ==
+
+No difference in behavior between the five builds is known. From v1.0 on, all placements are the same in every build.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Japanese Color release
+|-
+| <code>KrushaInit</code>
+| <code>03:4d34</code>
+| <code>03:4d34</code>
+| <code>03:4d39</code>
+| <code>03:4d34</code>
+| <code>03:4d34</code>
+|-
+| <code>KrushaUpdate</code>
+| <code>03:4d62</code>
+| <code>03:4d62</code>
+| <code>03:4d67</code>
+| <code>03:4d62</code>
+| <code>03:4d62</code>
+|-
+| <code>KrushaHiddenAnim</code>
+| <code>03:4f14</code>
+| <code>03:4f14</code>
+| <code>03:4f19</code>
+| <code>03:4f14</code>
+| <code>03:4f14</code>
+|-
+| <code>KrushaRiseAnim</code>
+| <code>03:4f25</code>
+| <code>03:4f25</code>
+| <code>03:4f2a</code>
+| <code>03:4f25</code>
+| <code>03:4f25</code>
+|-
+| <code>KrushaWalkAnim</code>
+| <code>03:4f18</code>
+| <code>03:4f18</code>
+| <code>03:4f1d</code>
+| <code>03:4f18</code>
+| <code>03:4f18</code>
+|-
+| <code>KrushaHideAnim</code>
+| <code>03:4f37</code>
+| <code>03:4f37</code>
+| <code>03:4f3c</code>
+| <code>03:4f37</code>
+| <code>03:4f37</code>
+|}
+
+== See also ==
+
+* [[Krusha]]
+* [[Collision (technical)|Collision]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Enemies]]

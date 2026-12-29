@@ -1,0 +1,126 @@
+[[File:DKL3 Blackforest Plateau.png|thumb|left|The map of the world]]
+'''Blackforest Plateau''' is the third world of ''[[Donkey Kong Land III]]'', after [[Primate Plains]]. It is a forest with a waterfall, a river and snowy mountains. The boss at its end is the spider [[Arich]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Blackforest Plateau
+!
+|-
+| Number
+| World 3
+|-
+| Levels
+| 6 and a boss stage
+|-
+| Boss
+| [[Arich]]
+|-
+| Previous world
+| [[Primate Plains]]
+|-
+| Next world
+| [[Great Ape Lakes]]
+|}
+
+== Overview ==
+
+The path starts at the foot of a waterfall on the left, climbs the cliff, and crosses a river on a bridge. It then winds past the mountains to the edge of the map on the right. The levels are played in a fixed order. [[Bear]] runs the [[Sheepy Shop]] in the building between the third and the fourth level, and the cave between the fourth and the fifth level is [[Wrinkly Refuge]], where the game can be saved.
+
+Two levels are set in the snow, where the ground is slippery. The first level is climbed almost completely with [[Booster Barrel|Booster Barrels]].
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| #
+! Level
+! Setting
+! style="text-align: right;"| Bonus stages
+! Animal friends
+|-
+| style="text-align: right;"| 1
+| [[Rocketeer Rally]]
+| Waterfall
+| style="text-align: right;"| 2
+| None
+|-
+| style="text-align: right;"| 2
+| [[Vertigo Verge]]
+| Cliff
+| style="text-align: right;"| 2
+| None
+|-
+| style="text-align: right;"| 3
+| [[Polar Pitfalls]]
+| Snowy mountain
+| style="text-align: right;"| 2
+| None
+|-
+| style="text-align: right;"|
+| [[Sheepy Shop]]
+|
+| style="text-align: right;"|
+|
+|-
+| style="text-align: right;"| 4
+| [[Surface Tension]]
+| Riverbank
+| style="text-align: right;"| 2
+| None
+|-
+| style="text-align: right;"|
+| [[Wrinkly Refuge]]
+|
+| style="text-align: right;"|
+|
+|-
+| style="text-align: right;"| 5
+| [[Tundra Blunda]]
+| Snowy mountain
+| style="text-align: right;"| 2
+| None
+|-
+| style="text-align: right;"| 6
+| [[Redwood Rampage]]
+| Treetop
+| style="text-align: right;"| 2
+| [[Squawks]]
+|-
+| style="text-align: right;"| 7
+| [[Arich Attack]]
+| Treetop
+| style="text-align: right;"| Boss
+| None
+|}
+
+== Collectibles ==
+
+* '''[[Bonus Coin|Bonus Coins]]:''' 12, two in each level.
+* '''[[DK Coin|DK Coins]]:''' 6 in the levels, all carried by [[Koin]], and one more as a prize in Bear's shop.
+* '''[[Watch]]:''' 1, a prize in Bear's shop.
+* '''[[Bear Coin|Bear Coins]]:''' 8 lie in the levels. Redwood Rampage has none.
+
+== Sheepy Shop ==
+
+Bear sells hints about bonus stages in [[Surface Tension]] and [[Tundra Blunda]]. The first round of the [[Card matching game|card matching game]] in this shop is only offered to players who have 32 Bonus Coins. That is more than the first two worlds hold.
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| クレムウッドの森
+| Kremwood Forest
+|}
+
+== See also ==
+
+* [[Blackforest Plateau (technical)]]
+* [[Northern Kremisphere]], the map of all worlds
+
+[[Category:Worlds]]
+[[Category:Blackforest Plateau]]

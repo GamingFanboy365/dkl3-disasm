@@ -1,0 +1,140 @@
+[[File:DKL3 The Lost World.png|thumb|left|The map of the world]]
+'''The Lost World''' is the sixth and last world of ''[[Donkey Kong Land III]]''. It is a secret world: [[Baron K. Roolenstein]] guards the entrance and only lets the Kongs in when they bring enough [[DK Coin|DK Coins]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! The Lost World
+!
+|-
+| Number
+| World 6
+|-
+| Levels
+| 6 and a boss stage
+|-
+| Boss
+| [[Baron K. Roolenstein]]
+|-
+| Needed to enter
+| 35 DK Coins
+|-
+| Needed for the boss
+| All 42 DK Coins and 6 [[Watch|watches]]
+|-
+| Previous world
+| [[Tin Can Valley]]
+|}
+
+== Getting in ==
+
+# Beat K. Rool in [[K. Rool Duel]], the last stage of Tin Can Valley. The Lost World can then be reached on the [[Northern Kremisphere|map of all worlds]].
+# Have at least 35 DK Coins when you enter. With fewer, K. Rool appears, laughs at the number of coins, and the Kongs stay on the map. With enough, K. Rool admits to having underestimated them and opens the way.
+
+Each of the first five worlds has seven DK Coins: one in each of its six levels and one that can be won in the [[Card matching game|card matching game]] at [[Bear|Bear's]] shop. So the 35 coins are all the coins that exist outside The Lost World, and none may be missing.
+
+The coins are only counted, not spent. K. Rool shows up again when the game was switched off in between.
+
+== The last stage ==
+
+The six levels of this world are played in a fixed order and need nothing else. The boss stage, [[K. Rool's Last Stand]], has a second gate. K. Rool asks for all 42 DK Coins and six watches. The missing seven coins are found in this world, one in each level and one in Bear's shop. The watches are prizes in the card matching game, one in each of the six Sheepy Shops.
+
+== Overview ==
+
+The path starts at a pipe on the left and passes a factory. It winds past a cave and through the jungle to the bottom of the map, climbs past a second factory on the right to another cave, and ends at a castle at the top right. After the fourth level come two stops in a row: [[Wrinkly Refuge]], where the game can be saved, and Bear's [[Sheepy Shop]].
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| #
+! Level
+! Setting
+! style="text-align: right;"| Bonus stages
+! Animal friends
+|-
+| style="text-align: right;"| 1
+| [[Whiplash Dash]]
+| Pipes
+| style="text-align: right;"| 2
+| None
+|-
+| style="text-align: right;"| 2
+| [[Kuchuka Karnage]]
+| Factory
+| style="text-align: right;"| 2
+| None
+|-
+| style="text-align: right;"| 3
+| [[Haunted Hollows]]
+| Cave, partly under water
+| style="text-align: right;"| 2
+| None
+|-
+| style="text-align: right;"| 4
+| [[Rainforest Rumble]]
+| Jungle
+| style="text-align: right;"| 2
+| [[Ellie]], [[Squawks]]
+|-
+| style="text-align: right;"|
+| [[Wrinkly Refuge]]
+|
+| style="text-align: right;"|
+|
+|-
+| style="text-align: right;"|
+| [[Sheepy Shop]]
+|
+| style="text-align: right;"|
+|
+|-
+| style="text-align: right;"| 5
+| [[Barrel Boulevard]]
+| Factory
+| style="text-align: right;"| 2
+| None
+|-
+| style="text-align: right;"| 6
+| [[Ghoulish Grotto]]
+| Cave
+| style="text-align: right;"| 2
+| [[Squawks]]
+|-
+| style="text-align: right;"| 7
+| [[K. Rool's Last Stand]]
+| Cave
+| style="text-align: right;"| Boss
+| None
+|}
+
+== Collectibles ==
+
+* '''[[Bonus Coin|Bonus Coins]]:''' 12, two in each level, and one more for beating the boss.
+* '''DK Coins:''' 6 in the levels, all carried by [[Koin]], and one more as a prize in Bear's shop.
+* '''Watch:''' 1, a prize in Bear's shop.
+* '''[[Bear Coin|Bear Coins]]:''' 12 lie in the levels.
+
+== Sheepy Shop ==
+
+Bear sells hints about bonus stages in Whiplash Dash and Haunted Hollows. The first round of the card matching game in this shop is only offered to players who have 77 Bonus Coins. That is every Bonus Coin except the one for K. Rool's Last Stand, so the levels after the shop have to be finished first.
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| ロストワールド
+| Lost World
+|}
+
+== See also ==
+
+* [[The Lost World (technical)]]
+* [[Northern Kremisphere]], the map of all worlds
+
+[[Category:Worlds]]
+[[Category:The Lost World]]

@@ -1,0 +1,179 @@
+The '''Animal Barrel''' is object type <code>$1C</code>. For a description, see [[Animal Barrel]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Animal Barrel
+!
+|-
+| Object type
+| <code>$1C</code>, <code>OBJTYPE_ANIMAL_BARREL</code>
+|-
+| Start routine
+| <code>AnimalBarrelInit</code>, <code>03:5369</code>
+|-
+| Update routine
+| <code>AnimalBarrelUpdate</code>, <code>03:5397</code>
+|-
+| Sprite
+| <code>$73</code>
+|-
+| Parameter 0
+| bits 3-0 character, bits 7-4 direction (1 left)
+|}
+
+On contact the barrel plays its shaking animation. Then <code>AnimalBarrelUpdate</code> puts the player into state 0, sets the direction and calls <code>ChangeCharacter</code> (<code>00:05e9</code>). If the player already is the character of the barrel, <code>hFFAD</code> is set first and the partner is back. For Enguarde the target Y speed is set to <code>$BA</code>, which cancels gravity. The player is safe for <code>$3C</code> (60) frames.
+
+Character 6 shows a snake and leaves the player without states; see [[Unused content (technical)|Unused Content]].
+
+== Positions ==
+
+{| class="wikitable"
+|-
+! Level
+! Stage
+! Parameter 0
+! Position
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| level
+| <code>$04</code>, Enguarde
+| (4,9), (42,34)
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| bonus stage 1
+| <code>$14</code>, Enguarde
+| (11,7)
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| level
+| <code>$04</code>, Enguarde
+| (6,9)
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| level
+| <code>$05</code>, Squitter
+| (91,6)
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| bonus stage 1
+| <code>$14</code>, Enguarde
+| (9,8)
+|-
+| [[Barbos's Bastion (technical)|Barbos's Bastion]]
+| level
+| <code>$04</code>, Enguarde
+| (3,3)
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| level
+| <code>$14</code>, Enguarde
+| (61,34)
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| level
+| <code>$03</code>, Squawks
+| (60,1), (39,42)
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| level
+| <code>$03</code>, Squawks
+| (6,66), (5,91)
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| level
+| <code>$03</code>, Squawks
+| (33,4)
+|-
+| [[Footloose Falls (technical)|Footloose Falls]]
+| level
+| <code>$02</code>, Ellie
+| (12,80)
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| level
+| <code>$04</code>, Enguarde
+| (48,15)
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| level
+| <code>$05</code>, Squitter
+| (36,5)
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| level
+| <code>$02</code>, Ellie
+| (75,53)
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| level
+| <code>$03</code>, Squawks
+| (4,20), (44,20)
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| bonus stage 2
+| <code>$03</code>, Squawks
+| (4,9)
+|-
+| [[Stalagmite Frights (technical)|Stalagmite Frights]]
+| level
+| <code>$05</code>, Squitter
+| (55,7), (93,21)
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| bonus stage 2
+| <code>$03</code>, Squawks
+| (4,24)
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| bonus stage 2
+| <code>$05</code>, Squitter
+| (3,7)
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| level
+| <code>$02</code>, Ellie
+| (101,3), (33,4)
+|-
+| [[Rainforest Rumble (technical)|Rainforest Rumble]]
+| level
+| <code>$03</code>, Squawks
+| (12,7)
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| level
+| <code>$03</code>, Squawks
+| (21,31)
+|}
+
+== Differences between builds ==
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>AnimalBarrelInit</code>
+| <code>03:5369</code>
+| <code>03:5369</code>
+| <code>03:536e</code>
+| <code>03:5369</code>
+| <code>03:5369</code>
+|-
+| <code>AnimalBarrelUpdate</code>
+| <code>03:5397</code>
+| <code>03:5397</code>
+| <code>03:539c</code>
+| <code>03:5397</code>
+| <code>03:5397</code>
+|}
+
+== See also ==
+
+* [[Animal Barrel]]
+
+[[Category:Technical]]
+[[Category:Barrels]]

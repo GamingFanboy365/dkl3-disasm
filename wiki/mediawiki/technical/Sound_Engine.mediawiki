@@ -1,0 +1,365 @@
+The '''sound engine''' fills bank <code>01</code> together with the music it plays. It runs once per frame and drives four music channels, over each of which a sound effect can be laid.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Sound engine
+!
+|-
+| Bank
+| <code>01</code>, called from bank <code>00</code>
+|-
+| Start a song
+| <code>StartSong</code>, <code>01:4177</code>
+|-
+| Start a sound effect
+| <code>StartSfx</code>, <code>01:400a</code>
+|-
+| Every frame
+| <code>UpdateSoundEngine</code>, <code>01:41c2</code>
+|-
+| Note table
+| <code>NoteFrequencies</code>, <code>01:4601</code>
+|-
+| Music commands
+| <code>01:480a</code>, 82 entries
+|-
+| State
+| Low half of <code>$DB00</code>, <code>$DC00</code>, <code>$DD00</code>, <code>$DE00</code>
+|-
+| Macros
+| <code>include/sound.inc</code>
+|-
+| Python
+| <code>tools/dkl3/sound.py</code>
+|}
+
+== Tables ==
+
+{| class="wikitable"
+|-
+! Label
+! Address
+! Contents
+|-
+| <code>NoteFrequencies</code>
+| <code>01:4601</code>
+| 2 bytes per note: registers NRx3 and NRx4
+|-
+| <code>Waveforms</code>
+| <code>01:46f2</code>
+| 9 waves of 16 bytes
+|-
+| <code>SfxPointers</code>
+| <code>01:48ae</code>
+| 41 little-endian addresses
+|-
+| <code>SongTempos</code>
+| <code>01:4d71</code>
+| 43 tempos
+|-
+| <code>SongChannelPointers</code>
+| <code>01:4d9c</code>
+| 4 little-endian addresses per song: pulse 1, pulse 2, wave, noise
+|}
+
+The [[Music (technical)|list of songs]] gives the entries. All addresses in this table are the same in all five builds.
+
+== Time ==
+
+The tempo is added to <code>wMusicTempoPhase</code> in every frame. When the byte overflows, the music makes one tick. A tempo of t gives t/256 ticks per frame, or about t x 0.233 ticks per second. Vibrato and pitch slides move in the frames without a tick.
+
+== Music data ==
+
+Each channel is a stream of bytes.
+
+{| class="wikitable"
+|-
+! Byte
+! Meaning
+|-
+| <code>$00</code>-<code>$7F</code>
+| Command, with its arguments
+|-
+| <code>$80</code>
+| Rest
+|-
+| <code>$81</code>-<code>$FF</code>
+| Note 1 to 127
+|}
+
+A note or rest is followed by its length in ticks, 0 for 256. If a fixed length is set, there is no length byte. So the stream can only be read in the order in which it is played.
+
+Notes 1 to 60 are the semitones from C2 to B6 on the pulse channels. The wave channel sounds an octave lower. Notes 48, 50 and 61 to 79 are used for noise.
+
+=== Commands: flow ===
+
+{| class="wikitable"
+|-
+! Byte
+! Arguments
+! Meaning
+|-
+| <code>00</code>
+|
+| End of the channel
+|-
+| <code>01</code>
+| address, high byte first
+| Go on there
+|-
+| <code>02</code>
+| distance
+| Go back by up to 256 bytes; this is how songs loop
+|-
+| <code>04</code>
+| count, address
+| Run a subroutine count times. Address low byte first
+|-
+| <code>26</code> <code>27</code> <code>31</code> <code>28</code> <code>29</code> <code>2D</code> <code>2F</code>
+| address
+| The same 1, 2, 3, 4, 6, 8, 16 times
+|-
+| <code>05</code>
+|
+| End of a subroutine
+|-
+| <code>32</code> <code>39</code> <code>3E</code> <code>48</code>
+|
+| <code>0B</code>, <code>43</code>, <code>08</code> or <code>4F</code>, then <code>05</code>
+|-
+| <code>49</code>
+| address
+| Run a subroutine once, without the stack
+|-
+| <code>4A</code>
+|
+| End of such a subroutine
+|-
+| <code>4B</code>-<code>4E</code>
+|
+| <code>0B</code>, <code>43</code>, <code>08</code> or <code>4F</code>, then <code>4A</code>
+|-
+| <code>46</code>, <code>47</code>
+| count; none
+| First counted loop, begin and end
+|-
+| <code>51</code>, <code>3A</code>
+| count; none
+| Second counted loop, begin and end
+|}
+
+=== Commands: length, pitch and tempo ===
+
+{| class="wikitable"
+|-
+! Byte
+! Arguments
+! Meaning
+|-
+| <code>0A</code>
+| ticks
+| Fixed length for all following notes
+|-
+| <code>2C</code> <code>2B</code> <code>41</code> <code>38</code> <code>2E</code>
+|
+| Fixed length 1, 2, 4, 6, 8
+|-
+| <code>0B</code>
+|
+| Each note has a length byte again
+|-
+| <code>13</code>
+| semitones
+| Set the transposition
+|-
+| <code>4F</code>, <code>50</code>
+|
+| Transposition 0, 12
+|-
+| <code>14</code>
+| semitones
+| Add to the transposition
+|-
+| <code>15</code>
+| semitones
+| Set it for all four channels
+|-
+| <code>45</code>
+| semitones
+| A second transposition that is added
+|-
+| <code>11</code>, <code>12</code>
+| tempo; change
+| Set or change the tempo
+|-
+| <code>43</code>
+|
+| <code>0B</code> and <code>37</code> together
+|-
+| <code>44</code>
+| note, count
+| Play a note count times
+|}
+
+=== Commands: sound ===
+
+{| class="wikitable"
+|-
+! Byte
+! Arguments
+! Meaning
+|-
+| <code>03</code>
+| NRx1, NRx2, NRx4
+| Duty, volume and envelope, length counter
+|-
+| <code>2A</code>
+| NRx1, NRx2
+| Duty, volume and envelope
+|-
+| <code>33</code> <code>34</code> <code>35</code>
+| NRx2
+| Duty 12.5, 25 or 50 percent, and volume
+|-
+| <code>40</code>
+| NRx1
+| Duty
+|-
+| <code>3F</code>
+| NRx2
+| Volume and envelope
+|-
+| <code>17</code>-<code>25</code>
+|
+| Volume 1 to 15
+|-
+| <code>36</code>
+| two volumes
+| Alternate between two volumes from note to note
+|-
+| <code>3C</code>, <code>3D</code>
+|
+| The same with <code>$5A</code>, <code>$48</code>
+|-
+| <code>37</code>
+|
+| Stop alternating
+|-
+| <code>3B</code>
+| number x 16
+| Load a waveform
+|-
+| <code>09</code>
+| NR10
+| Sweep of pulse 1
+|-
+| <code>0C</code>
+| steps, period, change
+| Vibrato
+|-
+| <code>16</code>
+| steps, period, change, delay
+| Vibrato after a delay
+|-
+| <code>0D</code>
+|
+| Stop the vibrato
+|-
+| <code>0E</code>, <code>0F</code>
+| period, steps, change, reversed, delay
+| Pitch slide
+|-
+| <code>10</code>
+| steps, delay, change
+| Pitch slide with one step per frame
+|-
+| <code>06</code> <code>07</code> <code>08</code>
+|
+| Left, right, both speakers
+|}
+
+<code>$30</code> and <code>$42</code> have no routine. 42 of the 80 commands are never used by a song, among them the ones for left and right.
+
+== Sound effects ==
+
+The game asks for an effect by writing its number to one of four bytes, <code>$DF56</code> to <code>$DF59</code>. The byte decides the channel. <code>PlayQueuedSfx</code> starts them once per frame.
+
+A stream begins with four bytes: speed, NRx1, NRx2, and a byte whose bit 6 turns the length counter on and whose lower bits are a fixed note length. After that notes work as in music. There are only five commands, and no loops:
+
+{| class="wikitable"
+|-
+! Byte
+! Arguments
+! Meaning
+|-
+| <code>00</code>
+|
+| End
+|-
+| <code>02</code>
+| NRx1, NRx2, flags
+| New sound
+|-
+| <code>04</code>
+| steps, change, delay, period
+| Vibrato
+|-
+| <code>06</code>
+| delay, period - 1, steps, change, reversed
+| Pitch slide
+|-
+| <code>08</code>
+| NR10
+| Sweep
+|}
+
+While an effect runs, it alone writes to the hardware. The music of that channel goes on silently and comes back after the effect.
+
+== Channel state ==
+
+Each channel uses the low half of one memory page. Useful bytes:
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Offset
+! Contents
+|-
+| style="text-align: right;"| <code>$1F</code>
+| Not 0: the music channel is active
+|-
+| style="text-align: right;"| <code>$20</code>
+| Ticks left of the note
+|-
+| style="text-align: right;"| <code>$21</code>
+| Address of the next byte, low byte first
+|-
+| style="text-align: right;"| <code>$39</code>
+| Not 0: a sound effect is running
+|-
+| style="text-align: right;"| <code>$40</code>
+| Address in the sound effect
+|-
+| style="text-align: right;"| <code>$51</code>
+| Which registers have to be written
+|-
+| style="text-align: right;"| <code>$52</code>-<code>$55</code>
+| Values for NRx1 to NRx4
+|}
+
+== Known faults ==
+
+* Song <code>$2F</code> reads a tempo and pointers past the end of its table. See [[Glitches (technical)|Glitches]].
+* One note on pulse 2 of the reef song is transposed so low that its pitch comes from program code (<code>01:684f</code>).
+
+== Differences between versions ==
+
+Engine and data are the same in all builds. The Japanese release does not switch on the unused sound input of the cartridge in <code>PlayMusic</code>, and it plays at the same speed in spite of the faster processor, because the engine counts frames.
+
+== See also ==
+
+* [[Music (technical)|Music]]
+* [[Unused content (technical)|Unused content]]
+
+[[Category:Technical]]
+[[Category:Engine]]
+[[Category:Formats]]

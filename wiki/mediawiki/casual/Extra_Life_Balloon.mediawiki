@@ -1,0 +1,173 @@
+[[File:DKL3 Extra Life Balloon.png|thumb|left|The two pictures of the balloon]]
+An '''extra life balloon''' gives the player one life in ''[[Donkey Kong Land III]]''. It looks like the head of a Kong with a cap, on a string.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Extra life balloon
+!
+|-
+| Effect
+| One extra life
+|-
+| Number in levels
+| 36, of which 8 are invisible
+|-
+| In bonus stages
+| 4
+|-
+| In warp rooms
+| 2
+|}
+
+== How it works ==
+
+The balloon hangs in one place until a Kong touches it. Eight balloons cannot be seen at all. They count like the others when the Kongs run into them.
+
+Balloons do not appear in [[Time Attack]].
+
+Other ways to get a life are 100 [[Banana|bananas]], a full set of [[KONG Letters]] and some pairs in the [[Card matching game|card-matching game]].
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! style="text-align: right;"| In the level
+! style="text-align: right;"| Bonus stage 1
+! style="text-align: right;"| Bonus stage 2
+! style="text-align: right;"| Warp room
+|-
+| [[Red Wharf]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| 1
+|-
+| [[Seabed Shanty]]
+| style="text-align: right;"| 3
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Ford Knocks]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Total Rekoil]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Koco Channel]]
+| style="text-align: right;"| 3
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Liftshaft Lottery]]
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| 1
+|-
+| [[Coral Quarrel]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Minky Mischief]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Jetty Jitters]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Black Ice Blitz]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Rocketeer Rally]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Polar Pitfalls]]
+| style="text-align: right;"| 3
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Redwood Rampage]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Karbine Kaos]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Tropical Tightropes]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Clifftop Critters]]
+| style="text-align: right;"| 4
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Rickety Rapids]]
+| style="text-align: right;"| 3
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Bazuka Bombard]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Kuchuka Karnage]]
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|-
+| [[Barrel Boulevard]]
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Ghoulish Grotto]]
+| style="text-align: right;"| 3
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|}
+
+The invisible ones are in [[Seabed Shanty]] (3), [[Koco Channel]] (2), [[Coral Quarrel]] (2), [[Jetty Jitters]] (1). They are included in the table.
+
+== See also ==
+
+* [[Extra Life Balloon (technical)]]
+
+[[Category:Items]]

@@ -1,0 +1,112 @@
+[[File:DKL3 Total Rekoil.png|thumb|left|The whole level with its enemies and items]]
+'''Total Rekoil''' is the fourth level of [[Cape Codswallop]] in ''[[Donkey Kong Land III]]''. It is set inside a wooden mill and is named after its most common enemy, [[Re-Koil]]. [[Sheepy Shop]] follows it on the map.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Total Rekoil
+!
+|-
+| World
+| [[Cape Codswallop]]
+|-
+| Setting
+| Mill
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| Yes
+|-
+| Animal friends
+| None
+|-
+| Next level
+| [[Koco Channel]]
+|}
+
+== Overview ==
+
+The Kongs start on the bottom floor and work their way up from floor to floor to the [[Goal Flag|goal flag]] in the top left corner. The direction changes on every floor. [[Moving Platform|Platforms]] that move up and down carry the Kongs through the open shafts between the floors, and in one place they climb [[Rope|ropes]] that are guarded by three [[Buzz|Buzzes]].
+
+Nine Re-Koils hop along the floors, together with [[Kobble|Kobbles]] and [[Sneek|Sneeks]]. Two [[Booty Bird|Booty Birds]] each carry a bunch of bananas. The [[Star Barrel]] is on the left side, about halfway up.
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| At the edge of the floor above the first pair of moving platforms
+|-
+| O
+| Above the single moving platform on the way to the Star Barrel
+|-
+| N
+| On the floor above the Star Barrel, on the low path in the middle, next to two Sneeks
+|-
+| G
+| On the top floor, in the dip between the two raised platforms
+|}
+
+=== DK Coin ===
+
+[[Koin]] is at the far left end of the long floor below the letter K. Walk past the first pair of moving platforms instead of riding them. A [[Steel Keg]] stands on the raised platform in front of Koin; throw it so that it bounces off the wall behind Koin.
+
+=== Bear Coins ===
+
+* After the second climbing rope, on the floor below. Go right, under the high platform.
+
+=== Extra lives ===
+
+* High above Koin
+
+== Bonus stages ==
+
+# '''Bash the Baddies!''' (20 seconds) From the start, go left and jump at the left end of the floor. An invisible [[Barrel Cannon]] catches the Kongs, shoots them up to a second cannon, and that one shoots them left into an invisible [[Bonus Barrel]]. In the stage, defeat two Re-Koils, a Buzz and a Sneek. A Steel Keg stands near the start.
+# '''Collect the Stars!''' (20 seconds) The Bonus Barrel is in the top right corner of the level, above the moving platforms that lead to the top floor. In the stage, collect all 22 stars. An extra life balloon floats above the middle.
+
+== Warp Barrel ==
+
+The invisible [[Warp Barrel]] is on the same floor as Koin but further right, in the air by the wall to the right of the raised platform with a Re-Koil. It leads to a small room with bananas, and from there to the top floor near the goal.
+
+== Bear's hint ==
+
+[[Bear]] sells this hint in the Sheepy Shop of Cape Codswallop:
+
+<blockquote>Total Rekoil, go to the left and jump into the air.
+</blockquote>
+It describes the way to the first bonus stage.
+
+== Enemies ==
+
+* [[Booty Bird]] (2)
+* [[Buzz]] (3)
+* [[Kobble]] (8)
+* [[Koin]] (1)
+* [[Re-Koil]] (9)
+* [[Sneek]] (6)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| トータルリコイル
+| Total Recoil
+|}
+
+== See also ==
+
+* [[Total Rekoil (technical)]]
+
+[[Category:Levels]]
+[[Category:Cape Codswallop]]

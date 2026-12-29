@@ -1,0 +1,47 @@
+[[File:DKL3 Arich Attack.png|thumb|left|The arena with Arich]]
+'''Arich Attack''' is the last stage of [[Blackforest Plateau]]. In it, the Kongs fight [[Arich]], a giant spider.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Arich Attack
+!
+|-
+| World
+| [[Blackforest Plateau]]
+|-
+| Setting
+| Treetop
+|-
+| Boss
+| [[Arich]]
+|-
+| Next world
+| [[Great Ape Lakes]]
+|}
+
+== Overview ==
+
+The fight takes place in a small space between two giant trees. The Kongs stand on a single branch that reaches from one trunk to the other, with leaves above them.
+
+There are no [[KONG Letters]], coins, [[DK Barrel|DK Barrels]] or bonus stages here. How to defeat the spider is described in the article on Arich. After the victory the way to [[Great Ape Lakes]] is open.
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| どくグモ アリック
+| Poison Spider, Arich
+|}
+
+== See also ==
+
+* [[Arich Attack (technical)]]
+
+[[Category:Levels]]
+[[Category:Blackforest Plateau]]
+[[Category:Bosses]]

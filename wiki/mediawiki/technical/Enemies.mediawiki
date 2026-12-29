@@ -1,0 +1,360 @@
+All enemies of ''[[Donkey Kong Land III]]'' are normal objects of the [[Object system (technical)|object system]]. Their set-up and update routines and their animation scripts are in bank <code>$03</code>; the bosses are in bank <code>$05</code>. For the enemies in play, see [[Enemies]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Enemies
+!
+|-
+| Code
+| <code>src/bank_03.asm</code>, bosses <code>src/bank_05.asm</code>
+|-
+| Object numbers
+| <code>include/constants/objects.inc</code>
+|-
+| Placement
+| level data, see [[Level format (technical)|Level Format]]
+|}
+
+== Object fields ==
+
+An object takes 32 bytes from <code>$C100</code> on, for eight objects at a time. These are the fields enemies use most:
+
+{| class="wikitable"
+|-
+! Offset
+! Content
+|-
+| +<code>$09</code>, +<code>$0B</code>
+| X and Y position, high byte first
+|-
+| +<code>$0D</code>
+| facing: 0 right, 1 left
+|-
+| +<code>$0E</code>, +<code>$0F</code>
+| animation frame and sprite
+|-
+| +<code>$12</code>, +<code>$13</code>
+| X and Y speed to reach
+|-
+| +<code>$14</code>, +<code>$15</code>
+| present X and Y speed, in 1/16 pixel per frame
+|-
+| +<code>$16</code>
+| low digit: physics bits (0 solid blocks, 1 gravity, 2 bounds); high digit: hit type
+|-
+| +<code>$17</code>
+| contact: bit 0 touched, 1 jumped on, 2 rolled into, 3 hit by a thrown object or shot, 4 beaten
+|-
+| +<code>$1E</code>
+| type, one less than the object number
+|-
+| +<code>$1F</code>
+| state
+|}
+
+The X speed moves toward the speed to reach by one eighth of the difference in each frame. Each object also has eight extra bytes from <code>$C2A0</code> on, for bounds and timers. The timers run every second frame.
+
+== Hit types ==
+
+The high digit of +<code>$16</code> decides what a contact does. <code>HandlePlayerCollision</code> (<code>05:4f18</code>) deals with the player, <code>CheckObjectDefeated</code> (<code>03:7118</code>) with the enemy, <code>ApplyProjectileHit</code> (<code>05:42ca</code>) with thrown objects and shots.
+
+{| class="wikitable"
+|-
+! Type
+! Effect
+! Checked in the emulator with
+|-
+| <code>0</code>
+| no contact
+| Kuchuka, Karbine
+|-
+| <code>2</code>
+| hurts, unless jumped on or rolled into
+| Sneek
+|-
+| <code>3</code>
+| hurts, unless jumped on
+| Kopter
+|-
+| <code>4</code>
+| hurts, unless rolled or spun into
+| Bristles
+|-
+| <code>5</code>
+| always hurts
+| Buzz
+|-
+| <code>6</code>
+| pushes the player away, no damage
+| Koin
+|-
+| <code>7</code>
+| no effect on the player
+| read in the code
+|-
+| <code>8</code>
+| platform
+| Nid, Bazuka
+|-
+| <code>E</code>
+| bounce when jumped on, otherwise a push; no damage
+| Krusha
+|}
+
+A thrown object or shot has type <code>D</code> and beats types <code>2</code> to <code>7</code> and <code>E</code>. The remaining types belong to barrels and triggers, see [[Collision (technical)|Collision]].
+
+The player's attack is described by two bits: one is set while falling (and during Enguarde's stab), the other while Kiddy rolls or Dixie spins on the ground. Neither is set while a Kong swims or while the player is Squawks, so any contact hurts.
+
+== Shared movement ==
+
+Most enemies share their patrol code. <code>UpdateVerticalPatrol</code> (<code>03:71ee</code>) turns an enemy round at its upper and lower bounds, <code>TurnAtBoundsOrWall</code> (<code>03:725d</code>) one that moves horizontally. <code>InitHorizontalPatrol</code> (<code>03:71ab</code>) reads the facing and one of these modes:
+
+{| class="wikitable"
+|-
+! Mode
+! Physics bits
+! Behavior
+|-
+| 0
+| <code>$3</code>
+| gravity and solid blocks; turns at walls, walks off edges
+|-
+| 1
+| <code>$C</code>
+| turns at the two bounds; blocks and gravity are ignored
+|-
+| 2
+| <code>$F</code>
+| both: turns at the bounds, walls and edges
+|-
+| 3
+| <code>$8</code>
+| turns at walls and edges
+|}
+
+The bounds are counted in blocks of 32 pixels from the starting block. With the common values -1 and 1, a walker covers three blocks (measured with a Sneek). In vertical patrols the top bound is one block tighter: -1 and 1 cover two blocks of height (measured with a Buzz).
+
+== Table of enemies ==
+
+Speeds are in 1/16 pixel per frame.
+
+{| class="wikitable"
+|-
+! Enemy
+! Object numbers
+! Sprite
+! Hit type
+! Speed
+! In levels
+! In bonus stages
+|-
+| [[Sneek (technical)|Sneek]]
+| <code>$01</code>
+| <code>$18</code>
+| <code>2</code>
+| 15
+| 159
+| 11
+|-
+| [[Re-Koil (technical)|Re-Koil]]
+| <code>$02</code>
+| <code>$12</code>
+| <code>2</code>
+| 25 while hopping
+| 75
+| 16
+|-
+| [[Buzz (technical)|Buzz]]
+| <code>$03</code>, <code>$04</code>
+| <code>$15</code>
+| <code>5</code>
+| 10; vertical 8
+| 366
+| 92
+|-
+| [[Knik-Knak (technical)|Knik-Knak]]
+| <code>$05</code>
+| <code>$00</code>
+| <code>2</code>
+| 0
+| 36
+| 10
+|-
+| [[Krimp (technical)|Krimp]]
+| <code>$06</code>
+| <code>$03</code>
+| <code>3</code> front, <code>2</code> behind
+| 15
+| 39
+| 5
+|-
+| [[Skidda (technical)|Skidda]]
+| <code>$07</code>
+| <code>$04</code>
+| <code>2</code>
+| 10
+| 21
+| 4
+|-
+| [[Kobble (technical)|Kobble]]
+| <code>$14</code>
+| <code>$01</code>
+| <code>2</code>
+| 10
+| 99
+| 0
+|-
+| [[Koco (technical)|Koco]]
+| <code>$16</code>
+| <code>$02</code>
+| <code>2</code>
+| 10
+| 90
+| 20
+|-
+| [[Booty Bird (technical)|Booty Bird]]
+| <code>$18</code>
+| <code>$05</code>
+| <code>2</code>
+| 0
+| 7
+| 6
+|-
+| [[Krusha (technical)|Krusha]]
+| <code>$1A</code>
+| <code>$07</code>
+| <code>9</code>/<code>7</code>, <code>0</code>, <code>E</code>
+| up to 35
+| 29
+| 0
+|-
+| [[Kuchuka (technical)|Kuchuka]]
+| <code>$3D</code>, <code>$3E</code>
+| <code>$1F</code>
+| <code>0</code>; bomb <code>5</code>
+| 0; bomb 35, slowing to 20
+| 13
+| 8
+|-
+| [[Bounty Bass (technical)|Bounty Bass]]
+| <code>$21</code>
+| <code>$0A</code>
+| <code>2</code>
+| 10
+| 44
+| 5
+|-
+| [[Lurchin (technical)|Lurchin]]
+| <code>$25</code>
+| <code>$0D</code>
+| <code>5</code> closed, <code>2</code> open
+| 8 or 0
+| 140
+| 15
+|-
+| [[Bazza (technical)|Bazza]]
+| <code>$23</code>, <code>$26</code>
+| <code>$09</code>
+| <code>2</code>
+| 26
+| 32
+| 0
+|-
+| [[Klasp (technical)|Klasp]]
+| <code>$28</code>, <code>$2D</code>
+| <code>$06</code>
+| <code>5</code>
+| 15
+| 58
+| 5
+|-
+| [[Bristles (technical)|Bristles]]
+| <code>$29</code>
+| <code>$0F</code>
+| <code>4</code> front, <code>5</code> behind
+| 12
+| 92
+| 0
+|-
+| [[Nid (technical)|Nid]]
+| <code>$2B</code>
+| <code>$10</code>
+| <code>8</code>
+| 0
+| 8
+| 4
+|-
+| [[Krumple (technical)|Krumple]]
+| <code>$2C</code>
+| <code>$16</code>
+| <code>2</code>, <code>5</code>, <code>6</code>, <code>E</code>
+| 10
+| 48
+| 1
+|-
+| [[Lemguin (technical)|Lemguin]]
+| <code>$2F</code>, <code>$30</code>
+| <code>$14</code>
+| <code>3</code> front, <code>2</code> behind
+| 28
+| 6
+| 3
+|-
+| [[Minky (technical)|Minky]]
+| <code>$34</code>, <code>$36</code>
+| <code>$13</code>
+| <code>0</code>; acorn <code>4</code>
+| 0; acorn 40
+| 26
+| 8
+|-
+| [[Kopter (technical)|Kopter]]
+| <code>$3B</code>
+| <code>$1D</code>
+| <code>3</code>
+| 10 down, up to 5 to the side
+| 9
+| 9
+|-
+| [[Bazuka (technical)|Bazuka]]
+| <code>$3F</code>, <code>$41</code>
+| <code>$2E</code>
+| <code>8</code>, <code>6</code>; barrel <code>3</code>
+| 0; barrel 40
+| 16
+| 7
+|-
+| [[Karbine (technical)|Karbine]]
+| <code>$45</code>, <code>$46</code>, <code>$47</code>
+| <code>$34</code>
+| <code>0</code>; fireball <code>5</code>, <code>0</code>
+| 0; follower 20; fireball up to 70
+| 34
+| 2
+|-
+| [[Koin (technical)|Koin]]
+| <code>$33</code>
+| <code>$17</code>
+| <code>6</code>, <code>8</code>
+| 0
+| 33
+| 0
+|}
+
+== Unused ==
+
+Three object types of this kind work or partly work but are in no level: a [[Koco (technical)|Koco]] meant to swim up and down (<code>$17</code>), a [[Booty Bird (technical)|Booty Bird]] that flies from side to side (<code>$19</code>) and a second number for [[Klasp (technical)|Klasp]] (<code>$2D</code>). See [[Unused content (technical)|Unused content]].
+
+== Differences between the builds ==
+
+Between the English prototype and v1.0, single enemies were moved, added or removed in 13 of the 42 levels and in a few bonus stages; the articles on the enemies list the changes. From v1.0 on, all placements are the same. The only known change in enemy code is one status byte of [[Nid (technical)|Nid]]; among the bosses, [[Arich (technical)|Arich]] and [[KAOS (technical)|KAOS]] differ.
+
+== See also ==
+
+* [[Enemies]]
+* [[Collision (technical)|Collision]]
+* [[Object system (technical)|Object System]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Enemies]]

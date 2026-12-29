@@ -1,0 +1,183 @@
+'''Bananas''' are handled in two ways. Single bananas are not objects: they are map cells that fill a separate list of 20 slots. A bunch is a normal object. For a description, see [[Banana]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Banana
+!
+|-
+| List of single bananas
+| <code>wCollectibles</code>, <code>$C200</code>, 20 slots of 8 bytes
+|-
+| Creation
+| <code>SpawnCollectibleGroup</code>, <code>00:2402</code>; <code>SpawnCollectible</code>, <code>00:2436</code>
+|-
+| Touch test
+| <code>CheckCollectibles</code>, <code>00:14cb</code>
+|-
+| Counter
+| <code>AddBanana</code>, <code>00:2176</code>; <code>hFFAB</code>, BCD
+|-
+| Bunch object
+| type <code>$09</code>, <code>OBJTYPE_BANANA_BUNCH</code>
+|-
+| Bunch start
+| <code>BananaBunchInit</code>, <code>03:45a6</code>
+|-
+| Bunch update
+| <code>BananaBunchUpdate</code>, <code>03:45b7</code>
+|-
+| Bunch sprite
+| <code>$3A</code>
+|}
+
+== Single bananas ==
+
+One map cell stands for a group of up to eight bananas. The group lists the offset of each banana inside the 32 x 32 pixel block in steps of 2 pixels, packed in one byte. A byte in cartridge RAM remembers which bananas of the cell were taken, one bit each, so they stay away while the level is played.
+
+The game tests 5 of the 20 slots in each frame, so every banana is tested once in four frames. A touched banana flies to the counter on the status bar.
+
+The totals are 3,354 bananas in 1,767 map cells of the levels, 277 in bonus stages and 63 in warp rooms.
+
+== Bunch ==
+
+After the touch the object blinks and creates ten bananas, one every four frames, that fly to the counter. A bunch does not appear in [[Time Attack (technical)|Time Attack]].
+
+{| class="wikitable"
+|-
+! Level
+! Stage
+! Position
+|-
+| [[Red Wharf (technical)|Red Wharf]]
+| level
+| (12,5)
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| level
+| (1,2), (65,3), (190,3), (73,4)
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| level
+| (3,6)
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| bonus stage 1
+| (22,3)
+|-
+| [[Jetty Jitters (technical)|Jetty Jitters]]
+| level
+| (96,5)
+|-
+| [[Riverbank Riot (technical)|Riverbank Riot]]
+| level
+| (14,5), (69,9)
+|-
+| [[Jungle Jeopardy (technical)|Jungle Jeopardy]]
+| level
+| (126,1)
+|-
+| [[Tropical Tightropes (technical)|Tropical Tightropes]]
+| level
+| (156,2)
+|-
+| [[Ugly Ducting (technical)|Ugly Ducting]]
+| level
+| (19,20), (15,47), (16,47)
+|-
+| [[Haunted Hollows (technical)|Haunted Hollows]]
+| level
+| (19,47), (37,49)
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| level
+| (36,43)
+|}
+
+Booty Birds with item value <code>$0F</code> drop a bunch:
+
+{| class="wikitable"
+|-
+! Level
+! Stage
+! Position
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| bonus stage 1
+| (17,2), (11,3)
+|-
+| [[Total Rekoil (technical)|Total Rekoil]]
+| level
+| (36,12), (37,39)
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| level
+| (32,24), (65,58)
+|-
+| [[Jetty Jitters (technical)|Jetty Jitters]]
+| bonus stage 1
+| (27,2), (29,3)
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| bonus stage 2
+| (23,5), (23,8)
+|}
+
+== Counter ==
+
+<code>AddBanana</code> counts in BCD. At 99 it goes to 0 and adds one to the lives in <code>hFFAA</code>. In a bonus stage with stars the number is kept in <code>hSavedBananas</code> and restored by the return to the level.
+
+== Differences between builds ==
+
+The English prototype has 35 single bananas in Tropical Tightropes (v1.0: 32), 150 in Barrel Boulevard (v1.0: 151), and other small changes; see [[Version differences (technical)|Version Differences]]. Tropical Tightropes also has two bunches there and one in v1.0.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>SpawnCollectible</code>
+| <code>00:2436</code>
+| <code>00:2436</code>
+| <code>00:2430</code>
+| <code>00:2467</code>
+| <code>00:2421</code>
+|-
+| <code>CheckCollectibles</code>
+| <code>00:14cb</code>
+| <code>00:14cb</code>
+| <code>00:14c4</code>
+| <code>00:14fc</code>
+| <code>00:14b1</code>
+|-
+| <code>AddBanana</code>
+| <code>00:2176</code>
+| <code>00:2176</code>
+| <code>00:2170</code>
+| <code>00:21a7</code>
+| <code>00:2163</code>
+|-
+| <code>BananaBunchInit</code>
+| <code>03:45a6</code>
+| <code>03:45a6</code>
+| <code>03:45b0</code>
+| <code>03:45a6</code>
+| <code>03:45a6</code>
+|-
+| <code>BananaBunchUpdate</code>
+| <code>03:45b7</code>
+| <code>03:45b7</code>
+| <code>03:45c1</code>
+| <code>03:45b7</code>
+| <code>03:45b7</code>
+|}
+
+== See also ==
+
+* [[Banana]]
+
+[[Category:Technical]]
+[[Category:Items]]

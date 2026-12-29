@@ -17,7 +17,7 @@ FLAG_proto   := BUILD_PROTO
 FLAG_jpproto := BUILD_JPPROTO
 FLAG_jp      := BUILD_JP
 
-.PHONY: all compare assets progress clean $(VERSIONS)
+.PHONY: all compare assets progress wiki clean $(VERSIONS)
 .SECONDARY:
 
 all: $(AVAILABLE)
@@ -48,6 +48,10 @@ assets:
 
 progress:
 	RGBDS=$(RGBDS) python3 tools/progress.py
+
+# check the articles in wiki/ and write their MediaWiki versions (needs pandoc)
+wiki:
+	python3 tools/build_wiki.py
 
 clean:
 	rm -rf build

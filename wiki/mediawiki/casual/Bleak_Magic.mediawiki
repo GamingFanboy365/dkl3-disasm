@@ -1,0 +1,62 @@
+[[File:DKL3 Bleak Magic.png|thumb|left|The arena with Bleak]]
+'''Bleak Magic''' is the boss level of [[Primate Plains]] in ''[[Donkey Kong Land III]]''. The Kongs fight the giant snowman [[Bleak]] here.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bleak Magic
+!
+|-
+| World
+| [[Primate Plains]]
+|-
+| Setting
+| Snow
+|-
+| Boss
+| [[Bleak]]
+|-
+| Bonus stages
+| None
+|-
+| Animal friends
+| None
+|-
+| Previous level
+| [[Miller Instinct]]
+|-
+| Next level
+| [[Rocketeer Rally]] in [[Blackforest Plateau]]
+|}
+
+== Overview ==
+
+The arena is a flat piece of snowy ground in front of fir trees, only a little wider than the screen, with the walls of two log cabins at its ends. The ground is slippery. The Kongs start on the right side and face left, where Bleak stands.
+
+For the fight itself, see [[Bleak]].
+
+There are no KONG Letters, coins, [[Banana|bananas]] or [[DK Barrel|DK Barrels]], and there is no checkpoint.
+
+== After the fight ==
+
+Defeating Bleak takes the Kongs back to the map of the [[Northern Kremisphere]] and opens the way to Blackforest Plateau.
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| ゆきのかいじん ブリーク
+| Snow Phantom, Bleak
+|}
+
+== See also ==
+
+* [[Bleak Magic (technical)]]
+
+[[Category:Levels]]
+[[Category:Bosses]]
+[[Category:Primate Plains]]

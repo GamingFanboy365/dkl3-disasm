@@ -1,0 +1,542 @@
+This page lists the main areas of '''RAM''' and the most useful variables. All names are in <code>src/ram.asm</code>, which holds about 390 of them.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! RAM map
+!
+|-
+| Work RAM
+| <code>$C000</code>-<code>$DFFF</code>
+|-
+| High RAM
+| <code>$FF80</code>-<code>$FFFE</code>
+|-
+| Save RAM
+| <code>$A000</code>-<code>$BFFF</code>, opened by writing <code>$0A</code> to <code>$0000</code>
+|-
+| Source file
+| <code>src/ram.asm</code>
+|}
+
+Addresses are for US v1.0. If the Japanese release has another address, it follows in brackets. Many bytes serve a second purpose on menu screens, on the map or in a boss fight; the source notes that. Names such as <code>wDF05</code> simply repeat the address.
+
+== Areas ==
+
+{| class="wikitable"
+|-
+! Range
+! Contents
+|-
+| <code>$C000</code>-<code>$C09F</code>
+| Sprite list for the OAM DMA
+|-
+| <code>$C0B0</code>-<code>$C0DF</code>
+| Sprite tile requests, 8 x 6 bytes
+|-
+| <code>$C100</code>-<code>$C1FF</code>
+| 8 object slots of <code>$20</code> bytes
+|-
+| <code>$C200</code>-<code>$C29F</code>
+| 20 collectibles of 8 bytes
+|-
+| <code>$C2A0</code>-<code>$C2DF</code>
+| Extra object data, 8 x 8 bytes
+|-
+| <code>$C2E0</code>-<code>$C2EB</code>
+| Table of used sprite tile units
+|-
+| <code>$C300</code>-<code>$C58A</code>
+| Transfer queue and generated copy code
+|-
+| <code>$C5A0</code>-<code>$C5FF</code>
+| Variables of the level
+|-
+| <code>$C600</code>-<code>$CEFF</code>
+| Row pointers and unpacked level map
+|-
+| <code>$CF00</code>-<code>$CF4F</code>
+| Copy of the save data for the world map
+|-
+| <code>$D000</code>-<code>$DAF5</code>
+| Block of unused songs; title input at <code>$D100</code>; text tiles in the Japanese builds
+|-
+| <code>$DAF6</code>-<code>$DAFB</code>
+| Music tempo
+|-
+| <code>$DB00</code>-<code>$DEFF</code>
+| Lower half of each page: a sound channel. Upper half: map strip, drawing code, camera and other variables
+|-
+| <code>$DF00</code>-<code>$DF30</code>
+| Player
+|-
+| <code>$DF50</code>-<code>$DFA0</code>
+| Level flow, menus, map
+|-
+| <code>$FF80</code>-<code>$FF8E</code>
+| DMA routine
+|-
+| <code>$FFA0</code>-<code>$FFFC</code>
+| Fast variables, counters, save data in use
+|}
+
+== Level and stage ==
+
+{| class="wikitable"
+|-
+! Address
+! Name
+! Meaning
+|-
+| <code>$C5A0</code>
+| <code>wStartPositions</code>
+| Five pairs x, y in blocks: start, checkpoint, returns from bonus stages 1 to 3
+|-
+| <code>$C5AA</code>
+| <code>wBonusStageIds</code>
+| Three bonus stage numbers, <code>$FF</code> for none
+|-
+| <code>$C5B1</code>
+| <code>wExitCode</code>
+| Why the stage ended: <code>$FF</code> normal, 0-2 bonus stage entered, 3 bonus stage finished
+|-
+| <code>$C5BF</code>
+| <code>wLostWorldGateFlags</code>
+| Bit 1: 35 DK Coins shown, bit 0: Last Stand opened
+|-
+| <code>$C5BB</code>
+| <code>wMusicOffsetFlag</code>
+| The next stage adds <code>$14</code> to its song
+|-
+| <code>$C5C0</code> (<code>$C5C1</code>)
+| <code>wParticleType</code>
+| 0 snow, 1 rain, <code>$FF</code> none
+|-
+| <code>$C5E3</code> (<code>$C5E4</code>)
+| <code>wWaterLine</code>
+| Position of the water line
+|-
+| <code>$C5EA</code> (<code>$C5EB</code>)
+| <code>wLevelWidth</code>
+| Width in blocks
+|-
+| <code>$C5EB</code> (<code>$C5EC</code>)
+| <code>wLevelHeight</code>
+| Height in blocks
+|-
+| <code>$C5EC</code> (<code>$C5ED</code>)
+| <code>wC5EC</code>
+| Stage type: 0 token, 1 stars, 2 baddies, 3 warp room, <code>$FE</code> back from a bonus stage, <code>$FF</code> level
+|-
+| <code>$C5ED</code> (<code>$C5EE</code>)
+| <code>wC5ED</code>
+| Bonus time left, BCD
+|-
+| <code>$C5EE</code> (<code>$C5EF</code>)
+| <code>wC5EE</code>
+| Stars or baddies left, BCD
+|-
+| <code>$C5F3</code> (<code>$C5F4</code>)
+| <code>wLevelEndTimer</code>
+| Counts down every 4 frames; the level ends at 0
+|-
+| <code>$C600</code>
+| <code>wMapRowPointers</code>
+| One big-endian pointer per map row, then the unpacked map
+|-
+| <code>$DF5A</code>
+| <code>wExitLevel</code>
+| Not 0: leave the level loop
+|-
+| <code>$DF62</code>
+| <code>wLevelProperties</code>
+| Flags from the header: bit 0 ice, 3 face left, 5 camera hold, 6 water color split
+|-
+| <code>$DF63</code>
+| <code>wLevelBottom</code>
+| Falling below this pixel row ends the stage; big-endian
+|-
+| <code>$DF67</code>
+| <code>wPlayerLeaving</code>
+| 1 dying, 2 leaving through an exit
+|-
+| <code>$DF6E</code>
+| <code>wStageCleared</code>
+| The stage was won
+|-
+| <code>$DF7A</code>
+| <code>wInBonusStage</code>
+| A bonus header is loaded
+|-
+| <code>$DF7B</code>
+| <code>wWaterRow</code>
+| Block row of the water, <code>$FF</code> for none
+|}
+
+== Player ==
+
+The player is one block of variables from <code>$DF00</code>. [[Player engine (technical)|Player engine]] explains how they work together.
+
+{| class="wikitable"
+|-
+! Address
+! Name
+! Meaning
+|-
+| <code>$DF00</code>
+| <code>wDF00</code>
+| Character: 0 Kiddy, 1 Dixie, 2 Ellie, 3 Squawks, 4 Enguarde, 5 Squitter, 7 toboggan
+|-
+| <code>$DF05</code>
+| <code>wDF05</code>
+| X in pixels, big-endian
+|-
+| <code>$DF07</code>
+| <code>wDF07</code>
+| Y in pixels, big-endian
+|-
+| <code>$DF09</code>
+| <code>wPlayerFacing</code>
+| 0 right, 1 left
+|-
+| <code>$DF0A</code>
+| <code>wPlayerFrame</code>
+| Animation frame; bit 7: its tiles are queued
+|-
+| <code>$DF0B</code>
+| <code>wDF0B</code>
+| Sprite number
+|-
+| <code>$DF0E</code>
+| <code>wPlayerTargetXVel</code>
+| Wanted X speed, 1/16 pixel per frame
+|-
+| <code>$DF0F</code>
+| <code>wPlayerTargetYVel</code>
+| Wanted Y speed
+|-
+| <code>$DF10</code>
+| <code>wDF10</code>
+| X speed
+|-
+| <code>$DF11</code>
+| <code>wDF11</code>
+| Y speed
+|-
+| <code>$DF12</code>
+| <code>wPlayerPhysics</code>
+| Bit 0 tile collision, 1 gravity, 2 on a rope, 3 the rope is horizontal, 4 stomping, 5 rolling, 6 invincible
+|-
+| <code>$DF13</code>
+| <code>wDF13</code>
+| State; bit 7: just entered
+|-
+| <code>$DF15</code>
+| <code>wPlayerContact</code>
+| Touched: bit 0 ground, 1 wall, 2 horizontal rope, 3 vertical rope, 4 sticky, 5 hazard, 6 rope top
+|-
+| <code>$DF22</code>
+| <code>wContactTimer</code>
+| Object contact is off while it runs
+|-
+| <code>$DF23</code>
+| <code>wKongLetters</code>
+| Bits 0-3: K, O, N, G; bit 4: life given
+|-
+| <code>$DF28</code>
+| <code>wCarriedSlot</code>
+| Carried object, <code>$FF</code> for none
+|-
+| <code>$DF2A</code>
+| <code>wPlayerSubmerged</code>
+| Below the water line
+|-
+| <code>$DF30</code>
+| <code>wDF30</code>
+| Frames of protection after a hit
+|}
+
+== Camera and screen ==
+
+{| class="wikitable"
+|-
+! Address
+! Name
+! Meaning
+|-
+| <code>$DE80</code>
+| <code>wScrollX</code>
+| Camera X in pixels, big-endian
+|-
+| <code>$DE82</code>
+| <code>wScrollY</code>
+| Camera Y in pixels, big-endian
+|-
+| <code>$DE93</code>
+| <code>wCameraLookahead</code>
+| Extra distance in the walking direction
+|-
+| <code>$DE9E</code>
+| <code>wDE9E</code>
+| Frame counter
+|-
+| <code>$DEB4</code>
+| <code>wGfxPhase</code>
+| 0 to 2; spreads tile uploads over three frames
+|-
+| <code>$C300</code>
+| <code>wTransferCount</code>
+| Tiles waiting for VRAM
+|-
+| <code>$C301</code>
+| <code>wTransferQueue</code>
+| Entries of 6 bytes: flag, bank, target, source
+|-
+| <code>$C3C0</code>
+| <code>wTransferCode</code>
+| Copy code written by the game, 51 bytes per tile
+|-
+| <code>$DF6A</code>
+| <code>wBlankTimer</code>
+| Frames until the palettes are switched on
+|}
+
+== Input and chance ==
+
+{| class="wikitable"
+|-
+! Address
+! Name
+! Meaning
+|-
+| <code>$DEA1</code>
+| <code>wDEA1</code>
+| Buttons held: high nibble D-pad (Down, Up, Left, Right), low nibble Start, Select, B, A
+|-
+| <code>$DEA2</code>
+| <code>wDEA2</code>
+| Buttons pressed in this frame
+|-
+| <code>$DEA3</code>
+| <code>wAHeldFrames</code>
+| Frames A has been held
+|-
+| <code>$DEA4</code>
+| <code>wForwardInput</code>
+| Held buttons with left and right turned into backward and forward
+|-
+| <code>$DEA6</code>
+| <code>wRandomState</code>
+| 4 bytes of the random generator
+|}
+
+== Sound ==
+
+{| class="wikitable"
+|-
+! Address
+! Name
+! Meaning
+|-
+| <code>$DAF6</code>
+| <code>wMusicTempoPhase</code>
+| Tempo counter
+|-
+| <code>$DAF7</code>
+| <code>wMusicTempo</code>
+| Added to the counter every frame
+|-
+| <code>$DB00</code>
+| <code>wDB00</code>
+| Pulse 1 state; pulse 2 at <code>$DC00</code>, wave at <code>$DD00</code>, noise at <code>$DE00</code>
+|-
+| <code>$DF56</code>
+| <code>wSfxRequest1</code>
+| Sound effect to start on pulse 1; the next three bytes are for the other channels
+|}
+
+== High memory ==
+
+{| class="wikitable"
+|-
+! Address
+! Name
+! Meaning
+|-
+| <code>$FF80</code>
+| <code>hFF80</code>
+| OAM DMA routine, 15 bytes
+|-
+| <code>$FFA1</code>
+| <code>hPlainGameBoy</code>
+| 0 on a Super Game Boy
+|-
+| <code>$FFA3</code> (<code>$FFA2</code>)
+| <code>hSaveFileOffset</code>
+| <code>$00</code>, <code>$50</code> or <code>$A0</code>: the open file
+|-
+| <code>$FFA4</code> (<code>$FFA3</code>)
+| <code>hParentLevel</code>
+| Level to return to
+|-
+| <code>$FFA5</code> (<code>$FFA4</code>)
+| <code>hBonusIndex</code>
+| Bonus stage of the level, 0-2
+|-
+| <code>$FFA6</code> (<code>$FFA5</code>)
+| <code>hFFA6</code>
+| Level number; bit 7: bonus stage
+|-
+| <code>$FFA7</code> (<code>$FFA6</code>)
+| <code>hCheckpointLevel</code>
+| Level whose Star Barrel was reached, <code>$FF</code> for none
+|-
+| <code>$FFA8</code> (<code>$FFA7</code>)
+| <code>hCheckpointLetters</code>
+| KONG Letters at the checkpoint
+|-
+| <code>$FFAA</code> (<code>$FFA9</code>)
+| <code>hFFAA</code>
+| Lives
+|-
+| <code>$FFAB</code> (<code>$FFAA</code>)
+| <code>hFFAB</code>
+| Bananas, BCD
+|-
+| <code>$FFAC</code> (<code>$FFAB</code>)
+| <code>hFFAC</code>
+| Leading Kong: 0 Kiddy, 1 Dixie
+|-
+| <code>$FFAD</code> (<code>$FFAC</code>)
+| <code>hFFAD</code>
+| 1 with a partner
+|-
+| <code>$FFAE</code> (<code>$FFAD</code>)
+| <code>hFFAE</code>
+| World, 0-5, and 6 for the overworld map
+|-
+| <code>$FFAF</code> (<code>$FFAE</code>)
+| <code>hFFAF</code>
+| Point on the map
+|-
+| <code>$FFB0</code> (<code>$FFAF</code>)
+| <code>hFFB0</code>
+| Clock: hours
+|-
+| <code>$FFB1</code> (<code>$FFB0</code>)
+| <code>hFFB1</code>
+| Clock: minutes
+|-
+| <code>$FFB2</code> (<code>$FFB1</code>)
+| <code>hFFB2</code>
+| Clock: seconds
+|-
+| <code>$FFB3</code> (<code>$FFB2</code>)
+| <code>hFFB3</code>
+| Bear Coins, BCD
+|-
+| <code>$FFB4</code> (<code>$FFB3</code>)
+| <code>hFFB4</code>
+| Bonus Coins, BCD
+|-
+| <code>$FFB5</code> (<code>$FFB4</code>)
+| <code>hFFB5</code>
+| DK Coins, BCD
+|-
+| <code>$FFB6</code> (<code>$FFB5</code>)
+| <code>hFFB6</code>
+| Watches, BCD; <code>$12</code> after the end
+|-
+| <code>$FFB7</code> (<code>$FFB6</code>)
+| <code>hObjectDistances</code>
+| 8 pairs of distances from the player to the objects
+|-
+| <code>$FFD7</code> (<code>$FFD6</code>)
+| <code>hSpawnParam0</code>
+| Parameters for a new object, 6 bytes
+|-
+| <code>$FFDF</code> (<code>$FFDE</code>)
+| <code>hFFDF</code>
+| 1 in a boss stage
+|-
+| <code>$FFE6</code> (<code>$FFE5</code>)
+| <code>hHudLine</code>
+| Screen line of the status bar
+|-
+| <code>$FFE9</code> (<code>$FFE8</code>)
+| <code>hFFE9</code>
+| Flags of this level, saved when it ends
+|-
+| <code>$FFEA</code> (<code>$FFE9</code>)
+| <code>hBonusCount</code>
+| Number of bonus stages in the level
+|-
+| <code>$FFF8</code> (<code>$FFF7</code>)
+| <code>hTileAnimType</code>
+| Animated tiles: 0 none, 1 waterfall, 2 jungle
+|-
+| <code>$FFF9</code> (<code>$FFF8</code>)
+| <code>hFFF9</code>
+| Cheats: bit 0 card game, 1 fifty lives, 2 all levels
+|-
+| <code>$FFFB</code> (<code>$FFFA</code>)
+| <code>hTimeAttack</code>
+| Time Attack is on
+|}
+
+== Save RAM ==
+
+See [[Save data (technical)|Save data]].
+
+{| class="wikitable"
+|-
+! Address
+! Name
+! Meaning
+|-
+| <code>$A000</code>
+| <code>sA000</code>
+| File 1, <code>$50</code> bytes; files 2 and 3 at <code>$A050</code> and <code>$A0A0</code>; copies <code>$100</code> and <code>$200</code> higher
+|-
+| <code>$A300</code>
+| <code>sWorkSave</code>
+| Working copy of the open file
+|-
+| <code>$A30D</code>
+| <code>sMapFlags</code>
+| One byte per map
+|-
+| <code>$A315</code>
+| <code>sBestCardTime</code>
+| Best time of the card game
+|-
+| <code>$A316</code>
+| <code>sShopFlags</code>
+| One byte per shop
+|-
+| <code>$A31C</code>
+| <code>sLevelFlags</code>
+| One byte per level
+|-
+| <code>$A350</code>
+| <code>sA350</code>
+| Time Attack blocks, <code>$33</code> bytes each
+|-
+| <code>$A400</code>
+| <code>sA400</code>
+| List of the map objects of the loaded level
+|}
+
+The layout of an object slot is on the page [[Object system (technical)|Object system]].
+
+== Differences between versions ==
+
+* '''Japanese release:''' <code>hSaveFileOffset</code> and nearly everything after it in high RAM is one byte lower. A number of variables between <code>$C5C0</code> and <code>$C5FF</code> are one byte higher.
+* '''Japanese prototype:''' the same shift between <code>$C5C0</code> and <code>$C5FF</code>; high RAM as in the English builds.
+
+== See also ==
+
+* [[ROM map (technical)|ROM map]]
+* [[Main loop (technical)|Main loop]]
+
+[[Category:Technical]]
+[[Category:Formats]]

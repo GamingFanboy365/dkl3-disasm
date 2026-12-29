@@ -1,0 +1,98 @@
+[[File:DKL3 Ugly Ducting.png|thumb|left|The whole level with its enemies and items]]
+'''Ugly Ducting''' is the fifth level of [[Tin Can Valley]] in ''[[Donkey Kong Land III]]''. It is a maze of wide pipes, and the lower part is full of water.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Ugly Ducting
+!
+|-
+| World
+| [[Tin Can Valley]]
+|-
+| Setting
+| Pipes, partly under water
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| No
+|-
+| Animal friends
+| [[Squawks]]
+|-
+| Next level
+| [[Stalagmite Frights]]
+|}
+
+== Overview ==
+
+The Kongs start under water at the bottom right and have to reach the top right. In the flooded pipes, [[Koco|Kocos]] swim back and forth, [[Lurchin|Lurchins]] open and close, and one [[Bounty Bass]] lives near the start. Above the water, [[Rope|ropes]] link the pipes and [[Buzz]] guard them. Two [[Animal Barrel|animal barrels]] turn the Kongs into Squawks, and a [[No Animal Sign]] ends each flight. The [[Star Barrel]] is just above the water. When the level starts from the beginning, lightning flashes twice.
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| In a short shaft in the ceiling of a flooded pipe, near the middle of the level
+|-
+| O
+| In the shaft with a rope at the left side, just above the water
+|-
+| N
+| At the left end of a corridor in the upper part
+|-
+| G
+| At the left end of the corridor below the top
+|}
+
+=== DK Coin ===
+
+[[Koin]] stands in a chamber above the water at the right side. Swim up the shaft that leads into it, take the [[Steel Keg]] at the right end, and throw it over Koin so that it bounces back and hits Koin from behind.
+
+=== Bear Coins ===
+
+* At the right end of a flooded pipe, near the start.
+* At the left end of the lowest flooded pipe, near the first Bonus Barrel.
+* At the left end of the corridor with the Star Barrel.
+* In the top left corner.
+
+== Bonus stages ==
+
+# '''Collect the Stars!''' (30 seconds) The [[Bonus Barrel]] is at the far left end of the lower flooded pipe. In the stage, collect all 19 stars.
+# '''Bash the Baddies!''' (20 seconds) The Bonus Barrel is at the right end of a pipe in the upper part. In the stage, fly as Squawks and defeat 5 Buzzes.
+
+== Enemies ==
+
+* [[Bounty Bass]] (1)
+* [[Buzz]] (19)
+* [[Kobble]] (4)
+* [[Koco]] (10)
+* [[Koin]] (1)
+* [[Krimp]] (3)
+* [[Lurchin]] (14)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| ブリキ山のちかすいろ
+| Underground Waterway of Tin Mountain
+|}
+
+== See also ==
+
+* [[Ugly Ducting (technical)]]
+
+[[Category:Levels]]
+[[Category:Tin Can Valley]]

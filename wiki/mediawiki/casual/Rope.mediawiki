@@ -1,0 +1,164 @@
+'''Ropes''' let [[Dixie Kong|Dixie]] and [[Kiddy Kong|Kiddy]] climb and cross gaps in ''[[Donkey Kong Land III]]''. Some hang straight down and others are stretched from side to side.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Rope
+!
+|-
+| Kinds
+| Vertical and horizontal
+|-
+| Used by
+| Dixie and Kiddy only
+|-
+| Levels with vertical ropes
+| 9
+|-
+| Levels with horizontal ropes
+| 10
+|}
+
+== Vertical ropes ==
+
+The Kongs grab a rope when they jump into it. These buttons work on it:
+
+{| class="wikitable"
+|-
+! Move
+! Buttons
+|-
+| Climb
+| Up or Down, faster with B held
+|-
+| Jump off
+| A, with Left or Right pointing away from the rope
+|-
+| Climb down from a ledge
+| Down at the top of the rope
+|}
+
+== Horizontal ropes ==
+
+The Kongs grab these when they fall onto them, not on the way up.
+
+{| class="wikitable"
+|-
+! Move
+! Buttons
+|-
+| Move along
+| Left or Right, faster with B held
+|-
+| Jump off
+| A
+|-
+| Drop
+| Down and A
+|}
+
+In [[Jungle Jeopardy]] and [[Tropical Tightropes]] these ropes move and carry the Kongs along, usually to the right. The ropes in the first bonus stages of Tropical Tightropes and [[Rainforest Rumble]] move to the left.
+
+[[Animal Friends|Animal friends]] cannot use ropes.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! In the level
+! In bonus stage 1
+! In bonus stage 2
+|-
+| [[Ford Knocks]]
+| horizontal
+| -
+| -
+|-
+| [[Total Rekoil]]
+| vertical
+| -
+| -
+|-
+| [[Liftshaft Lottery]]
+| vertical
+| vertical
+| vertical
+|-
+| [[Minky Mischief]]
+| vertical
+| -
+| vertical
+|-
+| [[Jetty Jitters]]
+| horizontal
+| -
+| -
+|-
+| [[Miller Instinct]]
+| vertical
+| vertical
+| -
+|-
+| [[Vertigo Verge]]
+| horizontal and vertical
+| horizontal
+| horizontal and vertical
+|-
+| [[Redwood Rampage]]
+| vertical
+| vertical
+| -
+|-
+| [[Jungle Jeopardy]]
+| horizontal
+| horizontal
+| -
+|-
+| [[Karbine Kaos]]
+| horizontal
+| -
+| -
+|-
+| [[Simian Shimmy]]
+| vertical
+| vertical
+| vertical
+|-
+| [[Rockface Chase]]
+| horizontal and vertical
+| -
+| horizontal and vertical
+|-
+| [[Tropical Tightropes]]
+| horizontal
+| horizontal
+| -
+|-
+| [[Clifftop Critters]]
+| horizontal and vertical
+| -
+| vertical
+|-
+| [[Kuchuka Karnage]]
+| horizontal
+| -
+| -
+|-
+| [[Rainforest Rumble]]
+| -
+| horizontal
+| -
+|-
+| [[Barrel Boulevard]]
+| horizontal
+| -
+| -
+|}
+
+The Japanese name of [[Jetty Jitters]] is クラスプロープ, &quot;Klasp Rope&quot;, after the [[Klasp|Klasps]] that move along the ropes there.
+
+== See also ==
+
+* [[Rope (technical)]]
+
+[[Category:Objects]]

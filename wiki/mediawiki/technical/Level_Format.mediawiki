@@ -1,0 +1,238 @@
+A '''level''' is put together from a header, a packed map, a tileset and an object layout. All tables for this are in bank <code>10</code>. This page explains every part, so that a level can be read without the tools.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Level format
+!
+|-
+| Tables
+| <code>LevelMasterTable</code>, <code>10:4001</code>
+|-
+| Loader
+| <code>LoadStage</code>, <code>00:3055</code>
+|-
+| Map loader
+| <code>LoadMap</code>, <code>00:326d</code>
+|-
+| Block size
+| 32 x 32 pixels, 4 x 4 tiles
+|-
+| Levels
+| 42
+|-
+| Maps
+| 120, together with the bonus stages
+|-
+| Python
+| <code>tools/dkl3/rom.py</code>
+|}
+
+== The master table ==
+
+Eight big-endian addresses in bank <code>10</code>. The Japanese release has a ninth.
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Entry
+! Label
+! US v1.0
+! Contents
+|-
+| style="text-align: right;"| 0
+| <code>LevelHeaderPointers</code>
+| <code>10:4011</code>
+| 42 addresses of level headers
+|-
+| style="text-align: right;"| 1
+| <code>LevelMapPointers</code>
+| <code>10:4963</code>
+| Far pointer to each map: bank, address
+|-
+| style="text-align: right;"| 2
+| <code>LevelTilesetPointers</code>
+| <code>10:4acb</code>
+| Far pointer to the tiles of each tileset
+|-
+| style="text-align: right;"| 3
+| <code>LevelMetatilePointers</code>
+| <code>10:4aef</code>
+| 6 bytes for each tileset, see [[Tileset format (technical)|Tileset format]]
+|-
+| style="text-align: right;"| 4
+| <code>LevelSpriteSetPointers</code>
+| <code>10:4b37</code>
+| Far pointer to each group set
+|-
+| style="text-align: right;"| 5
+| <code>LevelObjectLayoutPointers</code>
+| <code>10:4ba9</code>
+| Far pointer to each object layout
+|-
+| style="text-align: right;"| 6
+| <code>BonusHeaderPointers</code>
+| <code>10:447f</code>
+| 78 addresses of [[Bonus stage format (technical)|bonus headers]]
+|-
+| style="text-align: right;"| 7
+| <code>BonusObjectLayoutPointers</code>
+| <code>10:4bcd</code>
+| Far pointer to each object layout for bonus stages
+|-
+| style="text-align: right;"| 8
+| <code>LevelPalettePointers</code>
+| Japanese release only
+| Colors of each tileset
+|}
+
+== Header ==
+
+25 bytes. Positions are in blocks from the top left corner.
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Offset
+! style="text-align: right;"| Size
+! Contents
+|-
+| style="text-align: right;"| 0
+| style="text-align: right;"| 1
+| Map number
+|-
+| style="text-align: right;"| 1
+| style="text-align: right;"| 1
+| Tileset
+|-
+| style="text-align: right;"| 2
+| style="text-align: right;"| 1
+| Object layout
+|-
+| style="text-align: right;"| 3
+| style="text-align: right;"| 1
+| Flags
+|-
+| style="text-align: right;"| 4
+| style="text-align: right;"| 1
+| Song
+|-
+| style="text-align: right;"| 5
+| style="text-align: right;"| 1
+| Water row, <code>$FF</code> for none
+|-
+| style="text-align: right;"| 6
+| style="text-align: right;"| 1
+| Particles: 0 snow, 1 rain, <code>$FF</code> none
+|-
+| style="text-align: right;"| 7
+| style="text-align: right;"| 2
+| Start x, y
+|-
+| style="text-align: right;"| 9
+| style="text-align: right;"| 2
+| Star Barrel x, y
+|-
+| style="text-align: right;"| 11
+| style="text-align: right;"| 6
+| x, y after the first, second and third bonus stage
+|-
+| style="text-align: right;"| 17
+| style="text-align: right;"| 3
+| Numbers of the bonus stages, <code>$FF</code> for none; bit 7: does not count for the level (warp room)
+|-
+| style="text-align: right;"| 20
+| style="text-align: right;"| 3
+| Facing after each of these stages
+|-
+| style="text-align: right;"| 23
+| style="text-align: right;"| 2
+| Pixel row below which the player is lost, high byte first
+|}
+
+Flags:
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Bit
+! Meaning
+|-
+| style="text-align: right;"| 0
+| Slippery ground
+|-
+| style="text-align: right;"| 3
+| Start facing left
+|-
+| style="text-align: right;"| 5
+| Hold the camera; set in no level
+|-
+| style="text-align: right;"| 6
+| Change the colors below the water line. Byte 6 is then an offset for the line
+|-
+| style="text-align: right;"| 7
+| Set in no level
+|}
+
+Example, Red Wharf at <code>10:4114</code>: map <code>$0C</code>, tileset 2 (Stilt), layout 2, no flags, song <code>$0B</code>, water row 8, no particles, start (2,7), Star Barrel (83,4), returns at (74,7), (132,7) and (147,6), bottom <code>$01C0</code>.
+
+== Map ==
+
+The packed form is explained on [[Compression (technical)|Compression]]. Unpacked, it is width x height bytes, row by row.
+
+* '''Below <code>$80</code>:''' the number of a metatile of the tileset.
+* '''<code>$80</code>:''' a block with objects. The bytes after the map hold one object number for each such block, in reading order. Bit 7 of this number is always set. The lower seven bits are an index into the object layout, so a layout can have 128 entries.
+
+<code>LoadMap</code> writes each number over its <code>$80</code>. It also makes a list of these blocks at <code>$A400</code> in save RAM, which tells later which objects have been taken or defeated.
+
+The unpacked map starts behind a table of row pointers at <code>$C600</code>. The last row is entered four more times, so that the camera can look below the map.
+
+== Object layout ==
+
+Three bytes for each object number:
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Offset
+! Contents
+|-
+| style="text-align: right;"| 0
+| Metatile to draw in this block (lower seven bits)
+|-
+| style="text-align: right;"| 1
+| Group set
+|-
+| style="text-align: right;"| 2
+| Group within the set
+|}
+
+A group is a record of 8 bytes in its set.
+
+'''Byte 0 is not 0: one object.''' Byte 0 is the number of an [[Object system (technical)|object definition]]. Byte 1 is the position inside the block: x / 2 in the high nibble, y / 2 in the low one. If y is 0, a value for the tileset is used (<code>TilesetObjectYOffsets</code>, <code>1f:4300</code>). Bytes 2 to 7 are parameters; <code>include/constants/objects.inc</code> tells their meaning for each object.
+
+'''Byte 0 is 0: collectibles.''' These are single bananas, or stars in a star stage. Byte 1 is their number, 1 to 6. The next bytes are their positions in the same form.
+
+The position in the level is block x 32 + position inside the block, in pixels.
+
+There is one object layout per tileset, and all levels with that tileset share it. Bonus stages have a second set of twelve.
+
+== From header to screen ==
+
+# Read the header from entry 0 of the master table.
+# Unpack the map and the object numbers with entry 1.
+# Unpack the tiles with entry 2.
+# For each block take the metatile: the map byte, or byte 0 of the layout entry.
+# Place the objects of the layout.
+
+<code>python3 tools/extract_assets.py --only levels us</code> does this for all levels and writes pictures and JSON files. For changing maps see Editing graphics and maps.
+
+== Differences between versions ==
+
+The format is the same in all builds. In the Japanese release the ninth address moves the headers two bytes further. The English prototype has other contents for 20 levels.
+
+== See also ==
+
+* [[Bonus stage format (technical)|Bonus stage format]]
+* [[Tileset format (technical)|Tileset format]]
+* [[Collision (technical)|Collision]]
+* [[Object system (technical)|Object system]]
+
+[[Category:Technical]]
+[[Category:Formats]]
+[[Category:Levels]]

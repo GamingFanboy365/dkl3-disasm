@@ -1,0 +1,65 @@
+[[File:DKL3 Warp Barrel.png|thumb|left|The Bonus Barrel (B) and the Warp Barrel (W)]]
+A '''Warp Barrel''' is a hidden shortcut in ''[[Donkey Kong Land III]]''. It is marked with a W and leads almost to the end of the level.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Warp Barrel
+!
+|-
+| Effect
+| Skips most of the level
+|-
+| Number
+| 6
+|-
+| Found in
+| [[Cape Codswallop]] only
+|-
+| Invisible
+| All of them
+|}
+
+== How it works ==
+
+The barrel cannot be seen until a Kong jumps into it. It leads to a small room with some bananas and sometimes something better. Leaving the room puts the Kongs near the end of the level.
+
+Each of the six normal levels in the first world has one. No other world has any. Warp Barrels do not appear in [[Time Attack]].
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! Bananas in the room
+! Other things in the room
+|-
+| [[Red Wharf]]
+| 9
+| extra life balloon
+|-
+| [[Seabed Shanty]]
+| 18
+| -
+|-
+| [[Ford Knocks]]
+| 9
+| -
+|-
+| [[Total Rekoil]]
+| 9
+| -
+|-
+| [[Koco Channel]]
+| 0
+| [[DK Barrel]]
+|-
+| [[Liftshaft Lottery]]
+| 18
+| extra life balloon
+|}
+
+== See also ==
+
+* [[Warp Barrel (technical)]]
+
+[[Category:Barrels]]

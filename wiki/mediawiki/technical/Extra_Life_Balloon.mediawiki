@@ -1,0 +1,206 @@
+The '''extra life balloon''' is object type <code>$08</code>. For a description, see [[Extra Life Balloon]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Extra life balloon
+!
+|-
+| Object type
+| <code>$08</code>, <code>OBJTYPE_EXTRA_LIFE_BALLOON</code>
+|-
+| Start routine
+| <code>ExtraLifeBalloonInit</code>, <code>03:4545</code>
+|-
+| Update routine
+| <code>ExtraLifeBalloonUpdate</code>, <code>03:4562</code>
+|-
+| Sprite
+| <code>$3B</code>
+|-
+| Parameter 0
+| <code>$80</code> invisible, else 0
+|}
+
+On contact the object plays sound <code>$12</code> and starts <code>BalloonCollectAnim</code> (<code>03:459a</code>), whose first command adds a life to <code>hFFAA</code>. The number of lives stops at 255. The invisible form shows frame 2, which has no tiles. The object is not created in Time Attack.
+
+== Positions ==
+
+{| class="wikitable"
+|-
+! Level
+! Stage
+! Form
+! Position
+|-
+| [[Red Wharf (technical)|Red Wharf]]
+| level
+| visible
+| (2,3), (145,9)
+|-
+| [[Red Wharf (technical)|Red Wharf]]
+| warp room
+| visible
+| (12,4)
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| level
+| invisible
+| (16,10), (67,19), (5,42)
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| level
+| visible
+| (115,5), (46,6)
+|-
+| [[Total Rekoil (technical)|Total Rekoil]]
+| level
+| visible
+| (4,35)
+|-
+| [[Total Rekoil (technical)|Total Rekoil]]
+| bonus stage 2
+| visible
+| (13,4)
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| level
+| invisible
+| (63,2), (119,11)
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| level
+| visible
+| (123,11)
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| warp room
+| visible
+| (17,2)
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| level
+| invisible
+| (24,47), (56,51)
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| level
+| visible
+| (59,21)
+|-
+| [[Jetty Jitters (technical)|Jetty Jitters]]
+| level
+| invisible
+| (3,7)
+|-
+| [[Black Ice Blitz (technical)|Black Ice Blitz]]
+| level
+| visible
+| (123,4)
+|-
+| [[Rocketeer Rally (technical)|Rocketeer Rally]]
+| level
+| visible
+| (24,98)
+|-
+| [[Polar Pitfalls (technical)|Polar Pitfalls]]
+| level
+| visible
+| (211,6), (211,7), (71,9)
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| level
+| visible
+| (9,11), (39,12)
+|-
+| [[Redwood Rampage (technical)|Redwood Rampage]]
+| bonus stage 2
+| visible
+| (3,20)
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| level
+| visible
+| (33,7)
+|-
+| [[Tropical Tightropes (technical)|Tropical Tightropes]]
+| level
+| visible
+| (33,10)
+|-
+| [[Clifftop Critters (technical)|Clifftop Critters]]
+| level
+| visible
+| (21,2), (2,58), (21,80), (2,109)
+|-
+| [[Rickety Rapids (technical)|Rickety Rapids]]
+| level
+| visible
+| (66,17), (73,50), (75,50)
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| level
+| visible
+| (28,37)
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| bonus stage 2
+| visible
+| (3,2)
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| level
+| visible
+| (42,2)
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| level
+| visible
+| (42,14), (25,22), (52,49)
+|-
+| [[Ghoulish Grotto (technical)|Ghoulish Grotto]]
+| bonus stage 1
+| visible
+| (8,3)
+|}
+
+== Differences between builds ==
+
+In the English prototype four more animation frames of 6 ticks play before the puff of smoke.
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>ExtraLifeBalloonInit</code>
+| <code>03:4545</code>
+| <code>03:4545</code>
+| <code>03:4545</code>
+| <code>03:4545</code>
+| <code>03:4545</code>
+|-
+| <code>ExtraLifeBalloonUpdate</code>
+| <code>03:4562</code>
+| <code>03:4562</code>
+| <code>03:4562</code>
+| <code>03:4562</code>
+| <code>03:4562</code>
+|-
+| <code>BalloonCollectAnim</code>
+| <code>03:459a</code>
+| <code>03:459a</code>
+| <code>03:45a4</code>
+| <code>03:459a</code>
+| <code>03:459a</code>
+|}
+
+== See also ==
+
+* [[Extra Life Balloon]]
+
+[[Category:Technical]]
+[[Category:Items]]

@@ -1,0 +1,221 @@
+[[File:DKL3 DK Barrel.png|thumb|left|The DK Barrel turning]]
+A '''DK Barrel''' brings back the missing Kong in ''[[Donkey Kong Land III]]''. It has the letters DK on its side.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! DK Barrel
+!
+|-
+| Effect
+| The second Kong joins
+|-
+| Number
+| 102 in levels, 1 in bonus stages, 1 in a warp room
+|-
+| Levels
+| All 36 normal levels
+|}
+
+== How it works ==
+
+A Kong only has to touch the barrel. If [[Dixie Kong|Dixie]] or [[Kiddy Kong|Kiddy]] is missing, it breaks and the partner is back. If both Kongs are there, nothing happens and the barrel stays for later.
+
+It also works for an [[Animal Friends|animal friend]]: the animal can then take one more hit.
+
+A new game starts with Dixie alone, so the first DK Barrel is how Kiddy joins.
+
+== Levels ==
+
+{| class="wikitable"
+|-
+! Level
+! style="text-align: right;"| In the level
+! style="text-align: right;"| Bonus stage 1
+! style="text-align: right;"| Warp room
+|-
+| [[Red Wharf]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Seabed Shanty]]
+| style="text-align: right;"| 7
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Ford Knocks]]
+| style="text-align: right;"| 3
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Total Rekoil]]
+| style="text-align: right;"| 3
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Koco Channel]]
+| style="text-align: right;"| 3
+| style="text-align: right;"| -
+| style="text-align: right;"| 1
+|-
+| [[Liftshaft Lottery]]
+| style="text-align: right;"| 3
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Coral Quarrel]]
+| style="text-align: right;"| 6
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Minky Mischief]]
+| style="text-align: right;"| 3
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Jetty Jitters]]
+| style="text-align: right;"| 3
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Black Ice Blitz]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Riverbank Riot]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Miller Instinct]]
+| style="text-align: right;"| 3
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Rocketeer Rally]]
+| style="text-align: right;"| 3
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Vertigo Verge]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Polar Pitfalls]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Surface Tension]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Tundra Blunda]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Redwood Rampage]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Jungle Jeopardy]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Footloose Falls]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Deep Reef Grief]]
+| style="text-align: right;"| 6
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Karbine Kaos]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Simian Shimmy]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Rockface Chase]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Tropical Tightropes]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Clifftop Critters]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Rickety Rapids]]
+| style="text-align: right;"| 4
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Bazuka Bombard]]
+| style="text-align: right;"| 4
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Ugly Ducting]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Stalagmite Frights]]
+| style="text-align: right;"| 3
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Whiplash Dash]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Kuchuka Karnage]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Haunted Hollows]]
+| style="text-align: right;"| 4
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Rainforest Rumble]]
+| style="text-align: right;"| 2
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Barrel Boulevard]]
+| style="text-align: right;"| 3
+| style="text-align: right;"| -
+| style="text-align: right;"| -
+|-
+| [[Ghoulish Grotto]]
+| style="text-align: right;"| 3
+| style="text-align: right;"| 1
+| style="text-align: right;"| -
+|}
+
+== See also ==
+
+* [[DK Barrel (technical)]]
+
+[[Category:Barrels]]

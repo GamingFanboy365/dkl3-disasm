@@ -1,0 +1,28 @@
+[[File:DKL3 Goal Flag.png|thumb|left|The normal flag going up]]
+The '''goal flag''' is the end of every normal level in ''[[Donkey Kong Land III]]''. It is a tall pole with a rope on each side, and touching it raises a flag.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Goal flag
+!
+|-
+| Effect
+| Finishes the level
+|-
+| Number
+| 36, one in each normal level
+|}
+
+== How it works ==
+
+When a Kong touches the pole, the flag goes up, a short tune plays and the level is finished. The Kongs then walk off the screen. The flag does not react while a Kong carries a [[Barrel|barrel]] or a [[Steel Keg]], or stands on a [[Moving Platform|moving platform]].
+
+There are two flags. A pointed one is normal. If the player has already found the [[DK Coin]] and both [[Bonus Coin|Bonus Coins]] of the level, a square flag is raised instead.
+
+Boss levels have no goal flag; they end when the boss is beaten.
+
+== See also ==
+
+* [[Goal Flag (technical)]]
+
+[[Category:Items]]

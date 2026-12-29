@@ -1,0 +1,263 @@
+The '''object system''' runs everything in a level that is not the player or the scenery: enemies, items, barrels, platforms and bosses. Eight objects can be active at once, plus 20 bananas, stars or other collectibles.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Object system
+!
+|-
+| Every frame
+| <code>UpdateObjects</code>, <code>00:14ab</code>
+|-
+| Object slots
+| <code>$C100</code>, 8 x <code>$20</code> bytes
+|-
+| Extra bytes
+| <code>$C2A0</code>, 8 x 8 bytes
+|-
+| Collectibles
+| <code>$C200</code>, 20 x 8 bytes
+|-
+| Definitions
+| <code>ObjectDefinitions</code>, <code>1f:4001</code>, 88 entries
+|-
+| Start routines
+| <code>ObjectInitPointers</code>, <code>03:4001</code>
+|-
+| Update routines
+| <code>ObjectUpdatePointers</code>, <code>03:4106</code>
+|-
+| Names
+| <code>include/constants/objects.inc</code>
+|}
+
+== From the map to a slot ==
+
+# When a level is loaded, every map block with objects gets a byte in the list at <code>$A400</code>. Each bit of it stands for one object of the block, and is set as long as the object is still there. See [[Level format (technical)|Level format]].
+# <code>ScanMapForObjects</code> (<code>00:165d</code>) looks at a column or a row at the edge of the camera, by turns. Blocks with objects go to a queue.
+# <code>ProcessSpawnQueue</code> (<code>00:1760</code>) takes one entry per frame and creates its objects with <code>SpawnMapObject</code> (<code>00:22a8</code>).
+# <code>DespawnFarObjects</code> (<code>00:17c5</code>) checks one slot per frame. An object is removed when it is more than 96 pixels to the left of or above the screen, or more than 255 pixels to the right of or below its top left corner. Its bit stays set, so that it comes back later.
+# A defeated or collected object clears its bit and does not come back until the level is loaded again.
+
+Code can also create objects with <code>SpawnObject</code> (<code>00:249f</code>): number in A, x in BC, y in DE.
+
+An object that finds no free slot, or no room for its tiles, does not appear.
+
+== Definitions ==
+
+Each of the 88 objects has four bytes: units of sprite tiles, start type, first update type, 0. A type is an index into the two pointer tables in bank <code>03</code>, which have 87 entries of three bytes (bank, address high byte first). <code>OBJ_</code> names are for objects, <code>OBJTYPE_</code> names for types.
+
+The start routine reads the parameters from the group record in the level data. Common sets are:
+
+{| class="wikitable"
+|-
+! Objects
+! Parameters
+|-
+| Walkers such as [[Sneek (technical)|Sneek]]
+| Facing; mode 0 no limits, 1 limits, 2 limits and physics, 3 edges only; left limit; right limit
+|-
+| Up and down movers
+| Facing; collision; upper limit; lower limit; speed up; speed down
+|-
+| Coins
+| 0 Bear Coin, 1 Bonus Coin, 2 DK Coin, 3 watch
+|-
+| [[Bonus Barrel (technical)|Bonus Barrel]]
+| 0 or 1 bonus stage, 2 warp; <code>$80</code> added: hidden at first
+|-
+| [[Animal Barrel (technical)|Animal Barrel]]
+| Low digit character, high digit facing
+|}
+
+Limits are in blocks from the place where the object starts.
+
+== A slot ==
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Offset
+! Contents
+|-
+| style="text-align: right;"| <code>$00</code>
+| Address of its byte in the list at <code>$A400</code>, high byte first. <code>$FF</code>: the slot is free
+|-
+| style="text-align: right;"| <code>$02</code>
+| Number of its bit
+|-
+| style="text-align: right;"| <code>$08</code>
+| First sprite tile
+|-
+| style="text-align: right;"| <code>$09</code>
+| X, high byte first
+|-
+| style="text-align: right;"| <code>$0B</code>
+| Y, high byte first
+|-
+| style="text-align: right;"| <code>$0D</code>
+| Flags; bit 0 facing left
+|-
+| style="text-align: right;"| <code>$0E</code>
+| Frame; bit 7: tiles already asked for
+|-
+| style="text-align: right;"| <code>$0F</code>
+| [[Metasprite format (technical)|Sprite]]
+|-
+| style="text-align: right;"| <code>$10</code>
+| Fractions of x and y
+|-
+| style="text-align: right;"| <code>$12</code>
+| Target speed x, y
+|-
+| style="text-align: right;"| <code>$14</code>
+| Speed x, y
+|-
+| style="text-align: right;"| <code>$16</code>
+| Bit 0 collides with the map, bit 1 gravity, bit 3 stays as long as its starting place is near; high nibble: [[Collision (technical)|contact type]]
+|-
+| style="text-align: right;"| <code>$17</code>
+| Contact flags: what has hit it
+|-
+| style="text-align: right;"| <code>$18</code>
+| Slope below
+|-
+| style="text-align: right;"| <code>$19</code>
+| Contact with the map
+|-
+| style="text-align: right;"| <code>$1A</code>
+| Address in the animation script
+|-
+| style="text-align: right;"| <code>$1C</code>
+| Frames left for this picture
+|-
+| style="text-align: right;"| <code>$1D</code>
+| Loop counter
+|-
+| style="text-align: right;"| <code>$1E</code>
+| Update type
+|-
+| style="text-align: right;"| <code>$1F</code>
+| State or parameter; with bit 7 set the object is never removed for being far away
+|}
+
+The meaning of the eight extra bytes depends on the object.
+
+== Update ==
+
+<code>RunObjects</code> (<code>00:191f</code>) goes through the slots. For each object it
+
+# calls the update routine of its type,
+# runs the animation script,
+# moves the speed toward the target,
+# moves the object and tests the map if bit 0 of <code>$16</code> is set.
+
+Speeds are in 1/16 pixel per frame. The x speed closes 1/8 of the gap to the target in each frame. The y speed changes by at most 3. Gravity adds <code>$46</code> to the target, so a falling object ends at 70/16 or about 4.4 pixels per frame.
+
+== Animation scripts ==
+
+A byte below <code>$80</code> shows a picture: frame x 4 + (ticks - 3), so a picture can stay for 3 to 6 frames. Other bytes are commands:
+
+{| class="wikitable"
+|-
+! Byte
+! Arguments
+! Meaning
+|-
+| <code>80</code>
+| address
+| Go on there
+|-
+| <code>81</code>
+| sprite
+| Change the sprite
+|-
+| <code>82</code>
+| x, y
+| Target speed
+|-
+| <code>83</code>
+| address
+| Loop until the counter is 0
+|-
+| <code>84</code>
+| count
+| Set the loop counter
+|-
+| <code>85</code>
+| state
+| Set byte <code>$1F</code>
+|-
+| <code>90</code>
+|
+| Turn around
+|-
+| <code>91</code>
+| x
+| Speed x
+|-
+| <code>93</code>
+| value, address
+| Go on there if the timer has run out
+|-
+| <code>95</code>
+|
+| Stop at this picture
+|-
+| <code>96</code>
+|
+| Remove the object
+|-
+| <code>97</code>
+| y
+| Speed y
+|-
+| <code>98</code>
+| time
+| Set the timer
+|-
+| <code>99</code>
+|
+| Skip the next picture unless the timer has run out
+|-
+| <code>9A</code>
+|
+| Give an extra life
+|-
+| <code>9C</code>
+| n
+| Wait 3 + n frames
+|-
+| <code>9E</code>
+|
+| No more collision with the map
+|-
+| <code>9F</code>
+| channel, number
+| Sound effect
+|}
+
+Addresses are high byte first.
+
+== Sprite tiles ==
+
+VRAM has room for 12 units of ten tiles. Each object asks for as many units as its definition says, up to four. <code>AllocSpriteTiles</code> (<code>00:26a0</code>) looks for free units next to each other.
+
+== Collectibles ==
+
+Bananas and stars have a small table of their own, because there can be many. An entry holds the list address, the bit, x, y and a flag. <code>CheckCollectibles</code> (<code>00:14cb</code>) tests five of the 20 entries per frame against the player, so each is tested every fourth frame. All of them show the same picture at the same time.
+
+== Bosses ==
+
+In boss levels slot 0 belongs to the boss and is never removed for being far away.
+
+== Differences between versions ==
+
+The system is the same in all builds. In US v1.1 and the Japanese builds the update routine of [[Koin (technical)|Koin]] and some parameters differ, see [[Version differences (technical)|Version differences]].
+
+== See also ==
+
+* [[Level format (technical)|Level format]]
+* [[Collision (technical)|Collision]]
+* [[Metasprite format (technical)|Metasprite format]]
+
+[[Category:Technical]]
+[[Category:Engine]]

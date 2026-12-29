@@ -1,0 +1,255 @@
+'''Stalagmite Frights''' is stage <code>$18</code> in the code of ''Donkey Kong Land III''. This page lists what the ROM stores about it. For a description of the level, see [[Stalagmite Frights]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Stalagmite Frights
+!
+|-
+| World
+| [[Tin Can Valley (technical)|Tin Can Valley]], map point 8
+|-
+| Level ID
+| <code>$18</code>
+|-
+| Header
+| <code>LevelHeader_StalagmiteFrights</code>, <code>10:4308</code>
+|-
+| Map
+| <code>Map_StalagmiteFrights</code>, <code>18:7863</code>
+|-
+| Size
+| 99 x 40 blocks (3168 x 1280 pixels)
+|-
+| Tileset
+| <code>Cave</code>
+|-
+| Song
+| <code>$16</code>, <code>SONG_CAVE</code>
+|-
+| Flags
+| <code>$00</code>
+|-
+| Water line
+| none
+|-
+| Start
+| (2,21)
+|-
+| Checkpoint
+| (96,20)
+|-
+| Deadly depth
+| <code>$0520</code> pixels
+|}
+
+Positions are blocks of 32 x 32 pixels, counted from the top left corner, starting at (0,0). All data is for US v1.0.
+
+== Items ==
+
+{| class="wikitable"
+|-
+! Item
+! Where
+|-
+| Letter K
+| (15,13)
+|-
+| Letter O
+| (75,13)
+|-
+| Letter N
+| (48,20)
+|-
+| Letter G
+| (78,32)
+|-
+| Bear coin
+| (81,20)
+|-
+| DK coin
+| (29,18), on Koin's lid
+|-
+| Single bananas
+| 87
+|}
+
+== Enemies ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Bristles
+| style="text-align: right;"| 7
+| (23,6), (6,12), (50,24), (46,25), (64,25), (45,38), (51,38)
+|-
+| Buzz
+| style="text-align: right;"| 14
+| (69,3), (62,11), (69,11), (75,11), (82,11), (85,11), (65,12), (91,12), (41,19), (85,21), (88,21), (41,22), (81,22), (6,30)
+|-
+| Buzz (vertical)
+| style="text-align: right;"| 14
+| (72,5), (54,9), (71,13), (79,13), (86,14), (63,30), (64,32), (51,34), (63,34), (40,35), (68,35), (25,36), (28,36), (35,36)
+|-
+| Koin
+| style="text-align: right;"| 1
+| (29,18)
+|-
+| Krimp
+| style="text-align: right;"| 1
+| (47,8)
+|-
+| Krumple
+| style="text-align: right;"| 4
+| (29,7), (41,7), (24,30), (79,36)
+|-
+| Kuchuka
+| style="text-align: right;"| 1
+| (96,33)
+|-
+| Re-Koil
+| style="text-align: right;"| 11
+| (10,4), (14,4), (19,5), (81,5), (66,6), (8,21), (55,23), (77,25), (69,26), (30,31), (10,33)
+|-
+| Sneek
+| style="text-align: right;"| 6
+| (58,13), (20,21), (15,22), (61,24), (57,32), (86,35)
+|}
+
+== Barrels and other objects ==
+
+{| class="wikitable"
+|-
+! Object
+! style="text-align: right;"| Count
+! Where
+|-
+| Animal Barrel
+| style="text-align: right;"| 2
+| (55,7) Squitter; (93,21) Squitter
+|-
+| Barrel Cannon
+| style="text-align: right;"| 9
+| (3,5), (94,13), (96,15), (4,27), (20,29), (4,30), (52,30), (18,31), (20,32)
+|-
+| Blinking Barrel Cannon
+| style="text-align: right;"| 10
+| (89,6), (3,9), (10,11), (63,33), (52,35), (40,36), (68,36), (25,37), (28,37), (35,37)
+|-
+| Bonus Barrel
+| style="text-align: right;"| 2
+| (64,3) bonus stage 1; (8,27) bonus stage 2
+|-
+| Booster Barrel
+| style="text-align: right;"| 1
+| (22,19)
+|-
+| DK Barrel
+| style="text-align: right;"| 3
+| (13,20), (84,22), (9,31)
+|-
+| Goal Flag
+| style="text-align: right;"| 1
+| (98,34)
+|-
+| Invisible No Animal Sign
+| style="text-align: right;"| 2
+| (48,5), (35,16)
+|-
+| No Animal Sign
+| style="text-align: right;"| 3
+| (48,8), (35,19), (37,27)
+|-
+| Star Barrel
+| style="text-align: right;"| 1
+| (96,20)
+|-
+| Steel Keg
+| style="text-align: right;"| 1
+| (38,18)
+|}
+
+== Bonus stages ==
+
+{| class="wikitable"
+|-
+! Stage
+! Goal
+! style="text-align: right;"| Time
+! Size
+! Entrance
+! Bonus coin
+|-
+| <code>StalagmiteFrights_Bonus1</code>
+| Find the Token
+| style="text-align: right;"| 20
+| 30 x 9
+| (64,3)
+| (29,6)
+|-
+| <code>StalagmiteFrights_Bonus2</code>
+| Find the Token
+| style="text-align: right;"| 30
+| 22 x 15
+| (8,27)
+| (3,4)
+|}
+
+The time is counted in steps of 64 frames, a little over a second each.
+
+* Bonus stage 1 holds: 6 Kopter.
+* Bonus stage 2 holds: 2 Barrel Cannon, 3 Blinking Barrel Cannon, 5 Buzz (vertical).
+
+== Differences between versions ==
+
+* '''Bonus stage 2, English prototype to v1.0:''' bonus coin moved one block.
+* The Japanese versions have the same map and objects as v1.1.
+* The Japanese name is おばけタルのどうくつ (&quot;Cave of the Ghost Barrels&quot;).
+
+{| class="wikitable"
+|-
+! Build
+! Header
+! Map
+|-
+| US v1.0
+| <code>10:4308</code>
+| <code>18:7863</code>
+|-
+| US v1.1
+| <code>10:4308</code>
+| <code>18:7863</code>
+|-
+| English prototype
+| <code>10:4308</code>
+| <code>18:7864</code>
+|-
+| Japanese prototype
+| <code>10:4308</code>
+| <code>18:7863</code>
+|-
+| Japanese release
+| <code>10:430a</code>
+| <code>18:7863</code>
+|}
+
+== Notes ==
+
+* Six of the ten [[Blinking Barrel Cannon (technical)|Blinking Barrel Cannons]] have 0 as their first argument and always fire up. The other four, at (89,6), (3,9), (52,35) and (63,33), have <code>$FF</code> and pick a new direction at random every 128 frames. The second argument selects one of the sets in <code>RandomCannonDirections</code> (<code>03:66b5</code>).
+* Two [[No Animal Sign (technical)|No Animal Signs]], at (48,5) and (35,16), are invisible. Each stands above a visible one, so that Squitter cannot pass over the sign on webs.
+
+== Pictures ==
+
+<code>python3 tools/extract_assets.py --only levels us</code> writes the map to <code>assets/us/levels/main/24_StalagmiteFrights.png</code>.
+
+== See also ==
+
+* [[Stalagmite Frights]], the player's article
+* [[Level format (technical)|Level format]]
+* Version differences
+
+[[Category:Technical]]
+[[Category:Levels]]
+[[Category:Tin Can Valley]]

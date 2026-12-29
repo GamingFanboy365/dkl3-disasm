@@ -1,0 +1,194 @@
+The '''moving platform''' is object type <code>$1F</code>, called <code>MillPlatform</code> in the code. For a description, see [[Moving Platform]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Moving platform
+!
+|-
+| Object type
+| <code>$1F</code>, <code>OBJTYPE_MILL_PLATFORM</code>
+|-
+| Start routine
+| <code>MillPlatformInit</code>, <code>03:56aa</code>
+|-
+| Update routine
+| <code>MillPlatformUpdate</code>, <code>03:56c8</code>
+|-
+| Sprite
+| <code>$0C</code>
+|-
+| Hit type
+| 8, platform
+|-
+| Hit box
+| <code>hitbox 10, 7, 5, 2</code>
+|}
+
+== Movement ==
+
+The object uses the general vertical patrol. Parameters 2 and 3 are the highest and lowest row relative to the start, as signed blocks of 32 pixels. Parameters 4 and 5 are the two speeds, always <code>-$10</code> and <code>+$10</code>, 1 pixel per frame. Parameter 0 is 1 in all of them.
+
+<code>CheckPlatformContact</code> (<code>00:0fdc</code>) lets the player stand on objects of hit type 8 when the feet are close to the top and the player does not rise. It stores the slot in <code>wPlatformSlot</code> and sets <code>wPlatformTimer</code> to 4 frames.
+
+{| class="wikitable"
+|-
+! Level
+! Stage
+! Range in blocks
+! Position
+|-
+| [[Total Rekoil (technical)|Total Rekoil]]
+| level
+| -2 to 2
+| (53,5), (52,9), (4,14), (3,17), (4,19), (18,32), (17,35)
+|-
+| [[Total Rekoil (technical)|Total Rekoil]]
+| level
+| -1 to 1
+| (28,23)
+|-
+| [[Total Rekoil (technical)|Total Rekoil]]
+| level
+| -5 to 1
+| (53,47)
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| level
+| -1 to 1
+| (3,13)
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| level
+| -2 to 2
+| (70,15), (2,18), (70,26), (6,48)
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| level
+| -5 to 1
+| (70,22)
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| level
+| -2 to 5
+| (38,26)
+|-
+| [[Liftshaft Lottery (technical)|Liftshaft Lottery]]
+| level
+| -4 to 2
+| (3,40), (7,53), (72,63)
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| level
+| -2 to 2
+| (24,10)
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| level
+| -1 to 1
+| (25,13)
+|-
+| [[Miller Instinct (technical)|Miller Instinct]]
+| level
+| -5 to 1
+| (26,106)
+|-
+| [[Karbine Kaos (technical)|Karbine Kaos]]
+| level
+| -4 to 4
+| (15,22), (14,24)
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| level
+| -2 to 2
+| (8,44)
+|-
+| [[Bazuka Bombard (technical)|Bazuka Bombard]]
+| level
+| -1 to 1
+| (6,46), (68,60), (67,64)
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| level
+| -1 to 1
+| (36,19), (68,31)
+|-
+| [[Kuchuka Karnage (technical)|Kuchuka Karnage]]
+| level
+| -2 to 2
+| (65,31), (71,31)
+|-
+| [[Barrel Boulevard (technical)|Barrel Boulevard]]
+| level
+| -1 to 1
+| (53,17), (9,39), (12,64)
+|}
+
+== Vertical mover ==
+
+Object type <code>$34</code> (<code>OBJTYPE_VERTICAL_MOVER</code>, <code>VerticalMoverInit</code>, <code>03:5fff</code>) makes the same patrol with sprite <code>$19</code>, a small ribbed shape drawn on a rope. Its hit type is <code>$0D</code>, and <code>CollidePlayerWithObject</code> skips that type, so it has no effect on the player. What it is meant to be is not known.
+
+{| class="wikitable"
+|-
+! Level
+! Stage
+! Range in blocks
+! Position
+|-
+| [[Minky Mischief (technical)|Minky Mischief]]
+| level
+| -2 to 2
+| (67,26), (11,29)
+|-
+| [[Simian Shimmy (technical)|Simian Shimmy]]
+| level
+| -2 to 2
+| (30,17), (6,23)
+|}
+
+== Differences between builds ==
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>MillPlatformInit</code>
+| <code>03:56aa</code>
+| <code>03:56aa</code>
+| <code>03:56af</code>
+| <code>03:56aa</code>
+| <code>03:56aa</code>
+|-
+| <code>MillPlatformUpdate</code>
+| <code>03:56c8</code>
+| <code>03:56c8</code>
+| <code>03:56cd</code>
+| <code>03:56c8</code>
+| <code>03:56c8</code>
+|-
+| <code>VerticalMoverInit</code>
+| <code>03:5fff</code>
+| <code>03:5fff</code>
+| <code>03:5fff</code>
+| <code>03:5fff</code>
+| <code>03:5fff</code>
+|-
+| <code>VerticalMoverUpdate</code>
+| <code>03:6016</code>
+| <code>03:6016</code>
+| <code>03:6016</code>
+| <code>03:6016</code>
+| <code>03:6016</code>
+|}
+
+== See also ==
+
+* [[Moving Platform]]
+* [[Object system (technical)|Object System]]
+
+[[Category:Technical]]
+[[Category:Objects]]

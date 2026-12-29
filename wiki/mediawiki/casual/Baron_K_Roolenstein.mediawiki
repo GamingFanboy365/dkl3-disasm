@@ -1,0 +1,135 @@
+[[File:DKL3 Baron K. Roolenstein.png|thumb|left|The drawings of Baron K. Roolenstein in the game]]
+'''Baron K. Roolenstein''', better known as King K. Rool, is the leader of the Kremlings and the last boss of ''[[Donkey Kong Land III]]''. The Kongs fight him twice: in the [[K. Rool Duel]] at the end of [[Tin Can Valley]], and in [[K. Rool's Last Stand]] at the end of [[The Lost World]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Baron K. Roolenstein
+!
+|-
+| Kind
+| Boss
+|-
+| Also called
+| King K. Rool
+|-
+| First fight
+| [[K. Rool Duel]]
+|-
+| Second fight
+| [[K. Rool's Last Stand]]
+|-
+| Hits needed
+| 4 in each fight
+|-
+| Weak to
+| Thrown barrels
+|-
+| Name in the cast list
+| K.ROOL
+|}
+
+He is a large Kremling in a light coat and dark gloves. He wears a pack on his back and flies through the air during both fights. The name Baron K. Roolenstein appears in Nintendo's description of the game; the game itself only ever writes &quot;K. Rool&quot;.
+
+== Story ==
+
+K. Rool guards the way to [[The Lost World]] and speaks to the player there. If the Kongs have too few [[DK Coin|DK Coins]], he mocks them:
+
+<blockquote>THINK YOU CAN GET INTO THE LOST WORLD WITH THAT MANY DK COINS? HA! THINK AGAIN, NUMBSKULL!
+</blockquote>
+With enough of them he lets the Kongs pass, sure that they will never catch him. For the last fight he sets another condition: &quot;Come back with six watches and all the DK Coins.&quot;
+
+After the second fight he gives up, for now:
+
+<blockquote>I DON'T BELIEVE IT, YOU PESKY KONGS HAVE BEATEN ME AGAIN... TAKE MY SIX WATCHES AND SEE IF YOU CAN BEAT THE TIME TRIAL.
+</blockquote>
+This opens [[Time Attack]].
+
+== K. Rool Duel ==
+
+The first fight takes place in a small closed room with a flat floor. K. Rool flies from one side of the room to the other and shoots bolts of lightning that travel in a straight line. Touching him or a bolt hurts.
+
+At the end of each round he drops a [[Barrel|barrel]] a little to the right of the middle. That is the moment to strike: only after the barrel has appeared can he be hurt.
+
+{| class="wikitable"
+|-
+! Round
+! What he does before the barrel appears
+|-
+| 1
+| Flies across high up, shoots, flies back, shoots. A Kong standing on the floor is not hit
+|-
+| 2
+| Flies across, then shoots three bolts, each lower and slower than the one before. He does this twice
+|-
+| 3
+| Flies across twice, then shoots three low bolts, each slower than the last
+|-
+| 4
+| Flies across, then shoots one high, two low and one high bolt. He does this twice and flies across once more
+|}
+
+=== How to win ===
+
+# In the first round, stay on the floor and wait.
+# Pick up the barrel, let K. Rool come into line and throw it at him.
+# After a hit he is thrown around the room. Stay away from him until he has left at the top.
+# In the later rounds, jump over the low bolts and stay down for the high ones.
+
+If the barrel misses, the round starts again and brings a new one. Four hits end the fight. After it come the ending and the [[Credits|credits]].
+
+== K. Rool's Last Stand ==
+
+K. Rool lets the Kongs in only when they have all 42 [[DK Coin|DK Coins]] and six [[Watch|watches]]. The arena is a cave with a pit at each side of the floor, and falling in is deadly.
+
+This time he also throws bombs in arcs. They explode where they land.
+
+{| class="wikitable"
+|-
+! Round
+! What he does before the barrel appears
+|-
+| 1
+| Flies across twice, first high and then low, and throws two bombs. Then he flies across again and throws two more
+|-
+| 2
+| Flies across and throws five bombs at different distances. He does this twice, the second time after a low flight
+|-
+| 3
+| Flies across low twice, then shoots six bolts: two low, two higher, two low. He does this again after another flight
+|-
+| 4
+| Throws bombs from changing heights between his flights, with two bolts near the end
+|}
+
+=== How to win ===
+
+The rule is the same: dodge until the barrel appears near the middle, then pick it up and throw it at K. Rool. Take care not to be pushed into a pit. His low flights have to be jumped over.
+
+Four hits are needed here too, but the fourth is not quite the end. He throws two more bombs, flies across once more and throws another two. Keep dodging until he is beaten.
+
+== After the fights ==
+
+Each fight gives a [[Bonus Coin]] the first time it is won. Once that has been collected, a later win gives a [[Bear Coin]] instead.
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| クルール
+| K. Rool
+|}
+
+The Japanese stage names mean &quot;Showdown!! K. Rool&quot; and &quot;Final Showdown!! K. Rool&quot;.
+
+== See also ==
+
+* [[Enemies]]
+* [[Baron K. Roolenstein (technical)]]
+
+[[Category:Bosses]]
+[[Category:Characters]]

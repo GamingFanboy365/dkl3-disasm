@@ -1,0 +1,215 @@
+'''Enguarde''' is character <code>$04</code>, the only one that stays below the water line. For a description, see [[Enguarde]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Enguarde
+!
+|-
+| Character number
+| <code>$04</code>
+|-
+| State handlers
+| <code>EnguardeStateHandlers</code>, <code>02:4258</code>
+|-
+| Animations
+| <code>EnguardeStateAnims</code>, <code>02:42b0</code>
+|-
+| Parameters
+| <code>CharacterParams</code>, <code>02:4041</code>
+|-
+| Sprites
+| <code>$61</code>
+|}
+
+== States ==
+
+{| class="wikitable"
+|-
+! State
+! Name
+! Handler
+! Address
+! Animation
+|-
+| <code>$00</code>
+| Swim
+| <code>EnguardeState_Swim</code>
+| <code>02:4315</code>
+| <code>EnguardeAnim_Swim</code>
+|-
+| <code>$01</code>
+| Turn
+| <code>EnguardeState_Turn</code>
+| <code>02:43d0</code>
+| <code>EnguardeAnim_Turn</code>
+|-
+| <code>$02</code>
+| Stab
+| <code>EnguardeState_Stab</code>
+| <code>02:43f3</code>
+| <code>EnguardeAnim_Stab</code>
+|-
+| <code>$03</code>
+| Swim
+| <code>EnguardeState_Swim</code>
+| <code>02:4315</code>
+| <code>EnguardeAnim_Swim</code>
+|-
+| <code>$04</code>
+| Stab
+| <code>EnguardeState_Stab</code>
+| <code>02:43f3</code>
+| <code>EnguardeAnim_StabAlt</code>
+|-
+| <code>$14</code>
+| Defeated
+| <code>PlayerState_Defeated</code>
+| <code>02:54a5</code>
+| <code>EnguardeAnim_Defeated</code>
+|-
+| <code>$15</code>
+| Bounce
+| <code>PlayerState_Bounce</code>
+| <code>02:54c5</code>
+| <code>EnguardeAnim_BounceLaunched</code>
+|-
+| <code>$16</code>
+| Turn
+| <code>EnguardeState_Turn</code>
+| <code>02:43d0</code>
+| <code>EnguardeAnim_KnockbackSwap</code>
+|-
+| <code>$17</code>
+| In Barrel
+| <code>PlayerState_InBarrel</code>
+| <code>02:551d</code>
+| <code>PlayerAnim_InBarrel</code>
+|-
+| <code>$18</code>
+| Launched
+| <code>SwimmerFlierState_Launched</code>
+| <code>02:4227</code>
+| <code>EnguardeAnim_BounceLaunched</code>
+|-
+| <code>$23</code>
+| Swim
+| <code>EnguardeState_Swim</code>
+| <code>02:4315</code>
+| <code>EnguardeAnim_Swim</code>
+|-
+| <code>$2B</code>
+| Turn
+| <code>EnguardeState_Turn</code>
+| <code>02:43d0</code>
+| <code>EnguardeAnim_KnockbackSwap</code>
+|}
+
+== Movement ==
+
+{| class="wikitable"
+|-
+! Movement
+! Value
+! style="text-align: right;"| Pixels per frame
+|-
+| Forward
+| <code>$1E</code>
+| style="text-align: right;"| 1.9
+|-
+| Up / down
+| <code>$1E</code>
+| style="text-align: right;"| 1.9
+|-
+| Stab
+| <code>$23</code>
+| style="text-align: right;"| 2.2
+|}
+
+<code>EnguardeState_Swim</code> moves the Y speed by one unit per frame toward the target and stops at the water surface.
+
+== Stab ==
+
+A starts state <code>$02</code>, <code>EnguardeState_Stab</code> (<code>02:43f3</code>). The animation has four frames of 3 ticks to draw back and then moves forward at <code>$23</code>. The player counts as attacking only in this phase. Vertical control stays active.
+
+State <code>$04</code> is a second stab that nothing starts. It has no wind-up and a speed of <code>$3F</code>. Forced in an emulator, it goes about twice as far.
+
+== Barrels ==
+
+{| class="wikitable"
+|-
+! Level
+! Stage
+! Position
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| level
+| (4,9), (42,34)
+|-
+| [[Seabed Shanty (technical)|Seabed Shanty]]
+| bonus stage 1
+| (11,7)
+|-
+| [[Ford Knocks (technical)|Ford Knocks]]
+| level
+| (6,9)
+|-
+| [[Koco Channel (technical)|Koco Channel]]
+| bonus stage 1
+| (9,8)
+|-
+| [[Barbos's Bastion (technical)|Barbos's Bastion]]
+| level
+| (3,3)
+|-
+| [[Coral Quarrel (technical)|Coral Quarrel]]
+| level
+| (61,34)
+|-
+| [[Deep Reef Grief (technical)|Deep Reef Grief]]
+| level
+| (48,15)
+|}
+
+Three of the barrels, in the two bonus stages and in Coral Quarrel, make Enguarde face left (<code>$14</code> instead of <code>$04</code>).
+
+== Differences between builds ==
+
+{| class="wikitable"
+|-
+! Label
+! US v1.0
+! US v1.1
+! English prototype
+! Japanese prototype
+! Color release
+|-
+| <code>EnguardeStateHandlers</code>
+| <code>02:4258</code>
+| <code>02:4258</code>
+| <code>02:4246</code>
+| <code>02:4258</code>
+| <code>02:4258</code>
+|-
+| <code>EnguardeState_Swim</code>
+| <code>02:4315</code>
+| <code>02:4315</code>
+| <code>02:4303</code>
+| <code>02:4315</code>
+| <code>02:4315</code>
+|-
+| <code>EnguardeState_Stab</code>
+| <code>02:43f3</code>
+| <code>02:43f3</code>
+| <code>02:43e1</code>
+| <code>02:43f3</code>
+| <code>02:43f3</code>
+|}
+
+== See also ==
+
+* [[Enguarde]]
+* [[Animal Friends (technical)|Animal Friends]]
+* [[Player engine (technical)|Player Engine]]
+
+[[Category:Technical]]
+[[Category:Animal friends]]

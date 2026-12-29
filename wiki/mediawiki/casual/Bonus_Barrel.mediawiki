@@ -1,0 +1,60 @@
+[[File:DKL3 Bonus Barrel.png|thumb|left|The Bonus Barrel (B) and the Warp Barrel (W)]]
+A '''Bonus Barrel''' is the entrance to a [[Bonus stage|bonus stage]] in ''[[Donkey Kong Land III]]''. It is marked with a B.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Bonus Barrel
+!
+|-
+| Effect
+| Leads to a bonus stage
+|-
+| Number
+| 72, two in each normal level
+|-
+| Invisible
+| 7
+|}
+
+== How it works ==
+
+A Kong jumps into the barrel and the bonus stage begins. After the stage, won or lost, the Kongs come back to a place in the level near the barrel. The barrel can be used again, but the [[Bonus Coin]] counts only once.
+
+An [[Animal Friends|animal friend]] can enter too, and is still that animal after the stage.
+
+Most Bonus Barrels are off the main path. 7 of them are invisible until a Kong touches them:
+
+{| class="wikitable"
+|-
+! Level
+! style="text-align: right;"| Bonus stage
+|-
+| [[Total Rekoil]]
+| style="text-align: right;"| 1
+|-
+| [[Black Ice Blitz]]
+| style="text-align: right;"| 1
+|-
+| [[Miller Instinct]]
+| style="text-align: right;"| 1
+|-
+| [[Surface Tension]]
+| style="text-align: right;"| 2
+|-
+| [[Tundra Blunda]]
+| style="text-align: right;"| 1
+|-
+| [[Tundra Blunda]]
+| style="text-align: right;"| 2
+|-
+| [[Redwood Rampage]]
+| style="text-align: right;"| 2
+|}
+
+Bonus Barrels do not appear in [[Time Attack]]. A similar barrel with a W is the [[Warp Barrel]].
+
+== See also ==
+
+* [[Bonus Barrel (technical)]]
+
+[[Category:Barrels]]

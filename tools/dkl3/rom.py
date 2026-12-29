@@ -147,7 +147,8 @@ class Rom:
                          water_row=None if h[5] == 0xff else h[5], particles=None if h[6] == 0xff else h[6])
                 if bonus:
                     s.update(type=['Find the Token', 'Collect the Stars', 'Bash the Baddies'][h[7]]
-                             if h[7] < 3 else h[7], time=h[8], count=h[9], start=list(h[10:12]),
+                             if h[7] < 3 else h[7], time=int('%x' % h[8]), count=int('%x' % h[9]),  # both BCD
+                             start=list(h[10:12]),
                              bottom=h[12] << 8 | h[13])
                 else:
                     p = [list(h[7 + 2 * k:9 + 2 * k]) for k in range(5)]

@@ -1391,7 +1391,7 @@ RunPlayerAnimAndPhysics:
 	ld [hl], a
 	ret
 
-; accelerate toward the target X velocity; slope push and wind are added to the target
+; accelerate toward the target X velocity; slope push and, on a rope, the speed of the moving rope are added to the target
 UpdatePlayerXVelocity:
 	ld l, $12
 	ld c, [hl]
@@ -1409,7 +1409,7 @@ UpdatePlayerXVelocity:
 	ld a, [hl]
 	and a, $0c
 	jr z, .l0811
-	ld a, [wLevelWind]
+	ld a, [wRopeSpeed]
 	add a, d
 	ld d, a
 .l0811:

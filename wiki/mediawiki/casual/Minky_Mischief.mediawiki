@@ -1,0 +1,100 @@
+[[File:DKL3 Minky Mischief.png|thumb|left|The whole level with its enemies and items]]
+'''Minky Mischief''' is the second level of [[Primate Plains]] in ''[[Donkey Kong Land III]]''. It takes place in and between the hollow trunks of a row of tall trees, and is named after [[Minky]], who throws acorns there.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Minky Mischief
+!
+|-
+| World
+| [[Primate Plains]]
+|-
+| Setting
+| Hollow trees
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| No
+|-
+| Animal friends
+| [[Squawks]]
+|-
+| Next level
+| [[Jetty Jitters]]
+|}
+
+== Overview ==
+
+The Kongs start at the foot of the first tree on the left. They climb from branch to branch, enter trunks through openings and leave them on the other side, moving to the right from tree to tree. There is no ground between the trees. Inside two of the trunks, a barrel moves up and down along a [[Rope|rope]] and serves as a [[Moving Platform|moving platform]], while Minkys throw from the sides.
+
+The first half has [[Sneek|Sneeks]], [[Buzz|Buzzes]] and [[Nid|Nids]] and ends at the [[Star Barrel]]. After it, an [[Animal Barrel]] turns the Kongs into [[Squawks]]. The next trees are full of Buzzes and have to be flown through. A [[No Animal Sign]] ends the flight before the last climb, and the [[Goal Flag|goal flag]] stands inside the tree on the far right.
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| Between the first and second tree, on the high branch, with two Buzzes above it
+|-
+| O
+| Inside the third tree, on a small ledge above the floor
+|-
+| N
+| In the flight section, between its first two trees, above the upper opening of the first one
+|-
+| G
+| Inside the tree after the No Animal Sign, above an invisible [[Barrel Cannon]] at the bottom
+|}
+
+=== DK Coin ===
+
+[[Koin]] is inside the second tree from the right, above the last rope. From the branch in front of the goal's tree, jump up on the left side: an invisible Barrel Cannon shoots the Kongs up to another one, which shoots them left through the opening to Koin. The [[Steel Keg]] stands on the ledge above Koin.
+
+=== Bear Coins ===
+
+* In the first tree of the flight section, at the left wall, about halfway up
+
+=== Extra lives ===
+
+* In the last tree of the flight section, under the floor. Squawks can reach it from the lower opening of that tree by flying up.
+
+== Bonus stages ==
+
+# '''Collect the Stars!''' (20 seconds) Before the Star Barrel, inside the fourth tree, do not go through the opening on the right but drop down on the left side of the last ledge. The [[Bonus Barrel]] is on the floor below. In the stage, climb the inside of the tree with two Nids, then drop down past the branches on the left to collect all 22 stars.
+# '''Find the Token!''' (40 seconds) In the last tree of the flight section, fly up past three Buzzes. The Bonus Barrel is at the top of the trunk, next to another barrel with Squawks. In the stage, climb ropes and cross branches to reach the [[Bonus Coin]], which lies below the last branch.
+
+== Enemies ==
+
+* [[Bristles]] (2)
+* [[Buzz]] (32)
+* [[Koin]] (1)
+* [[Minky]] (6)
+* [[Nid]] (3)
+* [[Sneek]] (4)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| ミンキーのいたずら
+| Minky's Mischief
+|}
+
+== See also ==
+
+* [[Minky Mischief (technical)]]
+
+[[Category:Levels]]
+[[Category:Primate Plains]]

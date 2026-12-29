@@ -4,7 +4,7 @@ SECTION "Bank 02", ROMX[$4000], BANK[$02]
 Bank02Number:
 	db BANK(@)
 
-; 8 characters x (handler table, animation table), big-endian; entry 6 (Rattly) is 0,0
+; 8 characters x (handler table, animation table), big-endian; entry 6 (an unused snake) is 0,0
 CharacterStateTables:
 	dwbe KiddyStateHandlers
 	dwbe KiddyStateAnims
@@ -5271,7 +5271,7 @@ ENDC
 .l5d2d:
 	ret
 
-; after clearing a new level, injects the d-pad direction from the auto-walk table into wHeldButtons
+; after a level is completed for the first time (both bonuses and DK Coin) or a boss is beaten, injects the d-pad direction from the auto-walk table into wHeldButtons
 QueueMapAutoWalk:
 	xor a, a
 	ld [wDEA1], a
@@ -5934,7 +5934,7 @@ ENDC
 	ld b, a
 	ret
 
-; for each of the 7 maps ANDs bits 6 and 1 of every node into SRAM $a30d+map (bosses are exempt from the DK coin bit)
+; for each of the 7 maps ANDs bits 6 and 1 of every node into SRAM $a30d+map (bosses are exempt from the DK coin bit); this clears bit 0
 UpdateWorldCompletionFlags:
 	xor a, a
 	ld [wTemp2], a
@@ -6198,32 +6198,32 @@ MapAutoWalkTables:
 	db $62, $a5, $62, $ae, $62, $b7, $62, $c0, $62, $c9, $62, $d2, $62, $db
 ENDC
 
-; joypad direction injected after first clearing node n ($10 right, $20 left, $40 up, $80 down)
+; joypad direction pressed by the game after point n is completed for the first time (both bonuses and DK Coin; boss: beaten) ($10 right, $20 left, $40 up, $80 down)
 MapAutoWalkCapeCodswallop:
 	db $20, $20, $20, $20, $20, $20, $20, $10, $00
 
-; joypad direction injected after first clearing node n ($10 right, $20 left, $40 up, $80 down)
+; joypad direction pressed by the game after point n is completed for the first time (both bonuses and DK Coin; boss: beaten) ($10 right, $20 left, $40 up, $80 down)
 MapAutoWalkPrimatePlains:
 	db $20, $80, $20, $20, $20, $80, $10, $40, $00
 
-; joypad direction injected after first clearing node n ($10 right, $20 left, $40 up, $80 down)
+; joypad direction pressed by the game after point n is completed for the first time (both bonuses and DK Coin; boss: beaten) ($10 right, $20 left, $40 up, $80 down)
 MapAutoWalkBlackforestPlateau:
 	db $40, $40, $10, $10, $10, $10, $10, $10, $00
 
-; joypad direction injected after first clearing node n ($10 right, $20 left, $40 up, $80 down)
+; joypad direction pressed by the game after point n is completed for the first time (both bonuses and DK Coin; boss: beaten) ($10 right, $20 left, $40 up, $80 down)
 MapAutoWalkGreatApeLakes:
 	db $10, $80, $10, $10, $10, $10, $40, $40, $00
 
-; joypad direction injected after first clearing node n ($10 right, $20 left, $40 up, $80 down)
+; joypad direction pressed by the game after point n is completed for the first time (both bonuses and DK Coin; boss: beaten) ($10 right, $20 left, $40 up, $80 down)
 MapAutoWalkTinCanValley:
 	db $10, $10, $80, $80, $10, $10, $10, $10, $00
 
-; joypad direction injected after first clearing node n ($10 right, $20 left, $40 up, $80 down)
+; joypad direction pressed by the game after point n is completed for the first time (both bonuses and DK Coin; boss: beaten) ($10 right, $20 left, $40 up, $80 down)
 MapAutoWalkLostWorld:
 	db $10, $10, $10, $10, $10, $10, $40, $40, $00
 IF _US || _REVA
 
-; joypad direction injected after first clearing node n ($10 right, $20 left, $40 up, $80 down)
+; joypad direction pressed by the game after point n is completed for the first time (both bonuses and DK Coin; boss: beaten) ($10 right, $20 left, $40 up, $80 down)
 MapAutoWalkOverworld:
 	db $40, $40, $10, $10, $80, $00
 
@@ -6242,7 +6242,7 @@ MapNodeCoordTables:
 	db $62, $b3, $62, $c5, $62, $d7, $62, $e9, $62, $fb, $63, $0d, $63, $1f
 ELIF _JPPROTO
 
-; joypad direction injected after first clearing node n ($10 right, $20 left, $40 up, $80 down)
+; joypad direction pressed by the game after point n is completed for the first time (both bonuses and DK Coin; boss: beaten) ($10 right, $20 left, $40 up, $80 down)
 MapAutoWalkOverworld:
 	db $40, $40, $10, $10, $80, $00
 
@@ -6250,7 +6250,7 @@ MapNodeCoordTables:
 	db $62, $bc, $62, $ce, $62, $e0, $62, $f2, $63, $04, $63, $16, $63, $28
 ELIF _JP
 
-; joypad direction injected after first clearing node n ($10 right, $20 left, $40 up, $80 down)
+; joypad direction pressed by the game after point n is completed for the first time (both bonuses and DK Coin; boss: beaten) ($10 right, $20 left, $40 up, $80 down)
 MapAutoWalkOverworld:
 	db $40, $40, $10, $10, $80, $00
 
@@ -8554,7 +8554,7 @@ ENDC
 ; Left/Right moves the cursor, A confirms
 ShopHandleChoice:
 	and a, $7f
-	ld [wLevelWind], a
+	ld [wRopeSpeed], a
 	xor a, a
 	ld [wMenuScrollY], a
 	ld a, [wClimbingOntoRope]
@@ -8612,7 +8612,7 @@ ENDC
 	ld a, [wClockFrames]
 	and a, a
 	jr nz, ShopChoiceDone
-	ld a, [wLevelWind]
+	ld a, [wRopeSpeed]
 	cp a, $00
 	jr z, .l7308
 	cp a, $01

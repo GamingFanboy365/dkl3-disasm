@@ -1,0 +1,142 @@
+[[File:DKL3 Sheepy Shop.png|thumb|left|Inside the shop]]
+The '''Sheepy Shop''' is the shop run by [[Bear]]. There is one in each of the six worlds. The Kongs can play a card game there and buy hints or a trip to another world.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Sheepy Shop
+!
+|-
+| Found in
+| All six worlds
+|-
+| Owner
+| [[Bear]]
+|-
+| Money
+| [[Bear Coin|Bear Coins]]
+|-
+| Prizes
+| [[DK Coin]], [[Watch]]
+|}
+
+== Getting in ==
+
+Anyone may walk in, but Bear plays cards only with Kongs who have found enough [[Bonus Coin|Bonus Coins]]. The coins are only shown, not spent.
+
+{| class="wikitable"
+|-
+! World
+! style="text-align: right;"| Bonus Coins needed
+|-
+| [[Cape Codswallop]]
+| style="text-align: right;"| 8
+|-
+| [[Primate Plains]]
+| style="text-align: right;"| 21
+|-
+| [[Blackforest Plateau]]
+| style="text-align: right;"| 32
+|-
+| [[Great Ape Lakes]]
+| style="text-align: right;"| 45
+|-
+| [[Tin Can Valley]]
+| style="text-align: right;"| 60
+|-
+| [[The Lost World|Lost World]]
+| style="text-align: right;"| 77
+|}
+
+The last number is higher than the 72 [[Bonus stage|bonus stages]], because the five bosses before the Lost World each drop a Bonus Coin as well, the first time they are beaten.
+
+== What Bear offers ==
+
+{| class="wikitable"
+|-
+! Offer
+! style="text-align: right;"| Price
+|-
+| First [[Card matching game|card game]] in this shop
+| style="text-align: right;"| Free
+|-
+| Another card game
+| style="text-align: right;"| 5 Bear Coins
+|-
+| A hint
+| style="text-align: right;"| 2 Bear Coins
+|-
+| Teleport to the [[Northern Kremisphere]] map
+| style="text-align: right;"| 5 Bear Coins
+|}
+
+The teleport is offered once [[Barbos's Bastion]] is cleared. In each shop the card game can win one DK Coin and one Watch. The shops hold 6 of the 42 DK Coins in the game, and all six Watches.
+
+== Hints ==
+
+Every shop has two hints about hidden [[Bonus Barrel|Bonus Barrels]], for two levels of its world. They take turns.
+
+{| class="wikitable"
+|-
+! Level
+! Hint
+|-
+| [[Total Rekoil]]
+| Go to the left and jump into the air
+|-
+| [[Koco Channel]]
+| Find Squitter and head to the left
+|-
+| [[Coral Quarrel]]
+| Below the letter O is the way to go
+|-
+| [[Miller Instinct]]
+| Move away to the right from Koin
+|-
+| [[Tundra Blunda]]
+| From the start go to the left
+|-
+| [[Surface Tension]]
+| Drop down before you spell KO
+|-
+| [[Deep Reef Grief]]
+| Take a right at the letter O
+|-
+| [[Karbine Kaos]]
+| You will need help with this one
+|-
+| [[Rickety Rapids]]
+| Take the fall before you see stars
+|-
+| [[Clifftop Critters]]
+| Find the G and head to the left
+|-
+| [[Whiplash Dash]]
+| Go beyond what you first see
+|-
+| [[Haunted Hollows]]
+| Look above Krusha's head
+|}
+
+== Tips ==
+
+* A turns to the next text. Left leaves the shop, but not right after a card game.
+* Beating the best time of the card game earns five Bear Coins. That pays for another game.
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| クマさんのお店
+| Mr. Bear's Shop
+|}
+
+== See also ==
+
+* [[Sheepy Shop (technical)]]
+
+[[Category:Places and modes]]

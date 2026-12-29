@@ -1,0 +1,78 @@
+[[File:DKL3 Lemguin.png|thumb|left|The drawings of Lemguin in the game]]
+'''Lemguin''' is a penguin that slides over the snow on its belly. Lemguins come one after another in an endless row. The Japanese name of [[Tundra Blunda]] is &quot;Lemguin's Garden&quot;.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Lemguin
+!
+|-
+| Kind
+| Enemy
+|-
+| Beaten by
+| Jumping on it, a thrown barrel, an attack of an animal friend, or rolling or spinning into it from behind
+|-
+| First level
+| [[Polar Pitfalls]]
+|-
+| Appears in
+| 2 levels, 1 bonus stage
+|}
+
+== Behavior ==
+
+Every two seconds a new Lemguin hops out, drops onto its belly and slides away in one direction, always in the same one. It is fast, about twice as fast as a [[Sneek]], and follows the ground up and down. When a wall stops it, it tumbles away.
+
+== How to beat it ==
+
+Jump on the Lemguins as they come, or just jump over them. Rolling or spinning into one from the front hurts. Beating them does not end the row; the only way is to get past the place they come from.
+
+== Levels ==
+
+The numbers are places from which Lemguins keep coming, not single penguins.
+
+{| class="wikitable"
+|-
+! Level
+! World
+! Number
+|-
+| [[Polar Pitfalls]]
+| [[Blackforest Plateau]]
+| 1
+|-
+| [[Tundra Blunda]]
+| [[Blackforest Plateau]]
+| 5
+|}
+
+=== Bonus stages ===
+
+{| class="wikitable"
+|-
+! Bonus stage
+! Number
+|-
+| [[Tundra Blunda]], bonus stage 2
+| 3
+|}
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| レンギン
+| Lemguin
+|}
+
+== See also ==
+
+* [[Enemies]]
+* [[Lemguin (technical)]]
+
+[[Category:Enemies]]

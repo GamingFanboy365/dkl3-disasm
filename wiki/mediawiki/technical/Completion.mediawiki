@@ -1,0 +1,113 @@
+The '''completion''' percentage is computed each time a save file is drawn. It is never stored. For the list of goals, see [[Completion]].
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Completion
+!
+|-
+| Routine
+| <code>DrawCompletion</code>, <code>03:79c2</code>
+|-
+| Level flags
+| <code>sLevelFlags</code>, file offset <code>+$1C</code>
+|-
+| Shop flags
+| <code>sShopFlags</code>, file offset <code>+$16</code>
+|-
+| Map flags
+| <code>sMapFlags</code>, file offset <code>+$0D</code>
+|}
+
+== Level flags ==
+
+One byte per level, in the order of the level numbers:
+
+{| class="wikitable"
+|-
+! style="text-align: right;"| Bit
+! Meaning
+|-
+| style="text-align: right;"| 0
+| Cleared
+|-
+| style="text-align: right;"| 1
+| DK Coin found
+|-
+| style="text-align: right;"| 2
+| Bonus Coin dropped by a boss taken
+|-
+| style="text-align: right;"| 3, 4, 5
+| First, second, third bonus stage cleared
+|-
+| style="text-align: right;"| 6
+| All bonus stages cleared; set at once if the level has none
+|-
+| style="text-align: right;"| 7
+| Kong who cleared it: set for Dixie
+|}
+
+No level has a third bonus stage.
+
+== Sum ==
+
+{| class="wikitable"
+|-
+! Condition
+! style="text-align: right;"| Percent
+|-
+| Levels <code>$00</code>-<code>$23</code>: bit 0
+| style="text-align: right;"| 1
+|-
+| Levels <code>$00</code>-<code>$23</code>: bit 1
+| style="text-align: right;"| 0.5
+|-
+| Levels <code>$00</code>-<code>$23</code>: each of bits 3-5
+| style="text-align: right;"| 0.25
+|-
+| Levels <code>$24</code>-<code>$28</code> (bosses): bit 0
+| style="text-align: right;"| 2
+|-
+| Level <code>$29</code> (K. Rool's Last Stand): bit 0
+| style="text-align: right;"| 4
+|-
+| Shop flags: bit 6, the watch
+| style="text-align: right;"| 1
+|-
+| Shop flags: bit 1, the DK Coin
+| style="text-align: right;"| 0.5
+|-
+| Watch counter <code>hFFB6</code> is <code>$12</code>
+| style="text-align: right;"| 2
+|}
+
+K. Rool's farewell sets the watch counter to <code>$12</code>. The sum of all this is 97 (<code>$61</code>). Only then half the number of beaten [[Time Attack (technical)|Time Attack]] courses is added, up to 103.
+
+== Gates ==
+
+{| class="wikitable"
+|-
+! Gate
+! Test
+|-
+| Lost World
+| <code>hFFB5</code> is at least <code>$35</code>
+|-
+| K. Rool's Last Stand
+| <code>hFFB5</code> is <code>$42</code> and <code>hFFB6</code> is <code>$06</code>
+|}
+
+Both are in <code>WorldMapLoop_2</code> (<code>02:5c19</code>, tests from <code>02:5ce5</code>) and <code>ShowLostWorldScreen</code> (<code>03:7694</code>). All counters are BCD.
+
+== Differences between versions ==
+
+* The English prototype always adds the Time Attack part.
+* The English prototype asks for the watches only at the last gate.
+
+== See also ==
+
+* [[Completion]]
+* [[Save data (technical)|Save data]]
+
+[[Category:Technical]]
+[[Category:Places and modes]]
+[[Category:Game]]

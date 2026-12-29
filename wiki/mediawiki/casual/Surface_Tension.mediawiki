@@ -1,0 +1,104 @@
+[[File:DKL3 Surface Tension.png|thumb|left|The whole level with its enemies and items]]
+'''Surface Tension''' is the fourth level of [[Blackforest Plateau]]. It follows a grassy riverbank, with a second way through the water below.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Surface Tension
+!
+|-
+| World
+| [[Blackforest Plateau]]
+|-
+| Setting
+| Riverbank
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| No
+|-
+| Animal friends
+| None
+|-
+| Next level
+| [[Tundra Blunda]]
+|}
+
+== Overview ==
+
+The path goes to the right over low hills and logs. [[Bristles]], [[Krumple|Krumples]] and [[Krimp|Krimps]] are on the ground, and [[Buzz|Buzzes]] fly over it. Where the bank is interrupted, the Kongs can fall into the river, but this is not dangerous in itself. Two long tunnels run under the ground between the openings, with bananas, a Bear Coin each, and many [[Bounty Bass|Bounty Basses]].
+
+The [[Star Barrel]] stands on the bank in the middle of the level, between two openings. The second half climbs to a plateau and ends with a few low hills with Buzzes.
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| Above the path at the foot of the first big step up
+|-
+| O
+| Above a narrow opening in the bank, after the uphill path with the last of the Krumples
+|-
+| N
+| High in the air over the hollow where Koin stands. The [[Barrel Cannon]] on the left edge of the hollow fires toward it
+|-
+| G
+| Above a dip between the last hills, close to a Buzz
+|}
+
+=== DK Coin ===
+
+[[Koin]] stands in a hollow in the second half of the level. The [[Steel Keg]] is on the high ground to the right of the hollow. Throw it so that it bounces off the side of the hollow and hits Koin from behind.
+
+=== Bear Coins ===
+
+* At the left end of the first underwater tunnel. Drop into the first wide opening after the letter K and swim left.
+* At the right end of the second underwater tunnel, which starts at the openings after the Star Barrel.
+
+== Hint from Bear ==
+
+For 2 Bear Coins, [[Bear]] says in the [[Sheepy Shop]] of this world: &quot;Surface Tension, drop down before you spell KO.&quot; It points to the second bonus stage, just before the letter O.
+
+== Bonus stages ==
+
+# '''Bash the Baddies!''' (15 seconds) The [[Bonus Barrel]] is in the air to the left of the start, over the higher bank. A Krimp and two Buzzes guard the spot. In the stage, bounce on the four [[Knik-Knak|Knik-Knaks]] over the water to defeat them. The [[Bonus Coin]] then appears on the right bank.
+# '''Find the Token!''' (25 seconds) This Bonus Barrel is invisible. It hangs in the narrow opening below the letter O, at the left side. Drop from the left edge instead of jumping for the letter. In the stage, go right over the hills, drop into the water at the end, and swim all the way back to the left past five [[Koco|Kocos]].
+
+== Enemies ==
+
+* [[Bounty Bass]] (12)
+* [[Bristles]] (5)
+* [[Buzz]] (11)
+* [[Koco]] (4)
+* [[Koin]] (1)
+* [[Krimp]] (5)
+* [[Krumple]] (4)
+* [[Lurchin]] (1)
+* [[Sneek]] (2)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| ひょうめんのドキドキ
+| Thrills at the Surface
+|}
+
+== See also ==
+
+* [[Surface Tension (technical)]]
+
+[[Category:Levels]]
+[[Category:Blackforest Plateau]]

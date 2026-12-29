@@ -680,7 +680,7 @@ KrimpDefeatAnim:
 	frame 8, 3
 	anim_end
 
-; type $06: sliding walrus of the ice levels
+; type $06: skating Kremling of the ice levels
 SkiddaInit:
 	ld h, d
 	ld l, e
@@ -4122,7 +4122,7 @@ BountyBassInit:
 	ld c, $02
 	jp SetObjectHitType
 
-; type $20: chases the player
+; type $20: horizontal patrol in water
 BountyBassUpdate:
 	ld h, d
 	ld l, e
@@ -4456,7 +4456,7 @@ LurchinDefeatAnim:
 	frame 11, 3
 	anim_end
 
-; type $25: invisible; arguments: facing, interval mask, object to spawn
+; type $25: invisible; arguments: facing, lifetime of each Bazza (2 bytes), interval mask, first count
 BazzaSpawnerInit:
 	ld h, d
 	ld a, e
@@ -7797,7 +7797,7 @@ KarbineUpdate:
 	ld a, $47
 	call SpawnObject
 	pop hl
-	ld bc, KarbineDefeatAnim
+	ld bc, KarbineFireAnim
 	jp SetObjectScript
 
 ; object animation script, sprite $34
@@ -7813,7 +7813,7 @@ KarbineAnim_Loop:
 	anim_jump KarbineAnim_Loop
 
 ; object animation script, sprite $34
-KarbineDefeatAnim:
+KarbineFireAnim:
 	anim_sprite SPR_KARBINE
 	frame 4, 4
 	frame 5, 4
@@ -8142,7 +8142,7 @@ ArichShotAnim_Loop:
 	frame 3, 4
 	anim_jump ArichShotAnim_Loop
 
-; type $4d: flame fired by KAOS (harmful category 6)
+; type $4d: flame fired by KAOS (hit type 6: pushes the player away, no damage)
 KaosFlameInit:
 	ld h, d
 	ld a, e

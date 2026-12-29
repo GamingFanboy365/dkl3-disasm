@@ -1,0 +1,101 @@
+[[File:DKL3 Tropical Tightropes.png|thumb|left|The whole level with its enemies and items]]
+'''Tropical Tightropes''' is the first level of [[Tin Can Valley]] in ''[[Donkey Kong Land III]]''. It takes place in a jungle where long [[Rope|ropes]] hang between the trees.
+
+{| class="wikitable" style="float:right; margin-left:1em; clear:right"
+|-
+! Tropical Tightropes
+!
+|-
+| World
+| [[Tin Can Valley]]
+|-
+| Setting
+| Jungle
+|-
+| Bonus stages
+| 2
+|-
+| Warp Barrel
+| No
+|-
+| Animal friends
+| None
+|-
+| Next level
+| [[Clifftop Critters]]
+|}
+
+== Overview ==
+
+The Kongs travel from left to right. The ground is broken by wide pits, and the way over them is along ropes that carry the Kongs to the right by themselves. The ropes move faster in the later parts of the level. [[Buzz|Buzzes]] fly up and down across them, so the Kongs have to hold back or hurry to slip past. [[Re-Koil|Re-Koils]], [[Sneek|Sneeks]] and [[Krimp|Krimps]] wait on the ground between the ropes. A [[Star Barrel]] stands a little before the middle of the level.
+
+== Items ==
+
+=== KONG Letters ===
+
+{| class="wikitable"
+|-
+! Letter
+! Location
+|-
+| K
+| On the ground just after the first long set of ropes
+|-
+| O
+| At the last rope before the Star Barrel
+|-
+| N
+| On a low rope close to the end, beside a Bear Coin, before the last big pit
+|-
+| G
+| High in the air past the goal, on the way back from the second Bonus Barrel
+|}
+
+=== DK Coin ===
+
+[[Koin]] stands behind the starting point, at the left edge of the level. Pick up the [[Steel Keg]] near the start and throw it over Koin to the left, so that it bounces back and hits Koin from behind.
+
+=== Bear Coins ===
+
+* On the ground past the Star Barrel, before a slope.
+* On a low rope near the end, beside the letter N.
+* In the area past the goal.
+
+=== Extra life balloons ===
+
+* Deep in the first pit. [[Barrel Cannon|Barrel Cannons]] that cannot be seen until they are used catch the Kongs there and bring them back up.
+
+== Bonus stages ==
+
+# '''Collect the Stars!''' (35 seconds) The [[Bonus Barrel]] is low in the wide pit after the letter K. Drop into the pit to reach it. In the stage, collect all 9 stars while moving left along the ropes, past three Buzzes. The [[Bonus Coin]] is at the far left.
+# '''Find the Token!''' (15 seconds) The Bonus Barrel is past the goal. Go beyond the [[Goal Flag|goal flag]] and drop off the edge where the bananas are. Unseen Barrel Cannons carry the Kongs to the right and up to the ledge of a [[Bazuka]], and the barrel is just past it. In the stage, jump from pillar to pillar past ten Buzz to the coin at the far right.
+
+== Enemies ==
+
+* [[Bazuka]] (2)
+* [[Bristles]] (1)
+* [[Buzz]] (29)
+* [[Koin]] (1)
+* [[Krimp]] (3)
+* [[Re-Koil]] (6)
+* [[Sneek]] (4)
+
+== In other languages ==
+
+{| class="wikitable"
+|-
+! Language
+! Name
+! Meaning
+|-
+| Japanese
+| とこなつのタイトロープ
+| Tightrope of Endless Summer
+|}
+
+== See also ==
+
+* [[Tropical Tightropes (technical)]]
+
+[[Category:Levels]]
+[[Category:Tin Can Valley]]
