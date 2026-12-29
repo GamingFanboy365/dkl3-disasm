@@ -30,5 +30,25 @@ To pick a version or a kind of asset, run the tool directly:
 python3 tools/extract_assets.py --only levels,sprites us jp
 ```
 
+Each level gets a plain map and a second picture, `NAME_objects.png`, with objects where the game places them. Choose
+what that picture shows with `--objects`:
+
+```bash
+python3 tools/extract_assets.py --only levels --objects enemies,items us
+```
+
+| Group | Shows |
+|---|---|
+| `enemies`, `bosses` | Enemies and bosses, where they start |
+| `bananas` | Bananas, bunches, and the stars in bonus stages |
+| `items` | KONG letters, extra life balloons, coins |
+| `barrels` | Barrels of every kind, including the Steel Keg |
+| `platforms` | Moving and crumbling platforms, toboggans |
+| `signs` | No Animal signs and goal flags |
+| `triggers` | Invisible exits and spawners, drawn as red boxes |
+
+`--objects all` shows every group, `--objects none` writes plain maps only, and without the option you get everything
+except `triggers`. The JSON file of a level always lists every object with its group and position.
+
 Kinds: `levels`, `sprites`, `metatiles`, `tiles`, `screens`, `palettes`, `text`. Add `--grey` for Game Boy greys in
 levels and `-o FOLDER` for another output folder. The files are copyrighted game content, so do not commit or share them.

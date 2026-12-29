@@ -20,17 +20,16 @@ The Japanese prototype calls itself `DONKEYKONGLAND 2` in its header, so dumps o
 ## Progress
 
 <!-- progress -->
-| Version | Progress | Written in source | Identified raw data | Unidentified | Unnamed routines |
-|---|---|--:|--:|--:|--:|
-| US/EU v1.0 | `██████████████████████████████` **100.00%** | 83,828 (15.98%) | 440,460 (84.01%) | 0 (0.00%) | 0 |
-| US/EU v1.1 (Rev A) | `██████████████████████████████` **100.00%** | 83,828 (15.98%) | 440,460 (84.01%) | 0 (0.00%) | 0 |
-| English prototype | `██████████████████████████████` **100.00%** | 83,762 (15.97%) | 440,526 (84.02%) | 0 (0.00%) | 0 |
-| Japanese GB prototype | `██████████████████████████████` **100.00%** | 90,437 (17.24%) | 433,851 (82.75%) | 0 (0.00%) | 0 |
-| Japanese GBC release | `██████████████████████████████` **100.00%** | 612,263 (58.38%) | 436,313 (41.61%) | 0 (0.00%) | 0 |
+| Version | Converted | Written in source | Editable files | Copied from ROM, identified | Unidentified | Unnamed routines |
+|---|---|--:|--:|--:|--:|--:|
+| US/EU v1.0 | `████████████████████████░░░░░░` **81.94%** | 83,828 (15.98%) | 345,777 (65.95%) | 94,683 (18.05%) | 0 (0.00%) | 0 |
+| US/EU v1.1 (Rev A) | `████████████████████████░░░░░░` **81.92%** | 83,828 (15.98%) | 345,716 (65.94%) | 94,744 (18.07%) | 0 (0.00%) | 0 |
+| English prototype | `████████████████████████░░░░░░` **81.92%** | 83,762 (15.97%) | 345,771 (65.95%) | 94,755 (18.07%) | 0 (0.00%) | 0 |
+| Japanese GB prototype | `████████████████████████░░░░░░` **82.83%** | 90,437 (17.24%) | 343,864 (65.58%) | 89,987 (17.16%) | 0 (0.00%) | 0 |
+| Japanese GBC release | `███████████████████████████░░░` **90.72%** | 612,263 (58.38%) | 339,033 (32.33%) | 97,280 (9.27%) | 0 (0.00%) | 0 |
 <!-- /progress -->
 
-**100% means that every byte is identified, not that everything is converted.** Graphics, level maps and music are
-labelled, but the build still copies them from your own ROM.
+Every byte is identified, but not everything is converted yet: some labelled data is still copied from your own ROM.
 
 [PROGRESS.md](PROGRESS.md) explains the columns. Refresh the numbers with `make progress`.
 
@@ -40,7 +39,7 @@ labelled, but the build still copies them from your own ROM.
 
 | Folder | Contents |
 |---|---|
-| `levels/` | Every level, boss arena, warp and bonus stage: full map, map with its objects in place, and JSON with map rows, object groups and header |
+| `levels/` | Every level, boss arena, warp and bonus stage: full map, map with its objects in place (you choose which: enemies, items, barrels...), and JSON with map rows, object groups and header |
 | `sprites/` | Every metasprite put together from its tiles as the game draws it: single frames, one sheet per sprite, and the piece layout |
 | `metatiles/` | The 32x32 blocks of each tileset, with tile numbers, collision bytes and colour attributes |
 | `tiles/` | Tile sheets, fonts and icons |
@@ -50,12 +49,16 @@ labelled, but the build still copies them from your own ROM.
 Game Boy levels use their Super Game Boy colours (`--grey` for greys), the Game Boy Color release its own. The files stay
 on your computer: git ignores them. See [INSTALL.md](INSTALL.md#extracting-assets).
 
+Those pictures are for viewing. To **change** graphics or maps and build them into a ROM, edit the files in
+`data/VERSION/` instead: see [docs/editing_assets.md](docs/editing_assets.md).
+
 ## Layout
 
 | Path | Contents |
 |---|---|
 | `src/bank_XX.asm` | The game, one file per ROM bank |
 | `src/ram.asm` | RAM, HRAM and SRAM symbols |
+| `data/` | Editable graphics and maps, unpacked from your ROM by `make` (ignored by git) |
 | `include/` | Version switches, hardware registers, macros |
 | `tools/` | ROM setup, asset extraction and progress measurement |
 

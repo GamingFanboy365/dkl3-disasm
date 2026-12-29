@@ -9,10 +9,10 @@ Sprite_Lightning:
 	db -4, -24,  1, 7,  -5, 8,  0, 8,  1, 8,  2, 8
 
 Tiles_Lightning_0:
-	baserom $00c0
+	asset "Tiles_Lightning_0"
 
 Tiles_Lightning_1:
-	baserom $00c0
+	asset "Tiles_Lightning_1"
 
 Sprite_Kiddy52:
 	db 8 ; frames
@@ -44,28 +44,28 @@ SpritePadding_0e:
 	baserom $000f
 
 Tiles_Kiddy52_0:
-	baserom $00c0
+	asset "Tiles_Kiddy52_0"
 
 Tiles_Kiddy52_1:
-	baserom $0100
+	asset "Tiles_Kiddy52_1"
 
 Tiles_Kiddy52_2:
-	baserom $00e0
+	asset "Tiles_Kiddy52_2"
 
 Tiles_Kiddy52_3:
-	baserom $0100
+	asset "Tiles_Kiddy52_3"
 
 Tiles_Kiddy52_4:
-	baserom $0100
+	asset "Tiles_Kiddy52_4"
 
 Tiles_Kiddy52_5:
-	baserom $0100
+	asset "Tiles_Kiddy52_5"
 
 Tiles_Kiddy52_6:
-	baserom $0100
+	asset "Tiles_Kiddy52_6"
 
 Tiles_Kiddy52_7:
-	baserom $00e0
+	asset "Tiles_Kiddy52_7"
 
 Sprite_Kiddy56:
 	db 2 ; frames
@@ -78,10 +78,10 @@ SpritePadding_0e_2:
 	baserom $0009
 
 Tiles_Kiddy56_0:
-	baserom $0080
+	asset "Tiles_Kiddy56_0"
 
 Tiles_Kiddy56_1:
-	baserom $0080
+	asset "Tiles_Kiddy56_1"
 
 Sprite_Kiddy57:
 	db 2 ; frames
@@ -96,10 +96,10 @@ SpritePadding_0e_3:
 	baserom $001b
 
 Tiles_Kiddy57_0:
-	baserom $0100
+	asset "Tiles_Kiddy57_0"
 
 Tiles_Kiddy57_1:
-	baserom $00e0
+	asset "Tiles_Kiddy57_1"
 
 Sprite_Kiddy58:
 	db 2 ; frames
@@ -114,10 +114,10 @@ SpritePadding_0e_4:
 	baserom $001d
 
 Tiles_Kiddy58_0:
-	baserom $00e0
+	asset "Tiles_Kiddy58_0"
 
 Tiles_Kiddy58_1:
-	baserom $00e0
+	asset "Tiles_Kiddy58_1"
 
 Sprite_Kiddy59:
 	db 9 ; frames
@@ -151,31 +151,31 @@ SpritePadding_0e_5:
 	baserom $0006
 
 Tiles_Kiddy59_0:
-	baserom $0100
+	asset "Tiles_Kiddy59_0"
 
 Tiles_Kiddy59_1:
-	baserom $0100
+	asset "Tiles_Kiddy59_1"
 
 Tiles_Kiddy59_2:
-	baserom $00e0
+	asset "Tiles_Kiddy59_2"
 
 Tiles_Kiddy59_3:
-	baserom $00e0
+	asset "Tiles_Kiddy59_3"
 
 Tiles_Kiddy59_4:
-	baserom $00e0
+	asset "Tiles_Kiddy59_4"
 
 Tiles_Kiddy59_5:
-	baserom $00e0
+	asset "Tiles_Kiddy59_5"
 
 Tiles_Kiddy59_6:
-	baserom $00e0
+	asset "Tiles_Kiddy59_6"
 
 Tiles_Kiddy59_7:
-	baserom $00c0
+	asset "Tiles_Kiddy59_7"
 
 Tiles_Kiddy59_8:
-	baserom $00c0
+	asset "Tiles_Kiddy59_8"
 
 Sprite_Kiddy5B:
 	db 7 ; frames
@@ -198,25 +198,25 @@ SpritePadding_0e_6:
 	baserom $0016
 
 Tiles_Kiddy5B_0:
-	baserom $00c0
+	asset "Tiles_Kiddy5B_0"
 
 Tiles_Kiddy5B_1:
-	baserom $00c0
+	asset "Tiles_Kiddy5B_1"
 
 Tiles_Kiddy5B_2:
-	baserom $00c0
+	asset "Tiles_Kiddy5B_2"
 
 Tiles_Kiddy5B_3:
-	baserom $00c0
+	asset "Tiles_Kiddy5B_3"
 
 Tiles_Kiddy5B_4:
-	baserom $00c0
+	asset "Tiles_Kiddy5B_4"
 
 Tiles_Kiddy5B_5:
-	baserom $00c0
+	asset "Tiles_Kiddy5B_5"
 
 Tiles_Kiddy5B_6:
-	baserom $00c0
+	asset "Tiles_Kiddy5B_6"
 
 Sprite_Krumple:
 	db 18 ; frames
@@ -279,58 +279,58 @@ SpritePadding_0e_7:
 	baserom $0001
 
 Tiles_Krumple_0:
-	baserom $0100
+	asset "Tiles_Krumple_0"
 
 Tiles_Krumple_1:
-	baserom $0100
+	asset "Tiles_Krumple_1"
 
 Tiles_Krumple_2:
-	baserom $0100
+	asset "Tiles_Krumple_2"
 
 Tiles_Krumple_3:
-	baserom $0100
+	asset "Tiles_Krumple_3"
 
 Tiles_Krumple_4:
-	baserom $0120
+	asset "Tiles_Krumple_4"
 
 Tiles_Krumple_5:
-	baserom $0100
+	asset "Tiles_Krumple_5"
 
 Tiles_Krumple_6:
-	baserom $0100
+	asset "Tiles_Krumple_6"
 
 Tiles_Krumple_7:
-	baserom $00e0
+	asset "Tiles_Krumple_7"
 
 Tiles_Krumple_8:
-	baserom $0100
+	asset "Tiles_Krumple_8"
 
 Tiles_Krumple_9:
-	baserom $0100
+	asset "Tiles_Krumple_9"
 
 Tiles_Krumple_13:
-	baserom $0120
+	asset "Tiles_Krumple_13"
 
 Tiles_Krumple_14:
-	baserom $0120
+	asset "Tiles_Krumple_14"
 
 Tiles_Krumple_15:
-	baserom $0120
+	asset "Tiles_Krumple_15"
 
 Tiles_Krumple_16:
-	baserom $0100
+	asset "Tiles_Krumple_16"
 
 Tiles_Krumple_17:
-	baserom $0120
+	asset "Tiles_Krumple_17"
 
 Tiles_Krumple_10:
-	baserom $0100
+	asset "Tiles_Krumple_10"
 
 Tiles_Krumple_11:
-	baserom $0100
+	asset "Tiles_Krumple_11"
 
 Tiles_Krumple_12:
-	baserom $0100
+	asset "Tiles_Krumple_12"
 
 Sprite_DixieToboggan:
 	db 11 ; frames
@@ -372,22 +372,22 @@ SpritePadding_0e_8:
 	baserom $000c
 
 Tiles_DixieToboggan_0:
-	baserom $0100
+	asset "Tiles_DixieToboggan_0"
 
 Tiles_DixieToboggan_3:
-	baserom $0100
+	asset "Tiles_DixieToboggan_3"
 
 Tiles_DixieToboggan_4:
-	baserom $0100
+	asset "Tiles_DixieToboggan_4"
 
 Tiles_DixieToboggan_5:
-	baserom $0100
+	asset "Tiles_DixieToboggan_5"
 
 Tiles_DixieToboggan_7:
-	baserom $0120
+	asset "Tiles_DixieToboggan_7"
 
 Tiles_DixieToboggan_8:
-	baserom $0100
+	asset "Tiles_DixieToboggan_8"
 
 Sprite_KiddyToboggan:
 	db 11 ; frames
@@ -429,22 +429,22 @@ SpritePadding_0e_9:
 	baserom $0018
 
 Tiles_KiddyToboggan_0:
-	baserom $0120
+	asset "Tiles_KiddyToboggan_0"
 
 Tiles_KiddyToboggan_3:
-	baserom $0120
+	asset "Tiles_KiddyToboggan_3"
 
 Tiles_KiddyToboggan_4:
-	baserom $0120
+	asset "Tiles_KiddyToboggan_4"
 
 Tiles_KiddyToboggan_5:
-	baserom $0120
+	asset "Tiles_KiddyToboggan_5"
 
 Tiles_KiddyToboggan_7:
-	baserom $0120
+	asset "Tiles_KiddyToboggan_7"
 
 Tiles_KiddyToboggan_8:
-	baserom $0120
+	asset "Tiles_KiddyToboggan_8"
 
 Padding_0e:
 	baserom_rest

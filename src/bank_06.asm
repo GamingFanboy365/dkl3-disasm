@@ -181,28 +181,28 @@ SpritePadding_06:
 	baserom $0011
 
 Tiles_Barbos_0:
-	baserom $01e0
+	asset "Tiles_Barbos_0"
 
 Tiles_Barbos_1:
-	baserom $01e0
+	asset "Tiles_Barbos_1"
 
 Tiles_Barbos_2:
-	baserom $01c0
+	asset "Tiles_Barbos_2"
 
 Tiles_Barbos_3:
-	baserom $01c0
+	asset "Tiles_Barbos_3"
 
 Tiles_Barbos_4:
-	baserom $01c0
+	asset "Tiles_Barbos_4"
 
 Tiles_Barbos_5:
-	baserom $01a0
+	asset "Tiles_Barbos_5"
 
 Tiles_Barbos_6:
-	baserom $01a0
+	asset "Tiles_Barbos_6"
 
 Tiles_Barbos_7:
-	baserom $0160
+	asset "Tiles_Barbos_7"
 ELIF _JP
 
 SpritePadding_06:
@@ -478,22 +478,22 @@ SpritePadding_06_2:
 	baserom $0019
 
 Tiles_CrumblingPlatform_0:
-	baserom $00e0
+	asset "Tiles_CrumblingPlatform_0"
 
 Tiles_CrumblingPlatform_1:
-	baserom $00e0
+	asset "Tiles_CrumblingPlatform_1"
 
 Tiles_CrumblingPlatform_2:
-	baserom $00e0
+	asset "Tiles_CrumblingPlatform_2"
 
 Tiles_CrumblingPlatform_3:
-	baserom $00e0
+	asset "Tiles_CrumblingPlatform_3"
 
 Tiles_CrumblingPlatform_4:
-	baserom $00e0
+	asset "Tiles_CrumblingPlatform_4"
 
 Tiles_CrumblingPlatform_5:
-	baserom $00e0
+	asset "Tiles_CrumblingPlatform_5"
 ELIF _JP
 
 SpritePadding_06_2:
@@ -653,43 +653,43 @@ SpritePadding_06_3:
 	baserom $0018
 
 Tiles_Koin_0:
-	baserom $0100
+	asset "Tiles_Koin_0"
 
 Tiles_Koin_1:
-	baserom $0100
+	asset "Tiles_Koin_1"
 
 Tiles_Koin_2:
-	baserom $0100
+	asset "Tiles_Koin_2"
 
 Tiles_Koin_3:
-	baserom $0120
+	asset "Tiles_Koin_3"
 
 Tiles_Koin_4:
-	baserom $0100
+	asset "Tiles_Koin_4"
 
 Tiles_Koin_5:
-	baserom $0100
+	asset "Tiles_Koin_5"
 
 Tiles_Koin_6:
-	baserom $0100
+	asset "Tiles_Koin_6"
 
 Tiles_Koin_7:
-	baserom $0120
+	asset "Tiles_Koin_7"
 
 Tiles_Koin_8:
-	baserom $00e0
+	asset "Tiles_Koin_8"
 
 Tiles_Koin_9:
-	baserom $0100
+	asset "Tiles_Koin_9"
 
 Tiles_Koin_10:
-	baserom $0120
+	asset "Tiles_Koin_10"
 
 Tiles_Koin_11:
-	baserom $0100
+	asset "Tiles_Koin_11"
 
 Tiles_Koin_12:
-	baserom $0120
+	asset "Tiles_Koin_12"
 ELIF _JP
 
 SpritePadding_06_3:
@@ -947,7 +947,7 @@ Tiles_Koin_12:
 ENDC
 
 UnreferencedSpriteTiles_06:
-	baserom $02a0
+	asset "UnreferencedSpriteTiles_06"
 
 Sprite_BoosterBarrel:
 	db 4 ; frames
@@ -969,16 +969,16 @@ SpritePadding_06_4:
 	baserom $0011
 
 Tiles_BoosterBarrel_0:
-	baserom $0100
+	asset "Tiles_BoosterBarrel_0"
 
 Tiles_BoosterBarrel_1:
-	baserom $0100
+	asset "Tiles_BoosterBarrel_1"
 
 Tiles_BoosterBarrel_2:
-	baserom $0100
+	asset "Tiles_BoosterBarrel_2"
 
 Tiles_BoosterBarrel_3:
-	baserom $0120
+	asset "Tiles_BoosterBarrel_3"
 ELIF _JP
 
 SpritePadding_06_4:
@@ -1070,7 +1070,7 @@ SpritePadding_06_5:
 	baserom $0010
 
 Tiles_SteerableBarrel_0:
-	baserom $00c0
+	asset "Tiles_SteerableBarrel_0"
 ELIF _JP
 
 SpritePadding_06_5:
@@ -1130,37 +1130,37 @@ SpritePadding_06_6:
 	baserom $001e
 
 Tiles_Kopter_0:
-	baserom $00a0
+	asset "Tiles_Kopter_0"
 
 Tiles_Kopter_1:
-	baserom $0100
+	asset "Tiles_Kopter_1"
 
 Tiles_Kopter_2:
-	baserom $00e0
+	asset "Tiles_Kopter_2"
 
 Tiles_Kopter_3:
-	baserom $00a0
+	asset "Tiles_Kopter_3"
 
 Tiles_Kopter_4:
-	baserom $0100
+	asset "Tiles_Kopter_4"
 
 Tiles_Kopter_5:
-	baserom $00e0
+	asset "Tiles_Kopter_5"
 
 Tiles_Kopter_6:
-	baserom $0100
+	asset "Tiles_Kopter_6"
 
 Tiles_Kopter_7:
-	baserom $0100
+	asset "Tiles_Kopter_7"
 
 Tiles_Kopter_8:
-	baserom $0100
+	asset "Tiles_Kopter_8"
 
 Tiles_Kopter_9:
-	baserom $0100
+	asset "Tiles_Kopter_9"
 
 Tiles_Kopter_10:
-	baserom $0100
+	asset "Tiles_Kopter_10"
 ELIF _JP
 
 SpritePadding_06_6:
@@ -1367,16 +1367,16 @@ SpritePadding_06_7:
 	baserom $000b
 
 Tiles_ArichShot_0:
-	baserom $0020
+	asset "Tiles_ArichShot_0"
 
 Tiles_ArichShot_1:
-	baserom $0020
+	asset "Tiles_ArichShot_1"
 
 Tiles_ArichShot_2:
-	baserom $0020
+	asset "Tiles_ArichShot_2"
 
 Tiles_ArichShot_3:
-	baserom $0020
+	asset "Tiles_ArichShot_3"
 ELIF _JP
 
 SpritePadding_06_7:
@@ -1418,16 +1418,16 @@ SpritePadding_06_8:
 	baserom $0009
 
 Tiles_Arich_0:
-	baserom $0180
+	asset "Tiles_Arich_0"
 
 Tiles_Arich_1:
-	baserom $0180
+	asset "Tiles_Arich_1"
 
 Tiles_Arich_2:
-	baserom $0180
+	asset "Tiles_Arich_2"
 
 Tiles_BaronKRoolenstein_4:
-	baserom $0160
+	asset "Tiles_BaronKRoolenstein_4"
 
 Padding_06:
 	baserom_rest

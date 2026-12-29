@@ -5,10 +5,10 @@ SpritePadding_09:
 	baserom $001f
 
 Tiles_BaronKRoolenstein_0:
-	baserom $0180
+	asset "Tiles_BaronKRoolenstein_0"
 
 Tiles_BaronKRoolenstein_1:
-	baserom $01a0
+	asset "Tiles_BaronKRoolenstein_1"
 
 Sprite_UnusedTailedFigure:
 	db 1 ; frames
@@ -19,7 +19,7 @@ SpritePadding_09_2:
 	baserom $0012
 
 Tiles_UnusedTailedFigure_0:
-	baserom $00a0
+	asset "Tiles_UnusedTailedFigure_0"
 
 Sprite_DKBarrel:
 	db 8 ; frames
@@ -44,28 +44,28 @@ SpritePadding_09_3:
 	baserom $0007
 
 Tiles_DKBarrel_0:
-	baserom $00c0
+	asset "Tiles_DKBarrel_0"
 
 Tiles_DKBarrel_1:
-	baserom $00c0
+	asset "Tiles_DKBarrel_1"
 
 Tiles_DKBarrel_2:
-	baserom $00c0
+	asset "Tiles_DKBarrel_2"
 
 Tiles_DKBarrel_3:
-	baserom $00c0
+	asset "Tiles_DKBarrel_3"
 
 Tiles_DKBarrel_4:
-	baserom $00c0
+	asset "Tiles_DKBarrel_4"
 
 Tiles_DKBarrel_5:
-	baserom $00c0
+	asset "Tiles_DKBarrel_5"
 
 Tiles_DKBarrel_6:
-	baserom $00c0
+	asset "Tiles_DKBarrel_6"
 
 Tiles_DKBarrel_7:
-	baserom $00c0
+	asset "Tiles_DKBarrel_7"
 
 Sprite_Dixie22:
 	db 8 ; frames
@@ -90,28 +90,28 @@ SpritePadding_09_4:
 	baserom $000d
 
 Tiles_Dixie22_0:
-	baserom $00a0
+	asset "Tiles_Dixie22_0"
 
 Tiles_Dixie22_1:
-	baserom $00c0
+	asset "Tiles_Dixie22_1"
 
 Tiles_Dixie22_2:
-	baserom $00a0
+	asset "Tiles_Dixie22_2"
 
 Tiles_Dixie22_3:
-	baserom $00a0
+	asset "Tiles_Dixie22_3"
 
 Tiles_Dixie22_4:
-	baserom $00c0
+	asset "Tiles_Dixie22_4"
 
 Tiles_Dixie22_5:
-	baserom $00c0
+	asset "Tiles_Dixie22_5"
 
 Tiles_Dixie22_6:
-	baserom $00c0
+	asset "Tiles_Dixie22_6"
 
 Tiles_Dixie22_7:
-	baserom $00c0
+	asset "Tiles_Dixie22_7"
 
 Sprite_Dixie23:
 	db 8 ; frames
@@ -138,28 +138,28 @@ SpritePadding_09_5:
 	baserom $0005
 
 Tiles_Dixie23_0:
-	baserom $00c0
+	asset "Tiles_Dixie23_0"
 
 Tiles_Dixie23_1:
-	baserom $00c0
+	asset "Tiles_Dixie23_1"
 
 Tiles_Dixie23_2:
-	baserom $00a0
+	asset "Tiles_Dixie23_2"
 
 Tiles_Dixie23_3:
-	baserom $00e0
+	asset "Tiles_Dixie23_3"
 
 Tiles_Dixie23_4:
-	baserom $00e0
+	asset "Tiles_Dixie23_4"
 
 Tiles_Dixie23_5:
-	baserom $00c0
+	asset "Tiles_Dixie23_5"
 
 Tiles_Dixie23_6:
-	baserom $00c0
+	asset "Tiles_Dixie23_6"
 
 Tiles_Dixie23_7:
-	baserom $00c0
+	asset "Tiles_Dixie23_7"
 
 Sprite_NikNak:
 	db 15 ; frames
@@ -198,49 +198,49 @@ SpritePadding_09_6:
 	baserom $001c
 
 Tiles_NikNak_0:
-	baserom $00c0
+	asset "Tiles_NikNak_0"
 
 Tiles_NikNak_1:
-	baserom $00c0
+	asset "Tiles_NikNak_1"
 
 Tiles_NikNak_2:
-	baserom $00c0
+	asset "Tiles_NikNak_2"
 
 Tiles_NikNak_3:
-	baserom $00c0
+	asset "Tiles_NikNak_3"
 
 Tiles_NikNak_4:
-	baserom $00c0
+	asset "Tiles_NikNak_4"
 
 Tiles_NikNak_5:
-	baserom $00c0
+	asset "Tiles_NikNak_5"
 
 Tiles_NikNak_6:
-	baserom $00a0
+	asset "Tiles_NikNak_6"
 
 Tiles_NikNak_7:
-	baserom $00c0
+	asset "Tiles_NikNak_7"
 
 Tiles_NikNak_8:
-	baserom $00a0
+	asset "Tiles_NikNak_8"
 
 Tiles_NikNak_9:
-	baserom $00a0
+	asset "Tiles_NikNak_9"
 
 Tiles_NikNak_10:
-	baserom $0080
+	asset "Tiles_NikNak_10"
 
 Tiles_NikNak_11:
-	baserom $0060
+	asset "Tiles_NikNak_11"
 
 Tiles_NikNak_12:
-	baserom $00a0
+	asset "Tiles_NikNak_12"
 
 Tiles_NikNak_13:
-	baserom $0060
+	asset "Tiles_NikNak_13"
 
 Tiles_NikNak_14:
-	baserom $0060
+	asset "Tiles_NikNak_14"
 
 Sprite_StarBarrel:
 	db 8 ; frames
@@ -265,28 +265,28 @@ SpritePadding_09_7:
 	baserom $0007
 
 Tiles_StarBarrel_0:
-	baserom $00c0
+	asset "Tiles_StarBarrel_0"
 
 Tiles_StarBarrel_1:
-	baserom $00c0
+	asset "Tiles_StarBarrel_1"
 
 Tiles_StarBarrel_2:
-	baserom $00c0
+	asset "Tiles_StarBarrel_2"
 
 Tiles_StarBarrel_3:
-	baserom $00c0
+	asset "Tiles_StarBarrel_3"
 
 Tiles_StarBarrel_4:
-	baserom $00c0
+	asset "Tiles_StarBarrel_4"
 
 Tiles_StarBarrel_5:
-	baserom $00c0
+	asset "Tiles_StarBarrel_5"
 
 Tiles_StarBarrel_6:
-	baserom $00c0
+	asset "Tiles_StarBarrel_6"
 
 Tiles_StarBarrel_7:
-	baserom $00c0
+	asset "Tiles_StarBarrel_7"
 
 Sprite_Splash:
 	db 4 ; frames
@@ -303,16 +303,16 @@ SpritePadding_09_8:
 	baserom $0015
 
 Tiles_Splash_0:
-	baserom $0040
+	asset "Tiles_Splash_0"
 
 Tiles_Splash_1:
-	baserom $0060
+	asset "Tiles_Splash_1"
 
 Tiles_Splash_2:
-	baserom $00a0
+	asset "Tiles_Splash_2"
 
 Tiles_Splash_3:
-	baserom $00a0
+	asset "Tiles_Splash_3"
 
 Sprite_BonusAndWarpBarrel:
 	db 2 ; frames
@@ -327,10 +327,10 @@ SpritePadding_09_9:
 	baserom $0017
 
 Tiles_BonusAndWarpBarrel_0:
-	baserom $0100
+	asset "Tiles_BonusAndWarpBarrel_0"
 
 Tiles_BonusAndWarpBarrel_1:
-	baserom $0120
+	asset "Tiles_BonusAndWarpBarrel_1"
 
 Sprite_Blank:
 	db 1 ; frames
@@ -341,7 +341,7 @@ SpritePadding_09_10:
 	baserom $001a
 
 Tiles_Arich_3:
-	baserom $0020
+	asset "Tiles_Arich_3"
 
 Sprite_UnusedDust:
 	db 4 ; frames
@@ -358,16 +358,16 @@ SpritePadding_09_11:
 	baserom $0003
 
 Tiles_UnusedDust_0:
-	baserom $0040
+	asset "Tiles_UnusedDust_0"
 
 Tiles_UnusedDust_1:
-	baserom $0040
+	asset "Tiles_UnusedDust_1"
 
 Tiles_UnusedDust_2:
-	baserom $0040
+	asset "Tiles_UnusedDust_2"
 
 Tiles_UnusedDust_3:
-	baserom $0040
+	asset "Tiles_UnusedDust_3"
 
 Sprite_Nid:
 	db 8 ; frames
@@ -392,28 +392,28 @@ SpritePadding_09_12:
 	baserom $001d
 
 Tiles_Nid_0:
-	baserom $0060
+	asset "Tiles_Nid_0"
 
 Tiles_Nid_1:
-	baserom $0060
+	asset "Tiles_Nid_1"
 
 Tiles_Nid_2:
-	baserom $0060
+	asset "Tiles_Nid_2"
 
 Tiles_Nid_3:
-	baserom $00a0
+	asset "Tiles_Nid_3"
 
 Tiles_Nid_4:
-	baserom $00c0
+	asset "Tiles_Nid_4"
 
 Tiles_Nid_5:
-	baserom $00c0
+	asset "Tiles_Nid_5"
 
 Tiles_Nid_6:
-	baserom $00c0
+	asset "Tiles_Nid_6"
 
 Tiles_Nid_7:
-	baserom $00a0
+	asset "Tiles_Nid_7"
 
 Sprite_Squawks:
 	db 14 ; frames
@@ -454,46 +454,46 @@ SpritePadding_09_13:
 	baserom $0007
 
 Tiles_Squawks_0:
-	baserom $00c0
+	asset "Tiles_Squawks_0"
 
 Tiles_Squawks_1:
-	baserom $00a0
+	asset "Tiles_Squawks_1"
 
 Tiles_Squawks_2:
-	baserom $00c0
+	asset "Tiles_Squawks_2"
 
 Tiles_Squawks_3:
-	baserom $00c0
+	asset "Tiles_Squawks_3"
 
 Tiles_Squawks_4:
-	baserom $00c0
+	asset "Tiles_Squawks_4"
 
 Tiles_Squawks_5:
-	baserom $00e0
+	asset "Tiles_Squawks_5"
 
 Tiles_Squawks_6:
-	baserom $00c0
+	asset "Tiles_Squawks_6"
 
 Tiles_Squawks_7:
-	baserom $00c0
+	asset "Tiles_Squawks_7"
 
 Tiles_Squawks_8:
-	baserom $00c0
+	asset "Tiles_Squawks_8"
 
 Tiles_Squawks_9:
-	baserom $00c0
+	asset "Tiles_Squawks_9"
 
 Tiles_Squawks_10:
-	baserom $00c0
+	asset "Tiles_Squawks_10"
 
 Tiles_Squawks_11:
-	baserom $00e0
+	asset "Tiles_Squawks_11"
 
 Tiles_Squawks_12:
-	baserom $00e0
+	asset "Tiles_Squawks_12"
 
 Tiles_Squawks_13:
-	baserom $00e0
+	asset "Tiles_Squawks_13"
 IF !_JP
 
 Padding_09:

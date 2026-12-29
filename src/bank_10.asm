@@ -1443,24 +1443,14 @@ MetatileProps_Machine:
 
 MetatileProps_Tube:
 	baserom $01a8
-IF _US || _REVA || _JPPROTO
 
 Map_UglyDucting:
-	baserom $046f
-
-Padding_10:
-	baserom_rest
-ELIF _PROTO
-
-Map_UglyDucting:
-	baserom $0471
+	asset "Map_UglyDucting"
+IF !_JP
 
 Padding_10:
 	baserom_rest
 ELIF _JP
-
-Map_UglyDucting:
-	baserom $046f
 
 Padding_10:
 	ds 393, $00

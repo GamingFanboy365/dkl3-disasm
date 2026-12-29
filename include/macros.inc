@@ -10,6 +10,11 @@ MACRO baserom_rest ; everything up to the end of the bank
 	INCBIN BASEROM, BANK(@) * $4000 + (@ & $3fff), $4000 - (@ & $3fff)
 ENDM
 
+; Graphics or a map, packed from its editable file in data/VERSION/ (see docs/editing_assets.md)
+MACRO asset ; name
+	INCBIN STRCAT(ASSETS, \1, ".bin")
+ENDM
+
 ; The game stores most pointers big-endian.
 MACRO dwbe ; address
 	db HIGH(\1), LOW(\1)

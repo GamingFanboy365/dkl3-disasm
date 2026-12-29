@@ -2,265 +2,199 @@ SECTION "Bank 18", ROMX[$4000], BANK[$18]
 	db BANK(@)
 
 Map_RocketeerRally:
-	baserom $046c
+	asset "Map_RocketeerRally"
 
 Map_SeabedShanty_Bonus1:
-	baserom $00e0
+	asset "Map_SeabedShanty_Bonus1"
 
 Map_SeabedShanty_Bonus2:
-	baserom $0109
+	asset "Map_SeabedShanty_Bonus2"
 
 Map_CoralQuarrel_Bonus1:
-	baserom $0096
+	asset "Map_CoralQuarrel_Bonus1"
 
 Map_CoralQuarrel_Bonus2:
-	baserom $00b6
+	asset "Map_CoralQuarrel_Bonus2"
 
 Map_DeepReefGrief_Bonus1:
-	baserom $00bf
+	asset "Map_DeepReefGrief_Bonus1"
 
 Map_DeepReefGrief_Bonus2:
-	baserom $00b4
-IF !_PROTO
+	asset "Map_DeepReefGrief_Bonus2"
 
 Map_TotalRekoil_Bonus1:
-	baserom $0058
-ELIF _PROTO
-
-Map_TotalRekoil_Bonus1:
-	baserom $0059
-ENDC
+	asset "Map_TotalRekoil_Bonus1"
 
 Map_TotalRekoil_Bonus2:
-	baserom $0074
+	asset "Map_TotalRekoil_Bonus2"
 
 Map_LiftshaftLottery_Bonus1:
-	baserom $008d
+	asset "Map_LiftshaftLottery_Bonus1"
 
 Map_LiftshaftLottery_Bonus2:
-	baserom $00c1
+	asset "Map_LiftshaftLottery_Bonus2"
 
 Map_MillerInstinct_Bonus1:
-	baserom $00ca
+	asset "Map_MillerInstinct_Bonus1"
 
 Map_MillerInstinct_Bonus2:
-	baserom $004a
+	asset "Map_MillerInstinct_Bonus2"
 
 Map_KocoChannel_Bonus1:
-	baserom $00c1
+	asset "Map_KocoChannel_Bonus1"
 
 Map_KocoChannel_Bonus2:
-	baserom $00da
+	asset "Map_KocoChannel_Bonus2"
 
 Map_RiverbankRiot_Bonus1:
-	baserom $0092
+	asset "Map_RiverbankRiot_Bonus1"
 
 Map_RiverbankRiot_Bonus2:
-	baserom $008c
+	asset "Map_RiverbankRiot_Bonus2"
 
 Map_SurfaceTension_Bonus1:
-	baserom $0067
+	asset "Map_SurfaceTension_Bonus1"
 
 Map_SurfaceTension_Bonus2:
-	baserom $00ad
+	asset "Map_SurfaceTension_Bonus2"
 
 Map_PolarPitfalls_Bonus1:
-	baserom $00a8
-IF !_PROTO
+	asset "Map_PolarPitfalls_Bonus1"
 
 Map_PolarPitfalls_Bonus2:
-	baserom $00cb
-ELIF _PROTO
-
-Map_PolarPitfalls_Bonus2:
-	baserom $00c7
-ENDC
+	asset "Map_PolarPitfalls_Bonus2"
 
 Map_TundraBlunda_Bonus1:
-	baserom $0094
+	asset "Map_TundraBlunda_Bonus1"
 
 Map_TundraBlunda_Bonus2:
-	baserom $00c7
+	asset "Map_TundraBlunda_Bonus2"
 
 Map_BlackIceBlitz_Bonus2:
-	baserom $00d4
+	asset "Map_BlackIceBlitz_Bonus2"
 
 Map_BlackIceBlitz_Bonus1:
-	baserom $0093
+	asset "Map_BlackIceBlitz_Bonus1"
 
 Map_RedWharf_Bonus1:
-	baserom $00a8
+	asset "Map_RedWharf_Bonus1"
 
 Map_RedWharf_Bonus2:
-	baserom $0086
+	asset "Map_RedWharf_Bonus2"
 
 Map_FordKnocks_Bonus1:
-	baserom $00a0
-IF !_PROTO
+	asset "Map_FordKnocks_Bonus1"
 
 Map_FordKnocks_Bonus2:
-	baserom $0047
-ELIF _PROTO
-
-Map_FordKnocks_Bonus2:
-	baserom $0073
-ENDC
+	asset "Map_FordKnocks_Bonus2"
 
 Map_JettyJitters_Bonus1:
-	baserom $00d5
-IF !_PROTO
+	asset "Map_JettyJitters_Bonus1"
 
 Map_JettyJitters_Bonus2:
-	baserom $00f3
-ELIF _PROTO
-
-Map_JettyJitters_Bonus2:
-	baserom $00f2
-ENDC
+	asset "Map_JettyJitters_Bonus2"
 
 Map_MinkyMischief_Bonus1:
-	baserom $00b4
+	asset "Map_MinkyMischief_Bonus1"
 
 Map_MinkyMischief_Bonus2:
-	baserom $00e6
-IF !_PROTO
+	asset "Map_MinkyMischief_Bonus2"
 
 Map_RedwoodRampage_Bonus1:
-	baserom $00c8
-ELIF _PROTO
-
-Map_RedwoodRampage_Bonus1:
-	baserom $00c9
-ENDC
+	asset "Map_RedwoodRampage_Bonus1"
 
 Map_RedwoodRampage_Bonus2:
-	baserom $00d7
+	asset "Map_RedwoodRampage_Bonus2"
 
 Map_SimianShimmy_Bonus1:
-	baserom $00be
+	asset "Map_SimianShimmy_Bonus1"
 
 Map_SimianShimmy_Bonus2:
-	baserom $0123
-IF !_PROTO
+	asset "Map_SimianShimmy_Bonus2"
 
 Map_VertigoVerge_Bonus1:
-	baserom $0050
-ELIF _PROTO
-
-Map_VertigoVerge_Bonus1:
-	baserom $0054
-ENDC
+	asset "Map_VertigoVerge_Bonus1"
 
 Map_VertigoVerge_Bonus2:
-	baserom $00b2
+	asset "Map_VertigoVerge_Bonus2"
 
 Map_RockfaceChase_Bonus1:
-	baserom $00e4
+	asset "Map_RockfaceChase_Bonus1"
 
 Map_RockfaceChase_Bonus2:
-	baserom $00a6
+	asset "Map_RockfaceChase_Bonus2"
 
 Map_ClifftopCritters_Bonus1:
-	baserom $0060
+	asset "Map_ClifftopCritters_Bonus1"
 
 Map_ClifftopCritters_Bonus2:
-	baserom $008d
+	asset "Map_ClifftopCritters_Bonus2"
 
 Map_SeabedShanty_Warp:
-	baserom $006c
+	asset "Map_SeabedShanty_Warp"
 
 Map_TotalRekoil_Warp:
-	baserom $003e
+	asset "Map_TotalRekoil_Warp"
 
 Map_LiftshaftLottery_Warp:
-	baserom $004e
+	asset "Map_LiftshaftLottery_Warp"
 
 Map_KocoChannel_Warp:
-	baserom $001f
+	asset "Map_KocoChannel_Warp"
 
 Map_RedWharf_Warp:
-	baserom $003e
+	asset "Map_RedWharf_Warp"
 
 Map_FordKnocks_Warp:
-	baserom $0054
-IF !_PROTO
+	asset "Map_FordKnocks_Warp"
 
 Map_FootlooseFalls:
-	baserom $0517
-ELIF _PROTO
-
-Map_FootlooseFalls:
-	baserom $0510
-ENDC
+	asset "Map_FootlooseFalls"
 
 Map_RicketyRapids:
-	baserom $057e
+	asset "Map_RicketyRapids"
 
 Map_RocketeerRally_Bonus1:
-	baserom $0084
+	asset "Map_RocketeerRally_Bonus1"
 
 Map_RocketeerRally_Bonus2:
-	baserom $0066
-IF !_PROTO
+	asset "Map_RocketeerRally_Bonus2"
 
 Map_FootlooseFalls_Bonus1:
-	baserom $0085
-ELIF _PROTO
-
-Map_FootlooseFalls_Bonus1:
-	baserom $0089
-ENDC
+	asset "Map_FootlooseFalls_Bonus1"
 
 Map_FootlooseFalls_Bonus2:
-	baserom $0051
+	asset "Map_FootlooseFalls_Bonus2"
 
 Map_RicketyRapids_Bonus1:
-	baserom $007d
+	asset "Map_RicketyRapids_Bonus1"
 
 Map_RicketyRapids_Bonus2:
-	baserom $0072
-IF !_PROTO
+	asset "Map_RicketyRapids_Bonus2"
 
 Map_SimianShimmy:
-	baserom $0403
-ELIF _PROTO
-
-Map_SimianShimmy:
-	baserom $03fb
-ENDC
+	asset "Map_SimianShimmy"
 
 Map_StalagmiteFrights_Bonus1:
-	baserom $00b8
-IF !_PROTO
+	asset "Map_StalagmiteFrights_Bonus1"
 
 Map_StalagmiteFrights_Bonus2:
-	baserom $00fd
-ELIF _PROTO
-
-Map_StalagmiteFrights_Bonus2:
-	baserom $00fe
-ENDC
+	asset "Map_StalagmiteFrights_Bonus2"
 
 Map_HauntedHollows_Bonus1:
-	baserom $00a3
-IF !_PROTO
+	asset "Map_HauntedHollows_Bonus1"
 
 Map_HauntedHollows_Bonus2:
-	baserom $0126
-ELIF _PROTO
-
-Map_HauntedHollows_Bonus2:
-	baserom $0104
-ENDC
+	asset "Map_HauntedHollows_Bonus2"
 
 Map_GhoulishGrotto_Bonus1:
-	baserom $00c2
+	asset "Map_GhoulishGrotto_Bonus1"
 
 Map_GhoulishGrotto_Bonus2:
-	baserom $007e
+	asset "Map_GhoulishGrotto_Bonus2"
 
 Map_StalagmiteFrights:
-	baserom $06a8
+	asset "Map_StalagmiteFrights"
 IF !_JP
 
 Padding_18:

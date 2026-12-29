@@ -37,37 +37,37 @@ SpritePadding_0f:
 	baserom $0009
 
 Tiles_Kiddy60_0:
-	baserom $00e0
+	asset "Tiles_Kiddy60_0"
 
 Tiles_Kiddy60_1:
-	baserom $00c0
+	asset "Tiles_Kiddy60_1"
 
 Tiles_Kiddy60_2:
-	baserom $00c0
+	asset "Tiles_Kiddy60_2"
 
 Tiles_Kiddy60_3:
-	baserom $00c0
+	asset "Tiles_Kiddy60_3"
 
 Tiles_Kiddy60_4:
-	baserom $00e0
+	asset "Tiles_Kiddy60_4"
 
 Tiles_Kiddy60_5:
-	baserom $00e0
+	asset "Tiles_Kiddy60_5"
 
 Tiles_Kiddy60_6:
-	baserom $0100
+	asset "Tiles_Kiddy60_6"
 
 Tiles_Kiddy60_7:
-	baserom $00e0
+	asset "Tiles_Kiddy60_7"
 
 Tiles_Kiddy60_8:
-	baserom $00e0
+	asset "Tiles_Kiddy60_8"
 
 Tiles_Kiddy60_9:
-	baserom $00e0
+	asset "Tiles_Kiddy60_9"
 
 Tiles_Kiddy60_10:
-	baserom $00c0
+	asset "Tiles_Kiddy60_10"
 
 Sprite_Enguarde:
 	db 16 ; frames
@@ -117,52 +117,52 @@ SpritePadding_0f_2:
 	baserom $0011
 
 Tiles_Enguarde_0:
-	baserom $0100
+	asset "Tiles_Enguarde_0"
 
 Tiles_Enguarde_1:
-	baserom $0100
+	asset "Tiles_Enguarde_1"
 
 Tiles_Enguarde_2:
-	baserom $0100
+	asset "Tiles_Enguarde_2"
 
 Tiles_Enguarde_3:
-	baserom $00c0
+	asset "Tiles_Enguarde_3"
 
 Tiles_Enguarde_4:
-	baserom $00c0
+	asset "Tiles_Enguarde_4"
 
 Tiles_Enguarde_5:
-	baserom $0100
+	asset "Tiles_Enguarde_5"
 
 Tiles_Enguarde_6:
-	baserom $0100
+	asset "Tiles_Enguarde_6"
 
 Tiles_Enguarde_7:
-	baserom $0100
+	asset "Tiles_Enguarde_7"
 
 Tiles_Enguarde_8:
-	baserom $00c0
+	asset "Tiles_Enguarde_8"
 
 Tiles_Enguarde_9:
-	baserom $00a0
+	asset "Tiles_Enguarde_9"
 
 Tiles_Enguarde_10:
-	baserom $00e0
+	asset "Tiles_Enguarde_10"
 
 Tiles_Enguarde_11:
-	baserom $00c0
+	asset "Tiles_Enguarde_11"
 
 Tiles_Enguarde_12:
-	baserom $00a0
+	asset "Tiles_Enguarde_12"
 
 Tiles_Enguarde_13:
-	baserom $0120
+	asset "Tiles_Enguarde_13"
 
 Tiles_Enguarde_14:
-	baserom $0100
+	asset "Tiles_Enguarde_14"
 
 Tiles_Enguarde_15:
-	baserom $00a0
+	asset "Tiles_Enguarde_15"
 
 Sprite_Kiddy5C:
 	db 8 ; frames
@@ -195,28 +195,28 @@ SpritePadding_0f_3:
 	baserom $0003
 
 Tiles_Kiddy5C_1:
-	baserom $00e0
+	asset "Tiles_Kiddy5C_1"
 
 Tiles_Kiddy5C_2:
-	baserom $0120
+	asset "Tiles_Kiddy5C_2"
 
 Tiles_Kiddy5C_3:
-	baserom $0120
+	asset "Tiles_Kiddy5C_3"
 
 Tiles_Kiddy5C_4:
-	baserom $0100
+	asset "Tiles_Kiddy5C_4"
 
 Tiles_Kiddy5C_5:
-	baserom $00e0
+	asset "Tiles_Kiddy5C_5"
 
 Tiles_Kiddy5C_6:
-	baserom $0100
+	asset "Tiles_Kiddy5C_6"
 
 Tiles_Kiddy5C_7:
-	baserom $0140
+	asset "Tiles_Kiddy5C_7"
 
 Tiles_Kiddy5C_0:
-	baserom $0100
+	asset "Tiles_Kiddy5C_0"
 
 Sprite_UnusedMarkedBarrels:
 	db 6 ; frames
@@ -237,22 +237,22 @@ SpritePadding_0f_4:
 	baserom $0005
 
 Tiles_UnusedMarkedBarrels_0:
-	baserom $00c0
+	asset "Tiles_UnusedMarkedBarrels_0"
 
 Tiles_UnusedMarkedBarrels_1:
-	baserom $00c0
+	asset "Tiles_UnusedMarkedBarrels_1"
 
 Tiles_UnusedMarkedBarrels_2:
-	baserom $00c0
+	asset "Tiles_UnusedMarkedBarrels_2"
 
 Tiles_UnusedMarkedBarrels_4:
-	baserom $00c0
+	asset "Tiles_UnusedMarkedBarrels_4"
 
 Tiles_UnusedMarkedBarrels_3:
-	baserom $00c0
+	asset "Tiles_UnusedMarkedBarrels_3"
 
 Tiles_UnusedMarkedBarrels_5:
-	baserom $00c0
+	asset "Tiles_UnusedMarkedBarrels_5"
 
 Sprite_UnusedParrot:
 	db 6 ; frames
@@ -273,22 +273,22 @@ SpritePadding_0f_5:
 	baserom $000d
 
 Tiles_UnusedParrot_0:
-	baserom $00c0
+	asset "Tiles_UnusedParrot_0"
 
 Tiles_UnusedParrot_1:
-	baserom $00a0
+	asset "Tiles_UnusedParrot_1"
 
 Tiles_UnusedParrot_2:
-	baserom $00a0
+	asset "Tiles_UnusedParrot_2"
 
 Tiles_UnusedParrot_3:
-	baserom $00a0
+	asset "Tiles_UnusedParrot_3"
 
 Tiles_UnusedParrot_4:
-	baserom $00a0
+	asset "Tiles_UnusedParrot_4"
 
 Tiles_UnusedParrot_5:
-	baserom $00c0
+	asset "Tiles_UnusedParrot_5"
 
 Sprite_GoalFlag:
 	db 12 ; frames
@@ -333,37 +333,37 @@ SpritePadding_0f_6:
 	baserom $0009
 
 Tiles_GoalFlag_4:
-	baserom $0120
+	asset "Tiles_GoalFlag_4"
 
 Tiles_GoalFlag_5:
-	baserom $0120
+	asset "Tiles_GoalFlag_5"
 
 Tiles_GoalFlag_6:
-	baserom $0120
+	asset "Tiles_GoalFlag_6"
 
 Tiles_GoalFlag_7:
-	baserom $0120
+	asset "Tiles_GoalFlag_7"
 
 Tiles_GoalFlag_8:
-	baserom $0120
+	asset "Tiles_GoalFlag_8"
 
 Tiles_GoalFlag_9:
-	baserom $0120
+	asset "Tiles_GoalFlag_9"
 
 Tiles_GoalFlag_10:
-	baserom $0120
+	asset "Tiles_GoalFlag_10"
 
 Tiles_GoalFlag_11:
-	baserom $0120
+	asset "Tiles_GoalFlag_11"
 
 Tiles_GoalFlag_1:
-	baserom $0100
+	asset "Tiles_GoalFlag_1"
 
 Tiles_GoalFlag_2:
-	baserom $0100
+	asset "Tiles_GoalFlag_2"
 
 Tiles_GoalFlag_3:
-	baserom $0120
+	asset "Tiles_GoalFlag_3"
 
 Sprite_Kaos:
 	db 4 ; frames
@@ -411,31 +411,31 @@ SpritePadding_0f_8:
 	baserom $0019
 
 Tiles_Kaos_0:
-	baserom $01a0
+	asset "Tiles_Kaos_0"
 
 Tiles_Kaos_1:
-	baserom $01c0
+	asset "Tiles_Kaos_1"
 
 Tiles_KaosFlame_0:
-	baserom $0060
+	asset "Tiles_KaosFlame_0"
 
 Tiles_KaosFlame_1:
-	baserom $0060
+	asset "Tiles_KaosFlame_1"
 
 Tiles_KaosBar_0:
-	baserom $0060
+	asset "Tiles_KaosBar_0"
 
 Tiles_KaosBar_1:
-	baserom $0060
+	asset "Tiles_KaosBar_1"
 
 Tiles_KaosBar_2:
-	baserom $0040
+	asset "Tiles_KaosBar_2"
 
 Tiles_KaosBar_3:
-	baserom $0020
+	asset "Tiles_KaosBar_3"
 
 Tiles_BaronKRoolenstein_6:
-	baserom $0180
+	asset "Tiles_BaronKRoolenstein_6"
 IF !_JP
 
 Padding_0f:

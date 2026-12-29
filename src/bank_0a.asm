@@ -18,19 +18,19 @@ SpritePadding_0a:
 	baserom $001d
 
 Tiles_Dixie24_0:
-	baserom $00a0
+	asset "Tiles_Dixie24_0"
 
 Tiles_Dixie24_1:
-	baserom $00a0
+	asset "Tiles_Dixie24_1"
 
 Tiles_Dixie24_2:
-	baserom $00a0
+	asset "Tiles_Dixie24_2"
 
 Tiles_Dixie24_3:
-	baserom $00a0
+	asset "Tiles_Dixie24_3"
 
 Tiles_Dixie24_4:
-	baserom $00a0
+	asset "Tiles_Dixie24_4"
 
 Sprite_Dixie25:
 	db 6 ; frames
@@ -57,22 +57,22 @@ SpritePadding_0a_2:
 	baserom $0013
 
 Tiles_Dixie25_0:
-	baserom $0100
+	asset "Tiles_Dixie25_0"
 
 Tiles_Dixie25_1:
-	baserom $0100
+	asset "Tiles_Dixie25_1"
 
 Tiles_Dixie25_2:
-	baserom $00e0
+	asset "Tiles_Dixie25_2"
 
 Tiles_Dixie25_3:
-	baserom $0100
+	asset "Tiles_Dixie25_3"
 
 Tiles_Dixie25_4:
-	baserom $00e0
+	asset "Tiles_Dixie25_4"
 
 Tiles_Dixie25_5:
-	baserom $00e0
+	asset "Tiles_Dixie25_5"
 
 Sprite_Dixie26:
 	db 16 ; frames
@@ -119,52 +119,52 @@ SpritePadding_0a_3:
 	baserom $0009
 
 Tiles_Dixie26_0:
-	baserom $00c0
+	asset "Tiles_Dixie26_0"
 
 Tiles_Dixie26_1:
-	baserom $00a0
+	asset "Tiles_Dixie26_1"
 
 Tiles_Dixie26_2:
-	baserom $00c0
+	asset "Tiles_Dixie26_2"
 
 Tiles_Dixie26_3:
-	baserom $00c0
+	asset "Tiles_Dixie26_3"
 
 Tiles_Dixie26_4:
-	baserom $00c0
+	asset "Tiles_Dixie26_4"
 
 Tiles_Dixie26_5:
-	baserom $00a0
+	asset "Tiles_Dixie26_5"
 
 Tiles_Dixie26_6:
-	baserom $00a0
+	asset "Tiles_Dixie26_6"
 
 Tiles_Dixie26_7:
-	baserom $00c0
+	asset "Tiles_Dixie26_7"
 
 Tiles_Dixie26_8:
-	baserom $00e0
+	asset "Tiles_Dixie26_8"
 
 Tiles_Dixie26_9:
-	baserom $00e0
+	asset "Tiles_Dixie26_9"
 
 Tiles_Dixie26_10:
-	baserom $00e0
+	asset "Tiles_Dixie26_10"
 
 Tiles_Dixie26_11:
-	baserom $00e0
+	asset "Tiles_Dixie26_11"
 
 Tiles_Dixie26_12:
-	baserom $00e0
+	asset "Tiles_Dixie26_12"
 
 Tiles_Dixie26_13:
-	baserom $00e0
+	asset "Tiles_Dixie26_13"
 
 Tiles_Dixie26_14:
-	baserom $00c0
+	asset "Tiles_Dixie26_14"
 
 Tiles_Dixie26_15:
-	baserom $00c0
+	asset "Tiles_Dixie26_15"
 
 Sprite_Dixie27:
 	db 3 ; frames
@@ -179,13 +179,13 @@ SpritePadding_0a_4:
 	baserom $001c
 
 Tiles_Dixie27_0:
-	baserom $00a0
+	asset "Tiles_Dixie27_0"
 
 Tiles_Dixie27_1:
-	baserom $0080
+	asset "Tiles_Dixie27_1"
 
 Tiles_Dixie27_2:
-	baserom $0080
+	asset "Tiles_Dixie27_2"
 
 Sprite_Dixie28:
 	db 8 ; frames
@@ -210,28 +210,28 @@ SpritePadding_0a_5:
 	baserom $0017
 
 Tiles_Dixie28_0:
-	baserom $00a0
+	asset "Tiles_Dixie28_0"
 
 Tiles_Dixie28_1:
-	baserom $00c0
+	asset "Tiles_Dixie28_1"
 
 Tiles_Dixie28_2:
-	baserom $00a0
+	asset "Tiles_Dixie28_2"
 
 Tiles_Dixie28_3:
-	baserom $0080
+	asset "Tiles_Dixie28_3"
 
 Tiles_Dixie28_4:
-	baserom $00a0
+	asset "Tiles_Dixie28_4"
 
 Tiles_Dixie28_5:
-	baserom $00a0
+	asset "Tiles_Dixie28_5"
 
 Tiles_Dixie28_6:
-	baserom $0080
+	asset "Tiles_Dixie28_6"
 
 Tiles_Dixie28_7:
-	baserom $00c0
+	asset "Tiles_Dixie28_7"
 
 Sprite_Dixie29:
 	db 3 ; frames
@@ -246,13 +246,13 @@ SpritePadding_0a_6:
 	baserom $001a
 
 Tiles_Dixie29_0:
-	baserom $00a0
+	asset "Tiles_Dixie29_0"
 
 Tiles_Dixie29_1:
-	baserom $00a0
+	asset "Tiles_Dixie29_1"
 
 Tiles_Dixie29_2:
-	baserom $0080
+	asset "Tiles_Dixie29_2"
 
 Sprite_Dixie2A:
 	db 16 ; frames
@@ -294,52 +294,52 @@ SpritePadding_0a_7:
 	baserom $0019
 
 Tiles_Dixie2A_0:
-	baserom $00c0
+	asset "Tiles_Dixie2A_0"
 
 Tiles_Dixie2A_1:
-	baserom $00a0
+	asset "Tiles_Dixie2A_1"
 
 Tiles_Dixie2A_2:
-	baserom $00a0
+	asset "Tiles_Dixie2A_2"
 
 Tiles_Dixie2A_3:
-	baserom $00c0
+	asset "Tiles_Dixie2A_3"
 
 Tiles_Dixie2A_4:
-	baserom $00c0
+	asset "Tiles_Dixie2A_4"
 
 Tiles_Dixie2A_5:
-	baserom $00c0
+	asset "Tiles_Dixie2A_5"
 
 Tiles_Dixie2A_6:
-	baserom $00a0
+	asset "Tiles_Dixie2A_6"
 
 Tiles_Dixie2A_7:
-	baserom $00c0
+	asset "Tiles_Dixie2A_7"
 
 Tiles_Dixie2A_8:
-	baserom $00c0
+	asset "Tiles_Dixie2A_8"
 
 Tiles_Dixie2A_9:
-	baserom $00c0
+	asset "Tiles_Dixie2A_9"
 
 Tiles_Dixie2A_10:
-	baserom $0100
+	asset "Tiles_Dixie2A_10"
 
 Tiles_Dixie2A_11:
-	baserom $00c0
+	asset "Tiles_Dixie2A_11"
 
 Tiles_Dixie2A_12:
-	baserom $00a0
+	asset "Tiles_Dixie2A_12"
 
 Tiles_Dixie2A_13:
-	baserom $00a0
+	asset "Tiles_Dixie2A_13"
 
 Tiles_Dixie2A_14:
-	baserom $00a0
+	asset "Tiles_Dixie2A_14"
 
 Tiles_Dixie2A_15:
-	baserom $00a0
+	asset "Tiles_Dixie2A_15"
 
 Sprite_Dixie2B:
 	db 8 ; frames
@@ -364,28 +364,28 @@ SpritePadding_0a_8:
 	baserom $001f
 
 Tiles_Dixie2B_0:
-	baserom $0080
+	asset "Tiles_Dixie2B_0"
 
 Tiles_Dixie2B_1:
-	baserom $00a0
+	asset "Tiles_Dixie2B_1"
 
 Tiles_Dixie2B_2:
-	baserom $00a0
+	asset "Tiles_Dixie2B_2"
 
 Tiles_Dixie2B_3:
-	baserom $00a0
+	asset "Tiles_Dixie2B_3"
 
 Tiles_Dixie2B_4:
-	baserom $0080
+	asset "Tiles_Dixie2B_4"
 
 Tiles_Dixie2B_5:
-	baserom $0080
+	asset "Tiles_Dixie2B_5"
 
 Tiles_Dixie2B_6:
-	baserom $00a0
+	asset "Tiles_Dixie2B_6"
 
 Tiles_Dixie2B_7:
-	baserom $0080
+	asset "Tiles_Dixie2B_7"
 
 Sprite_Dixie2C:
 	db 3 ; frames
@@ -400,13 +400,13 @@ SpritePadding_0a_9:
 	baserom $0016
 
 Tiles_Dixie2C_0:
-	baserom $00c0
+	asset "Tiles_Dixie2C_0"
 
 Tiles_Dixie2C_1:
-	baserom $00a0
+	asset "Tiles_Dixie2C_1"
 
 Tiles_Dixie2C_2:
-	baserom $00a0
+	asset "Tiles_Dixie2C_2"
 
 Sprite_Squitter5D:
 	db 13 ; frames
@@ -447,43 +447,43 @@ SpritePadding_0a_10:
 	baserom $000c
 
 Tiles_Squitter5D_0:
-	baserom $00c0
+	asset "Tiles_Squitter5D_0"
 
 Tiles_Squitter5D_1:
-	baserom $00e0
+	asset "Tiles_Squitter5D_1"
 
 Tiles_Squitter5D_2:
-	baserom $00e0
+	asset "Tiles_Squitter5D_2"
 
 Tiles_Squitter5D_3:
-	baserom $00c0
+	asset "Tiles_Squitter5D_3"
 
 Tiles_Squitter5D_4:
-	baserom $00c0
+	asset "Tiles_Squitter5D_4"
 
 Tiles_Squitter5D_5:
-	baserom $00c0
+	asset "Tiles_Squitter5D_5"
 
 Tiles_Squitter5D_6:
-	baserom $00e0
+	asset "Tiles_Squitter5D_6"
 
 Tiles_Squitter5D_7:
-	baserom $00e0
+	asset "Tiles_Squitter5D_7"
 
 Tiles_Squitter5D_8:
-	baserom $00c0
+	asset "Tiles_Squitter5D_8"
 
 Tiles_Squitter5D_9:
-	baserom $00e0
+	asset "Tiles_Squitter5D_9"
 
 Tiles_Squitter5D_10:
-	baserom $00c0
+	asset "Tiles_Squitter5D_10"
 
 Tiles_Squitter5D_11:
-	baserom $00a0
+	asset "Tiles_Squitter5D_11"
 
 Tiles_Squitter5D_12:
-	baserom $0140
+	asset "Tiles_Squitter5D_12"
 IF !_JP
 
 Padding_0a:

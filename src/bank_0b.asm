@@ -21,19 +21,19 @@ SpritePadding_0b:
 	baserom $000f
 
 Tiles_Squitter5E_0:
-	baserom $00c0
+	asset "Tiles_Squitter5E_0"
 
 Tiles_Squitter5E_1:
-	baserom $00a0
+	asset "Tiles_Squitter5E_1"
 
 Tiles_Squitter5E_2:
-	baserom $00e0
+	asset "Tiles_Squitter5E_2"
 
 Tiles_Squitter5E_3:
-	baserom $00e0
+	asset "Tiles_Squitter5E_3"
 
 Tiles_Squitter5E_4:
-	baserom $00e0
+	asset "Tiles_Squitter5E_4"
 
 Sprite_Dixie2D:
 	db 8 ; frames
@@ -59,28 +59,28 @@ SpritePadding_0b_2:
 	baserom $0009
 
 Tiles_Dixie2D_0:
-	baserom $00c0
+	asset "Tiles_Dixie2D_0"
 
 Tiles_Dixie2D_1:
-	baserom $00e0
+	asset "Tiles_Dixie2D_1"
 
 Tiles_Dixie2D_2:
-	baserom $00c0
+	asset "Tiles_Dixie2D_2"
 
 Tiles_Dixie2D_3:
-	baserom $00c0
+	asset "Tiles_Dixie2D_3"
 
 Tiles_Dixie2D_4:
-	baserom $00c0
+	asset "Tiles_Dixie2D_4"
 
 Tiles_Dixie2D_5:
-	baserom $00a0
+	asset "Tiles_Dixie2D_5"
 
 Tiles_Dixie2D_6:
-	baserom $00a0
+	asset "Tiles_Dixie2D_6"
 
 Tiles_Dixie2D_7:
-	baserom $00c0
+	asset "Tiles_Dixie2D_7"
 
 Sprite_Dixie32:
 	db 8 ; frames
@@ -105,28 +105,28 @@ SpritePadding_0b_3:
 	baserom $001f
 
 Tiles_Dixie32_0:
-	baserom $0080
+	asset "Tiles_Dixie32_0"
 
 Tiles_Dixie32_1:
-	baserom $0080
+	asset "Tiles_Dixie32_1"
 
 Tiles_Dixie32_2:
-	baserom $00a0
+	asset "Tiles_Dixie32_2"
 
 Tiles_Dixie32_3:
-	baserom $00a0
+	asset "Tiles_Dixie32_3"
 
 Tiles_Dixie32_4:
-	baserom $00a0
+	asset "Tiles_Dixie32_4"
 
 Tiles_Dixie32_5:
-	baserom $0080
+	asset "Tiles_Dixie32_5"
 
 Tiles_Dixie32_6:
-	baserom $00a0
+	asset "Tiles_Dixie32_6"
 
 Tiles_Dixie32_7:
-	baserom $0080
+	asset "Tiles_Dixie32_7"
 
 Sprite_Dixie33:
 	db 13 ; frames
@@ -165,43 +165,43 @@ SpritePadding_0b_4:
 	baserom $0014
 
 Tiles_Dixie33_0:
-	baserom $00c0
+	asset "Tiles_Dixie33_0"
 
 Tiles_Dixie33_1:
-	baserom $00e0
+	asset "Tiles_Dixie33_1"
 
 Tiles_Dixie33_2:
-	baserom $00c0
+	asset "Tiles_Dixie33_2"
 
 Tiles_Dixie33_3:
-	baserom $00c0
+	asset "Tiles_Dixie33_3"
 
 Tiles_Dixie33_4:
-	baserom $00c0
+	asset "Tiles_Dixie33_4"
 
 Tiles_Dixie33_5:
-	baserom $00e0
+	asset "Tiles_Dixie33_5"
 
 Tiles_Dixie33_6:
-	baserom $00c0
+	asset "Tiles_Dixie33_6"
 
 Tiles_Dixie33_7:
-	baserom $00e0
+	asset "Tiles_Dixie33_7"
 
 Tiles_Dixie33_8:
-	baserom $00e0
+	asset "Tiles_Dixie33_8"
 
 Tiles_Dixie33_9:
-	baserom $00c0
+	asset "Tiles_Dixie33_9"
 
 Tiles_Dixie33_10:
-	baserom $00c0
+	asset "Tiles_Dixie33_10"
 
 Tiles_Dixie33_11:
-	baserom $00c0
+	asset "Tiles_Dixie33_11"
 
 Tiles_Dixie33_12:
-	baserom $00c0
+	asset "Tiles_Dixie33_12"
 
 Sprite_KongLetters:
 	db 1 ; frames
@@ -213,7 +213,7 @@ SpritePadding_0b_5:
 	baserom $000c
 
 Tiles_KongLetters_0:
-	baserom $0100
+	asset "Tiles_KongLetters_0"
 
 Sprite_BearCoin:
 	db 8 ; frames
@@ -238,28 +238,28 @@ SpritePadding_0b_6:
 	baserom $000f
 
 Tiles_BearCoin_0:
-	baserom $0080
+	asset "Tiles_BearCoin_0"
 
 Tiles_BearCoin_1:
-	baserom $0080
+	asset "Tiles_BearCoin_1"
 
 Tiles_BearCoin_2:
-	baserom $0080
+	asset "Tiles_BearCoin_2"
 
 Tiles_BearCoin_3:
-	baserom $0080
+	asset "Tiles_BearCoin_3"
 
 Tiles_BearCoin_4:
-	baserom $0060
+	asset "Tiles_BearCoin_4"
 
 Tiles_BearCoin_5:
-	baserom $0040
+	asset "Tiles_BearCoin_5"
 
 Tiles_BearCoin_6:
-	baserom $0060
+	asset "Tiles_BearCoin_6"
 
 Tiles_BearCoin_7:
-	baserom $0080
+	asset "Tiles_BearCoin_7"
 
 Sprite_SmallWatchCoin:
 	db 8 ; frames
@@ -284,28 +284,28 @@ SpritePadding_0b_7:
 	baserom $000b
 
 Tiles_SmallWatchCoin_0:
-	baserom $0040
+	asset "Tiles_SmallWatchCoin_0"
 
 Tiles_SmallWatchCoin_1:
-	baserom $0040
+	asset "Tiles_SmallWatchCoin_1"
 
 Tiles_SmallWatchCoin_2:
-	baserom $0040
+	asset "Tiles_SmallWatchCoin_2"
 
 Tiles_SmallWatchCoin_3:
-	baserom $0040
+	asset "Tiles_SmallWatchCoin_3"
 
 Tiles_SmallWatchCoin_4:
-	baserom $0040
+	asset "Tiles_SmallWatchCoin_4"
 
 Tiles_SmallWatchCoin_5:
-	baserom $0020
+	asset "Tiles_SmallWatchCoin_5"
 
 Tiles_SmallWatchCoin_6:
-	baserom $0020
+	asset "Tiles_SmallWatchCoin_6"
 
 Tiles_SmallWatchCoin_7:
-	baserom $0040
+	asset "Tiles_SmallWatchCoin_7"
 
 Sprite_DKCoin:
 	db 8 ; frames
@@ -330,28 +330,28 @@ SpritePadding_0b_8:
 	baserom $0017
 
 Tiles_DKCoin_0:
-	baserom $0040
+	asset "Tiles_DKCoin_0"
 
 Tiles_DKCoin_1:
-	baserom $0080
+	asset "Tiles_DKCoin_1"
 
 Tiles_DKCoin_2:
-	baserom $00c0
+	asset "Tiles_DKCoin_2"
 
 Tiles_DKCoin_3:
-	baserom $00c0
+	asset "Tiles_DKCoin_3"
 
 Tiles_DKCoin_4:
-	baserom $00c0
+	asset "Tiles_DKCoin_4"
 
 Tiles_DKCoin_5:
-	baserom $00c0
+	asset "Tiles_DKCoin_5"
 
 Tiles_DKCoin_6:
-	baserom $00c0
+	asset "Tiles_DKCoin_6"
 
 Tiles_DKCoin_7:
-	baserom $0080
+	asset "Tiles_DKCoin_7"
 
 Sprite_BonusCoin:
 	db 8 ; frames
@@ -376,28 +376,28 @@ SpritePadding_0b_9:
 	baserom $000f
 
 Tiles_BonusCoin_0:
-	baserom $0080
+	asset "Tiles_BonusCoin_0"
 
 Tiles_BonusCoin_1:
-	baserom $0080
+	asset "Tiles_BonusCoin_1"
 
 Tiles_BonusCoin_2:
-	baserom $0080
+	asset "Tiles_BonusCoin_2"
 
 Tiles_BonusCoin_3:
-	baserom $0080
+	asset "Tiles_BonusCoin_3"
 
 Tiles_BonusCoin_4:
-	baserom $0060
+	asset "Tiles_BonusCoin_4"
 
 Tiles_BonusCoin_5:
-	baserom $0040
+	asset "Tiles_BonusCoin_5"
 
 Tiles_BonusCoin_6:
-	baserom $0060
+	asset "Tiles_BonusCoin_6"
 
 Tiles_BonusCoin_7:
-	baserom $0080
+	asset "Tiles_BonusCoin_7"
 
 Sprite_BananaBunch:
 	db 4 ; frames
@@ -414,16 +414,16 @@ SpritePadding_0b_10:
 	baserom $001f
 
 Tiles_BananaBunch_0:
-	baserom $0060
+	asset "Tiles_BananaBunch_0"
 
 Tiles_BananaBunch_1:
-	baserom $0060
+	asset "Tiles_BananaBunch_1"
 
 Tiles_BananaBunch_2:
-	baserom $0040
+	asset "Tiles_BananaBunch_2"
 
 Tiles_BananaBunch_3:
-	baserom $0040
+	asset "Tiles_BananaBunch_3"
 
 Sprite_Balloon:
 	db 3 ; frames
@@ -435,13 +435,13 @@ Sprite_Balloon:
 	db 0, 0
 
 Tiles_Balloon_2:
-	baserom $0020
+	asset "Tiles_Balloon_2"
 
 Tiles_Balloon_0:
-	baserom $00a0
+	asset "Tiles_Balloon_0"
 
 Tiles_Balloon_1:
-	baserom $00a0
+	asset "Tiles_Balloon_1"
 
 Sprite_Puff:
 	db 8 ; frames
@@ -466,28 +466,28 @@ SpritePadding_0b_11:
 	baserom $0001
 
 Tiles_Puff_0:
-	baserom $0060
+	asset "Tiles_Puff_0"
 
 Tiles_Puff_1:
-	baserom $0080
+	asset "Tiles_Puff_1"
 
 Tiles_Puff_2:
-	baserom $00a0
+	asset "Tiles_Puff_2"
 
 Tiles_Puff_3:
-	baserom $00a0
+	asset "Tiles_Puff_3"
 
 Tiles_Puff_4:
-	baserom $00a0
+	asset "Tiles_Puff_4"
 
 Tiles_Puff_5:
-	baserom $00a0
+	asset "Tiles_Puff_5"
 
 Tiles_Puff_6:
-	baserom $00a0
+	asset "Tiles_Puff_6"
 
 Tiles_Puff_7:
-	baserom $0060
+	asset "Tiles_Puff_7"
 
 Sprite_BarrelCannon:
 	db 16 ; frames
@@ -544,28 +544,28 @@ SpritePadding_0b_12:
 	baserom $0013
 
 Tiles_BarrelCannon_0:
-	baserom $0100
+	asset "Tiles_BarrelCannon_0"
 
 Tiles_BarrelCannon_1:
-	baserom $0140
+	asset "Tiles_BarrelCannon_1"
 
 Tiles_BarrelCannon_2:
-	baserom $0120
+	asset "Tiles_BarrelCannon_2"
 
 Tiles_BarrelCannon_3:
-	baserom $0100
+	asset "Tiles_BarrelCannon_3"
 
 Tiles_BarrelCannon_4:
-	baserom $0100
+	asset "Tiles_BarrelCannon_4"
 
 Tiles_BarrelCannon_5:
-	baserom $0120
+	asset "Tiles_BarrelCannon_5"
 
 Tiles_BarrelCannon_6:
-	baserom $0120
+	asset "Tiles_BarrelCannon_6"
 
 Tiles_BarrelCannon_7:
-	baserom $0140
+	asset "Tiles_BarrelCannon_7"
 IF !_JP
 
 Padding_0b:

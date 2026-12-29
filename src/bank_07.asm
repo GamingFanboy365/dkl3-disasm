@@ -30,10 +30,10 @@ SpritePadding_07:
 	baserom $0003
 
 Tiles_BaronKRoolenstein_2:
-	baserom $0180
+	asset "Tiles_BaronKRoolenstein_2"
 
 Tiles_BaronKRoolenstein_3:
-	baserom $0180
+	asset "Tiles_BaronKRoolenstein_3"
 
 Sprite_Skidda:
 	db 8 ; frames
@@ -66,28 +66,28 @@ SpritePadding_07_2:
 	baserom $0013
 
 Tiles_Skidda_0:
-	baserom $0120
+	asset "Tiles_Skidda_0"
 
 Tiles_Skidda_1:
-	baserom $0120
+	asset "Tiles_Skidda_1"
 
 Tiles_Skidda_2:
-	baserom $0120
+	asset "Tiles_Skidda_2"
 
 Tiles_Skidda_3:
-	baserom $0100
+	asset "Tiles_Skidda_3"
 
 Tiles_Skidda_4:
-	baserom $0120
+	asset "Tiles_Skidda_4"
 
 Tiles_Skidda_5:
-	baserom $0140
+	asset "Tiles_Skidda_5"
 
 Tiles_Skidda_6:
-	baserom $0140
+	asset "Tiles_Skidda_6"
 
 Tiles_Skidda_7:
-	baserom $0140
+	asset "Tiles_Skidda_7"
 
 Sprite_Krimp:
 	db 11 ; frames
@@ -123,37 +123,37 @@ SpritePadding_07_3:
 	baserom $001a
 
 Tiles_Krimp_0:
-	baserom $0100
+	asset "Tiles_Krimp_0"
 
 Tiles_Krimp_1:
-	baserom $00a0
+	asset "Tiles_Krimp_1"
 
 Tiles_Krimp_2:
-	baserom $0080
+	asset "Tiles_Krimp_2"
 
 Tiles_Krimp_3:
-	baserom $00a0
+	asset "Tiles_Krimp_3"
 
 Tiles_Krimp_4:
-	baserom $00e0
+	asset "Tiles_Krimp_4"
 
 Tiles_Krimp_5:
-	baserom $00e0
+	asset "Tiles_Krimp_5"
 
 Tiles_Krimp_6:
-	baserom $00c0
+	asset "Tiles_Krimp_6"
 
 Tiles_Krimp_7:
-	baserom $00e0
+	asset "Tiles_Krimp_7"
 
 Tiles_Krimp_8:
-	baserom $0100
+	asset "Tiles_Krimp_8"
 
 Tiles_Krimp_9:
-	baserom $00a0
+	asset "Tiles_Krimp_9"
 
 Tiles_Krimp_10:
-	baserom $0080
+	asset "Tiles_Krimp_10"
 
 Sprite_Kiddy51:
 	db 20 ; frames
@@ -217,64 +217,64 @@ SpritePadding_07_4:
 	baserom $0011
 
 Tiles_Kiddy51_0:
-	baserom $0140
+	asset "Tiles_Kiddy51_0"
 
 Tiles_Kiddy51_1:
-	baserom $0140
+	asset "Tiles_Kiddy51_1"
 
 Tiles_Kiddy51_2:
-	baserom $0120
+	asset "Tiles_Kiddy51_2"
 
 Tiles_Kiddy51_3:
-	baserom $0120
+	asset "Tiles_Kiddy51_3"
 
 Tiles_Kiddy51_4:
-	baserom $0100
+	asset "Tiles_Kiddy51_4"
 
 Tiles_Kiddy51_5:
-	baserom $0100
+	asset "Tiles_Kiddy51_5"
 
 Tiles_Kiddy51_6:
-	baserom $0100
+	asset "Tiles_Kiddy51_6"
 
 Tiles_Kiddy51_7:
-	baserom $0100
+	asset "Tiles_Kiddy51_7"
 
 Tiles_Kiddy51_8:
-	baserom $00e0
+	asset "Tiles_Kiddy51_8"
 
 Tiles_Kiddy51_9:
-	baserom $00c0
+	asset "Tiles_Kiddy51_9"
 
 Tiles_Kiddy51_10:
-	baserom $00c0
+	asset "Tiles_Kiddy51_10"
 
 Tiles_Kiddy51_11:
-	baserom $00c0
+	asset "Tiles_Kiddy51_11"
 
 Tiles_Kiddy51_12:
-	baserom $00c0
+	asset "Tiles_Kiddy51_12"
 
 Tiles_Kiddy51_13:
-	baserom $0100
+	asset "Tiles_Kiddy51_13"
 
 Tiles_Kiddy51_14:
-	baserom $0100
+	asset "Tiles_Kiddy51_14"
 
 Tiles_Kiddy51_15:
-	baserom $0100
+	asset "Tiles_Kiddy51_15"
 
 Tiles_Kiddy51_16:
-	baserom $00e0
+	asset "Tiles_Kiddy51_16"
 
 Tiles_Kiddy51_17:
-	baserom $00c0
+	asset "Tiles_Kiddy51_17"
 
 Tiles_Kiddy51_18:
-	baserom $00e0
+	asset "Tiles_Kiddy51_18"
 
 Tiles_Kiddy51_19:
-	baserom $0100
+	asset "Tiles_Kiddy51_19"
 
 Sprite_Karbine:
 	db 8 ; frames
@@ -299,28 +299,28 @@ SpritePadding_07_5:
 	baserom $0009
 
 Tiles_Karbine_0:
-	baserom $0080
+	asset "Tiles_Karbine_0"
 
 Tiles_Karbine_1:
-	baserom $0080
+	asset "Tiles_Karbine_1"
 
 Tiles_Karbine_2:
-	baserom $0080
+	asset "Tiles_Karbine_2"
 
 Tiles_Karbine_3:
-	baserom $00a0
+	asset "Tiles_Karbine_3"
 
 Tiles_Karbine_4:
-	baserom $0080
+	asset "Tiles_Karbine_4"
 
 Tiles_Karbine_5:
-	baserom $0080
+	asset "Tiles_Karbine_5"
 
 Tiles_Karbine_6:
-	baserom $0040
+	asset "Tiles_Karbine_6"
 
 Tiles_Karbine_7:
-	baserom $0080
+	asset "Tiles_Karbine_7"
 
 Sprite_Fireball:
 	db 8 ; frames
@@ -345,28 +345,28 @@ SpritePadding_07_6:
 	baserom $000d
 
 Tiles_Fireball_0:
-	baserom $0020
+	asset "Tiles_Fireball_0"
 
 Tiles_Fireball_1:
-	baserom $0040
+	asset "Tiles_Fireball_1"
 
 Tiles_Fireball_2:
-	baserom $0040
+	asset "Tiles_Fireball_2"
 
 Tiles_Fireball_3:
-	baserom $0060
+	asset "Tiles_Fireball_3"
 
 Tiles_Fireball_4:
-	baserom $0080
+	asset "Tiles_Fireball_4"
 
 Tiles_Fireball_5:
-	baserom $00a0
+	asset "Tiles_Fireball_5"
 
 Tiles_Fireball_6:
-	baserom $00c0
+	asset "Tiles_Fireball_6"
 
 Tiles_Fireball_7:
-	baserom $00c0
+	asset "Tiles_Fireball_7"
 
 Sprite_Bear:
 	db 5 ; frames
@@ -390,19 +390,19 @@ SpritePadding_07_7:
 	baserom $001a
 
 Tiles_Bear_0:
-	baserom $0120
+	asset "Tiles_Bear_0"
 
 Tiles_Bear_1:
-	baserom $0120
+	asset "Tiles_Bear_1"
 
 Tiles_Bear_2:
-	baserom $0120
+	asset "Tiles_Bear_2"
 
 Tiles_Bear_3:
-	baserom $0100
+	asset "Tiles_Bear_3"
 
 Tiles_Bear_4:
-	baserom $0100
+	asset "Tiles_Bear_4"
 
 Sprite_Sneek:
 	db 12 ; frames
@@ -436,28 +436,28 @@ SpritePadding_07_8:
 	baserom $0005
 
 Tiles_Sneek_0:
-	baserom $00a0
+	asset "Tiles_Sneek_0"
 
 Tiles_Sneek_1:
-	baserom $00a0
+	asset "Tiles_Sneek_1"
 
 Tiles_Sneek_2:
-	baserom $00a0
+	asset "Tiles_Sneek_2"
 
 Tiles_Sneek_3:
-	baserom $00a0
+	asset "Tiles_Sneek_3"
 
 Tiles_Sneek_4:
-	baserom $00a0
+	asset "Tiles_Sneek_4"
 
 Tiles_Sneek_5:
-	baserom $00a0
+	asset "Tiles_Sneek_5"
 
 Tiles_Sneek_6:
-	baserom $00a0
+	asset "Tiles_Sneek_6"
 
 Tiles_Sneek_7:
-	baserom $00a0
+	asset "Tiles_Sneek_7"
 IF !_JP
 
 Padding_07:

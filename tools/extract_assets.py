@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Extract graphics, level maps, sprites and text from your own ROMs.
 
-usage: python3 tools/extract_assets.py [-o FOLDER] [--only KIND,...] [--grey] [VERSION...]
+usage: python3 tools/extract_assets.py [-o FOLDER] [--only KIND,...] [--objects GROUP,...] [--grey] [VERSION...]
 
 VERSION  us, reva, proto, jpproto, jp (default: every ROM found in baseroms/)
 KIND     levels, sprites, metatiles, tiles, screens, palettes, text
+GROUP    what the second picture of each level, NAME_objects.png, shows: enemies, bosses, bananas, items, barrels,
+         platforms, signs, triggers (invisible, drawn as boxes), all, or none for plain maps only.
+         Default: everything that is visible in the game. The JSON files always list every object.
 --grey   draw levels in Game Boy greys instead of Super Game Boy colours
 
 Files go to assets/VERSION/ and stay out of git. Only Python 3 is needed.
@@ -19,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dkl3 import text as textmod  # noqa: E402
 from dkl3.image import GREY, Image, rgb555, tiles2bpp, tiles4bpp  # noqa: E402
 from dkl3.names import LEVELS, MAPS, TILESETS  # noqa: E402
-from dkl3.rom import OBJECT_SPRITES, OBP1_SPRITES, ROOT, TITLES, Rom, shades  # noqa: E402
+from dkl3.rom import GROUP_OF, OBJECT_GROUPS, OBJECT_SPRITES, OBP1_SPRITES, ROOT, TITLES, Rom, shades  # noqa: E402
 
 VERSIONS = ['us', 'reva', 'proto', 'jpproto', 'jp']
 KINDS = ['levels', 'sprites', 'metatiles', 'tiles', 'screens', 'palettes', 'text']
@@ -92,8 +95,15 @@ def draw_frame(image, frame, x, y, base, cgb, hflip=False):
         image.blit(pixels, 8, x - px - 7 if hflip else x + px, y + py, base=base, skip=0, hflip=hflip)
 
 
+def draw_marker(image, x, y, colour):
+    """A crossed 16x16 box around the position of something invisible."""
+    box = bytes(colour if i in (0, 15) or j in (0, 15) or i == j or i + j == 15 else 0
+                for j in range(16) for i in range(16))
+    image.blit(box, 16, x - 8, y - 8, skip=0)
+
+
 def extract_level(job):
-    version, path, stage, out, grey = job
+    version, path, stage, out, grey, show = job
     rom = Rom(version, path)
     data = rom.level_map(stage['map'])
     w, h = data['width'], data['height']
@@ -137,25 +147,33 @@ def extract_level(job):
     listing = []
     for bx, by, info in objects:
         entry = dict(x=bx, y=by, id=info['id'])
+        group = 'bananas' if info['kind'] == 'collectibles' else GROUP_OF.get(info['type'], 'triggers')
+        entry['group'] = group
         if info['kind'] == 'collectibles':
             entry['what'] = 'stars' if banana[1] == 'o' else 'bananas'
             entry['at'] = [[bx * 32 + x, by * 32 + y] for x, y in info['items']]
             colours = object_colours(rom, None, palette, grey)
-            for x, y in entry['at']:
+            for x, y in entry['at'] if group in show else ():
                 image.blit(tall[0] + tall[1], 8, x - 4, y - 12, base=base_for(colours), skip=0)
         else:
             y = info['y'] or rom.default_object_y(stage['tileset'])
             entry['what'], entry['at'] = info['name'], [bx * 32 + info['x'], by * 32 + y]
             entry['args'] = info['args']
+            if group not in show:
+                listing.append(entry)
+                continue
             found = object_sprite(info)
             frames = rom.sprite(found[0]) if found else None
             if frames:
                 frame = frames[min(found[1], len(frames) - 1)]
                 draw_frame(image, frame, *entry['at'],
                            base_for(object_colours(rom, found[0], palette, grey)), rom.cgb)
+            else:
+                draw_marker(image, *entry['at'], base_for([(0, 0, 0), (255, 0, 0), (255, 0, 0), (255, 0, 0)]) + 1)
         listing.append(entry)
-    image.palette = full
-    image.save(os.path.join(out, name + '_objects.png'))
+    if show:
+        image.palette = full
+        image.save(os.path.join(out, name + '_objects.png'))
     rows = [cells[y * w:(y + 1) * w].hex(' ') for y in range(h)]
     write_json(os.path.join(out, name + '.json'),
                dict(stage, width=w, height=h, note='rows: metatile numbers; $80 and up mark a cell that takes the '
@@ -394,10 +412,14 @@ def main():
     ap.add_argument('versions', nargs='*', metavar='VERSION')
     ap.add_argument('-o', '--out', default=os.path.join(ROOT, 'assets'))
     ap.add_argument('--only', default=','.join(KINDS))
+    ap.add_argument('--objects', metavar='GROUP,...',
+                    default=','.join(g for g in OBJECT_GROUPS if g != 'triggers'))
     ap.add_argument('--grey', action='store_true')
     args = ap.parse_args()
     kinds = args.only.split(',')
-    bad = [k for k in kinds if k not in KINDS] + [v for v in args.versions if v not in VERSIONS]
+    show = {'all': list(OBJECT_GROUPS), 'none': []}.get(args.objects, args.objects.split(','))
+    bad = [k for k in kinds if k not in KINDS] + [v for v in args.versions if v not in VERSIONS] \
+        + [g for g in show if g not in OBJECT_GROUPS]
     if bad:
         ap.error('unknown: ' + ', '.join(bad))
     have = [v for v in args.versions or VERSIONS if os.path.exists(os.path.join(ROOT, 'baseroms', v + '.gb'))]
@@ -414,7 +436,7 @@ def main():
                 if k == 'levels':
                     for s in rom.stages():
                         place = folder(args.out, v, 'levels', 'bonus' if s['bonus'] else 'main')
-                        levels.append(pool.submit(extract_level, (v, rom.path, s, place, args.grey)))
+                        levels.append(pool.submit(extract_level, (v, rom.path, s, place, args.grey, show)))
                 else:
                     jobs.append(pool.submit(run_simple, (v, rom.path, k, folder(args.out, v, k))))
         for j in jobs:

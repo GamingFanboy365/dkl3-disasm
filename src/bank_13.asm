@@ -1,70 +1,28 @@
 SECTION "Bank 13", ROMX[$4000], BANK[$13]
 	db BANK(@)
-IF _US || _PROTO
 
 Tiles_Falls:
-	baserom $0bdd
+	asset "Tiles_Falls"
 
 Tiles_Cliff:
-	baserom $0ba9
-ELIF _REVA
-
-Tiles_Falls:
-	baserom $0bdd
-
-Tiles_Cliff:
-	baserom $0ba8
-ELIF _JAPANESE
-
-Tiles_Falls:
-	baserom $0bdc
-
-Tiles_Cliff:
-	baserom $0ba8
-ENDC
+	asset "Tiles_Cliff"
 
 Tiles_Machine:
-	baserom $0a22
+	asset "Tiles_Machine"
 
 Tiles_River:
-	baserom $0ae2
-IF _US || _PROTO
+	asset "Tiles_River"
 
 Tiles_Tree:
-	baserom $0aba
+	asset "Tiles_Tree"
 
 Tiles_Tube:
-	baserom $0841
-
-Padding_13:
-	baserom_rest
-ELIF _REVA
-
-Tiles_Tree:
-	baserom $0abb
-
-Tiles_Tube:
-	baserom $0841
-
-Padding_13:
-	baserom_rest
-ELIF _JPPROTO
-
-Tiles_Tree:
-	baserom $0abb
-
-Tiles_Tube:
-	baserom $0840
+	asset "Tiles_Tube"
+IF !_JP
 
 Padding_13:
 	baserom_rest
 ELIF _JP
-
-Tiles_Tree:
-	baserom $0abb
-
-Tiles_Tube:
-	baserom $0840
 
 Padding_13:
 	ds 124, $00

@@ -6,118 +6,81 @@ BankNumber14:
 
 ; bit-packed tilemap (00:3ab0): width, height, LSB-first bitstream, 32x18; world map screen, world 5 (LostWorld), via 02:6149
 WorldMapTilemap_LostWorld:
-	baserom $01b6
+	asset "WorldMapTilemap_LostWorld"
 IF !_JP
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 73 tiles; boot screen with Rareware and Nintendo logos (05:6135); ends with 1 zero pad byte
 CopyrightScreenTiles:
-	baserom $02bf
+	asset "CopyrightScreenTiles"
 
 ; bit-packed tilemap (00:3ab0): width, height, LSB-first bitstream, 20x18; boot screen (05:6142)
 CopyrightScreenTilemap:
-	baserom $008a
+	asset "CopyrightScreenTilemap"
 ENDC
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 115 tiles; card matching game background, face-down cards with the R logo (05:5d35); ends with 2 zero pad bytes
 MatchingGameTiles:
-	baserom $0641
+	asset "MatchingGameTiles"
 
 ; bit-packed tilemap (00:3ab0): width, height, LSB-first bitstream, 21x18; 20-card board and status row (05:5d3f)
 MatchingGameTilemap:
-	baserom $010c
+	asset "MatchingGameTilemap"
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 8 tiles; four corner pieces of the card cursor, loaded to $80a0 (05:5d4b); ends with 2 zero pad bytes
 MatchingGameCursorTiles:
-	baserom $0046
-IF !_REVA
+	asset "MatchingGameCursorTiles"
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 199 tiles; GAME OVER picture (03:7637); ends with 1 zero pad byte
 GameOverTiles:
-	baserom $0901
-ELIF _REVA
-
-; huffman tiles (00:3a55): count byte + MSB-first bitstream, 199 tiles; GAME OVER picture (03:7637); ends with 1 zero pad byte
-GameOverTiles:
-	baserom $0902
-ENDC
+	asset "GameOverTiles"
 
 ; bit-packed tilemap (00:3ab0): width, height, LSB-first bitstream, 16x18; GAME OVER picture (03:7644)
 GameOverTilemap:
-	baserom $0066
-IF _US || _PROTO
+	asset "GameOverTilemap"
+IF !_JP
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 212 tiles; title screen (05:406e); ends with 1 zero pad byte
 TitleScreenTiles:
-	baserom $098e
-ELIF _REVA
-
-; huffman tiles (00:3a55): count byte + MSB-first bitstream, 212 tiles; title screen (05:406e); ends with 1 zero pad byte
-TitleScreenTiles:
-	baserom $092a
-ELIF _JPPROTO
-
-; huffman tiles (00:3a55): count byte + MSB-first bitstream, 212 tiles; title screen (05:406e); ends with 1 zero pad byte
-TitleScreenTiles:
-	baserom $0930
+	asset "TitleScreenTiles"
 ELIF _JP
 
 OldTitleTiles:
-	baserom $0930
+	asset "OldTitleTiles"
 ENDC
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 32 tiles; world map walking sprite when hKong = 0 (Kiddy): 8 frames of 16x16 (8x16 OBJ order), loaded to $80a0 (02:604f); ends with 1 zero pa
 MapSpriteTiles_Kiddy:
-	baserom $0167
+	asset "MapSpriteTiles_Kiddy"
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 32 tiles; world map walking sprite when hKong != 0 (Dixie): 8 frames of 16x16 (02:6057); ends with 1 zero pad byte
 MapSpriteTiles_Dixie:
-	baserom $01b4
+	asset "MapSpriteTiles_Dixie"
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 32 tiles; spinning round object, the player marker when $DF8E != 0 (set on entering the overview map, 02:719f): 8 frames of 16x16 (02:603d); 
 MapSpriteTiles_Overview:
-	baserom $0150
+	asset "MapSpriteTiles_Overview"
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 32 tiles; K. Rool map sprite used when $C5B8 != 0 (set after the K. Rool Duel / Last Stand levels $28/$29): 8 frames of 16x16 (02:6046); ends
 MapSpriteTiles_KRool:
-	baserom $01ab
+	asset "MapSpriteTiles_KRool"
 
 ; bit-packed tilemap (00:3ab0): width, height, LSB-first bitstream, 20x16; START banner scene (02:7f4d)
 TimeAttackUnlockTilemap:
-	baserom $00bb
-IF _US || _PROTO
+	asset "TimeAttackUnlockTilemap"
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 90 tiles; FIND THE TOKEN bonus intro picture, stage type 0 (05:6267); ends with 1 zero pad byte
 FindTheTokenTiles:
-	baserom $03be
+	asset "FindTheTokenTiles"
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 204 tiles; START banner scene, shown once after K Rools Last Stand is beaten, when the player is given the six watches (02:7f43); ends with 1
 TimeAttackUnlockTiles:
-	baserom $09a2
+	asset "TimeAttackUnlockTiles"
+IF _US || _PROTO
 
 ; single $f0 byte before the first demo; not read (demo pointer is 14:73ba)
 DemoLeadByte:
 	baserom $0001
-ELIF _REVA
-
-; huffman tiles (00:3a55): count byte + MSB-first bitstream, 90 tiles; FIND THE TOKEN bonus intro picture, stage type 0 (05:6267); ends with 1 zero pad byte
-FindTheTokenTiles:
-	baserom $03bf
-
-; huffman tiles (00:3a55): count byte + MSB-first bitstream, 204 tiles; START banner scene, shown once after K Rools Last Stand is beaten, when the player is given the six watches (02:7f43); ends with 1
-TimeAttackUnlockTiles:
-	baserom $09a3
-
-DemoInputPrefix:
-	baserom $0001
-ELIF _JAPANESE
-
-; huffman tiles (00:3a55): count byte + MSB-first bitstream, 90 tiles; FIND THE TOKEN bonus intro picture, stage type 0 (05:6267); ends with 1 zero pad byte
-FindTheTokenTiles:
-	baserom $03be
-
-; huffman tiles (00:3a55): count byte + MSB-first bitstream, 204 tiles; START banner scene, shown once after K Rools Last Stand is beaten, when the player is given the six watches (02:7f43); ends with 1
-TimeAttackUnlockTiles:
-	baserom $09a3
+ELIF _REVA || _JPPROTO || _JP
 
 DemoInputPrefix:
 	baserom $0001
@@ -141,7 +104,7 @@ DemoInput3:
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 93 tiles; COLLECT THE STARS bonus intro picture, stage type 1 (05:6246); ends with 1 zero pad byte
 CollectTheStarsTiles:
-	baserom $03d3
+	asset "CollectTheStarsTiles"
 IF _US || _PROTO
 
 ; unused end of bank: leftover non-zero bytes that differ between the US release and the US prototype
@@ -154,14 +117,14 @@ Padding_14:
 ELIF _JPPROTO
 
 SheepyShopTilemap:
-	baserom $00b3
+	asset "SheepyShopTilemap"
 
 Padding_14:
 	baserom_rest
 ELIF _JP
 
 SheepyShopTilemap:
-	baserom $00b3
+	asset "SheepyShopTilemap"
 
 Padding_14:
 	ds 936, $00

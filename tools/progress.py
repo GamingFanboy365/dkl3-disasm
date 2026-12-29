@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Measure disassembly progress and refresh PROGRESS.md, docs/progress.svg and README.md.
 
-Every version is assembled twice, against a base ROM of all $00 and one of all
-$FF. Bytes that differ between the two results come from the user's ROM through
-`baserom`; bytes that do not are really written out in the source. Raw bytes are
-"identified" if the block starts at a label with a descriptive name, and
-"unidentified" if it has no label or an auto-generated Data_xx_xxxx one.
+Every version is assembled three times with dummy input: base ROM and packed assets
+all $00, then only the base ROM $FF, then only the assets $FF. That shows for each byte
+whether it is written in the source, packed from an editable file (`asset`), or still
+copied from the user's ROM (`baserom`). Copied bytes are "identified" if the block starts
+at a label with a descriptive name. No ROM is needed.
 """
+import json
 import os, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -18,12 +19,16 @@ AUTO = re.compile(r"^(Data|Anim|Func|Jump|Unused)_[0-9a-f]{2}_[0-9a-f]{4}")
 FUNC = re.compile(r"^(Func|Jump|Unused)_[0-9a-f]{2}_[0-9a-f]{4}")
 
 
-def build(tmp, ver, size, fill):
-    base, obj = f"{tmp}/{ver}{fill}.bin", f"{tmp}/{ver}{fill}.o"
-    rom, sym = f"{tmp}/{ver}{fill}.gb", f"{tmp}/{ver}{fill}.sym"
+def build(tmp, ver, size, fill, asset_fill):
+    name = f"{tmp}/{ver}-{fill}-{asset_fill}"
+    base, obj, rom, sym, assets = name + ".bin", name + ".o", name + ".gb", name + ".sym", name + "/"
     with open(base, "wb") as f:
         f.write(bytes([fill]) * size)
-    subprocess.run([RGBDS + "rgbasm", "-D", "BUILD_" + ver.upper(), "-D", f'BASEROM="{base}"',
+    os.mkdir(assets)
+    for asset, entry in json.load(open(f"{ROOT}/tools/dkl3/build_assets.json"))[ver].items():
+        with open(f"{assets}{asset}.bin", "wb") as f:
+            f.write(bytes([asset_fill]) * entry[3])
+    subprocess.run([RGBDS + "rgbasm", "-D", "BUILD_" + ver.upper(), "-D", f'BASEROM="{base}"', "-D", f'ASSETS="{assets}"',
                     "-o", obj, "src/main.asm"], cwd=ROOT, check=True)
     subprocess.run([RGBDS + "rgblink", "-p", "0", "-n", sym, "-o", rom, obj], cwd=ROOT, check=True)
     labels = {}
@@ -36,14 +41,16 @@ def build(tmp, ver, size, fill):
 
 
 def measure(tmp, ver, size):
-    a, labels = build(tmp, ver, size, 0x00)
-    b, _ = build(tmp, ver, size, 0xFF)
-    source = named = unknown = 0
+    a, labels = build(tmp, ver, size, 0x00, 0x00)
+    b, _ = build(tmp, ver, size, 0xFF, 0x00)
+    c, _ = build(tmp, ver, size, 0x00, 0xFF)
+    source = assets = named = unknown = 0
     current = False
     prev_raw = False
     for i in range(size):
         if a[i] == b[i]:
-            source += 1
+            source += a[i] == c[i]
+            assets += a[i] != c[i]
             prev_raw = False
             continue
         if i in labels:
@@ -56,7 +63,7 @@ def measure(tmp, ver, size):
         else:
             unknown += 1
     names = list(labels.values())
-    return dict(size=size, source=source, named=named, unknown=unknown,
+    return dict(size=size, source=source, assets=assets, named=named, unknown=unknown,
                 labels=len(names), auto=sum(1 for n in names if FUNC.match(n)))
 
 
@@ -68,23 +75,23 @@ def bar(p, width=30):
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         res = {v: measure(tmp, v, s) for v, _, s in VERSIONS}
-    pct = lambda r: 100 * (r["source"] + r["named"]) / r["size"]
+    pct = lambda r: 100 * (r["source"] + r["assets"]) / r["size"]
     fmt = lambda x: f"{int(x * 100) / 100:.2f}%"
-    rows = ["| Version | Progress | Written in source | Identified raw data | Unidentified | Unnamed routines |",
-            "|---|---|--:|--:|--:|--:|"]
+    rows = ["| Version | Converted | Written in source | Editable files | Copied from ROM, identified | Unidentified | Unnamed routines |",
+            "|---|---|--:|--:|--:|--:|--:|"]
     for v, name, _ in VERSIONS:
         r = res[v]
         q = lambda k: f"{r[k]:,} ({fmt(100 * r[k] / r['size'])})"
-        rows.append(f"| {name} | `{bar(pct(r))}` **{fmt(pct(r))}** | {q('source')} | {q('named')} | {q('unknown')} | {r['auto']} |")
+        rows.append(f"| {name} | `{bar(pct(r))}` **{fmt(pct(r))}** | {q('source')} | {q('assets')} | {q('named')} | {q('unknown')} | {r['auto']} |")
     table = "\n".join(rows)
     overall = fmt(pct(res["us"]))  # headline: US v1.0, not skewed by the empty banks of the 1 MB ROM
     with open(f"{ROOT}/PROGRESS.md", "w") as f:
-        f.write(f"# Progress\n\n**{overall}** of the US/EU v1.0 ROM is identified: every byte counted here is either source or a named block of data.\n\n{table}\n\n"
+        f.write(f"# Progress\n\n**{overall}** of the US/EU v1.0 ROM is converted: written out in the source, or built from a file you can edit.\n\n{table}\n\n"
                 "Byte counts, measured by `make progress`.\n\n"
                 "- **Written in source**: code, tables, scripts and other data spelled out in `src/`. In the Japanese\n"
                 "  GBC ROM this includes nearly half a megabyte of empty space.\n"
-                "- **Identified raw data**: known graphics, maps and similar, labelled but still read from your own ROM.\n"
-                "  The last block in a bank can still include leftover padding.\n"
+                "- **Editable files**: graphics and maps, unpacked from your ROM to PNG and JSON and packed again by `make`.\n"
+                "- **Copied from ROM, identified**: known data that is labelled but not converted yet.\n"
                 "- **Unidentified**: raw bytes nobody has explained yet.\n"
                 "- **Unnamed routines**: code labels that still have a generated name such as `Func_00_022d`.\n")
     p = pct(res["us"])

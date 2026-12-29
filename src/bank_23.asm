@@ -8,19 +8,19 @@ BankNumber23:
 
 ; 128 2bpp tiles
 TitleTiles1_GBC:
-	baserom $0800
+	asset "TitleTiles1_GBC"
 
 ; 128 2bpp tiles
 TitleTiles2_GBC:
-	baserom $0800
+	asset "TitleTiles2_GBC"
 
 ; 32x32 tile map with size bytes
 TitleTilemap_GBC:
-	baserom $0402
+	asset "TitleTilemap_GBC"
 
 ; 32x32 attribute map with size bytes
 TitleAttributeMap_GBC:
-	baserom $0402
+	asset "TitleAttributeMap_GBC"
 
 ; 8 BG palettes
 TitlePalettes_GBC:
@@ -31,15 +31,15 @@ TitlePalettes_GBC:
 
 ; 128 2bpp tiles
 LockoutTiles1:
-	baserom $0800
+	asset "LockoutTiles1"
 
 ; 128 2bpp tiles
 LockoutTiles2:
-	baserom $0800
+	asset "LockoutTiles2"
 
 ; 32x32 tile map with size bytes
 LockoutTilemap:
-	baserom $0402
+	asset "LockoutTilemap"
 
 ; monochrome Game Boy lock-out: "this cartridge is for Game Boy Color only"; loops forever
 ShowGBCOnlyScreen:

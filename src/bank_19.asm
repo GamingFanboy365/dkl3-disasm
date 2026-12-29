@@ -52,52 +52,52 @@ SpritePadding_19:
 	baserom $001f
 
 Tiles_Ellie53_8:
-	baserom $0100
+	asset "Tiles_Ellie53_8"
 
 Tiles_Ellie53_9:
-	baserom $00e0
+	asset "Tiles_Ellie53_9"
 
 Tiles_Ellie53_10:
-	baserom $0120
+	asset "Tiles_Ellie53_10"
 
 Tiles_Ellie53_11:
-	baserom $0120
+	asset "Tiles_Ellie53_11"
 
 Tiles_Ellie53_12:
-	baserom $0100
+	asset "Tiles_Ellie53_12"
 
 Tiles_Ellie53_0:
-	baserom $0120
+	asset "Tiles_Ellie53_0"
 
 Tiles_Ellie53_1:
-	baserom $0120
+	asset "Tiles_Ellie53_1"
 
 Tiles_Ellie53_2:
-	baserom $0100
+	asset "Tiles_Ellie53_2"
 
 Tiles_Ellie53_3:
-	baserom $0100
+	asset "Tiles_Ellie53_3"
 
 Tiles_Ellie53_4:
-	baserom $0100
+	asset "Tiles_Ellie53_4"
 
 Tiles_Ellie53_5:
-	baserom $0100
+	asset "Tiles_Ellie53_5"
 
 Tiles_Ellie53_6:
-	baserom $0120
+	asset "Tiles_Ellie53_6"
 
 Tiles_Ellie53_7:
-	baserom $0120
+	asset "Tiles_Ellie53_7"
 
 UnreferencedSpriteTiles_19:
-	baserom $05a0
+	asset "UnreferencedSpriteTiles_19"
 
 Tiles_Ellie53_13:
-	baserom $00e0
+	asset "Tiles_Ellie53_13"
 
 Tiles_Ellie53_14:
-	baserom $00a0
+	asset "Tiles_Ellie53_14"
 
 Sprite_Ellie54:
 	db 5 ; frames
@@ -121,19 +121,19 @@ SpritePadding_19_2:
 	baserom $001a
 
 Tiles_Ellie54_0:
-	baserom $0100
+	asset "Tiles_Ellie54_0"
 
 Tiles_Ellie54_1:
-	baserom $0100
+	asset "Tiles_Ellie54_1"
 
 Tiles_Ellie54_2:
-	baserom $0100
+	asset "Tiles_Ellie54_2"
 
 Tiles_Ellie54_3:
-	baserom $0100
+	asset "Tiles_Ellie54_3"
 
 Tiles_Ellie54_4:
-	baserom $0160
+	asset "Tiles_Ellie54_4"
 
 Sprite_Ellie55:
 	db 3 ; frames
@@ -151,13 +151,13 @@ SpritePadding_19_3:
 	baserom $0004
 
 Tiles_Ellie55_0:
-	baserom $0120
+	asset "Tiles_Ellie55_0"
 
 Tiles_Ellie55_1:
-	baserom $0100
+	asset "Tiles_Ellie55_1"
 
 Tiles_Ellie55_2:
-	baserom $0100
+	asset "Tiles_Ellie55_2"
 
 Sprite_UnusedHornedAnimal:
 	db 6 ; frames
@@ -184,22 +184,22 @@ SpritePadding_19_4:
 	baserom $0001
 
 Tiles_UnusedHornedAnimal_0:
-	baserom $0120
+	asset "Tiles_UnusedHornedAnimal_0"
 
 Tiles_UnusedHornedAnimal_1:
-	baserom $0120
+	asset "Tiles_UnusedHornedAnimal_1"
 
 Tiles_UnusedHornedAnimal_2:
-	baserom $0120
+	asset "Tiles_UnusedHornedAnimal_2"
 
 Tiles_UnusedHornedAnimal_3:
-	baserom $0120
+	asset "Tiles_UnusedHornedAnimal_3"
 
 Tiles_UnusedHornedAnimal_4:
-	baserom $0120
+	asset "Tiles_UnusedHornedAnimal_4"
 
 Tiles_UnusedHornedAnimal_5:
-	baserom $0120
+	asset "Tiles_UnusedHornedAnimal_5"
 
 Sprite_BlinkingBarrelCannon:
 	db 16 ; frames
@@ -252,28 +252,28 @@ SpritePadding_19_5:
 	baserom $0007
 
 Tiles_BlinkingBarrelCannon_0:
-	baserom $00c0
+	asset "Tiles_BlinkingBarrelCannon_0"
 
 Tiles_BlinkingBarrelCannon_2:
-	baserom $00e0
+	asset "Tiles_BlinkingBarrelCannon_2"
 
 Tiles_BlinkingBarrelCannon_4:
-	baserom $0100
+	asset "Tiles_BlinkingBarrelCannon_4"
 
 Tiles_BlinkingBarrelCannon_6:
-	baserom $0100
+	asset "Tiles_BlinkingBarrelCannon_6"
 
 Tiles_BlinkingBarrelCannon_8:
-	baserom $00c0
+	asset "Tiles_BlinkingBarrelCannon_8"
 
 Tiles_BlinkingBarrelCannon_10:
-	baserom $0100
+	asset "Tiles_BlinkingBarrelCannon_10"
 
 Tiles_BlinkingBarrelCannon_12:
-	baserom $0100
+	asset "Tiles_BlinkingBarrelCannon_12"
 
 Tiles_BlinkingBarrelCannon_14:
-	baserom $00e0
+	asset "Tiles_BlinkingBarrelCannon_14"
 
 Sprite_Bazuka:
 	db 6 ; frames
@@ -300,22 +300,22 @@ SpritePadding_19_6:
 	baserom $0007
 
 Tiles_Bazuka_0:
-	baserom $0100
+	asset "Tiles_Bazuka_0"
 
 Tiles_Bazuka_1:
-	baserom $0100
+	asset "Tiles_Bazuka_1"
 
 Tiles_Bazuka_2:
-	baserom $0100
+	asset "Tiles_Bazuka_2"
 
 Tiles_Bazuka_3:
-	baserom $0120
+	asset "Tiles_Bazuka_3"
 
 Tiles_Bazuka_4:
-	baserom $0120
+	asset "Tiles_Bazuka_4"
 
 Tiles_Bazuka_5:
-	baserom $0120
+	asset "Tiles_Bazuka_5"
 
 Sprite_Wrinkly:
 	db 4 ; frames
@@ -336,16 +336,16 @@ SpritePadding_19_7:
 	baserom $000b
 
 Tiles_Wrinkly_0:
-	baserom $0120
+	asset "Tiles_Wrinkly_0"
 
 Tiles_Wrinkly_1:
-	baserom $0120
+	asset "Tiles_Wrinkly_1"
 
 Tiles_Wrinkly_2:
-	baserom $0120
+	asset "Tiles_Wrinkly_2"
 
 Tiles_Wrinkly_3:
-	baserom $0120
+	asset "Tiles_Wrinkly_3"
 
 Sprite_UnusedArrow:
 	db 1 ; frames
@@ -356,7 +356,7 @@ SpritePadding_19_8:
 	baserom $001a
 
 Tiles_UnusedArrow_0:
-	baserom $0020
+	asset "Tiles_UnusedArrow_0"
 
 Sprite_EllieWaterShot:
 	db 12 ; frames
@@ -389,46 +389,46 @@ SpritePadding_19_9:
 	baserom $000b
 
 Tiles_EllieWaterShot_0:
-	baserom $0020
+	asset "Tiles_EllieWaterShot_0"
 
 Tiles_EllieWaterShot_1:
-	baserom $0040
+	asset "Tiles_EllieWaterShot_1"
 
 Tiles_EllieWaterShot_2:
-	baserom $0040
+	asset "Tiles_EllieWaterShot_2"
 
 Tiles_EllieWaterShot_3:
-	baserom $0040
+	asset "Tiles_EllieWaterShot_3"
 
 Tiles_EllieWaterShot_4:
-	baserom $0040
+	asset "Tiles_EllieWaterShot_4"
 
 Tiles_EllieWaterShot_5:
-	baserom $0040
+	asset "Tiles_EllieWaterShot_5"
 
 Tiles_EllieWaterShot_6:
-	baserom $0040
+	asset "Tiles_EllieWaterShot_6"
 
 Tiles_EllieWaterShot_7:
-	baserom $0060
+	asset "Tiles_EllieWaterShot_7"
 
 Tiles_EllieWaterShot_8:
-	baserom $0060
+	asset "Tiles_EllieWaterShot_8"
 
 Tiles_EllieWaterShot_9:
-	baserom $0040
+	asset "Tiles_EllieWaterShot_9"
 
 Tiles_EllieWaterShot_10:
-	baserom $0040
+	asset "Tiles_EllieWaterShot_10"
 
 Tiles_EllieWaterShot_11:
-	baserom $0020
+	asset "Tiles_EllieWaterShot_11"
 
 Tiles_KaosFlame_2:
-	baserom $0060
+	asset "Tiles_KaosFlame_2"
 
 Tiles_KaosFlame_3:
-	baserom $0060
+	asset "Tiles_KaosFlame_3"
 IF !_JP
 
 Padding_19:

@@ -8,19 +8,19 @@ BankNumber24:
 
 ; 128 2bpp tiles
 LogoTiles1:
-	baserom $0800
+	asset "LogoTiles1"
 
 ; 128 2bpp tiles
 LogoTiles2:
-	baserom $0800
+	asset "LogoTiles2"
 
 ; 32x32 tile map with size bytes
 LogoTilemap:
-	baserom $0402
+	asset "LogoTilemap"
 
 ; 32x32 attribute map with size bytes
 LogoAttributeMap:
-	baserom $0402
+	asset "LogoAttributeMap"
 
 ; 8 BG palettes
 LogoPalettes:

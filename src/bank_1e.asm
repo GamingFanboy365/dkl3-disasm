@@ -41,34 +41,34 @@ SpritePadding_1e_2:
 	baserom $000d
 
 Tiles_Kobble_0:
-	baserom $0100
+	asset "Tiles_Kobble_0"
 
 Tiles_Kobble_1:
-	baserom $0100
+	asset "Tiles_Kobble_1"
 
 Tiles_Kobble_2:
-	baserom $00e0
+	asset "Tiles_Kobble_2"
 
 Tiles_Kobble_3:
-	baserom $00e0
+	asset "Tiles_Kobble_3"
 
 Tiles_Kobble_4:
-	baserom $0100
+	asset "Tiles_Kobble_4"
 
 Tiles_Kobble_5:
-	baserom $00e0
+	asset "Tiles_Kobble_5"
 
 Tiles_Kobble_6:
-	baserom $00e0
+	asset "Tiles_Kobble_6"
 
 Tiles_Kobble_7:
-	baserom $00e0
+	asset "Tiles_Kobble_7"
 
 Tiles_Kobble_8:
-	baserom $00e0
+	asset "Tiles_Kobble_8"
 
 Tiles_Kobble_9:
-	baserom $0100
+	asset "Tiles_Kobble_9"
 
 Sprite_Kiddy4F:
 	db 11 ; frames
@@ -110,37 +110,37 @@ SpritePadding_1e_3:
 	baserom $0016
 
 Tiles_Kiddy4F_0:
-	baserom $00e0
+	asset "Tiles_Kiddy4F_0"
 
 Tiles_Kiddy4F_1:
-	baserom $00e0
+	asset "Tiles_Kiddy4F_1"
 
 Tiles_Kiddy4F_2:
-	baserom $0120
+	asset "Tiles_Kiddy4F_2"
 
 Tiles_Kiddy4F_3:
-	baserom $0100
+	asset "Tiles_Kiddy4F_3"
 
 Tiles_Kiddy4F_4:
-	baserom $0100
+	asset "Tiles_Kiddy4F_4"
 
 Tiles_Kiddy4F_5:
-	baserom $00e0
+	asset "Tiles_Kiddy4F_5"
 
 Tiles_Kiddy4F_6:
-	baserom $00e0
+	asset "Tiles_Kiddy4F_6"
 
 Tiles_Kiddy4F_7:
-	baserom $0100
+	asset "Tiles_Kiddy4F_7"
 
 Tiles_Kiddy4F_8:
-	baserom $00e0
+	asset "Tiles_Kiddy4F_8"
 
 Tiles_Kiddy4F_9:
-	baserom $0100
+	asset "Tiles_Kiddy4F_9"
 
 Tiles_Kiddy4F_10:
-	baserom $0100
+	asset "Tiles_Kiddy4F_10"
 
 Sprite_Koco:
 	db 14 ; frames
@@ -177,46 +177,46 @@ SpritePadding_1e_4:
 	baserom $0003
 
 Tiles_Koco_0:
-	baserom $0060
+	asset "Tiles_Koco_0"
 
 Tiles_Koco_1:
-	baserom $0060
+	asset "Tiles_Koco_1"
 
 Tiles_Koco_2:
-	baserom $0060
+	asset "Tiles_Koco_2"
 
 Tiles_Koco_3:
-	baserom $0060
+	asset "Tiles_Koco_3"
 
 Tiles_Koco_4:
-	baserom $0060
+	asset "Tiles_Koco_4"
 
 Tiles_Koco_5:
-	baserom $0060
+	asset "Tiles_Koco_5"
 
 Tiles_Koco_6:
-	baserom $0060
+	asset "Tiles_Koco_6"
 
 Tiles_Koco_7:
-	baserom $0060
+	asset "Tiles_Koco_7"
 
 Tiles_Koco_8:
-	baserom $0060
+	asset "Tiles_Koco_8"
 
 Tiles_Koco_9:
-	baserom $0040
+	asset "Tiles_Koco_9"
 
 Tiles_Koco_10:
-	baserom $0060
+	asset "Tiles_Koco_10"
 
 Tiles_Koco_11:
-	baserom $0060
+	asset "Tiles_Koco_11"
 
 Tiles_Koco_12:
-	baserom $0060
+	asset "Tiles_Koco_12"
 
 Tiles_Koco_13:
-	baserom $0060
+	asset "Tiles_Koco_13"
 
 Sprite_BootyBird:
 	db 16 ; frames
@@ -270,52 +270,52 @@ SpritePadding_1e_5:
 	baserom $0015
 
 Tiles_BootyBird_0:
-	baserom $0100
+	asset "Tiles_BootyBird_0"
 
 Tiles_BootyBird_1:
-	baserom $0100
+	asset "Tiles_BootyBird_1"
 
 Tiles_BootyBird_2:
-	baserom $00e0
+	asset "Tiles_BootyBird_2"
 
 Tiles_BootyBird_3:
-	baserom $00e0
+	asset "Tiles_BootyBird_3"
 
 Tiles_BootyBird_4:
-	baserom $00e0
+	asset "Tiles_BootyBird_4"
 
 Tiles_BootyBird_5:
-	baserom $00e0
+	asset "Tiles_BootyBird_5"
 
 Tiles_BootyBird_6:
-	baserom $0100
+	asset "Tiles_BootyBird_6"
 
 Tiles_BootyBird_7:
-	baserom $0100
+	asset "Tiles_BootyBird_7"
 
 Tiles_BootyBird_8:
-	baserom $00e0
+	asset "Tiles_BootyBird_8"
 
 Tiles_BootyBird_9:
-	baserom $00e0
+	asset "Tiles_BootyBird_9"
 
 Tiles_BootyBird_10:
-	baserom $00e0
+	asset "Tiles_BootyBird_10"
 
 Tiles_BootyBird_11:
-	baserom $0100
+	asset "Tiles_BootyBird_11"
 
 Tiles_BootyBird_12:
-	baserom $0100
+	asset "Tiles_BootyBird_12"
 
 Tiles_BootyBird_13:
-	baserom $00c0
+	asset "Tiles_BootyBird_13"
 
 Tiles_BootyBird_14:
-	baserom $0060
+	asset "Tiles_BootyBird_14"
 
 Tiles_BootyBird_15:
-	baserom $0060
+	asset "Tiles_BootyBird_15"
 
 Sprite_Lurchin:
 	db 11 ; frames
@@ -346,37 +346,37 @@ SpritePadding_1e_6:
 	baserom $000a
 
 Tiles_Lurchin_0:
-	baserom $0080
+	asset "Tiles_Lurchin_0"
 
 Tiles_Lurchin_1:
-	baserom $00a0
+	asset "Tiles_Lurchin_1"
 
 Tiles_Lurchin_2:
-	baserom $00a0
+	asset "Tiles_Lurchin_2"
 
 Tiles_Lurchin_3:
-	baserom $00c0
+	asset "Tiles_Lurchin_3"
 
 Tiles_Lurchin_4:
-	baserom $00c0
+	asset "Tiles_Lurchin_4"
 
 Tiles_Lurchin_5:
-	baserom $00c0
+	asset "Tiles_Lurchin_5"
 
 Tiles_Lurchin_6:
-	baserom $00c0
+	asset "Tiles_Lurchin_6"
 
 Tiles_Lurchin_7:
-	baserom $00c0
+	asset "Tiles_Lurchin_7"
 
 Tiles_Lurchin_8:
-	baserom $00c0
+	asset "Tiles_Lurchin_8"
 
 Tiles_Lurchin_9:
-	baserom $00a0
+	asset "Tiles_Lurchin_9"
 
 Tiles_Lurchin_10:
-	baserom $0060
+	asset "Tiles_Lurchin_10"
 
 Sprite_BoxPlatform:
 	db 1 ; frames
@@ -388,7 +388,7 @@ SpritePadding_1e_7:
 	baserom $000a
 
 Tiles_BoxPlatform_0:
-	baserom $0120
+	asset "Tiles_BoxPlatform_0"
 
 Sprite_SteelKeg:
 	db 9 ; frames
@@ -415,28 +415,28 @@ SpritePadding_1e_8:
 	baserom $0006
 
 Tiles_SteelKeg_0:
-	baserom $00c0
+	asset "Tiles_SteelKeg_0"
 
 Tiles_SteelKeg_1:
-	baserom $00c0
+	asset "Tiles_SteelKeg_1"
 
 Tiles_SteelKeg_2:
-	baserom $00a0
+	asset "Tiles_SteelKeg_2"
 
 Tiles_SteelKeg_3:
-	baserom $00a0
+	asset "Tiles_SteelKeg_3"
 
 Tiles_SteelKeg_4:
-	baserom $00a0
+	asset "Tiles_SteelKeg_4"
 
 Tiles_SteelKeg_6:
-	baserom $00a0
+	asset "Tiles_SteelKeg_6"
 
 Tiles_SteelKeg_7:
-	baserom $00a0
+	asset "Tiles_SteelKeg_7"
 
 Tiles_SteelKeg_8:
-	baserom $00a0
+	asset "Tiles_SteelKeg_8"
 
 Sprite_Bleak:
 	db 6 ; frames
@@ -468,16 +468,16 @@ SpritePadding_1e_9:
 	baserom $0013
 
 Tiles_Bleak_0:
-	baserom $01a0
+	asset "Tiles_Bleak_0"
 
 Tiles_Bleak_1:
-	baserom $0180
+	asset "Tiles_Bleak_1"
 
 Tiles_Bleak_2:
-	baserom $01a0
+	asset "Tiles_Bleak_2"
 
 Tiles_Bleak_3:
-	baserom $01a0
+	asset "Tiles_Bleak_3"
 
 Padding_1e:
 	baserom_rest

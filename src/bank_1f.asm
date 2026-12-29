@@ -27,51 +27,51 @@ TilesetObjectYOffsets:
 
 ; uncompressed 2bpp; 8 tiles, 4 frames of a 2-tile water surface wave; no code reads them
 UnusedAnimTiles_Waves:
-	baserom $0080
+	asset "UnusedAnimTiles_Waves"
 
 ; uncompressed 2bpp; 10 tiles: a 2-tile bubble or ripple that grows and breaks up (4 frames) plus 2 blank tiles; no code reads them
 UnusedAnimTiles_Ripple:
-	baserom $00a0
+	asset "UnusedAnimTiles_Ripple"
 
 ; uncompressed 2bpp; 7 tiles; 4-tile window sliding by 1 tile per frame, copied to $95e0 in tileset 7 levels when bit 3 of the doubled frame counter is set (05:4740)
 WaterfallAnimTilesA:
-	baserom $0070
+	asset "WaterfallAnimTilesA"
 
 ; uncompressed 2bpp; 7 tiles, the alternate set for the same $95e0 tiles (05:4747)
 WaterfallAnimTilesB:
-	baserom $0070
+	asset "WaterfallAnimTilesB"
 
 ; uncompressed 2bpp; 4 frames x 1 tile of a horizontally moving strip, copied to $9320 in tileset 9 levels; direction and activity follow $DF9C (05:4716)
 JungleRopeAnimTiles:
-	baserom $0040
+	asset "JungleRopeAnimTiles"
 
 ; uncompressed 2bpp; 2 frames x 4 tiles for $8d70; only 05:476b points here and that handler (05:4755, index 0) can never run because 05:46dc returns when the index is 0
 UnusedAnimTiles_8D70:
-	baserom $0080
+	asset "UnusedAnimTiles_8D70"
 
 ; uncompressed 2bpp; 8 tiles, 4 two-tile frames of a flickering flame or light; no code reads them
 UnusedAnimTiles_Flicker:
-	baserom $0080
+	asset "UnusedAnimTiles_Flicker"
 
 ; uncompressed 2bpp; 10 tiles of white specks on black, last 2 blank; no code reads them
 UnusedAnimTiles_Twinkle:
-	baserom $00a0
+	asset "UnusedAnimTiles_Twinkle"
 
 ; uncompressed 2bpp; 2 frames x 3 tiles, world maps 3, 4 and 5 (05:66e9)
 MapAnimTiles_SharedD:
-	baserom $0060
+	asset "MapAnimTiles_SharedD"
 
 ; uncompressed 2bpp; digits 0-9, 2 tiles each (8x16 OBJ order), for banana, bonus timer and coin counters (00:1ca4, 02:73dc, 05:4502, 05:4873)
 HudDigits8x16:
-	baserom $0140
+	asset "HudDigits8x16"
 
 ; uncompressed 2bpp; 2 tiles, heart-shaped life icon drawn once per life in the window, copied to $8e60 (00:1d9a)
 HudLifeIconTiles:
-	baserom $0020
+	asset "HudLifeIconTiles"
 
 ; uncompressed 2bpp; 4 frames of 8x16, copied to $8780 when a stage loads (00:31cb)
 BananaTiles:
-	baserom $0080
+	asset "BananaTiles"
 
 ; 8 frames, 4 game frames each: tile number (even) with bit 0 = X flip
 CollectibleSpinFrames:
@@ -79,11 +79,11 @@ CollectibleSpinFrames:
 
 ; uncompressed 2bpp; 4 tile pairs (8x16), replace the banana tiles at $8780 in Collect the Stars stages (00:31bb)
 BonusStarTiles:
-	baserom $0080
+	asset "BonusStarTiles"
 
 ; uncompressed 2bpp; 7 icons x 4 tiles (16x16), indexed by character $DF00 (0-6: Kiddy, Dixie, Ellie, Squawks, Enguarde, Squitter, and the unused Rattly), copied to $8e20 (05:46af)
 HudCharacterIconTiles:
-	baserom $01c0
+	asset "HudCharacterIconTiles"
 ELIF _JPPROTO
 
 ; identical to US; bank number byte ($1f)
@@ -584,79 +584,79 @@ IF _ENGLISH
 
 ; uncompressed 2bpp; 1 tile, particle for weather type 0, copied to $8e00 (05:4cd2)
 WeatherTile_Snow:
-	baserom $0010
+	asset "WeatherTile_Snow"
 
 ; uncompressed 2bpp; 1 tile, particle for other weather types, copied to $8e00 (05:4cdb)
 WeatherTile_Rain:
-	baserom $0010
+	asset "WeatherTile_Rain"
 
 ; uncompressed 2bpp; 1 tile, bubble for $8e10 in stages with water, used when hSGBFlag = 0 (00:3124)
 BubbleTile_SGB:
-	baserom $0010
+	asset "BubbleTile_SGB"
 
 ; uncompressed 2bpp; 1 tile, lighter bubble used when hSGBFlag != 0 (00:312c)
 BubbleTile_DMG:
-	baserom $0010
+	asset "BubbleTile_DMG"
 
 ; uncompressed 2bpp; 26 tiles A-Z (copied by 00:3724)
 FontLetters:
-	baserom $01a0
+	asset "FontLetters"
 
 ; uncompressed 2bpp; 10 tiles 0-9 (copied by 00:3743; single digits by 05:4604)
 FontDigits:
-	baserom $00a0
+	asset "FontDigits"
 
 ; uncompressed 2bpp; 7 tiles: slash, !, %, apostrophe, comma, period, dash; 00:3754 copies 15 tiles starting here
 FontPunctuation:
-	baserom $0070
+	asset "FontPunctuation"
 
 ; uncompressed 2bpp; 1 tile, colon; also copied alone to $8e70 for the time attack clock (00:1d8a)
 FontColon:
-	baserom $0010
+	asset "FontColon"
 
 ; uncompressed 2bpp; 7 tiles: semicolon, ?, copyright sign, down, right and up arrows, hanging strip
 FontSymbols:
-	baserom $0070
+	asset "FontSymbols"
 
 ; uncompressed 2bpp; 3 groups x 3 frames x 1 tile for $9290/$9370/$9490 (05:6456)
 MapAnimTiles_World0A:
-	baserom $0090
+	asset "MapAnimTiles_World0A"
 
 ; uncompressed 2bpp; 2 frames x 4 tiles, world maps 0, 3, 4 and 5 (05:66c0)
 MapAnimTiles_SharedA:
-	baserom $0080
+	asset "MapAnimTiles_SharedA"
 
 ; uncompressed 2bpp; 4 frames x 5 tiles of water for $9010, all world maps (05:662d)
 MapAnimTiles_Water:
-	baserom $0140
+	asset "MapAnimTiles_Water"
 
 ; uncompressed 2bpp; 2 frames x 2 tiles for $9390/$94c0 (05:64a8)
 MapAnimTiles_World0B:
-	baserom $0040
+	asset "MapAnimTiles_World0B"
 
 ; uncompressed 2bpp; 2 frames x 4 tiles for $9490/$9550 (05:64e0)
 MapAnimTiles_World1A:
-	baserom $0080
+	asset "MapAnimTiles_World1A"
 
 ; uncompressed 2bpp; 2 frames x 2 tiles, world maps 2, 3, 4 and 5 (05:669b)
 MapAnimTiles_SharedB:
-	baserom $0040
+	asset "MapAnimTiles_SharedB"
 
 ; uncompressed 2bpp; 3 groups x 3 frames x 1 tile for $9400/$94f0/$95e0 (05:651d)
 MapAnimTiles_World1B:
-	baserom $0090
+	asset "MapAnimTiles_World1B"
 
 ; uncompressed 2bpp; 2 frames x 2 tiles for $88e0 (05:6562)
 MapAnimTiles_World1C:
-	baserom $0040
+	asset "MapAnimTiles_World1C"
 
 ; uncompressed 2bpp; 2 frames x 3 tiles for $9410/$94e0 (05:6592)
 MapAnimTiles_World2:
-	baserom $0060
+	asset "MapAnimTiles_World2"
 
 ; uncompressed 2bpp; 3 frames x 2 tiles, world maps 2, 3 and 4 (05:6669)
 MapAnimTiles_SharedC:
-	baserom $0060
+	asset "MapAnimTiles_SharedC"
 
 ; 136 records x 2, indexed by sprite set: nibbles for forward/backward extent, then down/up extent, in units of 4 pixels
 SpriteHitboxes:
@@ -1906,7 +1906,7 @@ Bank1fFontAlign:
 
 ; 212 uncompressed 2bpp tiles: kana, letters, kanji, digits; code = tile index
 JapaneseFont:
-	baserom $07f0
+	asset "JapaneseFont"
 
 ; the same font from tile $7f on, loaded to $8800
 JapaneseFont_From7f:
@@ -3140,7 +3140,7 @@ Bank1fFontAlign:
 
 ; 212 uncompressed 2bpp tiles: kana, letters, kanji, digits; code = tile index
 JapaneseFont:
-	baserom $07f0
+	asset "JapaneseFont"
 
 ; the same font from tile $7f on, loaded to $8800
 JapaneseFont_From7f:

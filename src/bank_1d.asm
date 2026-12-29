@@ -44,37 +44,37 @@ SpritePadding_1d_2:
 	baserom $000e
 
 Tiles_Klasp_0:
-	baserom $0100
+	asset "Tiles_Klasp_0"
 
 Tiles_Klasp_1:
-	baserom $0100
+	asset "Tiles_Klasp_1"
 
 Tiles_Klasp_2:
-	baserom $0100
+	asset "Tiles_Klasp_2"
 
 Tiles_Klasp_3:
-	baserom $0100
+	asset "Tiles_Klasp_3"
 
 Tiles_Klasp_4:
-	baserom $0100
+	asset "Tiles_Klasp_4"
 
 Tiles_Klasp_5:
-	baserom $0100
+	asset "Tiles_Klasp_5"
 
 Tiles_Klasp_6:
-	baserom $0100
+	asset "Tiles_Klasp_6"
 
 Tiles_Klasp_7:
-	baserom $0100
+	asset "Tiles_Klasp_7"
 
 Tiles_Klasp_8:
-	baserom $0100
+	asset "Tiles_Klasp_8"
 
 Tiles_Klasp_9:
-	baserom $0100
+	asset "Tiles_Klasp_9"
 
 Tiles_Klasp_10:
-	baserom $0100
+	asset "Tiles_Klasp_10"
 
 Sprite_GoalFlagComplete:
 	db 13 ; frames
@@ -122,43 +122,43 @@ SpritePadding_1d_3:
 	baserom $0014
 
 Tiles_GoalFlagComplete_5:
-	baserom $0120
+	asset "Tiles_GoalFlagComplete_5"
 
 Tiles_GoalFlagComplete_6:
-	baserom $0120
+	asset "Tiles_GoalFlagComplete_6"
 
 Tiles_GoalFlagComplete_7:
-	baserom $0120
+	asset "Tiles_GoalFlagComplete_7"
 
 Tiles_GoalFlagComplete_8:
-	baserom $0120
+	asset "Tiles_GoalFlagComplete_8"
 
 Tiles_GoalFlagComplete_9:
-	baserom $0120
+	asset "Tiles_GoalFlagComplete_9"
 
 Tiles_GoalFlagComplete_10:
-	baserom $0120
+	asset "Tiles_GoalFlagComplete_10"
 
 Tiles_GoalFlagComplete_11:
-	baserom $0120
+	asset "Tiles_GoalFlagComplete_11"
 
 Tiles_GoalFlagComplete_12:
-	baserom $0120
+	asset "Tiles_GoalFlagComplete_12"
 
 Tiles_GoalFlagComplete_4:
-	baserom $0120
+	asset "Tiles_GoalFlagComplete_4"
 
 Tiles_GoalFlagComplete_3:
-	baserom $0120
+	asset "Tiles_GoalFlagComplete_3"
 
 Tiles_GoalFlagComplete_2:
-	baserom $0100
+	asset "Tiles_GoalFlagComplete_2"
 
 Tiles_GoalFlagComplete_1:
-	baserom $0100
+	asset "Tiles_GoalFlagComplete_1"
 
 Tiles_GoalFlagComplete_0:
-	baserom $0100
+	asset "Tiles_GoalFlagComplete_0"
 
 Sprite_Krusha:
 	db 16 ; frames
@@ -213,52 +213,52 @@ SpritePadding_1d_4:
 	baserom $0003
 
 Tiles_Krusha_6:
-	baserom $0120
+	asset "Tiles_Krusha_6"
 
 Tiles_Krusha_7:
-	baserom $0120
+	asset "Tiles_Krusha_7"
 
 Tiles_Krusha_8:
-	baserom $0120
+	asset "Tiles_Krusha_8"
 
 Tiles_Krusha_9:
-	baserom $0100
+	asset "Tiles_Krusha_9"
 
 Tiles_Krusha_10:
-	baserom $0120
+	asset "Tiles_Krusha_10"
 
 Tiles_Krusha_11:
-	baserom $0120
+	asset "Tiles_Krusha_11"
 
 Tiles_Krusha_12:
-	baserom $0120
+	asset "Tiles_Krusha_12"
 
 Tiles_Krusha_13:
-	baserom $0120
+	asset "Tiles_Krusha_13"
 
 Tiles_Krusha_0:
-	baserom $00c0
+	asset "Tiles_Krusha_0"
 
 Tiles_Krusha_1:
-	baserom $00c0
+	asset "Tiles_Krusha_1"
 
 Tiles_Krusha_2:
-	baserom $00e0
+	asset "Tiles_Krusha_2"
 
 Tiles_Krusha_3:
-	baserom $0100
+	asset "Tiles_Krusha_3"
 
 Tiles_Krusha_4:
-	baserom $0120
+	asset "Tiles_Krusha_4"
 
 Tiles_Krusha_5:
-	baserom $0120
+	asset "Tiles_Krusha_5"
 
 Tiles_Krusha_14:
-	baserom $0120
+	asset "Tiles_Krusha_14"
 
 Tiles_Krusha_15:
-	baserom $0120
+	asset "Tiles_Krusha_15"
 
 Sprite_Toboggan:
 	db 11 ; frames
@@ -295,22 +295,22 @@ SpritePadding_1d_5:
 	baserom $000e
 
 Tiles_Toboggan_0:
-	baserom $00e0
+	asset "Tiles_Toboggan_0"
 
 Tiles_Toboggan_2:
-	baserom $00e0
+	asset "Tiles_Toboggan_2"
 
 Tiles_Toboggan_4:
-	baserom $00c0
+	asset "Tiles_Toboggan_4"
 
 Tiles_Toboggan_5:
-	baserom $00e0
+	asset "Tiles_Toboggan_5"
 
 Tiles_Toboggan_7:
-	baserom $00c0
+	asset "Tiles_Toboggan_7"
 
 Tiles_Toboggan_9:
-	baserom $00c0
+	asset "Tiles_Toboggan_9"
 
 Sprite_Kuchuka:
 	db 8 ; frames
@@ -338,28 +338,28 @@ SpritePadding_1d_6:
 	baserom $0001
 
 Tiles_Kuchuka_0:
-	baserom $00c0
+	asset "Tiles_Kuchuka_0"
 
 Tiles_Kuchuka_1:
-	baserom $00c0
+	asset "Tiles_Kuchuka_1"
 
 Tiles_Kuchuka_2:
-	baserom $00e0
+	asset "Tiles_Kuchuka_2"
 
 Tiles_Kuchuka_3:
-	baserom $00e0
+	asset "Tiles_Kuchuka_3"
 
 Tiles_Kuchuka_4:
-	baserom $00e0
+	asset "Tiles_Kuchuka_4"
 
 Tiles_Kuchuka_5:
-	baserom $00c0
+	asset "Tiles_Kuchuka_5"
 
 Tiles_Kuchuka_6:
-	baserom $00c0
+	asset "Tiles_Kuchuka_6"
 
 Tiles_Kuchuka_7:
-	baserom $00c0
+	asset "Tiles_Kuchuka_7"
 
 Sprite_Bomb:
 	db 1 ; frames
@@ -370,7 +370,7 @@ SpritePadding_1d_7:
 	baserom $001a
 
 Tiles_Bomb_0:
-	baserom $0020
+	asset "Tiles_Bomb_0"
 
 Sprite_Watch:
 	db 8 ; frames
@@ -395,28 +395,28 @@ SpritePadding_1d_8:
 	baserom $001f
 
 Tiles_Watch_0:
-	baserom $0040
+	asset "Tiles_Watch_0"
 
 Tiles_Watch_1:
-	baserom $00a0
+	asset "Tiles_Watch_1"
 
 Tiles_Watch_2:
-	baserom $00c0
+	asset "Tiles_Watch_2"
 
 Tiles_Watch_3:
-	baserom $00a0
+	asset "Tiles_Watch_3"
 
 Tiles_Watch_4:
-	baserom $0040
+	asset "Tiles_Watch_4"
 
 Tiles_Watch_5:
-	baserom $00a0
+	asset "Tiles_Watch_5"
 
 Tiles_Watch_6:
-	baserom $00c0
+	asset "Tiles_Watch_6"
 
 Tiles_Watch_7:
-	baserom $00a0
+	asset "Tiles_Watch_7"
 IF !_JP
 
 Padding_1d:

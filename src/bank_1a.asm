@@ -1,101 +1,71 @@
 SECTION "Bank 1a", ROMX[$4000], BANK[$1a]
 	db BANK(@)
-IF !_PROTO
 
 Map_HauntedHollows:
-	baserom $05a9
-ELIF _PROTO
-
-Map_HauntedHollows:
-	baserom $05aa
-ENDC
+	asset "Map_HauntedHollows"
 
 Map_GhoulishGrotto:
-	baserom $078e
+	asset "Map_GhoulishGrotto"
 
 Map_VertigoVerge:
-	baserom $052d
-IF !_PROTO
+	asset "Map_VertigoVerge"
 
 Map_RockfaceChase:
-	baserom $060e
-ELIF _PROTO
-
-Map_RockfaceChase:
-	baserom $0607
-ENDC
+	asset "Map_RockfaceChase"
 
 Map_ClifftopCritters:
-	baserom $0668
+	asset "Map_ClifftopCritters"
 
 Map_SurfaceTension:
-	baserom $0384
+	asset "Map_SurfaceTension"
 
 Map_KocoChannel:
-	baserom $0398
-IF !_PROTO
+	asset "Map_KocoChannel"
 
 Map_KarbineKaos:
-	baserom $0570
+	asset "Map_KarbineKaos"
 
 Map_KuchukaKarnage:
-	baserom $061b
+	asset "Map_KuchukaKarnage"
 
 Map_BazukaBombard:
-	baserom $06d9
-ELIF _PROTO
-
-Map_KarbineKaos:
-	baserom $0565
-
-Map_KuchukaKarnage:
-	baserom $061e
-
-Map_BazukaBombard:
-	baserom $06f6
-ENDC
+	asset "Map_BazukaBombard"
 
 Map_KarbineKaos_Bonus1:
-	baserom $0076
+	asset "Map_KarbineKaos_Bonus1"
 
 Map_KarbineKaos_Bonus2:
-	baserom $0072
+	asset "Map_KarbineKaos_Bonus2"
 
 Map_BazukaBombard_Bonus1:
-	baserom $00ab
-IF !_PROTO
+	asset "Map_BazukaBombard_Bonus1"
 
 Map_BazukaBombard_Bonus2:
-	baserom $00e8
-ELIF _PROTO
-
-Map_BazukaBombard_Bonus2:
-	baserom $00e5
-ENDC
+	asset "Map_BazukaBombard_Bonus2"
 
 Map_KuchukaKarnage_Bonus1:
-	baserom $0099
+	asset "Map_KuchukaKarnage_Bonus1"
 
 Map_KuchukaKarnage_Bonus2:
-	baserom $00cb
+	asset "Map_KuchukaKarnage_Bonus2"
 
 Map_BarrelBoulevard_Bonus1:
-	baserom $008a
+	asset "Map_BarrelBoulevard_Bonus1"
 
 Map_BarrelBoulevard_Bonus2:
-	baserom $009a
+	asset "Map_BarrelBoulevard_Bonus2"
 
 Map_KrazyKaos:
-	baserom $003f
+	asset "Map_KrazyKaos"
 
 Map_BleakMagic:
-	baserom $0032
+	asset "Map_BleakMagic"
 
 Map_KRoolDuel:
-	baserom $003d
+	asset "Map_KRoolDuel"
 
 Map_KRoolsLastStand:
-	baserom $0053
+	asset "Map_KRoolsLastStand"
 IF !_JP
 
 Padding_1a:

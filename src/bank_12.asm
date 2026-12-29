@@ -2,44 +2,22 @@ SECTION "Bank 12", ROMX[$4000], BANK[$12]
 	db BANK(@)
 
 Tiles_Mill:
-	baserom $0794
-IF _US || _PROTO
+	asset "Tiles_Mill"
 
 Tiles_Snow:
-	baserom $09c4
+	asset "Tiles_Snow"
 
 Tiles_Cave:
-	baserom $0b57
-ELIF _REVA
-
-Tiles_Snow:
-	baserom $09c5
-
-Tiles_Cave:
-	baserom $0b58
-ELIF _JAPANESE
-
-Tiles_Snow:
-	baserom $09c5
-
-Tiles_Cave:
-	baserom $0b57
-ENDC
+	asset "Tiles_Cave"
 
 Tiles_Stilt:
-	baserom $09c2
-IF _US || _PROTO
+	asset "Tiles_Stilt"
 
 Tiles_Coral:
-	baserom $0bde
-ELIF _REVA || _JPPROTO || _JP
-
-Tiles_Coral:
-	baserom $0bdf
-ENDC
+	asset "Tiles_Coral"
 
 Tiles_Jungle:
-	baserom $0ae5
+	asset "Tiles_Jungle"
 IF !_JP
 
 Padding_12:
