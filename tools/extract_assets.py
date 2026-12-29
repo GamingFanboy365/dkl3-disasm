@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Extract graphics, level maps, sprites and text from your own ROMs.
+"""Extract graphics, level maps, sprites, text and music from your own ROMs.
 
 usage: python3 tools/extract_assets.py [-o FOLDER] [--only KIND,...] [--objects GROUP,...] [--grey] [VERSION...]
 
 VERSION  us, reva, proto, jpproto, jp (default: every ROM found in baseroms/)
-KIND     levels, sprites, metatiles, tiles, screens, palettes, text
+KIND     levels, sprites, metatiles, tiles, screens, palettes, text, sound
 GROUP    what the second picture of each level, NAME_objects.png, shows: enemies, bosses, bananas, items, barrels,
          platforms, signs, triggers (invisible, drawn as boxes), all, or none for plain maps only.
          Default: everything that is visible in the game. The JSON files always list every object.
@@ -19,13 +19,13 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from dkl3 import text as textmod  # noqa: E402
+from dkl3 import sound, text as textmod  # noqa: E402
 from dkl3.image import GREY, Image, rgb555, tiles2bpp, tiles4bpp  # noqa: E402
 from dkl3.names import LEVELS, MAPS, TILESETS  # noqa: E402
 from dkl3.rom import GROUP_OF, OBJECT_GROUPS, OBJECT_SPRITES, OBP1_SPRITES, ROOT, TITLES, Rom, shades  # noqa: E402
 
 VERSIONS = ['us', 'reva', 'proto', 'jpproto', 'jp']
-KINDS = ['levels', 'sprites', 'metatiles', 'tiles', 'screens', 'palettes', 'text']
+KINDS = ['levels', 'sprites', 'metatiles', 'tiles', 'screens', 'palettes', 'text', 'sound']
 BG_SHADES = shades(0x1b)        # background palette register while a level runs
 TALL = ('HudDigits', 'HudLifeIcon', 'BananaTiles', 'BonusStar', 'HudCharacterIcon', 'HudBlankIcon',
         'MapSpriteTiles')
@@ -398,8 +398,27 @@ def extract_text(rom, out):
     return '%d texts' % len(result)
 
 
+def extract_sound(rom, out):
+    """Songs as listings and MIDI files, sound effects as listings."""
+    data, songs = rom.data, 0
+    todo = [('song_%02X' % n, n, False) for n in sound.SONGS]
+    todo += [('unused_song_%d' % n, n, True) for n in range(1, len(sound.UNUSED_SONGS) + 1)]
+    for name, n, unused in todo:
+        with open(os.path.join(out, name + '.txt'), 'w', encoding='utf-8') as f:
+            f.write(sound.list_unused_song(data, n) if unused else sound.list_song(data, n))
+        midi = sound.export_midi(data, n, unused=unused)
+        if b'\x90' in midi:                         # skip the silent songs
+            with open(os.path.join(out, name + '.mid'), 'wb') as f:
+                f.write(midi)
+        songs += 1
+    with open(os.path.join(out, 'sound_effects.txt'), 'w', encoding='utf-8') as f:
+        f.write('\n'.join([sound.list_sfx(data, n) for n in range(1, sound.SFX_COUNT + 1)]
+                          + [sound.list_unused_sfx(data, n) for n in range(1, len(sound.UNUSED_SFX) + 1)]))
+    return '%d songs, %d sound effects' % (songs, sound.SFX_COUNT + len(sound.UNUSED_SFX))
+
+
 SIMPLE = {'sprites': extract_sprites, 'metatiles': extract_metatiles, 'tiles': extract_tiles,
-          'screens': extract_screens, 'palettes': extract_palettes, 'text': extract_text}
+          'screens': extract_screens, 'palettes': extract_palettes, 'text': extract_text, 'sound': extract_sound}
 
 
 def run_simple(job):

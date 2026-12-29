@@ -1,6 +1,7 @@
 INCLUDE "include/version.inc"
 INCLUDE "include/hardware.inc"
 INCLUDE "include/macros.inc"
+INCLUDE "include/sound.inc"
 INCLUDE "src/ram.asm"
 
 INCLUDE "src/bank_00.asm"

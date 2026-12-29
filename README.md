@@ -22,11 +22,11 @@ The Japanese prototype calls itself `DONKEYKONGLAND 2` in its header, so dumps o
 <!-- progress -->
 | Version | Converted | Written in source | Editable files | Copied from ROM, identified | Unidentified | Unnamed routines |
 |---|---|--:|--:|--:|--:|--:|
-| US/EU v1.0 | `████████████████████████░░░░░░` **81.94%** | 83,828 (15.98%) | 345,777 (65.95%) | 94,683 (18.05%) | 0 (0.00%) | 0 |
-| US/EU v1.1 (Rev A) | `████████████████████████░░░░░░` **81.92%** | 83,828 (15.98%) | 345,716 (65.94%) | 94,744 (18.07%) | 0 (0.00%) | 0 |
-| English prototype | `████████████████████████░░░░░░` **81.92%** | 83,762 (15.97%) | 345,771 (65.95%) | 94,755 (18.07%) | 0 (0.00%) | 0 |
-| Japanese GB prototype | `████████████████████████░░░░░░` **82.83%** | 90,437 (17.24%) | 343,864 (65.58%) | 89,987 (17.16%) | 0 (0.00%) | 0 |
-| Japanese GBC release | `███████████████████████████░░░` **90.72%** | 612,263 (58.38%) | 339,033 (32.33%) | 97,280 (9.27%) | 0 (0.00%) | 0 |
+| US/EU v1.0 | `█████████████████████████░░░░░` **85.06%** | 100,205 (19.11%) | 345,777 (65.95%) | 78,306 (14.93%) | 0 (0.00%) | 0 |
+| US/EU v1.1 (Rev A) | `█████████████████████████░░░░░` **85.05%** | 100,205 (19.11%) | 345,716 (65.94%) | 78,367 (14.94%) | 0 (0.00%) | 0 |
+| English prototype | `█████████████████████████░░░░░` **85.05%** | 100,139 (19.09%) | 345,771 (65.95%) | 78,378 (14.94%) | 0 (0.00%) | 0 |
+| Japanese GB prototype | `█████████████████████████░░░░░` **85.96%** | 106,814 (20.37%) | 343,864 (65.58%) | 73,610 (14.03%) | 0 (0.00%) | 0 |
+| Japanese GBC release | `███████████████████████████░░░` **92.28%** | 628,640 (59.95%) | 339,033 (32.33%) | 80,903 (7.71%) | 0 (0.00%) | 0 |
 <!-- /progress -->
 
 Every byte is identified, but not everything is converted yet: some labelled data is still copied from your own ROM.
@@ -45,6 +45,7 @@ Every byte is identified, but not everything is converted yet: some labelled dat
 | `tiles/` | Tile sheets, fonts and icons |
 | `screens/` | Title, menus, world maps, bonus and ending screens, Super Game Boy border |
 | `palettes/`, `text/` | Colour tables and all text |
+| `sound/` | Every song as a readable note listing and a MIDI file (the instruments are only a rough match), and sound effect listings |
 
 Game Boy levels use their Super Game Boy colours (`--grey` for greys), the Game Boy Color release its own. The files stay
 on your computer: git ignores them. See [INSTALL.md](INSTALL.md#extracting-assets).

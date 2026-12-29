@@ -50,5 +50,5 @@ python3 tools/extract_assets.py --only levels --objects enemies,items us
 `--objects all` shows every group, `--objects none` writes plain maps only, and without the option you get everything
 except `triggers`. The JSON file of a level always lists every object with its group and position.
 
-Kinds: `levels`, `sprites`, `metatiles`, `tiles`, `screens`, `palettes`, `text`. Add `--grey` for Game Boy greys in
+Kinds: `levels`, `sprites`, `metatiles`, `tiles`, `screens`, `palettes`, `text`, `sound`. Add `--grey` for Game Boy greys in
 levels and `-o FOLDER` for another output folder. The files are copyrighted game content, so do not commit or share them.

@@ -294,6 +294,9 @@ SfxCmd_PitchSlide:
 	ld a, [de]
 	ld [hl], a
 	jr SfxContinue
+
+; SFX command 04: steps, delta, first delay, period
+SfxCmd_Vibrato:
 	ld l, $48
 	ld a, [de]
 	inc de
@@ -311,6 +314,9 @@ SfxCmd_PitchSlide:
 	ld a, [de]
 	ld [hl], a
 	jr SfxContinue
+
+; SFX command 08: write rNR10 directly
+SfxCmd_SetSweep:
 	ld a, [de]
 	ldh [$ff10], a
 	jr SfxContinue
@@ -1484,16 +1490,86 @@ SoundCmd_SetTransposeAll:
 
 ; 80 little-endian words indexed by note: 0 unused, 1-60 = pitch values for NRx3/NRx4 ($002d-$07bd), 61-64 zero, 65-79 = NR43 noise settings for drum notes
 NoteFrequencies:
-	db $00, $00, $2d, $00, $9c, $00, $04, $01, $68, $01, $c0, $01, $1c, $02, $70, $02
-	db $c1, $02, $0c, $03, $54, $03, $95, $03, $d4, $03, $14, $04, $4c, $04, $82, $04
-	db $b4, $04, $e4, $04, $0d, $05, $3a, $05, $62, $05, $87, $05, $ab, $05, $cd, $05
-	db $ec, $05, $0a, $06, $26, $06, $41, $06, $59, $06, $72, $06, $87, $06, $9c, $06
-	db $b1, $06, $c4, $06, $d6, $06, $e6, $06, $f6, $06, $05, $07, $13, $07, $20, $07
-	db $2d, $07, $39, $07, $44, $07, $4f, $07, $59, $07, $62, $07, $6b, $07, $73, $07
-	db $7b, $07, $82, $07, $8a, $07, $90, $07, $97, $07, $9c, $07, $a2, $07, $a7, $07
-	db $ac, $07, $b1, $07, $b5, $07, $b9, $07, $bd, $07, $00, $00, $00, $00, $00, $00
-	db $00, $00, $01, $00, $05, $00, $11, $00, $11, $00, $51, $00, $51, $00, $60, $00
-	db $60, $00, $61, $00, $70, $00, $62, $00, $79, $00, $7a, $00, $6e, $00, $7d, $00
+	dw $0000 ; rest, not used
+	dw $002d ; C_2
+	dw $009c ; C#2
+	dw $0104 ; D_2
+	dw $0168 ; D#2
+	dw $01c0 ; E_2
+	dw $021c ; F_2
+	dw $0270 ; F#2
+	dw $02c1 ; G_2
+	dw $030c ; G#2
+	dw $0354 ; A_2
+	dw $0395 ; A#2
+	dw $03d4 ; B_2
+	dw $0414 ; C_3
+	dw $044c ; C#3
+	dw $0482 ; D_3
+	dw $04b4 ; D#3
+	dw $04e4 ; E_3
+	dw $050d ; F_3
+	dw $053a ; F#3
+	dw $0562 ; G_3
+	dw $0587 ; G#3
+	dw $05ab ; A_3
+	dw $05cd ; A#3
+	dw $05ec ; B_3
+	dw $060a ; C_4
+	dw $0626 ; C#4
+	dw $0641 ; D_4
+	dw $0659 ; D#4
+	dw $0672 ; E_4
+	dw $0687 ; F_4
+	dw $069c ; F#4
+	dw $06b1 ; G_4
+	dw $06c4 ; G#4
+	dw $06d6 ; A_4
+	dw $06e6 ; A#4
+	dw $06f6 ; B_4
+	dw $0705 ; C_5
+	dw $0713 ; C#5
+	dw $0720 ; D_5
+	dw $072d ; D#5
+	dw $0739 ; E_5
+	dw $0744 ; F_5
+	dw $074f ; F#5
+	dw $0759 ; G_5
+	dw $0762 ; G#5
+	dw $076b ; A_5
+	dw $0773 ; A#5
+	dw $077b ; B_5, NOISE_48
+	dw $0782 ; C_6
+	dw $078a ; C#6, NOISE_50
+	dw $0790 ; D_6
+	dw $0797 ; D#6
+	dw $079c ; E_6
+	dw $07a2 ; F_6
+	dw $07a7 ; F#6
+	dw $07ac ; G_6
+	dw $07b1 ; G#6
+	dw $07b5 ; A_6
+	dw $07b9 ; A#6
+	dw $07bd ; B_6
+	dw $0000 ; NOISE_61
+	dw $0000 ; NOISE_62
+	dw $0000 ; NOISE_63
+	dw $0000 ; NOISE_64
+	dw $0001 ; NOISE_65
+	dw $0005 ; NOISE_66
+	dw $0011 ; NOISE_67
+	dw $0011 ; NOISE_68
+	dw $0051 ; NOISE_69
+	dw $0051 ; NOISE_70
+	dw $0060 ; NOISE_71
+	dw $0060 ; NOISE_72
+	dw $0061 ; NOISE_73
+	dw $0070 ; NOISE_74
+	dw $0062 ; NOISE_75
+	dw $0079 ; NOISE_76
+	dw $007a ; NOISE_77
+	dw $006e ; NOISE_78
+	dw $007d ; NOISE_79
 
 ; Unreferenced: clears NR52/NR51/NR10, NR30=$80, NR50=$FF, then falls into LoadWaveform with offset $10; only reached from the unused jump at 01:4007
 SoundInit:
@@ -1581,44 +1657,77 @@ Waveforms:
 
 ; sound effect stream with no entry in SfxPointers
 UnusedSfx_4782:
-	db $80, $80, $f4, $80, $d7, $01, $d8, $01, $d9, $01, $00
+	sfx_header $80, $80, $f4, $80
+	note $57, 1
+	note $58, 1
+	note $59, 1
+	sfx_end
 
 ; sound effect stream with no entry in SfxPointers
 UnusedSfx_478D:
-	db $80, $80, $b4, $80, $d5, $01, $d6, $01, $00
+	sfx_header $80, $80, $b4, $80
+	note $55, 1
+	note $56, 1
+	sfx_end
 
 ; sound effect stream with no entry in SfxPointers
 UnusedSfx_4796:
-	db $80, $80, $68, $80, $e0, $03, $00
+	sfx_header $80, $80, $68, $80
+	note $60, 3
+	sfx_end
 
 ; sound effect stream with no entry in SfxPointers
 UnusedSfx_479D:
-	db $60, $00, $f0, $80, $90, $01, $94, $01, $98, $01, $9c, $01, $00
+	sfx_header $60, $00, $f0, $80
+	note D#3, 1
+	note G_3, 1
+	note B_3, 1
+	note D#4, 1
+	sfx_end
 
 ; sound effect stream with no entry in SfxPointers
 UnusedSfx_47AA:
-	db $80, $80, $d1, $80, $d5, $02, $00
+	sfx_header $80, $80, $d1, $80
+	note $55, 2
+	sfx_end
 
 ; sound effect stream with no entry in SfxPointers
 UnusedSfx_47B1:
-	db $80, $80, $b1, $80, $d5, $04, $00
+	sfx_header $80, $80, $b1, $80
+	note $55, 4
+	sfx_end
 
 ; sound effect stream with no entry in SfxPointers
 UnusedSfx_47B8:
-	db $ff, $80, $f0, $80, $98, $01, $88, $01, $90, $01, $80, $01, $00
+	sfx_header $ff, $80, $f0, $80
+	note B_3, 1
+	note G_2, 1
+	note D#3, 1
+	rest 1
+	sfx_end
 
 ; sound effect stream with no entry in SfxPointers
 UnusedSfx_47C5:
-	db $90, $00, $f0, $80, $e0, $02, $d0, $02, $e0, $02, $00
+	sfx_header $90, $00, $f0, $80
+	note $60, 2
+	note $50, 2
+	note $60, 2
+	sfx_end
 
 ; sound effect stream with no entry in SfxPointers (its End byte is the shared one at 01:47e2)
 UnusedSfx_47D0:
-	db $80, $00, $f0, $80, $90, $03, $80, $01, $8c, $03, $80, $01, $88, $03, $80, $01
-	db $84, $03
+	sfx_header $80, $00, $f0, $80
+	note D#3, 3
+	rest 1
+	note B_2, 3
+	rest 1
+	note G_2, 3
+	rest 1
+	note D#2, 3
 
 ; single End command; all 4 channels of the silent songs $00,$01,$0a,$17,$18 point here
 MusicSilence:
-	db $00
+	music_end
 
 ; zero padding so the command table starts at $4800 (its low byte is the opcode)
 SfxCommandTablePadding:
@@ -1627,7 +1736,11 @@ SfxCommandTablePadding:
 
 ; 5 little-endian handler pointers, SFX opcodes 00,02,04,06,08 (opcode = byte offset)
 SfxCommandPointers:
-	db $14, $41, $1b, $41, $5e, $41, $44, $41, $72, $41
+	dw SfxCmd_End
+	dw SfxCmd_SetInstrument
+	dw SfxCmd_Vibrato
+	dw SfxCmd_PitchSlide
+	dw SfxCmd_SetSweep
 
 ; 82 little-endian handler pointers, music opcodes $00-$51 (entries $30 and $42 are null)
 SoundCommandPointers:
@@ -1716,2439 +1829,9003 @@ SoundCommandPointers:
 
 ; 41 little-endian pointers, SFX ids $01-$29 (index = id-1)
 SfxPointers:
-	baserom $0052
+	dw Sfx_01
+	dw Sfx_02
+	dw Sfx_03
+	dw Sfx_04
+	dw Sfx_05
+	dw Sfx_06
+	dw Sfx_07
+	dw Sfx_08
+	dw Sfx_09
+	dw Sfx_0A
+	dw Sfx_0B
+	dw Sfx_0C
+	dw Sfx_0D
+	dw Sfx_0E
+	dw Sfx_0F
+	dw Sfx_10
+	dw Sfx_11
+	dw Sfx_12
+	dw Sfx_13
+	dw Sfx_14
+	dw Sfx_15
+	dw Sfx_16
+	dw Sfx_17
+	dw Sfx_18
+	dw Sfx_19
+	dw Sfx_1A
+	dw Sfx_1B
+	dw Sfx_1C
+	dw Sfx_1D
+	dw Sfx_1E
+	dw Sfx_1F
+	dw Sfx_20
+	dw Sfx_21
+	dw Sfx_22
+	dw Sfx_23
+	dw Sfx_24
+	dw Sfx_25
+	dw Sfx_26
+	dw Sfx_27
+	dw Sfx_28
+	dw Sfx_29
 
 ; SFX id $29: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_29:
-	baserom $000d
+	sfx_header $a2, $80, $1f, $80
+	note NOISE_66, 8
+	sfx_instrument $80, $a3, $80
+	note NOISE_67, 17
+	sfx_end
 
 ; SFX id $28: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_28:
-	baserom $0017
+	sfx_header $a0, $80, $a1, $80
+	sfx_pitch_slide 1, 1, 111, 111, 0
+	note A#2, 2
+	note A#2, 2
+	note C_3, 2
+	note C#3, 4
+	note C_3, 5
+	note B_2, 6
+	sfx_end
 
 ; SFX id $27: speed, duty, envelope, ctrl, then commands/notes
 Sfx_27:
-	baserom $0009
+	sfx_header $a0, $00, $a1, $80
+	note NOISE_74, 1
+	note NOISE_69, 5
+	sfx_end
 
 ; SFX id $26: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_26:
-	baserom $0015
+	sfx_header $80, $40, $f2, $80
+	sfx_pitch_slide 1, 1, 12, -8, 2
+	note D#5, 3
+	sfx_pitch_slide 1, 1, 12, -10, 1
+	note D#5, 10
+	sfx_end
 
 ; SFX id $25: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_25:
-	baserom $001f
+	sfx_header $fa, $80, $41, $80
+	note NOISE_71, 1
+	sfx_instrument $80, $f7, $80
+	note NOISE_71, 5
+	sfx_instrument $80, $77, $80
+	note NOISE_71, 5
+	sfx_instrument $80, $27, $80
+	note NOISE_71, 5
+	sfx_instrument $80, $17, $80
+	note NOISE_71, 5
+	sfx_end
 
 ; SFX id $24: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_24:
-	baserom $001b
+	sfx_header $f0, $80, $c1, $80
+	note NOISE_74, 1
+	note NOISE_78, 1
+	sfx_instrument $80, $d7, $80
+	note NOISE_73, 10
+	sfx_instrument $80, $87, $80
+	note NOISE_73, 11
+	sfx_instrument $80, $37, $80
+	note NOISE_73, 12
+	sfx_end
 
 ; SFX id $23: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_23:
-	baserom $001b
+	sfx_header $f0, $80, $f1, $80
+	note NOISE_65, 1
+	note NOISE_69, 1
+	sfx_instrument $80, $d7, $80
+	note NOISE_74, 16
+	sfx_instrument $80, $87, $80
+	note NOISE_74, 16
+	sfx_instrument $80, $37, $80
+	note NOISE_74, 15
+	sfx_end
 
 ; SFX id $22: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_22:
-	baserom $000f
+	sfx_header $80, $80, $73, $80
+	rest 4
+	sfx_pitch_slide 0, 1, 2, 68, 1
+	note C_3, 10
+	sfx_end
 
 ; SFX id $21: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_21:
-	baserom $000d
+	sfx_header $80, $80, $d2, $80
+	sfx_pitch_slide 0, 1, 2, 68, 1
+	note C_3, 10
+	sfx_end
 
 ; SFX id $20: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_20:
-	baserom $001f
+	sfx_header $c0, $00, $81, $80
+	note NOISE_69, 1
+	sfx_instrument $00, $f1, $80
+	note NOISE_69, 3
+	sfx_instrument $00, $81, $80
+	note NOISE_69, 3
+	sfx_instrument $00, $41, $80
+	note NOISE_69, 3
+	sfx_instrument $00, $21, $80
+	note NOISE_69, 3
+	sfx_end
 
 ; SFX id $1f: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_1F:
-	baserom $001f
+	sfx_header $c0, $00, $81, $80
+	note NOISE_73, 1
+	sfx_instrument $00, $f1, $80
+	note NOISE_73, 3
+	sfx_instrument $00, $81, $80
+	note NOISE_73, 3
+	sfx_instrument $00, $41, $80
+	note NOISE_73, 3
+	sfx_instrument $00, $21, $80
+	note NOISE_73, 3
+	sfx_end
 
 ; SFX id $1e: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_1E:
-	baserom $00f5
+	sfx_header $f0, $00, $81, $80
+	note F_2, 2
+	rest 2
+	note A_2, 2
+	rest 2
+	note G#2, 2
+	rest 2
+	note E_2, 2
+	rest 2
+	note F_2, 2
+	rest 2
+	note A_2, 2
+	rest 2
+	note G#2, 2
+	rest 2
+	note E_2, 2
+	rest 2
+	note F_2, 2
+	rest 2
+	note A_2, 2
+	rest 2
+	note G#2, 2
+	rest 2
+	note E_2, 2
+	rest 2
+	note F_2, 2
+	rest 2
+	note A_2, 2
+	rest 2
+	note G#2, 2
+	rest 2
+	note E_2, 2
+	rest 2
+	note F_2, 2
+	rest 2
+	note A_2, 2
+	rest 2
+	note G#2, 2
+	rest 2
+	note E_2, 2
+	rest 2
+	note F_2, 2
+	rest 2
+	note A_2, 2
+	rest 2
+	note G#2, 2
+	rest 2
+	note E_2, 2
+	rest 2
+	note F_2, 2
+	rest 2
+	note A_2, 2
+	rest 2
+	note G#2, 2
+	rest 2
+	note E_2, 2
+	rest 2
+	note F_2, 2
+	rest 2
+	note A_2, 2
+	rest 2
+	note G#2, 2
+	rest 2
+	note E_2, 2
+	rest 2
+	note F_2, 2
+	rest 2
+	note A_2, 2
+	rest 2
+	note G#2, 2
+	rest 2
+	note E_2, 2
+	rest 2
+	note F_2, 2
+	rest 2
+	note A_2, 2
+	rest 2
+	note G#2, 2
+	rest 2
+	note E_2, 2
+	rest 2
+	note F_2, 2
+	rest 2
+	note A_2, 2
+	rest 2
+	note G#2, 2
+	rest 2
+	note E_2, 2
+	rest 2
+	note F_2, 2
+	rest 2
+	note A_2, 2
+	rest 2
+	note G#2, 2
+	rest 2
+	note E_2, 2
+	rest 2
+	note F_2, 2
+	rest 2
+	note A_2, 2
+	rest 2
+	note G#2, 2
+	rest 2
+	note E_2, 2
+	rest 2
+	note F_2, 2
+	rest 2
+	note A_2, 2
+	rest 2
+	note G#2, 2
+	rest 2
+	note E_2, 2
+	rest 2
+	note F_2, 2
+	rest 2
+	note A_2, 2
+	rest 2
+	note G#2, 2
+	rest 2
+	note E_2, 2
+	rest 2
+	sfx_end
 
 ; SFX id $1d: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_1D:
-	baserom $000f
+	sfx_header $80, $80, $82, $80
+	rest 3
+	sfx_pitch_slide 1, 1, 231, 28, 2
+	note F_3, 5
+	sfx_end
 
 ; SFX id $1c: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_1C:
-	baserom $000d
+	sfx_header $80, $80, $e1, $80
+	sfx_pitch_slide 1, 1, 231, 28, 2
+	note F_3, 5
+	sfx_end
 
 ; SFX id $1b: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_1B:
-	baserom $000f
+	sfx_header $80, $80, $82, $80
+	rest 3
+	sfx_pitch_slide 1, 1, 231, 25, 2
+	note C#3, 5
+	sfx_end
 
 ; SFX id $1a: speed, duty, envelope, ctrl, then commands/notes
 Sfx_1A:
-	baserom $000d
+	sfx_header $80, $80, $f1, $80
+	sfx_pitch_slide 1, 1, 231, 25, 2
+	note C#3, 5
+	sfx_end
 
 ; SFX id $19: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_19:
-	baserom $0015
+	sfx_header $80, $80, $1f, $80
+	note NOISE_70, 8
+	note NOISE_70, 8
+	note NOISE_70, 8
+	note NOISE_70, 8
+	note NOISE_70, 8
+	note NOISE_70, 8
+	note NOISE_70, 8
+	note NOISE_70, 8
+	sfx_end
 
 ; SFX id $18: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_18:
-	baserom $0019
+	sfx_header $c0, $00, $f1, $80
+	note F_2, 1
+	sfx_instrument $00, $92, $80
+	note F_2, 1
+	sfx_instrument $00, $f1, $80
+	note G#2, 1
+	sfx_instrument $00, $92, $80
+	note G#2, 1
+	sfx_end
 
 ; SFX id $17: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_17:
-	baserom $0013
+	sfx_header $80, $00, $c1, $80
+	note F_2, 2
+	sfx_instrument $00, $81, $80
+	note F_2, 2
+	sfx_instrument $00, $51, $80
+	note F_2, 2
+	sfx_end
 
 ; SFX id $16: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_16:
-	baserom $0007
+	sfx_header $80, $80, $68, $80
+	note D_2, 17
+	sfx_end
 
 ; SFX id $15: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_15:
-	baserom $000d
+	sfx_header $72, $80, $1f, $80
+	note G_5, 14
+	sfx_instrument $80, $a3, $80
+	note G_5, 21
+	sfx_end
 
 ; SFX id $14: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_14:
-	baserom $0015
+	sfx_header $72, $80, $1f, $80
+	note C_2, 16
+	note C_2, 16
+	note C_2, 16
+	note C_2, 16
+	note C_2, 16
+	note C_2, 16
+	note C_2, 16
+	note C_2, 16
+	sfx_end
 
 ; SFX id $13: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_13:
-	baserom $0007
+	sfx_header $80, $80, $a1, $80
+	note G_5, 3
+	sfx_end
 
 ; SFX id $12: speed, duty, envelope, ctrl, then commands/notes
 Sfx_12:
-	baserom $0007
+	sfx_header $80, $80, $f2, $80
+	note A_5, 16
+	sfx_end
 
 ; SFX id $11: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_11:
-	baserom $001d
+	sfx_header $80, $80, $f1, $80
+	note A#5, 2
+	note A#5, 2
+	note A#5, 2
+	note A#5, 2
+	note A#5, 2
+	note A#5, 2
+	note A#5, 2
+	note A#5, 2
+	note A#5, 2
+	note A#5, 2
+	note A#5, 2
+	note A#5, 2
+	sfx_end
 
 ; SFX id $10: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_10:
-	baserom $000d
+	sfx_header $c0, $80, $f1, $80
+	note D_2, 1
+	note D_3, 1
+	note D#2, 1
+	note D#3, 1
+	sfx_end
 
 ; SFX id $0f: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_0F:
-	baserom $000d
+	sfx_header $c0, $80, $f1, $80
+	note C_2, 1
+	note C_3, 1
+	note C#2, 1
+	note C#3, 1
+	sfx_end
 
 ; SFX id $0e: speed, duty, envelope, ctrl, then commands/notes
 Sfx_0E:
-	baserom $0027
+	sfx_header $80, $80, $f1, $80
+	note E_6, 1
+	note C_6, 1
+	note A_5, 1
+	note C#6, 1
+	note A#5, 1
+	sfx_instrument $80, $81, $80
+	note C_6, 1
+	note A_5, 1
+	note C#6, 1
+	note A#5, 1
+	sfx_instrument $80, $51, $80
+	note C_6, 1
+	note A_5, 1
+	note C#6, 1
+	note A#5, 1
+	sfx_end
 
 ; SFX id $0d: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_0D:
-	baserom $0013
+	sfx_header $80, $40, $f1, $80
+	note E_6, 2
+	sfx_instrument $40, $b1, $80
+	note E_6, 2
+	sfx_instrument $40, $72, $80
+	note E_6, 2
+	sfx_end
 
 ; SFX id $0c: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_0C:
-	baserom $0013
+	sfx_header $80, $00, $f1, $80
+	note C#6, 2
+	sfx_instrument $00, $b1, $80
+	note C#6, 2
+	sfx_instrument $00, $72, $80
+	note C#6, 2
+	sfx_end
 
 ; SFX id $0b: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_0B:
-	baserom $0013
+	sfx_header $80, $80, $f1, $80
+	note C#2, 3
+	sfx_instrument $80, $b1, $80
+	note C#2, 3
+	sfx_instrument $80, $72, $80
+	note C#2, 3
+	sfx_end
 
 ; SFX id $0a: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_0A:
-	baserom $000c
+	sfx_header $80, $00, $f3, $80
+	sfx_vibrato 3, 88, 1, 1
+	note A_2, 15
+	sfx_end
 
 ; SFX id $09: speed, duty, envelope, ctrl, then commands/notes
 Sfx_09:
-	baserom $001d
+	sfx_header $90, $00, $91, $80
+	note F_5, 2
+	note D_5, 2
+	note F_5, 2
+	note D_5, 2
+	sfx_instrument $00, $52, $80
+	note F_5, 2
+	note D_5, 2
+	sfx_instrument $00, $35, $80
+	note F_5, 2
+	note D_5, 2
+	sfx_end
 
 ; SFX id $08: speed, duty, envelope, ctrl, then commands/notes
 Sfx_08:
-	baserom $0039
+	sfx_header $c0, $00, $91, $80
+	note D_4, 2
+	note A_4, 2
+	note D_5, 2
+	note A_5, 2
+	note D_6, 2
+	sfx_instrument $00, $61, $80
+	note D_4, 2
+	note A_4, 2
+	note D_5, 2
+	note A_5, 2
+	note D_6, 2
+	sfx_instrument $00, $41, $80
+	note D_4, 2
+	note A_4, 2
+	note D_5, 2
+	note A_5, 2
+	note D_6, 2
+	sfx_instrument $00, $22, $80
+	note D_4, 2
+	note A_4, 2
+	note D_5, 2
+	note A_5, 2
+	note D_6, 2
+	sfx_end
 
 ; SFX id $07: speed, duty, envelope, ctrl, then commands/notes
 Sfx_07:
-	baserom $001d
+	sfx_header $c0, $00, $61, $80
+	note C_4, 2
+	note C_5, 1
+	sfx_instrument $00, $32, $80
+	note C_4, 1
+	sfx_instrument $00, $61, $80
+	note C_6, 1
+	sfx_instrument $00, $32, $80
+	note C_5, 2
+	note C_6, 2
+	sfx_end
 
 ; SFX id $06: speed, duty, envelope, ctrl, then commands/notes
 Sfx_06:
-	baserom $0012
+	sfx_header $80, $80, $f1, $80
+	note C_3, 1
+	sfx_instrument $80, $e3, $80
+	sfx_vibrato 3, 26, 2, 1
+	note D#3, 16
+	sfx_end
 
 ; SFX id $05: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_05:
-	baserom $000d
+	sfx_header $40, $80, $f2, $80
+	sfx_pitch_slide 1, 0, 127, 17, 2
+	note C_3, 6
+	sfx_end
 
 ; SFX id $04: speed, duty, envelope, ctrl, then commands/notes
 Sfx_04:
-	baserom $0011
+	sfx_header $80, $00, $f1, $80
+	note NOISE_75, 1
+	note NOISE_76, 1
+	note NOISE_75, 1
+	sfx_instrument $00, $a4, $80
+	note NOISE_75, 15
+	sfx_end
 
 ; SFX id $03: speed, duty, envelope, ctrl, then commands/notes
 Sfx_03:
-	baserom $0011
+	sfx_header $80, $00, $f5, $80
+	note NOISE_74, 1
+	note NOISE_77, 1
+	note NOISE_74, 1
+	sfx_instrument $00, $c5, $80
+	note NOISE_74, 26
+	sfx_end
 
 ; SFX id $02: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_02:
-	baserom $0077
+	sfx_header $ff, $00, $f1, $80
+	rest 1
+	note C_2, 1
+	note C#2, 1
+	note D_2, 1
+	note D#2, 1
+	note E_2, 1
+	note F_2, 1
+	note F#2, 1
+	note G_2, 1
+	note G#2, 1
+	note A_2, 1
+	note A#2, 1
+	note B_2, 1
+	note C_3, 1
+	note C#3, 1
+	note D_3, 1
+	note D#3, 1
+	note E_3, 1
+	note F_3, 1
+	note F#3, 1
+	note G_3, 1
+	note G#3, 1
+	note A_3, 1
+	note A#3, 1
+	note B_3, 1
+	note C_4, 1
+	note C#4, 1
+	note D_4, 1
+	note D#4, 1
+	note E_4, 1
+	note F_4, 1
+	note F#4, 1
+	note G_4, 1
+	note G#4, 1
+	note A_4, 1
+	note A#4, 1
+	note B_4, 1
+	note C_5, 1
+	note C#5, 1
+	note D_5, 1
+	note D#5, 1
+	note E_5, 1
+	note F_5, 1
+	note F#5, 1
+	note G_5, 1
+	note G#5, 1
+	note A_5, 1
+	note A#5, 1
+	note B_5, 1
+	note C_6, 1
+	note C#6, 1
+	note D_6, 1
+	note D#6, 1
+	note E_6, 1
+	note F_6, 1
+	note F#6, 1
+	note G_6, 1
+	sfx_end
 
 ; SFX id $01: speed, duty, envelope, ctrl, then commands/notes; id never requested
 Sfx_01:
-	baserom $000d
+	sfx_header $80, $80, $f7, $80
+	note E_3, 7
+	note B_3, 7
+	note G_4, 7
+	note B_5, 7
+	sfx_end
 
 ; 43 bytes, tempo per song $00-$2a; song $2f reads past the end (01:4da0)
 SongTempos:
-	baserom $002b
+	db $01 ; song $00
+	db $01 ; song $01
+	db $a9 ; song $02
+	db $c0 ; song $03
+	db $e0 ; song $04
+	db $a0 ; song $05
+	db $ac ; song $06
+	db $cc ; song $07
+	db $96 ; song $08
+	db $de ; song $09
+	db $7d ; song $0a
+	db $d5 ; song $0b
+	db $b0 ; song $0c
+	db $92 ; song $0d
+	db $b0 ; song $0e
+	db $88 ; song $0f
+	db $a8 ; song $10
+	db $9d ; song $11
+	db $c0 ; song $12
+	db $a0 ; song $13
+	db $b0 ; song $14
+	db $d4 ; song $15
+	db $f0 ; song $16
+	db $f0 ; song $17
+	db $fa ; song $18
+	db $fe ; song $19
+	db $d8 ; song $1a
+	db $e8 ; song $1b
+	db $a5 ; song $1c
+	db $b0 ; song $1d
+	db $bc ; song $1e
+	db $d5 ; song $1f
+	db $b0 ; song $20
+	db $92 ; song $21
+	db $b0 ; song $22
+	db $88 ; song $23
+	db $a8 ; song $24
+	db $9d ; song $25
+	db $c0 ; song $26
+	db $a0 ; song $27
+	db $b0 ; song $28
+	db $d4 ; song $29
+	db $f0 ; song $2a
 
 ; 48 songs x 4 little-endian channel stream pointers (pulse 1, pulse 2, wave, noise). $2b-$2e are null, $2f repeats $1b
 SongChannelPointers:
-	baserom $0180
+	dw MusicSilence ; song $00
+	dw MusicSilence
+	dw MusicSilence
+	dw MusicSilence
+	dw MusicSilence ; song $01
+	dw MusicSilence
+	dw MusicSilence
+	dw MusicSilence
+	dw Music02_Ch1 ; song $02
+	dw Music02_Ch2
+	dw Music02_Ch3
+	dw Music02_Ch4
+	dw Music03_Ch1 ; song $03
+	dw Music03_Ch2
+	dw Music03_Ch3
+	dw Music03_Ch4
+	dw Music04_Ch1 ; song $04
+	dw Music04_Ch2
+	dw Music04_Ch3
+	dw Music04_Ch4
+	dw Music05_Ch1 ; song $05
+	dw Music05_Ch2
+	dw Music05_Ch3
+	dw Music05_Ch4
+	dw Music06_Ch1 ; song $06
+	dw Music06_Ch2
+	dw Music06_Ch3
+	dw Music06_Ch4
+	dw Music07_Ch1 ; song $07
+	dw Music07_Ch2
+	dw Music07_Ch3
+	dw Music07_Ch4
+	dw Music08_Ch1 ; song $08
+	dw Music08_Ch2
+	dw Music08_Ch3
+	dw Music08_Ch4
+	dw Music09_Ch1 ; song $09
+	dw Music09_Ch2
+	dw Music09_Ch3
+	dw Music09_Ch4
+	dw MusicSilence ; song $0a
+	dw MusicSilence
+	dw MusicSilence
+	dw MusicSilence
+	dw Music0B_Ch1 ; song $0b
+	dw Music0B_Ch2
+	dw Music0B_Ch3
+	dw Music0B_Ch4
+	dw Music0C_Ch1 ; song $0c
+	dw Music0C_Ch2
+	dw Music0C_Ch3
+	dw Music0C_Ch4
+	dw Music0D_Ch1 ; song $0d
+	dw Music0D_Ch2
+	dw Music0D_Ch3
+	dw Music0D_Ch4
+	dw Music0E_Ch1 ; song $0e
+	dw Music0E_Ch2
+	dw Music0E_Ch3
+	dw Music0E_Ch4
+	dw Music0F_Ch1 ; song $0f
+	dw Music0F_Ch2
+	dw Music0F_Ch3
+	dw Music0F_Ch4
+	dw Music10_Ch1 ; song $10
+	dw Music10_Ch2
+	dw Music10_Ch3
+	dw Music10_Ch4
+	dw Music11_Ch1 ; song $11
+	dw Music11_Ch2
+	dw Music11_Ch3
+	dw Music11_Ch4
+	dw Music12_Ch1 ; song $12
+	dw Music12_Ch2
+	dw Music12_Ch3
+	dw Music12_Ch4
+	dw Music13_Ch1 ; song $13
+	dw Music13_Ch2
+	dw Music13_Ch3
+	dw Music13_Ch4
+	dw Music14_Ch1 ; song $14
+	dw Music14_Ch2
+	dw Music14_Ch3
+	dw Music14_Ch4
+	dw Music15_Ch1 ; song $15
+	dw Music15_Ch2
+	dw Music15_Ch3
+	dw Music15_Ch4
+	dw Music16_Ch1 ; song $16
+	dw Music16_Ch2
+	dw Music16_Ch3
+	dw Music16_Ch4
+	dw MusicSilence ; song $17
+	dw MusicSilence
+	dw MusicSilence
+	dw MusicSilence
+	dw MusicSilence ; song $18
+	dw MusicSilence
+	dw MusicSilence
+	dw MusicSilence
+	dw Music19_Ch1 ; song $19
+	dw Music19_Ch2
+	dw Music19_Ch3
+	dw Music19_Ch4
+	dw Music1A_Ch1 ; song $1a
+	dw Music1A_Ch2
+	dw Music1A_Ch3
+	dw Music1A_Ch4
+	dw Music1B_Ch1 ; song $1b
+	dw Music1B_Ch2
+	dw Music1B_Ch3
+	dw Music1B_Ch4
+	dw Music1C_Ch1 ; song $1c
+	dw Music1C_Ch2
+	dw Music1C_Ch3
+	dw Music1C_Ch4
+	dw Music1D_Ch1 ; song $1d
+	dw Music1D_Ch2
+	dw Music1D_Ch3
+	dw Music1D_Ch4
+	dw Music1E_Ch1 ; song $1e
+	dw Music1E_Ch2
+	dw Music1E_Ch3
+	dw Music1E_Ch4
+	dw Music1F_Ch1 ; song $1f
+	dw Music1F_Ch2
+	dw Music1F_Ch3
+	dw Music1F_Ch4
+	dw Music20_Ch1 ; song $20
+	dw Music20_Ch2
+	dw Music20_Ch3
+	dw Music0C_Ch4
+	dw Music21_Ch1 ; song $21
+	dw Music21_Ch2
+	dw Music21_Ch3
+	dw Music0D_Ch4
+	dw Music22_Ch1 ; song $22
+	dw Music22_Ch2
+	dw Music22_Ch3
+	dw Music22_Ch4
+	dw Music23_Ch1 ; song $23
+	dw Music23_Ch2
+	dw Music23_Ch3
+	dw Music23_Ch4
+	dw Music24_Ch1 ; song $24
+	dw Music24_Ch2
+	dw Music24_Ch3
+	dw Music24_Ch4
+	dw Music25_Ch1 ; song $25
+	dw Music25_Ch2
+	dw Music25_Ch3
+	dw Music11_Ch4
+	dw Music26_Ch1 ; song $26
+	dw Music26_Ch2
+	dw Music26_Ch3
+	dw Music26_Ch4
+	dw Music27_Ch1 ; song $27
+	dw Music27_Ch2
+	dw Music27_Ch3
+	dw Music27_Ch4
+	dw Music28_Ch1 ; song $28
+	dw Music28_Ch2
+	dw Music28_Ch3
+	dw Music28_Ch4
+	dw Music29_Ch1 ; song $29
+	dw Music29_Ch2
+	dw Music29_Ch3
+	dw Music29_Ch4
+	dw Music2A_Ch1 ; song $2a
+	dw Music2A_Ch2
+	dw Music2A_Ch3
+	dw Music2A_Ch4
+	dw 0 ; song $2b
+	dw 0
+	dw 0
+	dw 0
+	dw 0 ; song $2c
+	dw 0
+	dw 0
+	dw 0
+	dw 0 ; song $2d
+	dw 0
+	dw 0
+	dw 0
+	dw 0 ; song $2e
+	dw 0
+	dw 0
+	dw 0
+	dw Music1B_Ch1 ; song $2f
+	dw Music1B_Ch2
+	dw Music1B_Ch3
+	dw Music1B_Ch4
 
 ; music subroutine
 MusicSub_4F1C:
-	baserom $0003
+	rest 192
+	endsub
 
 ; music stream, song $0b channel 2 (Riverbank Riot, Surface Tension, Black Ice Blitz)
 Music0B_Ch2:
-	baserom $000c
+	transpose 0
+	duty 1, $63
+	callsub 1, MusicSub_4F93
+	note C#5, 6
+	note E_5, 6
+	note A_5, 24
 
 ; music stream, song $1f channel 2 (song $0b entered after its intro)
 Music1F_Ch2:
-	baserom $005d
+	callsub 2, MusicSub_4F1C
+	duty 1, $64
+	callsub 1, MusicSub_4F88
+	note E_4, 36
+	fixed_length 12
+	note A_4
+	note E_4
+	note E_4
+	fixed_length 6
+	note F#4
+	note E_4
+	note D_4
+	note C#4
+	variable_length
+	note B_3, 48
+	callsub 1, MusicSub_4F88
+	note E_4, 12
+	note A_4, 24
+	fixed_length 12
+	note E_4
+	note C#5
+	note C#5
+	note C#5
+	variable_length
+	note D_5, 6
+	note B_4, 6
+	note A_4, 12
+	note E_4, 12
+	note A_4, 24
+	duty 1, $87
+	callsub 1, MusicSub_4FA1
+	callsub 2, MusicSub_4F1C
+	rest 144
+	duty 1, $75
+	note F_4, 12
+	note E_4, 6
+	note F_4, 6
+	note G_4, 12
+	note C_4, 96
+	duty 0, $63
+	add_transpose -6
+	callsub 1, MusicSub_4F93
+	add_transpose 6
+	duty 0, $73
+	note D#4, 6
+	note G_4, 6
+	note D#5, 24
+	duty 1, $87
+	callsub 1, MusicSub_4FA1
+	jumpback Music1F_Ch2
 
 ; music subroutine
 MusicSub_4F88:
-	baserom $000b
+	fixed_length 6
+	note A_3
+	note G#3
+	note A_3
+	note B_3
+	note C#4
+	note B_3
+	note C#4
+	note D_4
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_4F93:
-	baserom $000e
+	fixed_length 12
+	note C#5
+	note B_4
+	note B_4
+	fixed_length 6
+	note C#5
+	note B_4
+	note A_4
+	note G#4
+	variable_length
+	note A_4, 12
+	endsub
 
 ; music subroutine
 MusicSub_4FA1:
-	baserom $0044
+	callsub 2, MusicSub_4F1C
+	note D_4, 36
+	note E_4, 12
+	note F#4, 36
+	note D_4, 12
+	note C#4, 12
+	note B_3, 12
+	note A_3, 72
+	note E_4, 36
+	note F#4, 12
+	note G_4, 36
+	note A_4, 12
+	fixed_length 24
+	note F#4
+	note E_4
+	note D_4
+	note A_3
+	variable_length
+	note D_4, 36
+	note E_4, 12
+	note F#4, 36
+	note A_4, 12
+	note B_4, 12
+	note G_4, 12
+	note E_4, 60
+	note D_4, 12
+	fixed_length 24
+	note C#4
+	note D_4
+	note E_4
+	note C#4
+	variable_length
+	note D_4, 12
+	fixed_length 6
+	note D_4
+	note E_4
+	note G_4
+	note F#4
+	note A_4
+	note C#4
+	variable_length
+	note D_4, 48
+	endsub
 
 ; music stream, song $0b channel 1 (Riverbank Riot, Surface Tension, Black Ice Blitz)
 Music0B_Ch1:
-	baserom $0006
+	transpose 0
+	duty 2, $63
+	callsub 1, MusicSub_5123
 
 ; music stream, song $1f channel 1 (song $0b entered after its intro)
 Music1F_Ch1:
-	baserom $00ad
+	duty 2, $63
+
+Music0B_Ch1_Loop:
+	rest 144
+	note A_3, 12
+	note A_3, 6
+	note B_3, 6
+	note C#4, 12
+	note E_3, 96
+	callsub 1, MusicSub_5123
+	callsub 2, MusicSub_4F1C
+	duty 2, $65
+	fixed_length 6
+	note C#5
+	note B_4
+	note C#5
+	note D_5
+	variable_length
+	note E_5, 12
+	note E_5, 12
+	note E_5, 12
+	note A_5, 24
+	note F#5, 12
+	note E_5, 12
+	note E_5, 12
+	fixed_length 6
+	note F#5
+	note E_5
+	note D_5
+	note C#5
+	variable_length
+	note B_4, 48
+	fixed_length 6
+	note A_4
+	note B_4
+	note C#5
+	note D_5
+	variable_length
+	note E_5, 12
+	note E_5, 12
+	note E_5, 12
+	note C#6, 24
+	note C#6, 12
+	note B_5, 12
+	note B_5, 6
+	note B_5, 6
+	note A_5, 12
+	note G#5, 12
+	note A_5, 18
+	note C#5, 3
+	note E_5, 3
+	note A_5, 24
+	duty 1, $52
+	callsub 1, MusicSub_5098
+	duty 1, $61
+	callsub 3, MusicSub_5114
+	callsub 3, MusicSub_5133
+	add_transpose 12
+	note D_4
+	note C#4
+	note C_4
+	note D_4
+	duty 1, $65
+	note D#4
+	note D_4
+	note D#4
+	note F_4
+	note G_4
+	note F_4
+	note G_4
+	note G#4
+	variable_length
+	note A#4, 36
+	note D#5, 12
+	note A#4, 12
+	note A#4, 12
+	fixed_length 6
+	note C_5
+	note A#4
+	note G#4
+	note G_4
+	variable_length
+	note F_4, 48
+	fixed_length 6
+	note D#4
+	note D_4
+	note D#4
+	note F_4
+	note G_4
+	note F_4
+	note G_4
+	note G#4
+	variable_length
+	note A#4, 12
+	note D#5, 24
+	fixed_length 12
+	note G_5
+	note F_5
+	note F_5
+	note G_5
+	variable_length
+	note G#5, 6
+	note F_5, 6
+	note D#5, 12
+	duty 1, $35
+	note A#4, 12
+	note A#4, 24
+	callsub 2, MusicSub_4F1C
+	duty 1, $52
+	callsub 1, MusicSub_5098
+	jumpback Music0B_Ch1_Loop
 
 ; music subroutine
 MusicSub_5098:
-	baserom $0075
+	fixed_length 3
+	callsub 2, MusicSub_510D
+	callsub 4, MusicSub_513B
+	callsub 4, MusicSub_513E
+	callsub 3, MusicSub_5141
+	variable_length
+	note E_5, 6
+	note F#5, 12
+	note D_5, 12
+	fixed_length 3
+	callsub 4, MusicSub_5144
+	callsub 4, MusicSub_513E
+	callsub 4, MusicSub_5147
+	callsub 2, MusicSub_513E
+	note A_5
+	note E_5
+	note A_5
+	note E_5
+	note F#5
+	note C#5
+	note F#5
+	note C#5
+	callsub 2, MusicSub_5141
+	fixed_length 6
+	note F#5
+	note E_5
+	note D_5
+	note C#5
+	fixed_length 3
+	callsub 8, MusicSub_5141
+	callsub 2, MusicSub_510D
+	callsub 4, MusicSub_513B
+	callsub 4, MusicSub_513E
+	note E_5
+	note C#5
+	note E_5
+	note C#5
+	note E_5
+	note C#5
+	variable_length
+	note F#5, 6
+	note G_5, 24
+	fixed_length 3
+	callsub 4, MusicSub_5144
+	callsub 4, MusicSub_514A
+	callsub 4, MusicSub_5147
+	callsub 2, MusicSub_513E
+	note A_5
+	note E_5
+	note A_5
+	note E_5
+	note F#5
+	note D_5
+	note F#5
+	note C#5
+	callsub 2, MusicSub_5141
+	fixed_length 6
+	note E_5
+	note D_5
+	note D_5
+	note C#5
+	fixed_length 3
+	callsub 3, MusicSub_5141
+	note F#5
+	note A_5
+	variable_length
+	note D_6, 24
+	endsub
 
 ; music subroutine
 MusicSub_510D:
-	baserom $0007
+	callsub 4, MusicSub_5141
+	callsub 4, MusicSub_514A
+	endsub
 
 ; music subroutine
 MusicSub_5114:
-	baserom $000f
+	callsub 2, MusicSub_5133
+	add_transpose 8
+	note F#4
+	note G_4
+	note G#4
+	note A_4
+	note A#4
+	note B_4
+	note C_5
+	note C#5
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_5123:
-	baserom $0010
+	add_transpose -12
+	callsub 1, MusicSub_4F93
+	add_transpose 12
+	note A_3, 6
+	note C#4, 3
+	note E_4, 3
+	note A_4, 24
+	endsub
 
 ; music subroutine
 MusicSub_5133:
-	baserom $0008
+	fixed_length 6
+	note D_5
+	note C#5
+	note C_5
+	note B_4
+	add_transpose -4
+	endsub
 
 ; music subroutine
 MusicSub_513B:
-	baserom $0003
+	note E_5
+	note A_4
+	endsub
 
 ; music subroutine
 MusicSub_513E:
-	baserom $0003
+	note A_4
+	note E_4
+	endsub
 
 ; music subroutine
 MusicSub_5141:
-	baserom $0003
+	note D_5
+	note A_4
+	endsub
 
 ; music subroutine
 MusicSub_5144:
-	baserom $0003
+	note C#5
+	note A_4
+	endsub
 
 ; music subroutine
 MusicSub_5147:
-	baserom $0003
+	note E_5
+	note B_4
+	endsub
 
 ; music subroutine
 MusicSub_514A:
-	baserom $0003
+	note A_4
+	note D_4
+	endsub
 
 ; music stream, song $0b channel 3 (Riverbank Riot, Surface Tension, Black Ice Blitz)
 Music0B_Ch3:
-	baserom $000c
+	transpose 0
+	instrument $cf, $50, $40
+	load_wave 6
+	callsub 1, MusicSub_5233
+	note A_2, 24
 
 ; music stream, song $1f channel 3 (song $0b entered after its intro)
 Music1F_Ch3:
-	baserom $00da
+	instrument $cf, $50, $40
+	load_wave 6
+
+Music0B_Ch3_Loop:
+	fixed_length 24
+	note A_2
+	note E_2
+	note A_2
+	note E_2
+	note A_2
+	note E_2
+	variable_length
+	note A_2, 12
+	note A_2, 6
+	note B_2, 6
+	note C#3, 12
+	note E_2, 12
+	fixed_length 24
+	note A_2
+	note E_2
+	note A_2
+	variable_length
+	note E_2, 12
+	callsub 1, MusicSub_5233
+	rest 12
+	note E_2, 12
+	fixed_length 24
+	note A_2
+	note E_2
+	note A_2
+	note E_2
+	note A_2
+	note D_3
+	note E_3
+	note E_3
+	note A_2
+	note E_2
+	note A_2
+	note F#2
+	note D_2
+	note E_2
+	note A_2
+	note A_2
+	note A_2
+	note E_2
+	note A_2
+	note C#2
+	note D_2
+	note F#2
+	note E_2
+	note E_2
+	note A_2
+	note E_2
+	note F#2
+	note C#2
+	note D_2
+	note E_2
+	note A_2
+	note A_2
+	variable_length
+	callsub 1, MusicSub_5241
+	note A_2, 12
+	callsub 1, MusicSub_5282
+	fixed_length 24
+	callsub 3, MusicSub_5279
+	rest
+	callsub 3, MusicSub_5279
+	rest
+	callsub 4, MusicSub_5279
+	variable_length
+	callsub 2, MusicSub_527B
+	note D_3, 12
+	callsub 1, MusicSub_527B
+	callsub 1, MusicSub_527D
+	fixed_length 24
+	note D#3
+	note A#2
+	note D#3
+	note A#2
+	note D#3
+	note A#2
+	variable_length
+	note F_3, 12
+	note E_3, 6
+	note F_3, 6
+	note G_3, 12
+	note C_3, 12
+	fixed_length 24
+	note D#3
+	note A#2
+	note D#3
+	note A#2
+	variable_length
+	note F_3, 12
+	note F_3, 12
+	fixed_length 6
+	note G_3
+	note F_3
+	note D#3
+	note D_3
+	fixed_length 12
+	note D#3
+	note D#3
+	rest
+	note A#2
+	fixed_length 6
+	note G_2
+	note F_2
+	note G_2
+	note G#2
+	variable_length
+	note A#2, 12
+	note A#2, 12
+	note A#2, 12
+	note D#3, 24
+	fixed_length 12
+	note C_3
+	note A#2
+	note A#2
+	fixed_length 6
+	note C_3
+	note A#2
+	note G#2
+	note G_2
+	variable_length
+	note F_2, 24
+	rest 24
+	fixed_length 6
+	note D#2
+	note F_2
+	note G_2
+	note G#2
+	variable_length
+	note A#2, 12
+	note A#2, 12
+	note A#2, 12
+	note G_3, 24
+	note G_3, 12
+	note F_3, 12
+	note F_3, 6
+	note F_3, 6
+	note D#3, 12
+	note D_3, 12
+	note D#3, 24
+	note D#2, 24
+	callsub 1, MusicSub_5241
+	note C#3, 12
+	callsub 1, MusicSub_5282
+	jumpback Music0B_Ch3_Loop
 
 ; music subroutine
 MusicSub_5233:
-	baserom $000e
+	fixed_length 12
+	note C#3
+	note B_2
+	note B_2
+	fixed_length 6
+	note C#3
+	note B_2
+	note A_2
+	note G#2
+	variable_length
+	note A_2, 24
+	endsub
 
 ; music subroutine
 MusicSub_5241:
-	baserom $0038
+	fixed_length 24
+	note D_3
+	note A_2
+	note D_3
+	note A_2
+	note E_3
+	note A_2
+	variable_length
+	note D_3, 12
+	note D_3, 6
+	note E_3, 6
+	note F#3, 12
+	note D_3, 12
+	note C#3, 24
+	note A_2, 24
+	note E_3, 24
+	note A_2, 12
+	callsub 1, MusicSub_5282
+	fixed_length 24
+	note D_3
+	note A_2
+	note D_3
+	note A_2
+	note E_3
+	note C#3
+	variable_length
+	note E_3, 12
+	note E_3, 6
+	note F#3, 6
+	note G_3, 12
+	note E_3, 12
+	note C#3, 24
+	note A_2, 24
+	note E_3, 24
+	endsub
 
 ; music subroutine
 MusicSub_5279:
-	baserom $0002
+	note D_3
+	endsub
 
 ; music subroutine
 MusicSub_527B:
-	baserom $0002
+	note D_3, 12
 
 ; music subroutine
 MusicSub_527D:
-	baserom $0005
+	note D_3, 6
+	note D_3, 6
+	endsub
 
 ; music subroutine
 MusicSub_5282:
-	baserom $0012
+	fixed_length 12
+	note A_3
+	note F#3
+	note D_3
+	fixed_length 6
+	note F#3
+	note E_3
+	note D_3
+	note C#3
+	variable_length
+	note D_3, 12
+	note D_4, 30
+	note E_2, 6
+	endsub
 
 ; music stream, song $0b channel 4 (Riverbank Riot, Surface Tension, Black Ice Blitz)
 Music0B_Ch4:
-	baserom $000f
+	transpose 0
+	rest 24
+	envelope $41
+	note NOISE_66, 12
+	note NOISE_66, 12
+	note NOISE_66, 24
+	note NOISE_66, 12
+	note NOISE_66, 24
 
 ; music stream, song $1f channel 4 (song $0b entered after its intro)
 Music1F_Ch4:
-	baserom $0005
+	callsub 1, MusicSub_52A8
+	jumpback Music1F_Ch4
 
 ; music subroutine
 MusicSub_52A8:
-	baserom $0008
+	callsub 7, MusicSub_52B0
+	callsub 1, MusicSub_52CB
+	endsub
 
 ; music subroutine
 MusicSub_52B0:
-	baserom $000d
+	callsub 1, MusicSub_52BD
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 12
+	envelope $15
+	note NOISE_66, 12
+	endsub
 
 ; music subroutine
 MusicSub_52BD:
-	baserom $000e
+	envelope $22
+	note NOISE_66, 12
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 6
+	envelope $41
+	note NOISE_66, 6
+	endsub
 
 ; music subroutine
 MusicSub_52CB:
-	baserom $000b
+	callsub 1, MusicSub_52BD
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 12
+	note NOISE_63, 12
+	endsub
 
 ; music subroutine
 MusicSub_52D6:
-	baserom $0004
+	transpose 0
+	envelope $33
+	endsub
 
 ; music subroutine
 MusicSub_52DA:
-	baserom $0003
+	envelope $22
+	endsub
 
 ; music subroutine
 MusicSub_52DD:
-	baserom $0003
+	envelope $24
+	endsub
 
 ; music stream, song $11 channel 1 (Seabed Shanty, Coral Quarrel, Deep Reef Grief)
 Music11_Ch1:
-	baserom $000a
+	duty 0, $64
+	transpose 0
+	rest 192
+	callsub 1, MusicSub_533E
+	note C_4, 12
 
 ; music stream, song $25 channel 1 (song $11 entered after its intro)
 Music25_Ch1:
-	baserom $0054
+	transpose 0
+	callsub 2, MusicSub_53A6
+	duty 1, $64
+	callsub 2, MusicSub_53BD
+	rest 192
+	rest 144
+	fixed_length 3
+	duty 0, $17
+	callsub 2, MusicSub_548C
+	duty 0, $26
+	callsub 2, MusicSub_548C
+	duty 0, $45
+	callsub 2, MusicSub_548C
+	duty 0, $64
+	callsub 2, MusicSub_548C
+	variable_length
+	duty 0, $74
+	callsub 1, MusicSub_5407
+	rest 72
+	callsub 2, MusicSub_4F1C
+	callsub 1, MusicSub_53E4
+	rest 60
+	note C_4, 20
+	note C_4, 36
+	note G_3, 4
+	note A#3, 8
+	note G_3, 4
+	note C_4, 8
+	note G_3, 4
+	note A#3, 12
+	fixed_length 3
+	callsub 4, MusicSub_53EE
+	variable_length
+	note C_4, 72
+	duty 2, $64
+	callsub 1, MusicSub_533E
+	note C_4, 12
+	jumpback Music25_Ch1
 
 ; music subroutine
 MusicSub_533E:
-	baserom $0068
+	note G_4, 12
+	fixed_length 4
+	note F#4
+	note F#3
+	note F#4
+	note G_4
+	note G_3
+	note G_4
+	note G_4
+	note G_3
+	variable_length
+	note G_4, 10
+	note E_4, 2
+	note F_4, 4
+	note F_4, 8
+	note C_4, 4
+	note D#4, 8
+	note F_4, 16
+	note F#4, 2
+	note G_4, 2
+	fixed_length 4
+	note G_3
+	note G_4
+	note G_4
+	note G_3
+	note G_4
+	note F_4
+	note F_3
+	note D#4
+	note D#3
+	note D#4
+	note C_4
+	note C_3
+	note C_4
+	note C_4
+	note C_3
+	variable_length
+	note C_4, 16
+	note G_3, 4
+	note A#3, 8
+	note C_4, 4
+	note G_4, 12
+	fixed_length 4
+	note F#4
+	note F#3
+	note F#4
+	note G_4
+	note G_3
+	note G_4
+	note G_4
+	note G_3
+	variable_length
+	note G_4, 12
+	note F_4, 4
+	note F_4, 8
+	note C_4, 4
+	note D#4, 8
+	note F_4, 12
+	fixed_length 4
+	note C_4
+	note G_4
+	note G_3
+	note G_4
+	note C_5
+	note C_4
+	note C_5
+	note F_4
+	note F_3
+	note D#4
+	note D#3
+	note D#4
+	note C_4
+	note C_3
+	note C_4
+	note C_4
+	variable_length
+	note A#3, 8
+	note C_4, 4
+	note D#4, 12
+	endsub
 
 ; music subroutine
 MusicSub_53A6:
-	baserom $000e
+	duty 0, $64
+	rest 60
+	callsub 1, MusicSub_53B4
+	duty 0, $27
+	note C_4, 12
+	note C_4, 84
+	endsub
 
 ; music subroutine
 MusicSub_53B4:
-	baserom $0009
+	note C_4, 8
+	note C_4, 12
+	note C_4, 12
+	note C_4, 4
+	endsub
 
 ; music subroutine
 MusicSub_53BD:
-	baserom $000c
+	callsub 1, MusicSub_53C9
+	callsub 1, MusicSub_53B4
+	callsub 1, MusicSub_53C9
+	rest 36
+	endsub
 
 ; music subroutine
 MusicSub_53C9:
-	baserom $001b
+	duty 1, $64
+	note F#4, 2
+	note G_4, 10
+	duty 1, $36
+	note F#4, 2
+	note G_4, 6
+	duty 1, $64
+	note F#4, 2
+	note G_4, 10
+	duty 1, $36
+	note F#4, 2
+	note G_4, 26
+	duty 1, $64
+	endsub
 
 ; music subroutine
 MusicSub_53E4:
-	baserom $000a
+	callsub 1, MusicSub_53F1
+	callsub 3, MusicSub_53EE
+	variable_length
+	note C_4, 12
+	endsub
 
 ; music subroutine
 MusicSub_53EE:
-	baserom $0003
+	note C_4
+	note G_3
+	endsub
 
 ; music subroutine
 MusicSub_53F1:
-	baserom $0016
+	note C_4, 20
+	note C_4, 36
+	note G_3, 4
+	note A#3, 8
+	note G_3, 4
+	note C_4, 8
+	note G_3, 4
+	note D#4, 12
+	fixed_length 3
+	callsub 1, MusicSub_53EE
+	endsub
 
 ; music subroutine
 MusicSub_5407:
-	baserom $0085
+	note G_4, 24
+	note G_4, 30
+	note E_4, 2
+	note F_4, 4
+	note F_4, 8
+	note C_4, 4
+	note D#4, 8
+	note F_4, 14
+	note F#4, 2
+	note G_4, 12
+	note G_4, 12
+	note F_4, 8
+	note D#4, 12
+	note C_4, 36
+	note G_3, 4
+	note A#3, 8
+	note C_4, 4
+	note G_4, 24
+	note G_4, 32
+	note F_4, 4
+	note F_4, 8
+	note C_4, 4
+	note D#4, 8
+	note F_4, 12
+	note C_4, 4
+	note G_4, 12
+	note C_5, 12
+	note F_4, 8
+	note D#4, 10
+	note C_4, 10
+	note C_4, 4
+	note C_4, 4
+	note A#3, 8
+	note C_4, 4
+	note D#4, 12
+	note C_4, 12
+	callsub 1, MusicSub_53E4
+	rest 10
+	note F_4, 2
+	note F#4, 12
+	note F_4, 12
+	note D#4, 8
+	note C_4, 16
+	callsub 1, MusicSub_53F1
+	variable_length
+	note C_4, 6
+	note A#3, 12
+	note G_3, 8
+	note F#3, 12
+	note F_3, 36
+	note C_4, 16
+	callsub 1, MusicSub_53E4
+	rest 60
+	note C_4, 20
+	note C_4, 36
+	note G_3, 4
+	note A#3, 8
+	note G_3, 4
+	note C_4, 8
+	note G_3, 4
+	note A#3, 12
+	fixed_length 3
+	callsub 3, MusicSub_53EE
+	variable_length
+	note C_4, 6
+	endsub
 
 ; music subroutine
 MusicSub_548C:
-	baserom $0003
+	note G_4
+	note C_5
+	endsub
 
 ; music stream, song $11 channel 2 (Seabed Shanty, Coral Quarrel, Deep Reef Grief)
 Music11_Ch2:
-	baserom $000a
+	transpose 0
+	duty 0, $25
+	rest 201
+	callsub 1, MusicSub_533E
+	note C_4, 3
 
 ; music stream, song $25 channel 2 (song $11 entered after its intro)
 Music25_Ch2:
-	baserom $0026
+	transpose 0
+	callsub 2, MusicSub_54BF
+	add_transpose 12
+	callsub 1, MusicSub_54EB
+	note F_3, 24
+	add_transpose -12
+	note E_3, 3
+	note F_3, 21
+	callsub 1, MusicSub_54EB
+	note F_3, 20
+	note A#2, 37
+	duty 0, $35
+	callsub 1, MusicSub_5407
+	rest 63
+	duty 2, $66
+	callsub 6, MusicSub_5526
+	jumpback Music25_Ch2
 
 ; music subroutine
 MusicSub_54BF:
-	baserom $0014
+	callsub 1, MusicSub_54D3
+	duty 1, $64
+	add_transpose -5
+	callsub 1, MusicSub_53B4
+	add_transpose 5
+	callsub 1, MusicSub_54D3
+	note G_3, 3
+	note C_4, 33
+	endsub
 
 ; music subroutine
 MusicSub_54D3:
-	baserom $0013
+	fixed_length 3
+	duty 1, $62
+	note G_3
+	callsub 3, MusicSub_54E6
+	note C_4
+	duty 1, $62
+	note G_3
+	callsub 5, MusicSub_54E6
+	note C_4
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_54E6:
-	baserom $0005
+	duty 1, $42
+	note C_4
+	note G_3
+	endsub
 
 ; music subroutine
 MusicSub_54EB:
-	baserom $0020
+	callsub 1, MusicSub_5516
+	callsub 1, MusicSub_550B
+	note C_3, 20
+	duty 2, $66
+	note C_3, 4
+	note D#3, 8
+	note C_3, 4
+	note F_3, 12
+	note F#3, 12
+	callsub 1, MusicSub_5516
+	note C_3, 12
+	note G_2, 20
+	note G_3, 4
+	note F#3, 12
+	endsub
 
 ; music subroutine
 MusicSub_550B:
-	baserom $000b
+	duty 2, $66
+	note C_3, 12
+	duty 2, $46
+	note C_3, 12
+	note C_3, 12
+	endsub
 
 ; music subroutine
 MusicSub_5516:
-	baserom $0010
+	callsub 1, MusicSub_550B
+	note C_3, 24
+	duty 2, $66
+	note G_2, 8
+	note A#2, 12
+	note G_2, 4
+	note A#2, 12
+	endsub
 
 ; music subroutine
 MusicSub_5526:
-	baserom $0011
+	callsub 1, MusicSub_5537
+	note C_3, 16
+	note D#3, 8
+	note F_3, 4
+	callsub 1, MusicSub_5537
+	note F#3, 16
+	note F_3, 12
+	endsub
 
 ; music subroutine
 MusicSub_5537:
-	baserom $000f
+	callsub 1, MusicSub_5546
+	note C_3, 8
+	note C_3, 12
+	note C_3, 4
+	callsub 2, MusicSub_5546
+	note C_3, 8
+	endsub
 
 ; music subroutine
 MusicSub_5546:
-	baserom $0005
+	note C_3, 8
+	note C_3, 4
+	endsub
 
 ; music stream, song $11 channel 3 (Seabed Shanty, Coral Quarrel, Deep Reef Grief)
 Music11_Ch3:
-	baserom $0004
+	transpose 0
+	callsub 3, MusicSub_4F1C
 
 ; music stream, song $25 channel 3 (song $11 entered after its intro)
 Music25_Ch3:
-	baserom $001f
+	transpose 0
+	load_wave 6
+	callsub 1, MusicSub_556E
+	instrument $a0, $40, $40
+	callsub 1, MusicSub_55AA
+	callsub 1, MusicSub_556E
+	instrument $a0, $40, $40
+	callsub 1, MusicSub_55DA
+	callsub 2, MusicSub_55AA
+	callsub 3, MusicSub_556E
+	jumpback Music25_Ch3
 
 ; music subroutine
 MusicSub_556E:
-	baserom $0029
+	callsub 1, MusicSub_5597
+	callsub 1, MusicSub_559F
+	note C_3, 56
+	note A#2, 12
+	note C_3, 4
+	note C#3, 12
+	callsub 1, MusicSub_5597
+	callsub 1, MusicSub_559F
+	note C_3, 54
+	instrument $c0, $40, $40
+	note F_3, 3
+	note G_3, 3
+	note F_3, 8
+	note D#3, 4
+	instrument $90, $40, $40
+	note C_3, 12
+	endsub
 
 ; music subroutine
 MusicSub_5597:
-	baserom $0008
+	callsub 1, MusicSub_559F
+	note C_3, 68
+	note A#2, 16
+	endsub
 
 ; music subroutine
 MusicSub_559F:
-	baserom $000b
+	instrument $b4, $40, $40
+	note C_3, 12
+	instrument $90, $40, $40
+	endsub
 
 ; music subroutine
 MusicSub_55AA:
-	baserom $0030
+	note C_3, 24
+	note A#2, 24
+	note G#2, 20
+	note G_2, 8
+	note G_2, 8
+	note A#2, 12
+	note C_3, 24
+	note A#2, 24
+	note G#2, 12
+	note C#3, 8
+	note E_3, 4
+	note D#3, 8
+	note C_3, 16
+	fixed_length 24
+	note C_3
+	note A#2
+	note G#2
+	note G_2
+	variable_length
+	note F_2, 12
+	note F_2, 12
+	note F_2, 8
+	note F#2, 12
+	instrument $88, $40, $40
+	note G_2, 52
+	endsub
 
 ; music subroutine
 MusicSub_55DA:
-	baserom $0020
+	callsub 1, MusicSub_5606
+	callsub 1, MusicSub_55FA
+	note C_3, 4
+	note D#3, 8
+	note C_3, 4
+	note F_3, 12
+	note F#3, 12
+	callsub 1, MusicSub_5606
+	note C_3, 12
+	note G_2, 20
+	note G_3, 4
+	note F#3, 12
+	note F_3, 20
+	note A#2, 28
+	endsub
 
 ; music subroutine
 MusicSub_55FA:
-	baserom $000c
+	volume 4
+	note C_3, 12
+	volume 5
+	note C_3, 12
+	note C_3, 12
+	note C_3, 20
+	volume 4
+	endsub
 
 ; music subroutine
 MusicSub_5606:
-	baserom $000e
+	callsub 1, MusicSub_55FA
+	rest 4
+	note G_2, 8
+	note A#2, 12
+	note G_2, 4
+	note A#2, 12
+	endsub
 
 ; music stream, song $11 channel 4 (Seabed Shanty, Coral Quarrel, Deep Reef Grief); song $25 channel 4 (song $11 entered after its intro)
 Music11_Ch4:
-	baserom $0006
+	transpose 0
+	callsub 1, MusicSub_561A
+	jumpback Music11_Ch4
 
 ; music subroutine
 MusicSub_561A:
-	baserom $0013
+	callsub 3, MusicSub_562D
+	note NOISE_66, 4
+	note NOISE_66, 4
+	callsub 1, MusicSub_563D
+	callsub 3, MusicSub_562D
+	note NOISE_66, 8
+	callsub 1, MusicSub_563D
+	endsub
 
 ; music subroutine
 MusicSub_562D:
-	baserom $0010
+	envelope $32
+	note NOISE_66, 8
+	note NOISE_66, 4
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 8
+	envelope $32
+	note NOISE_66, 4
+	endsub
 
 ; music subroutine
 MusicSub_563D:
-	baserom $0009
+	note NOISE_66, 4
+	envelope $63
+	note NOISE_63, 8
+	note NOISE_63, 4
+	endsub
 
 ; music stream, song $19 channel 1 (life lost jingle (00:0ed5, 05:5196))
 Music19_Ch1:
-	baserom $0014
+	duty 0, $a2
+	transpose -12
+	callsub 1, MusicSub_565A
+	note D#5, 36
+	fixed_length 3
+	duty 0, $82
+	callsub 6, MusicSub_5669
+	callsub 1, MusicSub_566C
+	music_end
 
 ; music subroutine
 MusicSub_565A:
-	baserom $000f
+	note F_5, 6
+	note G_5, 6
+	fixed_length 12
+	note G#5
+	note G_5
+	note F_5
+	note D_5
+	note A#4
+	note C#5
+	note D_5
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_5669:
-	baserom $0003
+	note C#4
+	note C#5
+	endsub
 
 ; music subroutine
 MusicSub_566C:
-	baserom $000b
+	fixed_length 4
+	note C#4
+	note C#5
+	note A#4
+	note G#4
+	note D#4
+	note C#4
+	variable_length
+	note A#3, 120
+	endsub
 
 ; music stream, song $19 channel 2 (life lost jingle (00:0ed5, 05:5196))
 Music19_Ch2:
-	baserom $0019
+	duty 1, $34
+	transpose -12
+	rest 9
+	callsub 1, MusicSub_565A
+	note D#5, 27
+	duty 1, $34
+	fixed_length 3
+	callsub 6, MusicSub_5690
+	variable_length
+	rest 9
+	callsub 1, MusicSub_566C
+	music_end
 
 ; music subroutine
 MusicSub_5690:
-	baserom $0003
+	note G_4
+	note A#4
+	endsub
 
 ; music stream, song $19 channel 3 (life lost jingle (00:0ed5, 05:5196))
 Music19_Ch3:
-	baserom $0028
+	rest 12
+	instrument $b8, $50, $40
+	load_wave 3
+	note A#2, 24
+	note A#2, 24
+	note A#2, 12
+	note C#3, 12
+	note D_3, 12
+	note D#3, 36
+	fixed_length 12
+	instrument $81, $50, $40
+	note D#2
+	instrument $81, $60, $40
+	note D#2
+	note D#2
+	instrument $81, $70, $40
+	note D#2
+	note D#2
+	music_end
 
 ; music stream, song $19 channel 4 (life lost jingle (00:0ed5, 05:5196))
 Music19_Ch4:
-	baserom $0026
+	callsub 1, MusicSub_56E1
+	callsub 1, MusicSub_52D6
+	envelope $22
+	note NOISE_66, 24
+	callsub 1, MusicSub_56F3
+	note NOISE_66, 12
+	note NOISE_66, 12
+	callsub 1, MusicSub_56F3
+	note NOISE_66, 24
+	envelope $22
+	note NOISE_66, 12
+	callsub 1, MusicSub_56E1
+	callsub 3, MusicSub_56EB
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 120
+	music_end
 
 ; music subroutine
 MusicSub_56E1:
-	baserom $000a
+	callsub 1, MusicSub_5F69
+	note NOISE_63, 4
+	note NOISE_63, 4
+	note NOISE_63, 4
+	endsub
 
 ; music subroutine
 MusicSub_56EB:
-	baserom $0008
+	note NOISE_63, 12
+	note NOISE_63, 12
+	callsub 1, MusicSub_56E1
+	endsub
 
 ; music subroutine
 MusicSub_56F3:
-	baserom $0008
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 24
+	envelope $22
+	endsub
 
 ; music subroutine
 MusicSub_56FB:
-	baserom $0006
+	transpose 0
+	envelope $81
+	note NOISE_48, 6
+	endsub
 
 ; music subroutine
 MusicSub_5701:
-	baserom $0005
+	envelope $91
+	note NOISE_48, 12
+	endsub
 
 ; music subroutine
 MusicSub_5706:
-	baserom $0005
+	transpose 0
+	envelope $81
+	note NOISE_48
+	endsub
 
 ; music subroutine
 MusicSub_570B:
-	baserom $0004
+	envelope $84
+	note NOISE_48
+	endsub
 
 ; music stream, song $03 channel 1 (file select (02:7ce2))
 Music03_Ch1:
-	baserom $0065
+	transpose 0
+	duty 2, $93
+	callsub 1, MusicSub_5774
+
+Music03_Ch1_Loop:
+	callsub 1, MusicSub_5783
+	note F#4, 30
+	note D_4, 18
+	note A_3, 48
+	callsub 1, MusicSub_5796
+	rest 24
+	note E_4, 12
+	note A_4, 6
+	note C#5, 78
+	note B_4, 12
+	note C#5, 6
+	note D_5, 18
+	note C#5, 24
+	note B_4, 12
+	note A_4, 18
+	note E_4, 18
+	note C#4, 12
+	note A_4, 12
+	note C#5, 6
+	note E_5, 6
+	note A_5, 120
+	duty 0, $93
+	callsub 1, MusicSub_578B
+	duty 2, $94
+	rest 48
+	note F#4, 12
+	note G#4, 6
+	note A_4, 54
+	duty 0, $93
+	callsub 1, MusicSub_5796
+	duty 2, $93
+	rest 24
+	note E_4, 12
+	note D_4, 6
+	note E_4, 12
+	note C#4, 66
+	duty 0, $93
+	note G#4, 12
+	note A_4, 6
+	note B_4, 18
+	note A_4, 24
+	note G#4, 12
+	callsub 1, MusicSub_5774
+	duty 2, $93
+	jumpback Music03_Ch1_Loop
 
 ; music subroutine
 MusicSub_5774:
-	baserom $000f
+	note A_4, 18
+	note E_4, 18
+	note C#4, 12
+	note A_3, 12
+	note C#4, 6
+	note E_4, 6
+	note A_4, 24
+	endsub
 
 ; music subroutine
 MusicSub_5783:
-	baserom $0008
+	callsub 1, MusicSub_578B
+	note G#4, 12
+	note A_4, 12
+	endsub
 
 ; music subroutine
 MusicSub_578B:
-	baserom $000b
+	rest 24
+	note C#4, 12
+	note D_4, 6
+	note E_4, 12
+	note A_4, 18
+	endsub
 
 ; music subroutine
 MusicSub_5796:
-	baserom $0012
+	callsub 1, MusicSub_5783
+	note B_4, 30
+	note G#4, 18
+	note E_4, 72
+	note A_4, 12
+	note G#4, 6
+	note A_4, 12
+	note F#4, 42
+	endsub
 
 ; music stream, song $03 channel 2 (file select (02:7ce2))
 Music03_Ch2:
-	baserom $0010
+	transpose 0
+	duty 1, $54
+	callsub 1, MusicSub_57D5
+
+Music03_Ch2_Loop:
+	callsub 1, MusicSub_57B8
+	rest 96
+	callsub 1, MusicSub_57B8
+	jumpback Music03_Ch2_Loop
 
 ; music subroutine
 MusicSub_57B8:
-	baserom $001d
+	callsub 3, MusicSub_57D5
+	add_transpose 2
+	callsub 1, MusicSub_57D5
+	add_transpose -5
+	callsub 1, MusicSub_57D5
+	add_transpose 3
+	callsub 1, MusicSub_57D5
+	add_transpose -1
+	callsub 1, MusicSub_57D5
+	add_transpose 1
+	callsub 1, MusicSub_57D5
+	endsub
 
 ; music subroutine
 MusicSub_57D5:
-	baserom $0015
+	note A_4, 12
+	note A_3, 6
+	note A_3, 6
+	note A_4, 12
+	note A_3, 6
+	note A_4, 12
+	note A_4, 6
+	note A_3, 6
+	note A_3, 6
+	note A_4, 24
+	endsub
 
 ; music stream, song $03 channel 3 (file select (02:7ce2))
 Music03_Ch3:
-	baserom $0016
+	transpose 0
+	instrument $d8, $50, $40
+	load_wave 3
+	callsub 1, MusicSub_5800
+	note E_2, 12
+
+Music03_Ch3_Loop:
+	callsub 1, MusicSub_581E
+	rest 96
+	callsub 1, MusicSub_581E
+	jumpback Music03_Ch3_Loop
 
 ; music subroutine
 MusicSub_5800:
-	baserom $000f
+	note A_2, 18
+	note E_2, 6
+	note E_2, 18
+	note A_2, 12
+	note A_2, 12
+	note E_2, 6
+	note A_2, 12
+	endsub
 
 ; music subroutine
 MusicSub_580F:
-	baserom $000f
+	note E_2, 18
+	note B_2, 6
+	note B_2, 18
+	note E_2, 12
+	note E_2, 12
+	note B_2, 6
+	note E_2, 12
+	endsub
 
 ; music subroutine
 MusicSub_581E:
-	baserom $0038
+	callsub 1, MusicSub_5800
+	note C#3, 12
+	add_transpose 5
+	callsub 1, MusicSub_5800
+	add_transpose -5
+	note C#3, 12
+	callsub 1, MusicSub_5800
+	note G#2, 12
+	callsub 1, MusicSub_580F
+	note D#2, 12
+	note D_2, 18
+	note A_2, 6
+	note A_2, 18
+	note D_3, 12
+	note D_3, 12
+	note A_2, 6
+	note D_3, 12
+	note C#3, 12
+	callsub 1, MusicSub_5800
+	note G#2, 12
+	callsub 1, MusicSub_580F
+	note G#2, 12
+	callsub 1, MusicSub_5800
+	note E_2, 12
+	endsub
 
 ; music stream, song $03 channel 4 (file select (02:7ce2))
 Music03_Ch4:
-	baserom $002e
+	callsub 1, MusicSub_5884
+
+Music03_Ch4_Loop:
+	callsub 28, MusicSub_58A2
+	callsub 1, MusicSub_5884
+	callsub 1, MusicSub_5F69
+	note NOISE_63, 24
+	note NOISE_63, 24
+	envelope $14
+	callsub 1, MusicSub_58C6
+	envelope $24
+	callsub 1, MusicSub_58C6
+	envelope $25
+	callsub 1, MusicSub_58C6
+	envelope $26
+	callsub 1, MusicSub_58C6
+	callsub 28, MusicSub_58A2
+	callsub 1, MusicSub_5884
+	jumpback Music03_Ch4_Loop
 
 ; music subroutine
 MusicSub_5884:
-	baserom $001e
+	callsub 2, MusicSub_58A2
+	envelope $12
+	note NOISE_66, 6
+	envelope $32
+	note NOISE_66, 12
+	callsub 1, MusicSub_52DA
+	note NOISE_66, 6
+	envelope $34
+	note NOISE_66, 12
+	callsub 1, MusicSub_5F69
+	note NOISE_63, 6
+	envelope $32
+	note NOISE_50, 6
+	endsub
 
 ; music subroutine
 MusicSub_58A2:
-	baserom $000c
+	callsub 1, MusicSub_5F69
+	note NOISE_63, 12
+
+MusicSub_58A7:
+	envelope $32
+	note NOISE_66, 6
+	note NOISE_66, 6
+	endsub
 
 ; music subroutine data never reached from any song
 UnusedMusic_58AE:
-	baserom $0018
+	callsub 1, MusicSub_5A52
+	note NOISE_66, 6
+	callsub 3, UnusedMusic_58B9
+	note NOISE_66, 6
+	endsub
+
+UnusedMusic_58B9:
+	envelope $32
+	note NOISE_66, 6
+	callsub 1, MusicSub_52DA
+	note C#6, 6
+	callsub 1, MusicSub_58A7
+	endsub
 
 ; music subroutine
 MusicSub_58C6:
-	baserom $0007
+	note NOISE_66, 4
+	note NOISE_66, 4
+	note NOISE_66, 4
+	endsub
 
 ; music stream, song $05 channel 1 (shop (02:6ef3, 02:7f6f))
 Music05_Ch1:
-	baserom $000d
+	transpose 0
+	duty 2, $b2
+	rest 9
+	callsub 1, MusicSub_58DA
+
+Music05_Ch1_Loop:
+	callsub 1, MusicSub_5906
+	jumpback Music05_Ch1_Loop
 
 ; music subroutine
 MusicSub_58DA:
-	baserom $0011
+	callsub 2, MusicSub_58EB
+	note F#4, 2
+	note G_4, 6
+	note A_3, 2
+	note A#3, 2
+	note B_3, 6
+	callsub 1, MusicSub_58F8
+	endsub
 
 ; music subroutine
 MusicSub_58EB:
-	baserom $000d
+	note G_4, 12
+	note G_4, 6
+	note A_3, 3
+	note A#3, 3
+	note B_3, 6
+	note G_3, 6
+	endsub
 
 ; music subroutine
 MusicSub_58F8:
-	baserom $000e
+	note G_4, 12
+	add_transpose -1
+	callsub 2, MusicSub_5992
+	add_transpose 1
+	note G#4, 2
+	note A_4, 4
+	endsub
 
 ; music subroutine
 MusicSub_5906:
-	baserom $008c
+	rest 18
+	callsub 1, MusicSub_5992
+	note G_4, 18
+	note D#4, 2
+	note E_4, 10
+	note D_4, 6
+	note G_4, 12
+	note E_4, 6
+	note G_4, 12
+	callsub 1, MusicSub_5992
+	note D_4, 6
+	note G_4, 12
+	callsub 2, MusicSub_5992
+	note A#4, 6
+	note F#4, 2
+	note G_4, 10
+	note E_4, 6
+	note G_4, 36
+	fixed_length 6
+	note G_4
+	note C#4
+	note D_4
+	note G_4
+	note C#4
+	note D_4
+	variable_length
+	note G_4, 12
+	note F#4, 2
+	note G_4, 16
+	note F#4, 2
+	note G_4, 4
+	callsub 1, MusicSub_5992
+	note G_4, 18
+	note D_4, 2
+	note D#4, 10
+	note E_4, 6
+	note G_4, 12
+	note D#4, 6
+	note E_4, 12
+	callsub 1, MusicSub_5992
+	note E_4, 6
+	note G_4, 12
+	callsub 2, MusicSub_5992
+	note A_4, 2
+	note A#4, 4
+	note G_4, 12
+	note D#4, 2
+	note E_4, 4
+	note G_4, 36
+	note G_4, 12
+	note G_4, 18
+	note G_4, 18
+	note G_4, 6
+	note A_4, 48
+	note F_4, 2
+	note F#4, 4
+	note G#4, 2
+	note A_4, 10
+	note G_4, 54
+	note E_4, 6
+	note G_4, 12
+	note E_4, 24
+	note A#4, 18
+	note G_4, 18
+	note E_4, 12
+	note D_4, 6
+	note G_4, 12
+	note D#4, 2
+	note E_4, 4
+	callsub 1, MusicSub_58F8
+	endsub
 
 ; music subroutine
 MusicSub_5992:
-	baserom $0005
+	note A_4, 2
+	note A#4, 16
+	endsub
 
 ; music stream, song $05 channel 2 (shop (02:6ef3, 02:7f6f))
 Music05_Ch2:
-	baserom $000d
+	transpose 0
+	duty 2, $45
+	rest 18
+	callsub 1, MusicSub_58DA
+
+Music05_Ch2_Loop:
+	callsub 1, MusicSub_5906
+	jumpback Music05_Ch2_Loop
 
 ; music stream, song $05 channel 3 (shop (02:6ef3, 02:7f6f))
 Music05_Ch3:
-	baserom $004a
+	transpose 0
+	instrument $dc, $40, $40
+	load_wave 2
+	rest 9
+	callsub 4, MusicSub_59EE
+	callsub 1, MusicSub_59F3
+
+Music05_Ch3_Loop:
+	callsub 13, MusicSub_59EE
+	note A_2, 12
+	note A_2, 6
+	note A#2, 12
+	note A#2, 6
+	note B_2, 12
+	note B_2, 6
+	add_transpose 5
+	callsub 8, MusicSub_59EE
+	add_transpose -5
+	callsub 5, MusicSub_59EE
+	note A_2, 12
+	note A_2, 6
+	note B_2, 12
+	note B_2, 6
+	note C_3, 12
+	note C_3, 6
+	add_transpose 7
+	callsub 4, MusicSub_59EE
+	add_transpose -2
+	callsub 4, MusicSub_59EE
+	add_transpose -5
+	callsub 4, MusicSub_59EE
+	callsub 1, MusicSub_59F3
+	jumpback Music05_Ch3_Loop
 
 ; music subroutine
 MusicSub_59EE:
-	baserom $0005
+	note G_2, 12
+	note G_2, 6
+	endsub
 
 ; music subroutine
 MusicSub_59F3:
-	baserom $000f
+	note G_2, 12
+	note C_3, 6
+	note C#3, 12
+	note D_3, 18
+	note D_3, 6
+	note D_3, 12
+	note D_3, 6
+	endsub
 
 ; music stream, song $05 channel 4 (shop (02:6ef3, 02:7f6f))
 Music05_Ch4:
-	baserom $000b
+	callsub 1, MusicSub_5A0D
+	callsub 1, MusicSub_5A19
+
+Music05_Ch4_Loop:
+	callsub 6, MusicSub_5A19
+	jumpback Music05_Ch4_Loop
 
 ; music subroutine
 MusicSub_5A0D:
-	baserom $000c
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 3
+	envelope $71
+	note NOISE_69, 3
+	note NOISE_69, 3
+	endsub
 
 ; music subroutine
 MusicSub_5A19:
-	baserom $0016
+	callsub 1, MusicSub_5A2F
+	envelope $12
+	note NOISE_63, 9
+	envelope $82
+	note NOISE_63, 6
+	callsub 1, MusicSub_5A2F
+	envelope $12
+	note NOISE_63, 6
+	callsub 1, MusicSub_5A0D
+	endsub
 
 ; music subroutine
 MusicSub_5A2F:
-	baserom $0023
+	callsub 1, MusicSub_56FB
+	envelope $11
+	note NOISE_48, 6
+	envelope $32
+	note NOISE_66, 6
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 12
+	note NOISE_48, 6
+	callsub 1, MusicSub_56FB
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 6
+	envelope $35
+	note NOISE_66, 6
+	envelope $81
+	note NOISE_63, 3
+	endsub
 
 ; music subroutine
 MusicSub_5A52:
-	baserom $0004
+	transpose 0
+	envelope $82
+	endsub
 
 ; music stream, song $02 channel 1 (title screen (05:40a5) and the menu at 05:5799)
 Music02_Ch1:
-	baserom $0006
+	duty 2, $b2
+	callsub 1, MusicSub_5A5C
+	music_end
 
 ; music subroutine
 MusicSub_5A5C:
-	baserom $010a
+	transpose 0
+	fixed_length 6
+	note G#3
+	note A_3
+	note C_4
+	note D_4
+	note C_4
+	note D#4
+	variable_length
+	note D_4, 12
+	note C_4, 24
+	rest 30
+	rest 12
+	note G_3, 6
+	note G_3, 6
+	note B_3, 6
+	note C_4, 12
+	note C#4, 6
+	note D_4, 18
+	note A#3, 6
+	note B_3, 12
+	note D_4, 12
+	rest 12
+	note E_4, 6
+	note E_4, 6
+	note F_4, 6
+	note E_4, 12
+	note C_4, 12
+	rest 12
+	note G#3, 6
+	note A_3, 12
+	note C_4, 12
+	rest 8
+	note D_4, 4
+	note E_4, 12
+	note E_4, 12
+	note D_4, 6
+	note C_4, 6
+	rest 6
+	note D_4, 12
+	note D_4, 6
+	note D_4, 12
+	note C_4, 6
+	note B_3, 6
+	note C_4, 12
+	fixed_length 6
+	note C_4
+	note C_4
+	note D_4
+	note E_4
+	note D_4
+	note C_4
+	rest
+	note C_4
+	variable_length
+	note D_4, 1
+	note D#4, 5
+	note D_4, 6
+	rest 6
+	note C_4, 6
+	note A_3, 6
+	note C_4, 6
+	rest 12
+	note D#4, 12
+	note E_4, 6
+	note G_4, 18
+	rest 12
+	note G#4, 12
+	note A_4, 6
+	note B_4, 18
+	rest 12
+	note A_4, 6
+	note C_5, 6
+	note C#5, 4
+	note D_5, 4
+	note C_5, 4
+	note A_4, 6
+	note C_5, 6
+	note D_5, 2
+	note D#5, 10
+	note D_5, 12
+	note C_5, 6
+	note A_4, 18
+	rest 6
+	note D#4, 6
+	note E_4, 6
+	note G_4, 6
+	note D#4, 4
+	note E_4, 4
+	note D_4, 4
+	fixed_length 6
+	note C_4
+	note A_3
+	rest
+	note A#3
+	note B_3
+	note D_4
+	variable_length
+	note A#3, 4
+	note B_3, 4
+	note A#3, 4
+	note A_3, 6
+	note G_3, 6
+	note A_3, 12
+	note C_4, 10
+	note D_4, 2
+	note D#4, 6
+	note D_4, 12
+	note C_4, 6
+	rest 6
+	note C_4, 6
+	note D_4, 6
+	note D#4, 6
+	note E_4, 6
+	note G_4, 6
+	note A_4, 6
+	note G_4, 6
+	rest 6
+	note D#4, 6
+	note E_4, 6
+	note G_4, 6
+	note D#4, 4
+	note E_4, 4
+	note D_4, 4
+	note C_4, 6
+	note A_3, 6
+	rest 6
+	note A#3, 6
+	note B_3, 6
+	note D_4, 6
+	note A#3, 4
+	note B_3, 4
+	note A#3, 4
+	note A_3, 6
+	note G_3, 6
+	note A_3, 12
+	note C_4, 12
+	note D#4, 2
+	note E_4, 4
+	note D_4, 12
+	note C_4, 6
+	rest 18
+	note A_4, 2
+	note A#4, 2
+	note B_4, 2
+	note C_5, 24
+	endsub
 
 ; music stream, song $02 channel 2 (title screen (05:40a5) and the menu at 05:5799)
 Music02_Ch2:
-	baserom $0008
+	duty 2, $54
+	rest 9
+	callsub 1, MusicSub_5A5C
+	music_end
 
 ; music stream, song $02 channel 3 (title screen (05:40a5) and the menu at 05:5799)
 Music02_Ch3:
-	baserom $000d
+	transpose 0
+	load_wave 3
+	rest 6
+	instrument $d8, $40, $40
+	callsub 1, MusicSub_5B86
+	music_end
 
 ; music subroutine data never reached from any song
 UnusedMusic_5B7B:
-	baserom $000b
+	instrument $f9, $60, $40
+	rest 12
+	note C_4, 6
+	note C_4, 6
+	endsub
 
 ; music subroutine
 MusicSub_5B86:
-	baserom $0062
+	callsub 1, MusicSub_5BE8
+	note A_2, 12
+	note A#2, 6
+	note B_2, 6
+	callsub 1, MusicSub_5BF7
+	add_transpose -5
+	callsub 1, MusicSub_5BF7
+	add_transpose 2
+	callsub 1, MusicSub_5BF7
+	add_transpose -4
+	callsub 1, MusicSub_5BF7
+	add_transpose 7
+	callsub 1, MusicSub_5C02
+	note F_2, 12
+	fixed_length 6
+	note F_2
+	note F#2
+	note G_2
+	note A#2
+	note B_2
+	note C_3
+	rest
+	note C_3
+	fixed_length 12
+	note G_2
+	note A_2
+	note B_2
+	note C_3
+	note C_3
+	note C_3
+	variable_length
+	note C_3, 6
+	note D#2, 6
+	note E_2, 12
+	note E_2, 12
+	note E_2, 12
+	note E_2, 12
+	add_transpose -7
+	callsub 1, MusicSub_5BF7
+	add_transpose 7
+	note F#2, 12
+	note F#2, 12
+	note F#2, 12
+	note F#2, 12
+	callsub 1, MusicSub_5C02
+	callsub 1, MusicSub_5BE8
+	note A_2, 12
+	note G_2, 12
+	callsub 1, MusicSub_5C02
+	callsub 1, MusicSub_5BE8
+	note C_3, 24
+	endsub
 
 ; music subroutine
 MusicSub_5BE8:
-	baserom $000f
+	note F_2, 12
+	note F_2, 12
+	note G_2, 12
+	note G_2, 12
+	note C_3, 6
+	note C_3, 6
+	note G_2, 12
+	endsub
 
 ; music subroutine
 MusicSub_5BF7:
-	baserom $000b
+	note C_3, 12
+	note C_3, 12
+	note C_3, 12
+	note C_3, 6
+	note C_3, 6
+	endsub
 
 ; music subroutine
 MusicSub_5C02:
-	baserom $0015
+	note C_3, 12
+	note C_3, 12
+	note C_3, 12
+	note F_2, 6
+	note F#2, 6
+	note G_2, 12
+	note G_2, 12
+	note G_2, 12
+	note G_2, 6
+	note F#2, 6
+	endsub
 
 ; music stream, song $02 channel 4 (title screen (05:40a5) and the menu at 05:5799)
 Music02_Ch4:
-	baserom $001b
+	transpose 0
+	envelope $41
+	callsub 2, MusicSub_5C55
+	callsub 20, MusicSub_5C48
+	envelope $41
+	note NOISE_66, 6
+	callsub 1, MusicSub_5C59
+	callsub 1, MusicSub_56FB
+	envelope $41
+	note NOISE_66, 18
+	envelope $41
+	music_end
 
 ; music subroutine data never reached from any song
 UnusedMusic_5C32:
-	baserom $0016
+	callsub 2, UnusedMusic_5C41
+	callsub 6, UnusedMusic_5C45
+	note NOISE_66, 5
+	note NOISE_66, 2
+	note NOISE_66, 2
+	note NOISE_66, 3
+	endsub
+
+UnusedMusic_5C41:
+	note NOISE_66, 12
+	note NOISE_66, 6
+
+UnusedMusic_5C45:
+	note NOISE_66, 6
+	endsub
 
 ; music subroutine
 MusicSub_5C48:
-	baserom $000d
+	envelope $41
+	note NOISE_66, 6
+	note NOISE_66, 6
+	callsub 1, MusicSub_56FB
+	envelope $41
+	note NOISE_66, 6
 
 ; music subroutine
 MusicSub_5C55:
-	baserom $0004
+	envelope $16
+	note NOISE_50, 6
 
 ; music subroutine
 MusicSub_5C59:
-	baserom $000c
+	envelope $41
+	note NOISE_66, 6
+	callsub 1, MusicSub_56FB
+	envelope $41
+	note NOISE_66, 6
+	endsub
 
 ; music stream, song $0c channel 1 (Polar Pitfalls, Tundra Blunda, Red Wharf)
 Music0C_Ch1:
-	baserom $0004
+	transpose 0
+	callsub 8, MusicSub_5CFD
 
 ; music stream, song $20 channel 1 (song $0c entered after its intro)
 Music20_Ch1:
-	baserom $0094
+	callsub 4, MusicSub_5CFD
+	duty 1, $48
+	note A_2, 144
+	note C_3, 48
+	callsub 1, MusicSub_5D1E
+	callsub 1, MusicSub_5D3B
+	fixed_length 6
+	duty 2, $74
+	note G_4
+	duty 2, $55
+	note E_4
+	duty 2, $74
+	note F#4
+	duty 2, $55
+	note G_4
+	variable_length
+	callsub 2, MusicSub_5D1E
+	callsub 1, MusicSub_5D71
+	duty 0, $55
+	callsub 10, MusicSub_5D4F
+	duty 2, $52
+	callsub 8, MusicSub_5D86
+	callsub 2, MusicSub_5D64
+	variable_length
+	note C#4, 12
+	note A_3, 6
+	note E_4, 6
+	rest 6
+	note E_4, 12
+	note A_3, 6
+	note C#4, 3
+	duty 1, $62
+	note A_3, 3
+	note C#4, 6
+	duty 1, $82
+	note A_3, 12
+	fixed_length 3
+	duty 1, $82
+	note E_3
+	duty 1, $62
+	note A_3
+	note E_3
+	note A_3
+	duty 1, $82
+	note A_3
+	duty 1, $62
+	note E_3
+	variable_length
+	note A_3, 6
+	duty 1, $82
+	note C#4, 12
+	callsub 1, MusicSub_5D64
+	duty 1, $82
+	note B_3
+	duty 1, $62
+	note G#3
+	note B_3
+	note G#3
+	note B_3
+	note G#3
+	duty 1, $82
+	fixed_length 6
+	note F#4
+	note E_4
+	note C#4
+	variable_length
+	note A_3, 12
+	fixed_length 3
+	callsub 2, MusicSub_5D9A
+	variable_length
+	duty 1, $82
+	callsub 1, MusicSub_5E71
+	callsub 1, MusicSub_5E58
+	duty 2, $28
+	note D_3, 192
+	rest 192
+	duty 2, $52
+	add_transpose -7
+	callsub 8, MusicSub_5D86
+	jumpback Music0C_Ch1
 
 ; music subroutine
 MusicSub_5CFD:
-	baserom $0018
+	duty 2, $64
+	note E_3, 12
+	duty 1, $45
+	note E_3, 12
+	duty 0, $36
+	note E_3, 12
+	callsub 2, MusicSub_5D15
+	duty 2, $63
+	note E_3, 6
+	duty 0, $35
+	note E_3, 6
+	endsub
 
 ; music subroutine
 MusicSub_5D15:
-	baserom $0009
+	duty 2, $62
+	note E_3, 6
+	duty 1, $37
+	note E_3, 18
+	endsub
 
 ; music subroutine
 MusicSub_5D1E:
-	baserom $0010
+	duty 2, $54
+	note E_4, 12
+	callsub 3, MusicSub_5D2E
+	duty 2, $64
+	note D_4, 6
+	duty 2, $45
+	note E_4, 6
+	endsub
 
 ; music subroutine
 MusicSub_5D2E:
-	baserom $000d
+	duty 2, $54
+	note E_4, 6
+	duty 2, $45
+	note E_4, 6
+	duty 1, $36
+	note E_4, 12
+	endsub
 
 ; music subroutine
 MusicSub_5D3B:
-	baserom $0014
+	duty 2, $64
+	note E_4, 6
+	duty 2, $45
+	note D_4, 6
+	callsub 2, MusicSub_5D2E
+	duty 2, $64
+	note E_4, 6
+	duty 2, $45
+	note E_4, 6
+	endsub
 
 ; music subroutine
 MusicSub_5D4F:
-	baserom $0015
+	note E_4, 6
+	note A_3, 6
+	note D_4, 12
+	note D_4, 12
+	note A_3, 6
+	note E_4, 12
+	note A_3, 6
+	note D_4, 18
+	note A_3, 6
+	note G_4, 12
+	endsub
 
 ; music subroutine
 MusicSub_5D64:
-	baserom $000d
+	fixed_length 3
+	duty 1, $72
+	note A_3
+	duty 1, $52
+	note E_3
+	note A_3
+	note E_3
+	duty 1, $72
+	endsub
 
 ; music subroutine
 MusicSub_5D71:
-	baserom $0005
+	duty 2, $62
+	callsub 1, MusicSub_5D86
 
 ; music subroutine
 MusicSub_5D76:
-	baserom $0010
+	duty 1, $72
+	callsub 1, MusicSub_5D86
+	duty 0, $82
+	callsub 1, MusicSub_5D86
+	duty 2, $72
+	callsub 1, MusicSub_5D86
+	endsub
 
 ; music subroutine
 MusicSub_5D86:
-	baserom $000b
+	fixed_length 6
+	note A_2
+	note A_2
+	note A_3
+	note A_2
+	note A_2
+	note A_3
+	note A_2
+	note A_2
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_5D91:
-	baserom $0009
+	duty 2, $82
+	callsub 1, MusicSub_5D86
+	callsub 1, MusicSub_5D76
+	endsub
 
 ; music subroutine
 MusicSub_5D9A:
-	baserom $0009
+	duty 1, $72
+	note A_3
+	duty 1, $52
+	note C#3
+	note A_3
+	note C#3
+	endsub
 
 ; music stream, song $0c channel 2 (Polar Pitfalls, Tundra Blunda, Red Wharf)
 Music0C_Ch2:
-	baserom $0005
+	transpose -7
+	callsub 8, MusicSub_5CFD
 
 ; music stream, song $20 channel 2 (song $0c entered after its intro)
 Music20_Ch2:
-	baserom $004b
+	transpose -7
+	callsub 4, MusicSub_5CFD
+	transpose 0
+	duty 2, $28
+	note A_3, 144
+	note C_4, 48
+	add_transpose 5
+	callsub 1, MusicSub_5D1E
+	callsub 1, MusicSub_5D3B
+	add_transpose -5
+	fixed_length 6
+	duty 2, $64
+	note C_5
+	duty 2, $45
+	note A_4
+	duty 2, $64
+	note B_4
+	duty 2, $45
+	note C_5
+	variable_length
+	add_transpose 5
+	callsub 2, MusicSub_5D1E
+	add_transpose -5
+	rest 192
+	callsub 2, MusicSub_5D91
+	callsub 1, MusicSub_5DF3
+	callsub 2, MusicSub_5D91
+	callsub 2, MusicSub_4F1C
+	duty 2, $52
+	callsub 8, MusicSub_5D86
+	add_transpose -7
+	callsub 4, MusicSub_5D86
+	callsub 1, MusicSub_5DF3
+	callsub 2, MusicSub_4F1C
+	jumpback Music0C_Ch2
 
 ; music subroutine
 MusicSub_5DF3:
-	baserom $0015
+	duty 1, $36
+	callsub 2, MusicSub_5E08
+	duty 1, $55
+	callsub 2, MusicSub_5E08
+	duty 1, $64
+	callsub 2, MusicSub_5E08
+	duty 1, $83
+	callsub 2, MusicSub_5E08
+	endsub
 
 ; music subroutine
 MusicSub_5E08:
-	baserom $0007
+	fixed_length 6
+	note A_3
+	note A_2
+	note G_3
+	note A_2
+	variable_length
+	endsub
 
 ; music stream, song $0c channel 3 (Polar Pitfalls, Tundra Blunda, Red Wharf)
 Music0C_Ch3:
-	baserom $0008
+	instrument $d0, $40, $40
+	transpose 0
+	callsub 1, MusicSub_5E80
 
 ; music stream, song $20 channel 3 (song $0c entered after its intro)
 Music20_Ch3:
-	baserom $0026
+	load_wave 6
+	instrument $bc, $40, $40
+	callsub 1, MusicSub_5ECA
+	callsub 1, MusicSub_5EF5
+	callsub 1, MusicSub_5F0F
+	callsub 5, MusicSub_5EF5
+	callsub 1, MusicSub_5F0F
+	callsub 1, MusicSub_5E3D
+	callsub 3, MusicSub_4F1C
+	add_transpose 5
+	callsub 1, MusicSub_5EF5
+	callsub 1, MusicSub_5E3D
+	jumpback Music0C_Ch3
 
 ; music subroutine
 MusicSub_5E3D:
-	baserom $001b
+	load_wave 6
+	callsub 1, MusicSub_5E69
+	fixed_length 12
+	note E_3
+	note A_3
+	note C#4
+	note A_3
+	variable_length
+	note B_3, 6
+	note B_3, 12
+	note F#4, 6
+	note E_4, 6
+	note C#4, 6
+	note A_3, 12
+	callsub 1, MusicSub_5E69
 
 ; music subroutine
 MusicSub_5E58:
-	baserom $0011
+	fixed_length 6
+	note E_3
+	note G#3
+	note E_3
+	note G#3
+	note E_3
+	note E_3
+	variable_length
+	note G#3, 12
+	note G#3, 6
+	note A_3, 18
+	rest 24
+	endsub
 
 ; music subroutine
 MusicSub_5E69:
-	baserom $0008
+	instrument $c9, $40, $40
+	note A_3, 12
+	note A_3, 12
 
 ; music subroutine
 MusicSub_5E71:
-	baserom $000f
+	note C#4, 12
+	note A_3, 6
+	note E_4, 12
+	note E_4, 12
+	note A_3, 6
+	note C#4, 12
+	note A_3, 12
+	endsub
 
 ; music subroutine
 MusicSub_5E80:
-	baserom $0034
+	load_wave 1
+	callsub 1, MusicSub_5EB4
+	fixed_length 6
+	note A_3
+	note A_4
+	note E_3
+	note E_4
+	note G_3
+	variable_length
+	note G_4, 30
+	note F#3, 6
+	note F#4, 30
+	fixed_length 6
+	note E_3
+	note E_4
+	note D_3
+	note D_4
+	note E_3
+	variable_length
+	note E_4, 30
+	note A_2, 6
+	note A_3, 54
+	callsub 1, MusicSub_5EB4
+	note E_4, 6
+	note E_5, 18
+	note D_4, 6
+	note D_5, 66
+	fixed_length 6
+	note F#4
+	note F#5
+	note D_4
+	note D_5
+	note E_4
+	variable_length
+	note E_5, 90
+	endsub
 
 ; music subroutine
 MusicSub_5EB4:
-	baserom $0016
+	note C#4, 6
+	note C#5, 54
+	fixed_length 6
+	load_wave 1
+	note D_4
+	note D_5
+	load_wave 1
+	note C#4
+	note C#5
+	note A_3
+	note A_4
+	load_wave 1
+	note E_3
+	variable_length
+	note E_4, 66
+	endsub
 
 ; music subroutine
 MusicSub_5ECA:
-	baserom $0020
+	callsub 1, MusicSub_5EEA
+	note A_2, 12
+	note G_3, 12
+	note F#3, 12
+	note E_3, 24
+	callsub 1, MusicSub_5EEA
+	note A_2, 24
+	note A_2, 12
+	note G_2, 24
+	callsub 1, MusicSub_5EEA
+	note A_2, 12
+	note G_3, 12
+	note A_3, 12
+	note E_3, 24
+	endsub
 
 ; music subroutine
 MusicSub_5EEA:
-	baserom $000b
+	rest 12
+	note A_2, 24
+	note A_2, 12
+	note D_3, 24
+	note E_3, 60
+	endsub
 
 ; music subroutine
 MusicSub_5EF5:
-	baserom $0012
+	load_wave 3
+	instrument $b8, $60, $40
+	fixed_length 12
+	callsub 1, MusicSub_5F07
+	note G_2
+	callsub 1, MusicSub_5F07
+	note A_2
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_5F07:
-	baserom $0008
+	note A_2
+	note A_2
+	rest
+	note A_2
+	rest
+	note A_2
+	rest
+	endsub
 
 ; music subroutine
 MusicSub_5F0F:
-	baserom $0014
+	instrument $f0, $70, $40
+	callsub 2, MusicSub_5F23
+	volume 6
+	callsub 2, MusicSub_5F23
+	volume 5
+	callsub 2, MusicSub_5F23
+	volume 4
+	callsub 2, MusicSub_5F23
+	endsub
 
 ; music subroutine
 MusicSub_5F23:
-	baserom $0007
+	fixed_length 6
+	note A_3
+	note A_2
+	note G_3
+	note A_2
+	variable_length
+	endsub
 
 ; music stream, song $0c channel 4 (Polar Pitfalls, Tundra Blunda, Red Wharf); song $20 channel 4 (song $0c entered after its intro)
 Music0C_Ch4:
-	baserom $0005
+	callsub 1, MusicSub_5F2F
+	jumpback Music0C_Ch4
 
 ; music subroutine
 MusicSub_5F2F:
-	baserom $0015
+	fixed_length 6
+	callsub 1, MusicSub_5F44
+	envelope $32
+	note NOISE_63
+	callsub 1, MusicSub_5F5F
+	callsub 1, MusicSub_5F44
+	envelope $11
+	note NOISE_48
+	callsub 1, MusicSub_5F5F
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_5F44:
-	baserom $001b
+	callsub 1, MusicSub_5F62
+	envelope $32
+	note NOISE_63
+	envelope $82
+	callsub 1, MusicSub_5706
+	envelope $53
+	note NOISE_63
+	callsub 1, MusicSub_5F5F
+	callsub 1, MusicSub_5F62
+	envelope $32
+	note NOISE_63
+	callsub 1, MusicSub_5706
+	endsub
 
 ; music subroutine
 MusicSub_5F5F:
-	baserom $0003
+	envelope $23
+	note NOISE_66
 
 ; music subroutine
 MusicSub_5F62:
-	baserom $0007
+	callsub 1, MusicSub_5706
+	envelope $23
+	note NOISE_66
+	endsub
 
 ; music subroutine
 MusicSub_5F69:
-	baserom $0004
+	transpose 0
+	envelope $52
+	endsub
 
 ; music stream, song $04 channel 1 (world map (02:5bd6))
 Music04_Ch1:
-	baserom $0038
+	transpose 0
+	duty 2, $52
+	callsub 1, MusicSub_5FA7
+	callsub 7, MusicSub_5FA5
+	rest 216
+	rest 192
+	duty 2, $46
+	callsub 1, MusicSub_5FB2
+	duty 2, $38
+	note F_3, 192
+	note G#3, 96
+	note A#3, 48
+	note D#3, 48
+	note F_3, 240
+	rest 48
+	note A#2, 48
+	note D#2, 48
+	duty 1, $62
+	callsub 1, MusicSub_5FDB
+	duty 0, $43
+	callsub 1, MusicSub_5FDB
+	duty 1, $32
+	callsub 1, MusicSub_600E
+	rest 96
+	jumpback Music04_Ch1
 
 ; music subroutine
 MusicSub_5FA5:
-	baserom $0002
+	rest 24
 
 ; music subroutine
 MusicSub_5FA7:
-	baserom $0004
+	callsub 3, MusicSub_5FAB
+	endsub
 
 ; music subroutine
 MusicSub_5FAB:
-	baserom $0007
+	note F_3, 8
+	note C_4, 8
+	note F_3, 8
+	endsub
 
 ; music subroutine
 MusicSub_5FB2:
-	baserom $001b
+	callsub 3, MusicSub_5FCD
+	note D_4, 18
+	note D#4, 15
+	note D_4, 15
+	callsub 3, MusicSub_5FD4
+	note C_4, 48
+	callsub 3, MusicSub_5FCD
+	note D_4, 18
+	note G_4, 15
+	note D_4, 15
+	callsub 4, MusicSub_5FD4
+	endsub
 
 ; music subroutine
 MusicSub_5FCD:
-	baserom $0007
+	note D#4, 18
+	note C_4, 15
+	note D#4, 15
+	endsub
 
 ; music subroutine
 MusicSub_5FD4:
-	baserom $0007
+	note C_4, 16
+	note F_3, 17
+	note C_4, 15
+	endsub
 
 ; music subroutine
 MusicSub_5FDB:
-	baserom $000e
+	callsub 1, MusicSub_6018
+	note F_2, 12
+	fixed_length 6
+	note G#2
+	note F_2
+	note C_3
+	note D#3
+	variable_length
+	add_transpose 12
+	endsub
 
 ; music stream, song $04 channel 2 (world map (02:5bd6))
 Music04_Ch2:
-	baserom $0025
+	transpose 0
+	duty 0, $27
+	callsub 2, MusicSub_5FA5
+	duty 1, $36
+	callsub 2, MusicSub_5FA5
+	duty 0, $36
+	callsub 2, MusicSub_5FA5
+	duty 1, $27
+	callsub 2, MusicSub_5FA5
+	duty 0, $62
+	callsub 4, MusicSub_600E
+	callsub 2, MusicSub_6027
+	callsub 8, MusicSub_600E
+	callsub 2, MusicSub_4F1C
+	jumpback Music04_Ch2
 
 ; music subroutine
 MusicSub_600E:
-	baserom $0003
+	callsub 1, MusicSub_6018
 
 ; music subroutine
 MusicSub_6011:
-	baserom $0007
+	note F_2, 12
+	note F_2, 12
+	note F_2, 12
+	endsub
 
 ; music subroutine
 MusicSub_6018:
-	baserom $0002
+	note F_2, 12
 
 ; music subroutine
 MusicSub_601A:
-	baserom $0004
+	note F_2, 6
+	note F_2, 6
 
 ; music subroutine
 MusicSub_601E:
-	baserom $0009
+	note F_2, 12
+	note F_2, 6
+	note F_2, 12
+	note F_2, 6
+	endsub
 
 ; music subroutine
 MusicSub_6027:
-	baserom $0016
+	duty 1, $48
+	note G#2, 96
+	note A#2, 48
+	note D#2, 48
+	duty 0, $62
+	note F_3, 12
+	callsub 1, MusicSub_601A
+	callsub 1, MusicSub_6011
+	callsub 1, MusicSub_600E
+	endsub
 
 ; music stream, song $04 channel 3 (world map (02:5bd6))
 Music04_Ch3:
-	baserom $002a
+	transpose 0
+	load_wave 3
+	instrument $ea, $60, $40
+	callsub 8, MusicSub_6067
+	load_wave 6
+	instrument $a8, $40, $40
+	callsub 1, MusicSub_607A
+	load_wave 3
+	instrument $ea, $60, $40
+	callsub 8, MusicSub_6067
+	load_wave 6
+	instrument $a8, $40, $40
+	callsub 2, MusicSub_607A
+	callsub 4, MusicSub_6067
+	jumpback Music04_Ch3
 
 ; music subroutine
 MusicSub_6067:
-	baserom $0009
+	note F_2, 12
+	callsub 1, MusicSub_6070
+	callsub 1, MusicSub_6011
+	endsub
 
 ; music subroutine
 MusicSub_6070:
-	baserom $000a
+	volume 7
+	note F_2, 6
+	note F_2, 6
+	volume 6
+	callsub 1, MusicSub_601E
+	endsub
 
 ; music subroutine
 MusicSub_607A:
-	baserom $001f
+	note F_2, 24
+	note F_2, 36
+	note D#2, 36
+	note F_2, 24
+	note F_2, 36
+	note G#2, 12
+	note F_2, 12
+	note A#2, 12
+	note F_2, 24
+	note F_2, 36
+	note D#2, 36
+	note F_2, 24
+	note F_2, 24
+	note F_2, 12
+	note D#2, 36
+	endsub
 
 ; music stream, song $04 channel 4 (world map (02:5bd6))
 Music04_Ch4:
-	baserom $000b
+	callsub 6, MusicSub_60A4
+	callsub 8, MusicSub_60EA
+	callsub 2, MusicSub_60A4
+	jumpback Music04_Ch4
 
 ; music subroutine
 MusicSub_60A4:
-	baserom $001c
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 12
+	envelope $13
+	callsub 1, MusicSub_60F5
+	note NOISE_63, 12
+	envelope $13
+	callsub 1, MusicSub_60FF
+	fixed_length 6
+	envelope $61
+	note NOISE_48
+	note NOISE_48
+	note NOISE_48
+	note NOISE_48
+	note NOISE_48
+	note NOISE_48
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_60C0:
-	baserom $0007
+	callsub 1, MusicSub_60C7
+	callsub 1, MusicSub_5701
+	endsub
 
 ; music subroutine
 MusicSub_60C7:
-	baserom $0023
+	callsub 1, MusicSub_5701
+	envelope $22
+	note NOISE_66, 6
+	note NOISE_66, 6
+	callsub 1, MusicSub_5701
+	envelope $22
+	note NOISE_66, 6
+	note NOISE_66, 6
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 6
+	envelope $22
+	note NOISE_66, 6
+	note NOISE_66, 12
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 12
+	endsub
 
 ; music subroutine
 MusicSub_60EA:
-	baserom $000b
+	callsub 1, MusicSub_60C0
+	callsub 1, MusicSub_60C7
+	envelope $22
+	note NOISE_66, 12
+	endsub
 
 ; music subroutine
 MusicSub_60F5:
-	baserom $000a
+	callsub 1, MusicSub_60FF
+	note NOISE_66, 12
+	note NOISE_66, 12
+	note NOISE_66, 12
+	endsub
 
 ; music subroutine
 MusicSub_60FF:
-	baserom $000d
+	note NOISE_66, 6
+	note NOISE_66, 6
+	note NOISE_66, 12
+	note NOISE_66, 6
+	note NOISE_66, 12
+	note NOISE_66, 6
+	endsub
 
 ; music stream, song $1c channel 1 (save screen / Wrinkly (02:6d62))
 Music1C_Ch1:
-	baserom $0012
+	transpose 0
+	rest 192
+	callsub 1, MusicSub_611E
+
+Music1C_Ch1_Loop:
+	callsub 1, MusicSub_611E
+	add_transpose -2
+	callsub 1, MusicSub_611E
+	add_transpose 2
+	jumpback Music1C_Ch1_Loop
 
 ; music subroutine
 MusicSub_611E:
-	baserom $001d
+	fixed_length 12
+	duty 0, $55
+	note A_4
+	duty 2, $36
+	note A_4
+	duty 0, $37
+	note A_4
+	duty 1, $27
+	note A_4
+	duty 0, $27
+	note A_4
+	duty 2, $17
+	note A_4
+	duty 0, $17
+	note A_4
+	variable_length
+	duty 2, $17
+	note A_4, 108
+	endsub
 
 ; music stream, song $1c channel 2 (save screen / Wrinkly (02:6d62))
 Music1C_Ch2:
-	baserom $0012
+	transpose 0
+	rest 192
+	callsub 1, MusicSub_614D
+
+Music1C_Ch2_Loop:
+	callsub 1, MusicSub_614D
+	add_transpose -2
+	callsub 1, MusicSub_614D
+	add_transpose 2
+	jumpback Music1C_Ch2_Loop
 
 ; music subroutine
 MusicSub_614D:
-	baserom $001d
+	fixed_length 12
+	duty 2, $55
+	note G_4
+	duty 0, $36
+	note D_4
+	duty 1, $37
+	note G_4
+	duty 2, $27
+	note D_4
+	duty 1, $27
+	note G_4
+	duty 2, $17
+	note D_4
+	duty 1, $17
+	note G_4
+	variable_length
+	duty 2, $17
+	note D_4, 108
+	endsub
 
 ; music stream, song $1c channel 3 (save screen / Wrinkly (02:6d62))
 Music1C_Ch3:
-	baserom $001e
+	transpose 0
+	instrument $c6, $40, $40
+	load_wave 2
+	callsub 2, MusicSub_6188
+
+Music1C_Ch3_Loop:
+	instrument $d0, $40, $40
+	fixed_length 12
+	callsub 2, MusicSub_6197
+	callsub 1, MusicSub_61A0
+	note B_2
+	callsub 1, MusicSub_61A0
+	note C_3
+	variable_length
+	jumpback Music1C_Ch3_Loop
 
 ; music subroutine
 MusicSub_6188:
-	baserom $000f
+	note D_3, 24
+	note D_3, 42
+	note C_3, 12
+	note D_3, 6
+	note F_3, 12
+	note D_3, 24
+	note D_3, 72
+	endsub
 
 ; music subroutine
 MusicSub_6197:
-	baserom $0009
+	note D_3
+	note C_3
+	note D_3
+	note A_2
+	note G_2
+	note C_3
+	note A_2
+	note G_2
+	endsub
 
 ; music subroutine
 MusicSub_61A0:
-	baserom $0008
+	note C_3
+	note G_3
+	note F_3
+	note D_3
+	note E_3
+	note C_3
+	note A#2
+	endsub
 
 ; music stream, song $1c channel 4 (save screen / Wrinkly (02:6d62))
 Music1C_Ch4:
-	baserom $0005
+	callsub 1, MusicSub_61AD
+	jumpback Music1C_Ch4
 
 ; music subroutine
 MusicSub_61AD:
-	baserom $000c
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 12
+	envelope $21
+	note NOISE_66, 6
+	note NOISE_66, 6
+	endsub
 
 ; music stream, song $0d channel 1 (Ugly Ducting, Whiplash Dash, Barbos Bastion, Bleak Magic)
 Music0D_Ch1:
-	baserom $0004
+	transpose 0
+	callsub 4, MusicSub_61F7
 
 ; music stream, song $21 channel 1 (song $0d entered after its intro)
 Music21_Ch1:
-	baserom $003a
+	transpose -12
+	callsub 1, MusicSub_6246
+	duty 2, $58
+	rest 144
+	vibrato_delayed 3, 1, 3, 40
+	note B_4, 240
+	vibrato_off
+	callsub 6, MusicSub_6220
+	add_transpose -12
+	callsub 2, MusicSub_6220
+	duty 2, $58
+	vibrato_delayed 3, 1, 3, 40
+	pitch_slide 3, 8, 8, 0, 0
+	note A_4, 192
+	vibrato_off
+	add_transpose 12
+	callsub 8, MusicSub_6201
+	add_transpose -12
+	duty 1, $62
+	callsub 2, MusicSub_622D
+	callsub 1, MusicSub_6246
+	jumpback Music0D_Ch1
 
 ; music subroutine
 MusicSub_61F7:
-	baserom $000a
+	fixed_length 6
+	callsub 2, MusicSub_6211
+	callsub 1, MusicSub_6205
+	rest 48
+	endsub
 
 ; music subroutine
 MusicSub_6201:
-	baserom $0004
+	fixed_length 6
+	callsub 2, MusicSub_620A
 
 ; music subroutine
 MusicSub_6205:
-	baserom $0005
+	callsub 4, MusicSub_620F
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_620A:
-	baserom $0005
+	duty 0, $a2
+	note B_2
+	duty 0, $81
 
 ; music subroutine
 MusicSub_620F:
-	baserom $0002
+	note B_2
+	endsub
 
 ; music subroutine
 MusicSub_6211:
-	baserom $0007
+	duty 0, $64
+	note B_2
+	duty 0, $42
+	note B_2
+	endsub
 
 ; music subroutine
 MusicSub_6218:
-	baserom $0008
+	fixed_length 6
+	callsub 2, MusicSub_6211
+	callsub 1, MusicSub_6205
+	endsub
 
 ; music subroutine
 MusicSub_6220:
-	baserom $000d
+	fixed_length 4
+	duty 2, $73
+	note B_4
+	note D_5
+	note B_4
+	duty 2, $72
+	note F_5
+	note E_5
+	note D_5
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_622D:
-	baserom $0010
+	note B_3, 6
+	callsub 3, MusicSub_623D
+	note B_4, 6
+	note A_4, 6
+	note B_4, 6
+	note B_3, 12
+	note B_3, 12
+	endsub
 
 ; music subroutine
 MusicSub_623D:
-	baserom $0009
+	note B_4, 6
+	note A_4, 6
+	note B_4, 6
+	note B_3, 30
+	endsub
 
 ; music subroutine
 MusicSub_6246:
-	baserom $0014
+	rest 96
+	duty 2, $64
+	add_transpose 6
+	callsub 1, MusicSub_62E6
+	add_transpose 4
+	callsub 1, MusicSub_62E6
+	add_transpose 2
+	callsub 1, MusicSub_62E6
+	endsub
 
 ; music stream, song $0d channel 2 (Ugly Ducting, Whiplash Dash, Barbos Bastion, Bleak Magic)
 Music0D_Ch2:
-	baserom $0003
+	callsub 2, MusicSub_4F1C
 
 ; music stream, song $21 channel 2 (song $0d entered after its intro)
 Music21_Ch2:
-	baserom $0047
+	transpose -12
+	duty 1, $73
+	add_transpose 5
+	callsub 4, MusicSub_62E6
+	add_transpose 7
+	callsub 8, MusicSub_6201
+	duty 0, $68
+	note B_2, 72
+	note A_2, 24
+	duty 0, $94
+	note B_2, 6
+	note B_2, 54
+	note B_2, 6
+	note B_2, 12
+	note A_2, 18
+	duty 0, $68
+	note G_2, 108
+	duty 0, $a3
+	note G_2, 6
+	note G_2, 18
+	note G_2, 24
+	note G_2, 6
+	note G_2, 18
+	note A_2, 12
+	add_transpose 12
+	callsub 8, MusicSub_6218
+	add_transpose -12
+	duty 1, $65
+	callsub 4, MusicSub_62A4
+	duty 1, $73
+	add_transpose -7
+	callsub 4, MusicSub_62E6
+	jumpback Music0D_Ch2
 
 ; music subroutine
 MusicSub_62A4:
-	baserom $0013
+	fixed_length 6
+	note B_2
+	note B_3
+	note B_3
+	note B_2
+	note B_2
+	note C_3
+	note C_3
+	fixed_length 12
+	note B_2
+	note B_3
+	note B_3
+	fixed_length 6
+	note B_2
+	note C_3
+	note B_2
+	variable_length
+	endsub
 
 ; music stream, song $0d channel 3 (Ugly Ducting, Whiplash Dash, Barbos Bastion, Bleak Magic)
 Music0D_Ch3:
-	baserom $000c
+	transpose 0
+	rest 192
+	load_wave 2
+	instrument $dc, $50, $40
+	callsub 2, MusicSub_62A4
 
 ; music stream, song $21 channel 3 (song $0d entered after its intro)
 Music21_Ch3:
-	baserom $001d
+	transpose 0
+	callsub 4, MusicSub_62E0
+	callsub 1, MusicSub_62F5
+	callsub 7, MusicSub_6333
+	add_transpose 2
+	callsub 1, MusicSub_6333
+	add_transpose -2
+	callsub 1, MusicSub_62F5
+	callsub 8, MusicSub_6333
+	callsub 4, MusicSub_62E0
+	jumpback Music0D_Ch3
 
 ; music subroutine
 MusicSub_62E0:
-	baserom $0006
+	load_wave 3
+	instrument $d0, $60, $40
 
 ; music subroutine
 MusicSub_62E6:
-	baserom $000f
+	note F#3, 12
+	note F#3, 24
+	note F#3, 6
+	note F#3, 6
+	note F#3, 12
+	note F#3, 24
+	note F#3, 12
+	endsub
 
 ; music subroutine
 MusicSub_62F5:
-	baserom $002f
+	load_wave 2
+	instrument $c0, $40, $40
+	callsub 1, MusicSub_6324
+	note D_3
+	note B_2
+	note F_3
+	note F_3
+	note E_3
+	note D_3
+	variable_length
+	callsub 1, MusicSub_6324
+	note D_3
+	variable_length
+	note B_2, 12
+	note D_3, 6
+	note F_3, 12
+	callsub 1, MusicSub_6324
+	note C#3
+	note B_2
+	note F#3
+	note A_3
+	note E_3
+	note D_3
+	variable_length
+	callsub 1, MusicSub_6324
+	note D_3
+	variable_length
+	note A_2, 12
+	note B_2, 18
+	endsub
 
 ; music subroutine
 MusicSub_6324:
-	baserom $000f
+	note B_2, 12
+	note D_3, 6
+	note B_2, 6
+	note F_3, 12
+	note E_3, 6
+	note D_3, 12
+	fixed_length 6
+	note B_2
+	endsub
 
 ; music subroutine
 MusicSub_6333:
-	baserom $0014
+	load_wave 6
+	instrument $df, $20, $40
+	fixed_length 6
+	note B_2
+	volume 4
+	note B_2
+	volume 2
+	note B_2
+	volume 4
+	note B_2
+	note B_2
+	note B_2
+	note B_2
+	note B_2
+	variable_length
+	endsub
 
 ; music stream, song $0d channel 4 (Ugly Ducting, Whiplash Dash, Barbos Bastion, Bleak Magic); song $21 channel 4 (song $0d entered after its intro)
 Music0D_Ch4:
-	baserom $001a
+	transpose 0
+	fixed_length 6
+	envelope $94
+	note NOISE_63
+	callsub 1, MusicSub_6364
+	callsub 1, MusicSub_6361
+	envelope $94
+	note NOISE_63
+	callsub 1, MusicSub_5706
+	envelope $32
+	note NOISE_66
+	note NOISE_66
+	callsub 1, MusicSub_6361
+	jumpback Music0D_Ch4
 
 ; music subroutine
 MusicSub_6361:
-	baserom $0003
+	callsub 1, MusicSub_5706
 
 ; music subroutine
 MusicSub_6364:
-	baserom $0006
+	envelope $32
+	note NOISE_66
+	note NOISE_66
+	note NOISE_66
+	endsub
 
 ; music stream, song $0e channel 2 (Simian Shimmy, Vertigo Verge, Rockface Chase)
 Music0E_Ch2:
-	baserom $0004
+	transpose 0
+	callsub 1, MusicSub_6394
 
 ; music stream, song $22 channel 2 (song $0e entered after its intro)
 Music22_Ch2:
-	baserom $0026
+	callsub 2, MusicSub_4F1C
+	transpose 0
+	callsub 2, MusicSub_63D7
+	callsub 1, MusicSub_6394
+	fixed_length 6
+	callsub 1, MusicSub_63A7
+	duty 2, $82
+	rest
+	note C_4
+	note D_4
+	note C_4
+	note D#4
+	note D_4
+	variable_length
+	duty 2, $48
+	note F#4, 48
+	duty 2, $44
+	note F_4, 6
+	note D#4, 6
+	callsub 4, MusicSub_63F5
+	jumpback Music0E_Ch2
 
 ; music subroutine
 MusicSub_6394:
-	baserom $0013
+	fixed_length 6
+	callsub 1, MusicSub_63A7
+	callsub 1, MusicSub_63CA
+	note F#4
+	callsub 1, MusicSub_63C5
+	note F#4
+	duty 2, $52
+	note D_4
+	note D#4
+	note C_4
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_63A7:
-	baserom $001e
+	callsub 1, MusicSub_63CA
+	note G_4
+	callsub 1, MusicSub_63C5
+	note G_4
+	callsub 1, MusicSub_63C5
+	note G#4
+	callsub 1, MusicSub_63C5
+	note G#4
+	callsub 1, MusicSub_63C5
+	note G_4
+	callsub 1, MusicSub_63C5
+	note G_4
+	duty 2, $52
+	note D_4
+	note D#4
+	note C_4
+	endsub
 
 ; music subroutine
 MusicSub_63C5:
-	baserom $0005
+	duty 2, $52
+	note D_4
+	note D#4
+	note C_4
 
 ; music subroutine
 MusicSub_63CA:
-	baserom $0008
+	duty 2, $83
+	callsub 1, MusicSub_63D2
+	duty 0, $48
+	endsub
 
 ; music subroutine
 MusicSub_63D2:
-	baserom $0005
+	note C_4
+	note D_4
+	note D#4
+	note C_4
+	endsub
 
 ; music subroutine
 MusicSub_63D7:
-	baserom $0011
+	duty 1, $85
+	callsub 3, MusicSub_63E8
+	fixed_length 24
+	note C_3
+	note C_3
+	note C_3
+	fixed_length 6
+	note C_3
+	note D#3
+	note C_3
+	note A#2
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_63E8:
-	baserom $000d
+	note C_3, 24
+	note C_3, 24
+	note C_3, 24
+	note C_3, 12
+	note C_3, 6
+	note A#2, 6
+	endsub
 
 ; music subroutine
 MusicSub_63F5:
-	baserom $0011
+	add_transpose -12
+	fixed_length 6
+	duty 1, $84
+	callsub 4, MusicSub_63D2
+	duty 0, $72
+	callsub 4, MusicSub_63D2
+	variable_length
+	add_transpose 12
+	endsub
 
 ; music stream, song $0e channel 1 (Simian Shimmy, Vertigo Verge, Rockface Chase)
 Music0E_Ch1:
-	baserom $0003
+	callsub 2, MusicSub_4F1C
 
 ; music stream, song $22 channel 1 (song $0e entered after its intro)
 Music22_Ch1:
-	baserom $004b
+	transpose 0
+	callsub 2, MusicSub_63F5
+	duty 2, $68
+	vibrato_delayed 2, 1, 1, 30
+	note C_4, 72
+	note G_4, 12
+	note C_5, 12
+	note A#4, 48
+	note A_4, 24
+	note G_4, 12
+	note F_4, 12
+	note G_4, 192
+	note D#4, 72
+	note F_4, 12
+	note D#4, 12
+	note D_4, 36
+	note C_4, 24
+	note A#3, 24
+	note C_4, 192
+	rest 12
+	duty 1, $78
+	fixed_length 96
+	note C_3
+	note G#2
+	note G_2
+	duty 1, $58
+	note C_3
+	duty 2, $88
+	note G_3
+	note G#3
+	note G_3
+	variable_length
+	note F_3, 12
+	note G_3, 84
+	vibrato_off
+	callsub 4, MusicSub_4F1C
+	duty 2, $62
+	callsub 32, MusicSub_6454
+	jumpback Music22_Ch1
 
 ; music subroutine
 MusicSub_6454:
-	baserom $0005
+	note C_3, 6
+	note C_2, 6
+	endsub
 
 ; music stream, song $0e channel 3 (Simian Shimmy, Vertigo Verge, Rockface Chase)
 Music0E_Ch3:
-	baserom $0008
+	transpose 0
+	load_wave 6
+	rest 192
+	callsub 8, MusicSub_646A
 
 ; music stream, song $22 channel 3 (song $0e entered after its intro)
 Music22_Ch3:
-	baserom $0009
+	transpose 0
+	load_wave 6
+	callsub 112, MusicSub_646A
+	jumpback Music0E_Ch3
 
 ; music subroutine
 MusicSub_646A:
-	baserom $000f
+	instrument $c0, $50, $40
+	note C_3, 12
+	instrument $e0, $40, $40
+	note C_3, 6
+	note C_3, 6
+	endsub
 
 ; music stream, song $0e channel 4 (Simian Shimmy, Vertigo Verge, Rockface Chase)
 Music0E_Ch4:
-	baserom $0004
+	transpose 0
+	callsub 2, MusicSub_648D
 
 ; music stream, song $22 channel 4 (song $0e entered after its intro)
 Music22_Ch4:
-	baserom $0010
+	transpose 0
+	callsub 1, MusicSub_648D
+	note NOISE_63, 96
+	fixed_length 12
+	callsub 1, MusicSub_6499
+	callsub 6, MusicSub_64AB
+	jumpback Music0E_Ch4
 
 ; music subroutine
 MusicSub_648D:
-	baserom $000c
+	envelope $12
+	note NOISE_63, 72
+	fixed_length 12
+	envelope $a3
+	note NOISE_63
+	envelope $74
+	note NOISE_63
 
 ; music subroutine
 MusicSub_6499:
-	baserom $0012
+	envelope $55
+	note NOISE_63
+	note NOISE_63
+	envelope $46
+	note NOISE_63
+	note NOISE_63
+	envelope $37
+	note NOISE_63
+	note NOISE_63
+	envelope $28
+	note NOISE_63
+	note NOISE_63
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_64AB:
-	baserom $000f
+	envelope $42
+	callsub 1, MusicSub_64BA
+	callsub 1, MusicSub_64C2
+	callsub 1, MusicSub_64BA
+	callsub 1, MusicSub_64CA
+	endsub
 
 ; music subroutine
 MusicSub_64BA:
-	baserom $0008
+	callsub 1, MusicSub_64D8
+	note NOISE_66, 36
+	note NOISE_66, 12
+	endsub
 
 ; music subroutine
 MusicSub_64C2:
-	baserom $0008
+	callsub 1, MusicSub_64E1
+	note NOISE_66, 6
+	note NOISE_66, 6
+	endsub
 
 ; music subroutine
 MusicSub_64CA:
-	baserom $000e
+	callsub 1, MusicSub_64E1
+	fixed_length 2
+	envelope $41
+	note NOISE_66
+	note NOISE_66
+	note NOISE_66
+	note NOISE_66
+	note NOISE_66
+	note NOISE_66
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_64D8:
-	baserom $0004
+	note NOISE_66, 24
+	note NOISE_66, 12
 
 ; music subroutine
 MusicSub_64DC:
-	baserom $0005
+	note NOISE_66, 6
+	note NOISE_66, 6
+	endsub
 
 ; music subroutine
 MusicSub_64E1:
-	baserom $0009
+	note NOISE_66, 24
+	callsub 1, MusicSub_64D8
+	callsub 1, MusicSub_64DC
+	endsub
 
 ; music stream, song $0f channel 1 (Rocketeer Rally, Footloose Falls, Rickety Rapids)
 Music0F_Ch1:
-	baserom $0005
+	callsub 2, MusicSub_4F1C
+	rest 96
 
 ; music stream, song $23 channel 1 (song $0f entered after its intro)
 Music23_Ch1:
-	baserom $0051
+	transpose 0
+	duty 2, $68
+	callsub 1, MusicSub_6540
+	rest 192
+	transpose -12
+	duty 0, $74
+	add_transpose 19
+	callsub 1, MusicSub_6642
+	rest 192
+	callsub 1, MusicSub_6642
+	rest 174
+	transpose -12
+	duty 0, $74
+	vibrato_delayed 2, 1, 1, 10
+	duty 2, $88
+	callsub 1, MusicSub_65E6
+	note D#5, 88
+	rest 2
+	duty 1, $78
+	callsub 1, MusicSub_65E6
+	note C#5, 6
+	note D#5, 6
+	note A#5, 36
+	fixed_length 12
+	note B_5
+	note A#5
+	note G#5
+	note F#5
+	duty 2, $88
+	fixed_length 4
+	note A#4
+	note C#5
+	note D#5
+	variable_length
+	note F#5, 36
+	note G#5, 12
+	note F_5, 12
+	note C#5, 36
+	note D#5, 96
+	rest 96
+	vibrato_off
+	jumpback Music0F_Ch1
 
 ; music subroutine
 MusicSub_6540:
-	baserom $0025
+	vibrato_delayed 2, 1, 1, 10
+	note C_5, 36
+	note A#4, 24
+	note C_5, 24
+	note F_4, 12
+	pitch_slide_alt 5, 8, -8, 0, 79
+	note G_4, 96
+	note A#4, 36
+	note A_4, 24
+	note F_4, 24
+	pitch_slide_alt 3, 8, -8, 0, 90
+	note C_4, 108
+	vibrato_off
+	endsub
 
 ; music subroutine
 MusicSub_6565:
-	baserom $0024
+	fixed_length 6
+	callsub 1, MusicSub_6589
+	fixed_length 12
+	note D#4
+	fixed_length 6
+	callsub 1, MusicSub_658A
+	note D#4
+	callsub 1, MusicSub_6589
+	note B_4
+	note D#4
+	note A#4
+	note D#4
+	note G#4
+	duty 1, $54
+	callsub 1, MusicSub_6591
+	duty 1, $36
+	callsub 1, MusicSub_6591
+	duty 1, $27
+	callsub 1, MusicSub_6591
+	endsub
 
 ; music subroutine
 MusicSub_6589:
-	baserom $0001
+	note D#5
 
 ; music subroutine
 MusicSub_658A:
-	baserom $0007
+	note D#4
+	note F#4
+	note D#4
+	note G#4
+	note D#4
+	note A#4
+	endsub
 
 ; music subroutine
 MusicSub_6591:
-	baserom $0005
+	note D#5
+	note A#4
+	note F#4
+	note D#4
+	endsub
 
 ; music stream, song $0f channel 2 (Rocketeer Rally, Footloose Falls, Rickety Rapids)
 Music0F_Ch2:
-	baserom $0005
+	callsub 2, MusicSub_4F1C
+	rest 96
 
 ; music stream, song $23 channel 2 (song $0f entered after its intro)
 Music23_Ch2:
-	baserom $0037
+	rest 18
+	transpose 0
+	duty 2, $28
+	callsub 1, MusicSub_6540
+	rest 174
+	transpose -12
+	duty 0, $74
+	callsub 1, MusicSub_65D2
+	rest 192
+	callsub 1, MusicSub_65D2
+	rest 192
+	transpose -12
+	duty 0, $74
+	add_transpose 19
+	add_transpose -12
+	duty 1, $63
+	callsub 1, MusicSub_6565
+	callsub 1, MusicSub_6591
+	variable_length
+	rest 120
+	duty 1, $63
+	callsub 1, MusicSub_6565
+	add_transpose 12
+	variable_length
+	rest 48
+	jumpback Music0F_Ch2
 
 ; music subroutine
 MusicSub_65D2:
-	baserom $000b
+	callsub 1, MusicSub_65DD
+	note C_5, 12
+	callsub 3, MusicSub_65DD
+	note C_5, 12
+	endsub
 
 ; music subroutine
 MusicSub_65DD:
-	baserom $0009
+	note C_5, 12
+	note C_5, 12
+	note C_5, 12
+	note C_5, 6
+	endsub
 
 ; music subroutine
 MusicSub_65E6:
-	baserom $000f
+	note A#4, 6
+	note C#5, 6
+	note D#5, 6
+	note F#5, 36
+	note G#5, 12
+	note F_5, 24
+	note C#5, 12
+	endsub
 
 ; music stream, song $0f channel 3 (Rocketeer Rally, Footloose Falls, Rickety Rapids)
 Music0F_Ch3:
-	baserom $000b
+	transpose 0
+	load_wave 6
+	rest 84
+	callsub 1, MusicSub_6679
+	callsub 1, MusicSub_6680
 
 ; music stream, song $23 channel 3 (song $0f entered after its intro)
 Music23_Ch3:
-	baserom $0024
+	transpose 0
+	load_wave 6
+	callsub 1, MusicSub_6680
+	callsub 1, MusicSub_663E
+	callsub 1, MusicSub_6680
+	callsub 1, MusicSub_663E
+	callsub 2, MusicSub_6624
+	add_transpose -9
+	callsub 1, MusicSub_663E
+	rest 180
+	note A#2, 6
+	note B_2, 6
+	callsub 1, MusicSub_663E
+	rest 96
+	jumpback Music0F_Ch3
 
 ; music subroutine
 MusicSub_6624:
-	baserom $000f
+	fixed_length 6
+	callsub 3, MusicSub_6633
+	fixed_length 3
+	callsub 2, MusicSub_6633
+	fixed_length 6
+	callsub 4, MusicSub_6633
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_6633:
-	baserom $000b
+	instrument $e0, $50, $40
+	note C_3
+	instrument $ed, $40, $40
+	note C_3
+	endsub
 
 ; music subroutine
 MusicSub_663E:
-	baserom $0004
+	instrument $cf, $40, $40
 
 ; music subroutine
 MusicSub_6642:
-	baserom $0025
+	note C_3, 12
+	note C_3, 12
+	note C_3, 12
+	note C_3, 6
+	note D#3, 12
+	note D#3, 12
+	note D#3, 12
+	note D#3, 12
+	note D#3, 6
+	note D_3, 12
+	note D_3, 12
+	note D_3, 12
+	note A#2, 6
+	note C_3, 12
+	note C_3, 12
+	note C_3, 12
+	note A#2, 6
+	note C_3, 12
+	endsub
 
 ; music subroutine
 MusicSub_6667:
-	baserom $0012
+	instrument $f1, $40, $40
+	fixed_length 6
+	callsub 3, MusicSub_6633
+	fixed_length 3
+	callsub 2, MusicSub_6633
+	fixed_length 6
+	callsub 3, MusicSub_6633
+	variable_length
 
 ; music subroutine
 MusicSub_6679:
-	baserom $0007
+	instrument $90, $40, $40
+	note A#2, 12
+	endsub
 
 ; music subroutine
 MusicSub_6680:
-	baserom $0007
+	callsub 3, MusicSub_6624
+	callsub 1, MusicSub_6667
+	endsub
 
 ; music stream, song $0f channel 4 (Rocketeer Rally, Footloose Falls, Rickety Rapids)
 Music0F_Ch4:
-	baserom $0004
+	callsub 5, MusicSub_66C2
 
 ; music stream, song $23 channel 4 (song $0f entered after its intro)
 Music23_Ch4:
-	baserom $0037
+	callsub 4, MusicSub_66C2
+	callsub 1, MusicSub_66DA
+	callsub 4, MusicSub_66C2
+	callsub 1, MusicSub_66DA
+	callsub 2, MusicSub_66C2
+	callsub 1, MusicSub_66DA
+	callsub 2, MusicSub_66C2
+	callsub 1, MusicSub_66DA
+	callsub 1, MusicSub_66FA
+	callsub 1, MusicSub_6708
+	fixed_length 6
+	note NOISE_66
+	note NOISE_66
+	note NOISE_66
+	fixed_length 3
+	note NOISE_66
+	note NOISE_66
+	callsub 1, MusicSub_52DD
+	callsub 4, MusicSub_6B04
+	envelope $34
+	note NOISE_63
+	note NOISE_63
+	envelope $44
+	note NOISE_63
+	note NOISE_63
+	variable_length
+	jumpback Music0F_Ch4
 
 ; music subroutine
 MusicSub_66C2:
-	baserom $000d
+	callsub 1, MusicSub_66CF
+	callsub 1, MusicSub_6708
+	callsub 1, MusicSub_66CF
+	callsub 1, MusicSub_66FA
+	endsub
 
 ; music subroutine
 MusicSub_66CF:
-	baserom $000b
+	callsub 1, MusicSub_56FB
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 12
+	note NOISE_63, 6
+	endsub
 
 ; music subroutine
 MusicSub_66DA:
-	baserom $000c
+	callsub 12, MusicSub_66E6
+	note NOISE_66, 6
+	note NOISE_66, 6
+	callsub 6, MusicSub_66EB
+	endsub
 
 ; music subroutine
 MusicSub_66E6:
-	baserom $0005
+	callsub 1, MusicSub_52DD
+	note NOISE_66, 6
 
 ; music subroutine
 MusicSub_66EB:
-	baserom $0005
+	note NOISE_66, 3
+	note NOISE_66, 3
+	endsub
 
 ; music subroutine data never reached from any song
 UnusedMusic_66F0:
-	baserom $000a
+	callsub 1, MusicSub_66FA
+	callsub 1, MusicSub_6708
+	callsub 2, MusicSub_66FA
+	endsub
 
 ; music subroutine
 MusicSub_66FA:
-	baserom $000e
+	fixed_length 6
+	envelope $42
+	note NOISE_66
+	note NOISE_66
+	callsub 1, MusicSub_5F69
+	note NOISE_63
+	envelope $42
+	note NOISE_66
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_6708:
-	baserom $0013
+	fixed_length 6
+	envelope $42
+	note NOISE_66
+	note NOISE_66
+	fixed_length 3
+	callsub 1, MusicSub_5A52
+	note NOISE_63
+	callsub 1, MusicSub_52DD
+	note NOISE_66
+	note NOISE_66
+	note NOISE_66
+	variable_length
+	endsub
 
 ; music stream, song $10 channel 1 (Ford Knocks, Jetty Jitters, Minky Mischief)
 Music10_Ch1:
-	baserom $0004
+	transpose 0
+	callsub 2, MusicSub_6763
 
 ; music stream, song $24 channel 1 (song $10 entered after its intro)
 Music24_Ch1:
-	baserom $0044
+	transpose 0
+	callsub 6, MusicSub_6763
+	transpose -12
+	duty 2, $48
+	callsub 1, MusicSub_6780
+	duty 1, $56
+	note D_6, 16
+	note G_5, 8
+	note D_6, 8
+	note G_5, 142
+	duty 1, $48
+	note C_6, 18
+	duty 1, $56
+	note D_6, 16
+	duty 2, $56
+	note G_5, 8
+	note D_6, 8
+	note G_5, 160
+	duty 2, $55
+	add_transpose -12
+	callsub 2, MusicSub_67A2
+	callsub 1, MusicSub_681A
+	callsub 1, MusicSub_67A5
+	callsub 1, MusicSub_67A2
+	add_transpose 12
+	add_transpose 1
+	duty 1, $48
+	callsub 1, MusicSub_6780
+	transpose 0
+	callsub 2, MusicSub_6763
+	jumpback Music24_Ch1
 
 ; music subroutine
 MusicSub_6763:
-	baserom $001d
+	fixed_length 8
+	duty 0, $66
+	note G_3
+	duty 0, $36
+	note G_3
+	note G_3
+	note G_3
+	note G_3
+	note G_3
+	note G_3
+	duty 0, $55
+	note G_3
+	duty 1, $56
+	note G_3
+	duty 0, $37
+	note G_3
+	duty 0, $45
+	note G_3
+	duty 0, $46
+	note G_3
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_6780:
-	baserom $0022
+	vibrato_delayed 2, 1, 1, 10
+	note D_6, 80
+	note D#6, 16
+	note D_6, 32
+	note C_6, 16
+	note G_5, 80
+	fixed_length 16
+	note A#5
+	note A#5
+	note A_5
+	note G_5
+	variable_length
+	note A_5, 8
+	note G_5, 8
+	note D_5, 80
+	note D_6, 96
+	note C_6, 96
+	vibrato_off
+	endsub
 
 ; music subroutine
 MusicSub_67A2:
-	baserom $0003
+	callsub 1, MusicSub_680B
 
 ; music subroutine
 MusicSub_67A5:
-	baserom $0016
+	duty 2, $15
+	note G_5, 8
+	duty 2, $54
+	callsub 1, MusicSub_6811
+	fixed_length 8
+	duty 2, $15
+	note G_5
+	duty 2, $54
+	note A#5
+	note A_5
+	note A#5
+	note G_5
+	note A#5
+	variable_length
+	endsub
 
 ; music stream, song $10 channel 2 (Ford Knocks, Jetty Jitters, Minky Mischief)
 Music10_Ch2:
-	baserom $0007
+	transpose -12
+	add_transpose -7
+	callsub 2, MusicSub_6763
 
 ; music stream, song $24 channel 2 (song $10 entered after its intro)
 Music24_Ch2:
-	baserom $0049
+	transpose -12
+	add_transpose -7
+	callsub 6, MusicSub_6763
+	add_transpose 10
+	callsub 1, MusicSub_6763
+	add_transpose -1
+	callsub 1, MusicSub_6763
+	add_transpose 1
+	callsub 1, MusicSub_6763
+	add_transpose -1
+	callsub 3, MusicSub_6763
+	add_transpose 1
+	callsub 1, MusicSub_6763
+	add_transpose -1
+	callsub 1, MusicSub_6763
+	add_transpose 10
+	callsub 2, MusicSub_6763
+	duty 1, $44
+	callsub 71, MusicSub_688C
+	note G_2, 24
+	add_transpose -24
+	duty 0, $72
+	callsub 2, MusicSub_6838
+	callsub 1, MusicSub_6846
+	note G#4, 8
+	note G#5, 8
+	note G#4, 16
+	add_transpose 17
+	callsub 2, MusicSub_6763
+	jumpback Music24_Ch2
 
 ; music subroutine
 MusicSub_680B:
-	baserom $0006
+	note D_5, 8
+	callsub 1, MusicSub_6811
+	endsub
 
 ; music subroutine
 MusicSub_6811:
-	baserom $0009
+	note A#5, 8
+	note A_5, 8
+	note A#5, 8
+	note G_5, 16
+	endsub
 
 ; music subroutine
 MusicSub_681A:
-	baserom $0006
+	note D#5, 8
+	callsub 1, MusicSub_6811
+	endsub
 
 ; music subroutine
 MusicSub_6820:
-	baserom $0006
+	note A#4, 8
+	callsub 1, MusicSub_6811
+	endsub
 
 ; music subroutine
 MusicSub_6826:
-	baserom $0009
+	fixed_length 8
+	note D_5
+	note A#5
+	note A_5
+	note A#5
+	variable_length
+	note F#5, 16
+	endsub
 
 ; music subroutine
 MusicSub_682F:
-	baserom $0009
+	fixed_length 8
+	note D#5
+	note A_5
+	note G_5
+	note A_5
+	variable_length
+	note F#5, 16
+	endsub
 
 ; music subroutine
 MusicSub_6838:
-	baserom $0007
+	callsub 1, MusicSub_6846
+	callsub 1, MusicSub_683F
+	endsub
 
 ; music subroutine
 MusicSub_683F:
-	baserom $0007
+	note G#4, 7
+	note G#5, 9
+	note G#4, 32
+	endsub
 
 ; music subroutine
 MusicSub_6846:
-	baserom $000e
+	note G#4, 16
+	note G#4, 32
+	callsub 1, MusicSub_683F
+	duty 0, $12
+	note G#2, 48
+	duty 0, $72
+	endsub
 
 ; music stream, song $10 channel 3 (Ford Knocks, Jetty Jitters, Minky Mischief)
 Music10_Ch3:
-	baserom $0002
+	rest 192
 
 ; music stream, song $24 channel 3 (song $10 entered after its intro)
 Music24_Ch3:
-	baserom $0036
+	transpose -12
+	load_wave 1
+	instrument $e0, $60, $40
+	callsub 2, MusicSub_688F
+	callsub 2, MusicSub_680B
+	callsub 2, MusicSub_681A
+	callsub 4, MusicSub_6820
+	variable_length
+	transpose 0
+	load_wave 6
+	instrument $c9, $50, $40
+	callsub 72, MusicSub_688C
+	add_transpose 1
+	instrument $c5, $50, $40
+	callsub 72, MusicSub_688C
+	add_transpose 4
+	instrument $c9, $50, $40
+	callsub 24, MusicSub_688C
+	jumpback Music24_Ch3
 
 ; music subroutine
 MusicSub_688C:
-	baserom $0003
+	note G_2, 8
+	endsub
 
 ; music subroutine
 MusicSub_688F:
-	baserom $0013
+	callsub 2, MusicSub_680B
+	callsub 2, MusicSub_681A
+	callsub 2, MusicSub_6820
+	callsub 2, MusicSub_681A
+	callsub 2, MusicSub_6826
+	callsub 2, MusicSub_682F
+	endsub
 
 ; music stream, song $10 channel 4 (Ford Knocks, Jetty Jitters, Minky Mischief)
 Music10_Ch4:
-	baserom $0014
+	transpose 0
+	rest 162
+	fixed_length 2
+	envelope $21
+	callsub 2, MusicSub_68BD
+	envelope $41
+	callsub 2, MusicSub_68BD
+	envelope $61
+	callsub 1, MusicSub_68BD
+	variable_length
 
 ; music stream, song $24 channel 4 (song $10 entered after its intro)
 Music24_Ch4:
-	baserom $0007
+	transpose 0
+	callsub 15, MusicSub_68C1
+	jumpback Music24_Ch4
 
 ; music subroutine
 MusicSub_68BD:
-	baserom $0004
+	note NOISE_48
+	note NOISE_48
+	note NOISE_48
+	endsub
 
 ; music subroutine
 MusicSub_68C1:
-	baserom $0027
+	envelope $71
+	note NOISE_48, 24
+	note NOISE_48, 16
+	note NOISE_48, 8
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 48
+	envelope $71
+	note NOISE_48, 8
+	note NOISE_48, 16
+	note NOISE_48, 16
+	fixed_length 8
+	note NOISE_48
+	callsub 1, MusicSub_5A52
+	note NOISE_63
+	callsub 1, MusicSub_52D6
+	note NOISE_66
+	note NOISE_66
+	note NOISE_66
+	variable_length
+	envelope $37
+	note NOISE_66, 16
+	endsub
 
 ; music stream, song $12 channel 1 (Total Rekoil, K.Rool Duel)
 Music12_Ch1:
-	baserom $000e
+	transpose 0
+	duty 1, $72
+	callsub 1, MusicSub_6955
+	callsub 2, MusicSub_6957
+	callsub 1, MusicSub_695F
+	note D_4
+	variable_length
 
 ; music stream, song $26 channel 1 (song $12 entered after its intro)
 Music26_Ch1:
-	baserom $005f
+	transpose 0
+	callsub 1, MusicSub_6970
+	add_transpose -1
+	callsub 1, MusicSub_69E0
+	callsub 1, MusicSub_69E8
+	callsub 1, MusicSub_69E0
+	add_transpose 3
+	duty 1, $72
+	fixed_length 6
+	rest
+	callsub 3, MusicSub_6957
+	callsub 1, MusicSub_695F
+	note D_4
+	variable_length
+	callsub 1, MusicSub_698C
+	callsub 1, MusicSub_69B2
+	add_transpose -1
+	callsub 1, MusicSub_6A00
+	variable_length
+	transpose 0
+	duty 1, $72
+	fixed_length 6
+	rest
+	callsub 2, MusicSub_6957
+	variable_length
+	duty 0, $64
+	rest 6
+	callsub 3, MusicSub_6A1A
+	callsub 1, MusicSub_6A20
+	note F_4, 6
+	add_transpose -2
+	callsub 1, MusicSub_698C
+	add_transpose -2
+	callsub 2, MusicSub_69B2
+	add_transpose -1
+	callsub 1, MusicSub_69B2
+	variable_length
+	rest 192
+	transpose 0
+	duty 1, $72
+	fixed_length 6
+	rest
+	callsub 3, MusicSub_6957
+	callsub 1, MusicSub_695F
+	note D_4
+	variable_length
+	jumpback Music26_Ch1
 
 ; music subroutine
 MusicSub_6955:
-	baserom $0002
+	fixed_length 6
+	note D_4
 
 ; music subroutine
 MusicSub_6957:
-	baserom $0008
+	callsub 1, MusicSub_695F
+	fixed_length 12
+	note D_4
+	fixed_length 6
+	endsub
 
 ; music subroutine
 MusicSub_695F:
-	baserom $0011
+	note D_4
+	note F_4
+	note D_4
+	note F_4
+	note D_4
+	note G_4
+	fixed_length 12
+	note A_4
+	fixed_length 6
+	note D_4
+	note E_4
+	note D_4
+	note F_4
+	note D_4
+	note C_4
+	endsub
 
 ; music subroutine
 MusicSub_6970:
-	baserom $001c
+	callsub 1, MusicSub_698C
+	callsub 1, MusicSub_69B2
+	callsub 1, MusicSub_69E8
+	fixed_length 6
+	callsub 1, MusicSub_69E0
+	fixed_length 12
+	callsub 2, MusicSub_69E0
+	fixed_length 6
+	callsub 1, MusicSub_69DC
+	fixed_length 12
+	callsub 1, MusicSub_69DC
+	endsub
 
 ; music subroutine
 MusicSub_698C:
-	baserom $0026
+	duty 2, $58
+	note D_4, 54
+	fixed_length 6
+	callsub 1, MusicSub_69EC
+	callsub 1, MusicSub_69D8
+	callsub 1, MusicSub_69F6
+	callsub 1, MusicSub_69D8
+	callsub 1, MusicSub_69EC
+	callsub 1, MusicSub_69D8
+	callsub 1, MusicSub_69F6
+	fixed_length 12
+	callsub 1, MusicSub_69D8
+	fixed_length 6
+	callsub 2, MusicSub_69D8
+	add_transpose -2
+	endsub
 
 ; music subroutine
 MusicSub_69B2:
-	baserom $0026
+	fixed_length 3
+	callsub 1, MusicSub_69D8
+	fixed_length 9
+	callsub 1, MusicSub_69E8
+	fixed_length 6
+	callsub 1, MusicSub_69DC
+	fixed_length 12
+	callsub 2, MusicSub_69DC
+	fixed_length 6
+	callsub 1, MusicSub_69D8
+	fixed_length 12
+	callsub 1, MusicSub_69D8
+	callsub 1, MusicSub_69E0
+	callsub 1, MusicSub_69E8
+	callsub 1, MusicSub_69E4
+	endsub
 
 ; music subroutine
 MusicSub_69D8:
-	baserom $0004
+	duty 2, $92
+	note D_4
+	endsub
 
 ; music subroutine
 MusicSub_69DC:
-	baserom $0004
+	duty 2, $73
+	note D_4
+	endsub
 
 ; music subroutine
 MusicSub_69E0:
-	baserom $0004
+	duty 2, $64
+	note D_4
+	endsub
 
 ; music subroutine
 MusicSub_69E4:
-	baserom $0004
+	duty 2, $45
+	note D_4
+	endsub
 
 ; music subroutine
 MusicSub_69E8:
-	baserom $0004
+	duty 2, $37
+	note D_4
+	endsub
 
 ; music subroutine
 MusicSub_69EC:
-	baserom $000a
+	callsub 1, MusicSub_69D8
+	callsub 1, MusicSub_69F6
+	callsub 1, MusicSub_69E8
+	endsub
 
 ; music subroutine
 MusicSub_69F6:
-	baserom $000a
+	callsub 1, MusicSub_69DC
+	callsub 1, MusicSub_69E0
+	callsub 1, MusicSub_69E4
+	endsub
 
 ; music subroutine
 MusicSub_6A00:
-	baserom $001a
+	fixed_length 12
+	callsub 1, MusicSub_69E8
+	fixed_length 6
+	callsub 1, MusicSub_69E0
+	fixed_length 12
+	callsub 2, MusicSub_69E0
+	fixed_length 6
+	callsub 1, MusicSub_69E0
+	add_transpose -2
+	fixed_length 12
+	callsub 4, MusicSub_69DC
+	endsub
 
 ; music subroutine
 MusicSub_6A1A:
-	baserom $0006
+	callsub 1, MusicSub_6A20
+	note F_4, 18
+	endsub
 
 ; music subroutine
 MusicSub_6A20:
-	baserom $000f
+	note G#4, 12
+	note G#4, 12
+	note A#4, 6
+	note C_5, 18
+	note G_4, 12
+	note G#4, 12
+	note D#4, 6
+	endsub
 
 ; music stream, song $12 channel 2 (Total Rekoil, K.Rool Duel)
 Music12_Ch2:
-	baserom $0006
+	transpose 0
+	duty 1, $63
+	callsub 16, MusicSub_6A7D
 
 ; music stream, song $26 channel 2 (song $12 entered after its intro)
 Music26_Ch2:
-	baserom $0048
+	transpose 0
+	add_transpose -5
+	callsub 1, MusicSub_6970
+	callsub 1, MusicSub_69E0
+	callsub 1, MusicSub_69E8
+	callsub 1, MusicSub_69E0
+	add_transpose 7
+	duty 1, $63
+	callsub 16, MusicSub_6A7D
+	variable_length
+	add_transpose -5
+	callsub 1, MusicSub_698C
+	callsub 1, MusicSub_69B2
+	callsub 1, MusicSub_6A00
+	transpose 0
+	duty 1, $63
+	callsub 8, MusicSub_6A7D
+	duty 0, $83
+	callsub 4, MusicSub_6AC0
+	add_transpose 3
+	callsub 1, MusicSub_698C
+	callsub 1, MusicSub_69B2
+	add_transpose -1
+	callsub 2, MusicSub_69B2
+	transpose -12
+	callsub 8, MusicSub_6A84
+	transpose 0
+	duty 1, $63
+	callsub 16, MusicSub_6A7D
+	variable_length
+	jumpback Music26_Ch2
 
 ; music subroutine
 MusicSub_6A7D:
-	baserom $0007
+	fixed_length 6
+	note D_2
+	note D_2
+	note D_3
+	note D_2
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_6A84:
-	baserom $0007
+	fixed_length 6
+	note D_4
+	note G_4
+	note F_4
+	note G_4
+	variable_length
+	endsub
 
 ; music stream, song $12 channel 3 (Total Rekoil, K.Rool Duel)
 Music12_Ch3:
-	baserom $0006
+	transpose 0
+	load_wave 3
+	callsub 8, MusicSub_6ADF
 
 ; music stream, song $26 channel 3 (song $12 entered after its intro)
 Music26_Ch3:
-	baserom $002f
+	transpose 0
+	load_wave 3
+	callsub 16, MusicSub_6AD3
+	callsub 8, MusicSub_6ADF
+	callsub 16, MusicSub_6AD3
+	callsub 4, MusicSub_6ADF
+	instrument $e0, $40, $40
+	callsub 4, MusicSub_6AC0
+	add_transpose -9
+	callsub 16, MusicSub_6AD3
+	add_transpose 2
+	callsub 4, MusicSub_6AD3
+	instrument $e0, $60, $40
+	add_transpose -17
+	callsub 8, MusicSub_6A84
+	transpose 12
+	callsub 16, MusicSub_6AD3
+	jumpback Music26_Ch3
 
 ; music subroutine
 MusicSub_6AC0:
-	baserom $0013
+	note F_2, 12
+	note F_2, 12
+	note F_2, 12
+	note F_2, 6
+	note F_2, 12
+	note F_2, 6
+	note F_2, 12
+	note F_2, 12
+	note F_2, 12
+	endsub
 
 ; music subroutine
 MusicSub_6AD3:
-	baserom $000c
+	instrument $e0, $60, $40
+	add_transpose 24
+	callsub 1, MusicSub_6A7D
+	add_transpose -24
+	endsub
 
 ; music subroutine
 MusicSub_6ADF:
-	baserom $000e
+	instrument $81, $40, $40
+	fixed_length 12
+	volume 4
+	note D_2
+	volume 6
+	note D_2
+	note D_2
+	note D_2
+	variable_length
+	endsub
 
 ; music stream, song $12 channel 4 (Total Rekoil, K.Rool Duel)
 Music12_Ch4:
-	baserom $0013
+	rest 144
+	callsub 1, MusicSub_5A52
+	fixed_length 3
+	callsub 15, MusicSub_6B04
+	variable_length
+	note NOISE_63, 15
+
+Music12_Ch4_Loop:
+	callsub 1, MusicSub_6B06
+	jumpback Music12_Ch4_Loop
 
 ; music stream, song $26 channel 4 (song $12 entered after its intro)
 Music26_Ch4:
-	baserom $0004
+	rest 12
+	jumpback Music12_Ch4_Loop
 
 ; music subroutine
 MusicSub_6B04:
-	baserom $0002
+	note NOISE_63
+	endsub
 
 ; music subroutine
 MusicSub_6B06:
-	baserom $0006
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 24
+	endsub
 
 ; music stream, song $1e channel 1 (game over (03:7662))
 Music1E_Ch1:
-	baserom $0006
+	duty 2, $94
+	callsub 1, MusicSub_6B12
+	music_end
 
 ; music subroutine
 MusicSub_6B12:
-	baserom $0034
+	transpose 12
+	note F_4, 36
+	note F_4, 12
+	note G_4, 12
+	note A_4, 12
+	note E_4, 48
+	note A_4, 12
+	note G_4, 12
+	note A_4, 24
+	note D_4, 24
+	note D_4, 24
+	note C#4, 12
+	note B_3, 12
+	note A_3, 48
+	note F_4, 36
+	note F_4, 12
+	note G_4, 12
+	note A_4, 12
+	note E_4, 48
+	note A_4, 24
+	note D_5, 24
+	note F_4, 24
+	note G_4, 24
+	note C#4, 7
+	note E_4, 8
+	note A_4, 60
+	endsub
 
 ; music stream, song $1e channel 2 (game over (03:7662))
 Music1E_Ch2:
-	baserom $0008
+	duty 2, $57
+	rest 18
+	callsub 1, MusicSub_6B12
+	music_end
 
 ; music stream, song $1e channel 3 (game over (03:7662))
 Music1E_Ch3:
-	baserom $000c
+	instrument $c0, $60, $40
+	rest 27
+	load_wave 1
+	callsub 1, MusicSub_6B12
+	music_end
 
 ; music stream, song $1e channel 4 (game over (03:7662))
 Music1E_Ch4:
-	baserom $0001
+	music_end
 
 ; music stream, song $1a channel 1 (jingle played on level exit (03:579f, 05:7a04))
 Music1A_Ch1:
-	baserom $002e
+	transpose 0
+	duty 1, $a1
+	note A#4, 6
+	fixed_length 12
+	note C_4
+	note D#4
+	note F_4
+	note F#4
+	note G_4
+	variable_length
+	note A#4, 6
+	note C_5, 12
+	note A#4, 6
+	note C_5, 12
+	note D#5, 18
+	note C_5, 6
+	note F_4, 8
+	note F#4, 4
+	note G_4, 8
+	duty 1, $63
+	note D#4, 24
+	duty 1, $36
+	note F_4, 8
+	note F#4, 4
+	note G_4, 8
+	note D#4, 104
+	music_end
 
 ; music stream, song $1a channel 2 (jingle played on level exit (03:579f, 05:7a04))
 Music1A_Ch2:
-	baserom $0009
+	transpose 0
+	duty 2, $a1
+	note A#2, 6
+	callsub 1, MusicSub_6B9F
+	music_end
 
 ; music stream, song $1a channel 3 (jingle played on level exit (03:579f, 05:7a04))
 Music1A_Ch3:
-	baserom $000d
+	transpose 0
+	instrument $cc, $50, $40
+	load_wave 2
+	rest 6
+	callsub 1, MusicSub_6B9F
+	music_end
 
 ; music subroutine
 MusicSub_6B9F:
-	baserom $0025
+	fixed_length 12
+	note C_3
+	note D#3
+	note F_3
+	note F#3
+	note G_3
+	variable_length
+	note A#3, 6
+	note G_3, 12
+	note A#3, 6
+	note G_3, 12
+	note D#3, 18
+	note C_4, 6
+	note C_3, 8
+	note A#2, 4
+	note C_3, 8
+	note D#2, 24
+	note C_3, 8
+	note A#2, 4
+	note C_3, 8
+	note D#2, 104
+	endsub
 
 ; music stream, song $1a channel 4 (jingle played on level exit (03:579f, 05:7a04))
 Music1A_Ch4:
-	baserom $0028
+	transpose 0
+	rest 18
+	envelope $61
+	note NOISE_66, 24
+	note NOISE_66, 24
+	note NOISE_66, 24
+	note NOISE_66, 30
+	note NOISE_66, 6
+	note NOISE_66, 8
+	note NOISE_66, 4
+	note NOISE_66, 8
+	envelope $86
+	note NOISE_63, 24
+	envelope $41
+	note NOISE_66, 8
+	note NOISE_66, 4
+	note NOISE_66, 8
+	note NOISE_66, 4
+	envelope $46
+	note NOISE_63, 148
+	music_end
 
 ; music stream, song $08 channel 1 (success jingle (03:4a66, 03:4ab7, 05:5e2e))
 Music08_Ch1:
-	baserom $000c
+	duty 2, $84
+	callsub 1, MusicSub_6BF8
+	note F_5, 15
+	note D_5, 3
+	note D#5, 165
+	music_end
 
 ; music subroutine
 MusicSub_6BF8:
-	baserom $0011
+	note F_4, 3
+	note D_4, 9
+	note F_4, 3
+	note G_4, 9
+	note G#4, 3
+	note A_4, 9
+	note C_5, 3
+	note D_5, 9
+	endsub
 
 ; music stream, song $08 channel 2 (success jingle (03:4a66, 03:4ab7, 05:5e2e))
 Music08_Ch2:
-	baserom $0012
+	duty 2, $47
+	rest 9
+	callsub 1, MusicSub_6BF8
+	note F_5, 9
+	fixed_length 2
+	callsub 7, MusicSub_6C1B
+	variable_length
+	note C_4, 126
+	music_end
 
 ; music subroutine
 MusicSub_6C1B:
-	baserom $0003
+	note C_4
+	note A_3
+	endsub
 
 ; music stream, song $08 channel 3 (success jingle (03:4a66, 03:4ab7, 05:5e2e))
 Music08_Ch3:
-	baserom $001c
+	rest 3
+	transpose 0
+	instrument $81, $40, $40
+	load_wave 6
+	note A#2, 12
+	note A#2, 12
+	note C_3, 12
+	note C_3, 9
+	note F_2, 27
+	instrument $81, $60, $40
+	note F_2, 24
+	note F_2, 152
+	music_end
 
 ; music stream, song $08 channel 4 (success jingle (03:4a66, 03:4ab7, 05:5e2e))
 Music08_Ch4:
-	baserom $002b
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 3
+	envelope $71
+	note NOISE_48, 12
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 12
+	envelope $71
+	note NOISE_48, 9
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 3
+	note NOISE_63, 9
+	note NOISE_63, 15
+	note NOISE_63, 9
+	note NOISE_63, 9
+	envelope $51
+	fixed_length 2
+	callsub 8, MusicSub_6B04
+	variable_length
+	envelope $91
+	note NOISE_63, 126
+	music_end
 
 ; music stream, song $09 channel 1 (bonus stage failed jingle (00:0eb8, 05:481d, 05:5157))
 Music09_Ch1:
-	baserom $0007
+	transpose 0
+	duty 1, $83
+	callsub 1, MusicSub_6C6C
+	music_end
 
 ; music subroutine
 MusicSub_6C6C:
-	baserom $0013
+	note D#4, 4
+	note E_4, 4
+	note F_4, 16
+	note E_4, 8
+	note D#4, 16
+	note C#4, 24
+	note C_4, 8
+	note A#3, 24
+	note G#3, 96
+	endsub
 
 ; music stream, song $09 channel 2 (bonus stage failed jingle (00:0eb8, 05:481d, 05:5157))
 Music09_Ch2:
-	baserom $0009
+	transpose 0
+	duty 1, $47
+	rest 18
+	callsub 1, MusicSub_6C6C
+	music_end
 
 ; music stream, song $09 channel 3 (bonus stage failed jingle (00:0eb8, 05:481d, 05:5157))
 Music09_Ch3:
-	baserom $0013
+	transpose -12
+	instrument $81, $60, $40
+	load_wave 3
+	rest 8
+	note G#3, 40
+	note A#3, 32
+	note C#4, 24
+	note C_4, 96
+	music_end
 
 ; music stream, song $09 channel 4 (bonus stage failed jingle (00:0eb8, 05:481d, 05:5157))
 Music09_Ch4:
-	baserom $0014
+	rest 8
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 24
+	note NOISE_63, 16
+	note NOISE_63, 8
+	note NOISE_63, 16
+	note NOISE_63, 8
+	note NOISE_63, 24
+	note NOISE_63, 96
+	music_end
 
 ; music stream, song $1d channel 1 (game completed, credits and other screens (05:5c09, 05:5d5b, 05:677c, 03:771e))
 Music1D_Ch1:
-	baserom $0058
+	rest 96
+
+Music1D_Ch1_Loop:
+	transpose 0
+	duty 2, $83
+	add_transpose -12
+	callsub 1, MusicSub_6D07
+	add_transpose 12
+	rest 96
+	duty 0, $93
+	callsub 1, MusicSub_6D52
+	duty 2, $83
+	add_transpose -12
+	callsub 1, MusicSub_6D07
+	duty 2, $66
+	note G_4, 12
+	note G_4, 12
+	note G_4, 7
+	note F_4, 65
+	duty 2, $67
+	callsub 3, MusicSub_6D69
+	note D_5, 24
+	duty 2, $56
+	note D_5, 24
+	duty 2, $47
+	note D_5, 24
+	duty 2, $37
+	note D_5, 24
+	add_transpose 12
+	duty 1, $84
+	add_transpose -9
+	callsub 1, MusicSub_6D07
+	add_transpose 9
+	rest 96
+	duty 0, $93
+	callsub 1, MusicSub_6D52
+	callsub 1, MusicSub_6D5A
+	duty 0, $74
+	note C_3, 24
+	note D_3, 12
+	note C_3, 7
+	note D_3, 77
+	jumpback Music1D_Ch1_Loop
 
 ; music subroutine
 MusicSub_6D07:
-	baserom $004b
+	rest 12
+	note D_5, 8
+	note A_4, 4
+	note C_5, 10
+	note C#5, 2
+	note D_5, 7
+	note A_4, 5
+	note G_5, 7
+	note A_5, 4
+	note F_5, 1
+	note F#5, 6
+	note D_5, 12
+	note D_5, 30
+	note D_5, 7
+	note A_4, 5
+	note C_5, 12
+	note D_5, 7
+	note A_4, 5
+	note C_5, 4
+	note B_4, 4
+	note C_5, 10
+	note A_4, 12
+	note G_4, 7
+	note F#4, 23
+	note D_5, 7
+	note A_4, 5
+	note C_5, 10
+	note C#5, 3
+	note D_5, 5
+	note A_4, 4
+	note F#5, 3
+	note G_5, 11
+	note A_5, 4
+	note F_5, 4
+	note F#5, 10
+	note E_5, 6
+	note D_5, 12
+	endsub
 
 ; music subroutine
 MusicSub_6D52:
-	baserom $0008
+	callsub 1, MusicSub_6D5A
+	note C_3, 18
+	note D_2, 102
+	endsub
 
 ; music subroutine
 MusicSub_6D5A:
-	baserom $000f
+	note D_3, 18
+	note D_3, 72
+	note D_2, 90
+	note C_3, 12
+	note D_3, 12
+	note C_3, 6
+	note D_3, 54
+	endsub
 
 ; music subroutine
 MusicSub_6D69:
-	baserom $000d
+	note G_5, 18
+	note F#5, 42
+	note A_4, 7
+	note C_5, 12
+	note A_4, 5
+	note C_5, 12
+	endsub
 
 ; music stream, song $1d channel 2 (game completed, credits and other screens (05:5c09, 05:5d5b, 05:677c, 03:771e))
 Music1D_Ch2:
-	baserom $002c
+	rest 96
+
+Music1D_Ch2_Loop:
+	transpose 0
+	duty 1, $92
+	rest 12
+	callsub 1, MusicSub_6DD0
+	duty 0, $65
+	add_transpose -12
+	callsub 3, MusicSub_6DC4
+	note D_5, 96
+	duty 1, $57
+	callsub 3, MusicSub_6DCB
+	rest 108
+	add_transpose 12
+	duty 1, $92
+	add_transpose 3
+	callsub 1, MusicSub_6DA2
+	note D_3, 24
+	add_transpose -3
+	callsub 1, MusicSub_6DD0
+	jumpback Music1D_Ch2_Loop
 
 ; music subroutine
 MusicSub_6DA2:
-	baserom $000d
+	callsub 1, MusicSub_6DAF
+	callsub 1, MusicSub_6DB7
+	callsub 1, MusicSub_6DAF
+	callsub 3, MusicSub_6DC1
+	endsub
 
 ; music subroutine
 MusicSub_6DAF:
-	baserom $0008
+	callsub 3, MusicSub_6DC1
+	note D_3, 7
+	note D_3, 17
+	endsub
 
 ; music subroutine
 MusicSub_6DB7:
-	baserom $000a
+	callsub 2, MusicSub_6DC1
+	note D_3, 18
+	note D_3, 12
+	note D_3, 18
+	endsub
 
 ; music subroutine
 MusicSub_6DC1:
-	baserom $0003
+	note D_3, 24
+	endsub
 
 ; music subroutine
 MusicSub_6DC4:
-	baserom $0007
+	note G_5, 18
+	note F#5, 48
+	note C_5, 30
+	endsub
 
 ; music subroutine
 MusicSub_6DCB:
-	baserom $0005
+	note D_5, 18
+	note C_5, 78
+	endsub
 
 ; music subroutine
 MusicSub_6DD0:
-	baserom $000b
+	callsub 1, MusicSub_6DA2
+	note D_3, 24
+	callsub 1, MusicSub_6DA2
+	note D_3, 12
+	endsub
 
 ; music stream, song $1d channel 3 (game completed, credits and other screens (05:5c09, 05:5d5b, 05:677c, 03:771e))
 Music1D_Ch3:
-	baserom $0028
+	transpose 0
+	instrument $c8, $40, $40
+	load_wave 2
+	callsub 1, MusicSub_6E0A
+
+Music1D_Ch3_Loop:
+	callsub 3, MusicSub_6E1C
+	callsub 3, MusicSub_6E03
+	callsub 1, MusicSub_6E0A
+	add_transpose 3
+	callsub 3, MusicSub_6E1C
+	callsub 1, MusicSub_6E0A
+	add_transpose -3
+	callsub 3, MusicSub_6E1C
+	callsub 1, MusicSub_6E03
+	callsub 1, MusicSub_6E0A
+	jumpback Music1D_Ch3_Loop
 
 ; music subroutine
 MusicSub_6E03:
-	baserom $0007
+	callsub 1, MusicSub_6E0A
+	callsub 3, MusicSub_6E1C
+	endsub
 
 ; music subroutine
 MusicSub_6E0A:
-	baserom $0012
+	note D_4, 6
+	fixed_length 12
+	note D_3
+	note E_2
+	note F#2
+	note G_2
+	fixed_length 6
+	note A_2
+	note A_3
+	note C_4
+	note C_3
+	note A_3
+	note C_4
+	note C#3
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_6E1C:
-	baserom $0017
+	note D_4, 12
+	note D_3, 7
+	note C_2, 5
+	note D_2, 12
+	note C_2, 7
+	note D_2, 5
+	note D_3, 12
+	note A_3, 7
+	note C_4, 12
+	note A_3, 5
+	note C_4, 12
+	endsub
 
 ; music stream, song $1d channel 4 (game completed, credits and other screens (05:5c09, 05:5d5b, 05:677c, 03:771e))
 Music1D_Ch4:
-	baserom $000a
+	rest 84
+	callsub 1, MusicSub_6E42
+
+Music1D_Ch4_Loop:
+	callsub 1, MusicSub_6E3D
+	jumpback Music1D_Ch4_Loop
 
 ; music subroutine
 MusicSub_6E3D:
-	baserom $0005
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 12
 
 ; music subroutine
 MusicSub_6E42:
-	baserom $0008
+	callsub 1, MusicSub_52D6
+	note NOISE_66, 7
+	note NOISE_66, 5
+	endsub
 
 ; music stream, song $1b channel 1 (Koco Channel, Redwood Rampage, Clifftop Critters, Karbine Kaos, Arich Attack, K.Rools Last Stand)
 Music1B_Ch1:
-	baserom $003a
+	transpose 0
+	duty 2, $48
+	vibrato_delayed 1, 1, 2, 10
+	rest 192
+	note D_5, 144
+	vibrato_off
+	duty 2, $58
+	pitch_slide 2, 4, 11, 0, 2
+	note F_4, 32
+	duty 2, $48
+	note G_4, 16
+
+Music1B_Ch1_Loop:
+	callsub 1, MusicSub_6E84
+	callsub 2, MusicSub_6ED6
+	add_transpose 1
+	callsub 1, MusicSub_6E84
+	add_transpose 3
+	callsub 1, MusicSub_6F10
+	add_transpose -16
+	duty 0, $62
+	callsub 2, MusicSub_6EFD
+	rest 96
+	transpose 0
+	callsub 2, MusicSub_4F1C
+	jumpback Music1B_Ch1_Loop
 
 ; music subroutine
 MusicSub_6E84:
-	baserom $001f
+	fixed_length 6
+	callsub 1, MusicSub_6EAB
+	callsub 3, MusicSub_6EBB
+	callsub 1, MusicSub_6EAB
+	callsub 2, MusicSub_6EBB
+	duty 2, $61
+	note D#5
+	duty 2, $25
+	note D_5
+	duty 2, $61
+	note D_5
+	duty 2, $25
+	note D#5
+	duty 2, $61
+	note C_5
+	duty 2, $25
+	note D_5
 
 ; music subroutine
 MusicSub_6EA3:
-	baserom $0008
+	duty 2, $61
+	note A#4
+	duty 2, $25
+	note C_5
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_6EAB:
-	baserom $0003
+	callsub 1, MusicSub_6EC9
 
 ; music subroutine
 MusicSub_6EAE:
-	baserom $000d
+	duty 2, $61
+	note C_5
+	duty 2, $25
+	note A#4
+	duty 2, $61
+	note D_5
+	duty 2, $25
+	note C_5
+	endsub
 
 ; music subroutine
 MusicSub_6EBB:
-	baserom $000e
+	duty 2, $25
+	note C_5
+	note D_5
+	duty 2, $61
+	note A#4
+	duty 2, $25
+	note D_5
+	callsub 1, MusicSub_6EAE
+	endsub
 
 ; music subroutine
 MusicSub_6EC9:
-	baserom $000d
+	duty 2, $61
+	note G_5
+	duty 2, $25
+	note A#4
+	duty 2, $61
+	note A#4
+	duty 2, $25
+	note G_5
+	endsub
 
 ; music subroutine
 MusicSub_6ED6:
-	baserom $0020
+	fixed_length 12
+	duty 0, $72
+	note G_3
+	note G_3
+	callsub 3, MusicSub_6EF6
+	duty 0, $72
+	rest
+	note G_3
+	callsub 3, MusicSub_6EF6
+	duty 0, $72
+	note F_3
+	note G_3
+	callsub 6, MusicSub_6EF6
+	fixed_length 6
+	duty 0, $62
+	note G_3
+	note A#3
+	note C_4
+	note D_4
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_6EF6:
-	baserom $0007
+	duty 0, $43
+	note G_3
+	duty 0, $82
+	note G_3
+	endsub
 
 ; music subroutine
 MusicSub_6EFD:
-	baserom $000c
+	callsub 3, MusicSub_6F09
+	fixed_length 6
+	note G_4
+	note F#4
+	note D_4
+	note E_4
+	variable_length
+	add_transpose -12
+	endsub
 
 ; music subroutine
 MusicSub_6F09:
-	baserom $0007
+	note E_4, 12
+	note E_4, 6
+	note E_4, 6
+	endsub
 
 ; music subroutine
 MusicSub_6F10:
-	baserom $0023
+	fixed_length 6
+	callsub 1, MusicSub_6F33
+	callsub 3, MusicSub_6F43
+	callsub 1, MusicSub_6F33
+	callsub 2, MusicSub_6F43
+	duty 2, $61
+	note D#5
+	duty 2, $25
+	note C#5
+	duty 2, $61
+	note C#5
+	duty 2, $25
+	note D#5
+	duty 2, $61
+	note C_5
+	duty 2, $25
+	note C#5
+	callsub 1, MusicSub_6EA3
+	endsub
 
 ; music subroutine
 MusicSub_6F33:
-	baserom $0003
+	callsub 1, MusicSub_6EC9
 
 ; music subroutine
 MusicSub_6F36:
-	baserom $000d
+	duty 2, $61
+	note C_5
+	duty 2, $25
+	note A#4
+	duty 2, $61
+	note C#5
+	duty 2, $25
+	note C_5
+	endsub
 
 ; music subroutine
 MusicSub_6F43:
-	baserom $000e
+	duty 2, $25
+	note C_5
+	note C#5
+	duty 2, $61
+	note A#4
+	duty 2, $25
+	note C#5
+	callsub 1, MusicSub_6F36
+	endsub
 
 ; music stream, song $1b channel 2 (Koco Channel, Redwood Rampage, Clifftop Critters, Karbine Kaos, Arich Attack, K.Rools Last Stand)
 Music1B_Ch2:
-	baserom $001b
+	transpose 0
+	callsub 1, MusicSub_6F6C
+	callsub 3, MusicSub_6F6C
+	add_transpose 1
+	callsub 1, MusicSub_6F6C
+	add_transpose 3
+	callsub 1, MusicSub_6F6C
+	add_transpose -4
+	rest 192
+	callsub 4, MusicSub_6F87
+	transpose 0
+	jumpback Music1B_Ch2
 
 ; music subroutine
 MusicSub_6F6C:
-	baserom $000d
+	fixed_length 6
+	callsub 1, MusicSub_6F79
+	callsub 29, MusicSub_6F80
+	callsub 2, MusicSub_6F79
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_6F79:
-	baserom $0007
+	duty 1, $61
+	note G_3
+	duty 1, $45
+	note G_3
+	endsub
 
 ; music subroutine
 MusicSub_6F80:
-	baserom $0007
+	duty 1, $52
+	note G_3
+	duty 1, $43
+	note G_3
+	endsub
 
 ; music subroutine
 MusicSub_6F87:
-	baserom $0009
+	fixed_length 6
+	note E_2
+	note G_2
+	note A_2
+	note B_2
+	add_transpose 12
+	variable_length
+	endsub
 
 ; music stream, song $1b channel 3 (Koco Channel, Redwood Rampage, Clifftop Critters, Karbine Kaos, Arich Attack, K.Rools Last Stand)
 Music1B_Ch3:
-	baserom $0052
+	transpose 0
+	instrument $81, $40, $40
+	load_wave 6
+	callsub 1, MusicSub_6FE2
+	add_transpose -4
+	callsub 1, MusicSub_6FE2
+	add_transpose 4
+
+Music1B_Ch3_Loop:
+	instrument $d0, $50, $40
+	callsub 1, MusicSub_6FEF
+	instrument $91, $50, $40
+	callsub 2, MusicSub_700C
+	instrument $d0, $50, $40
+	callsub 4, MusicSub_702C
+	add_transpose 3
+	callsub 4, MusicSub_702C
+	add_transpose -18
+	instrument $91, $40, $40
+	callsub 1, MusicSub_6FE2
+	rest 96
+	transpose 0
+	instrument $81, $40, $40
+	callsub 1, MusicSub_6FE2
+	instrument $ba, $50, $40
+	fixed_length 24
+	callsub 4, MusicSub_6FED
+	instrument $f0, $50, $40
+	fixed_length 6
+	callsub 16, MusicSub_6FED
+	variable_length
+	jumpback Music1B_Ch3_Loop
 
 ; music subroutine
 MusicSub_6FE2:
-	baserom $0005
+	fixed_length 24
+	volume 4
+	note G_3
+	volume 5
 
 ; music subroutine
 MusicSub_6FE7:
-	baserom $0006
+	callsub 7, MusicSub_6FED
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_6FED:
-	baserom $0002
+	note G_3
+	endsub
 
 ; music subroutine
 MusicSub_6FEF:
-	baserom $0018
+	fixed_length 12
+	volume 3
+	note G_2
+	note G_2
+	callsub 7, MusicSub_7007
+	note F_2
+	note G_2
+	callsub 3, MusicSub_7007
+	callsub 3, MusicSub_7007
+	fixed_length 6
+	note G_2
+	note A#2
+	note C_3
+	note D_3
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_7007:
-	baserom $0005
+	volume 5
+	note G_2
+	volume 3
+	note G_2
+	endsub
 
 ; music subroutine
 MusicSub_700C:
-	baserom $0020
+	fixed_length 24
+	rest
+	volume 3
+	note G_2
+	volume 6
+	note G_2
+	volume 5
+	note G_2
+	volume 6
+	note G_2
+	note G_2
+	variable_length
+	note G_2, 12
+	volume 3
+	note G_2, 10
+	rest 2
+	note G_2, 20
+	rest 4
+	add_transpose -16
+	callsub 1, MusicSub_6FE2
+	add_transpose 16
+	endsub
 
 ; music subroutine
 MusicSub_702C:
-	baserom $0010
+	fixed_length 12
+	volume 3
+	note G#2
+	volume 5
+	note G#2
+	volume 4
+	note G#2
+	volume 6
+	note G#2
+	note G#2
+	note G#2
+	note G#2
+	note G#2
+	variable_length
+	endsub
 
 ; music stream, song $1b channel 4 (Koco Channel, Redwood Rampage, Clifftop Critters, Karbine Kaos, Arich Attack, K.Rools Last Stand)
 Music1B_Ch4:
-	baserom $0067
+	transpose 0
+	rest 192
+	rest 168
+	fixed_length 3
+	envelope $13
+	callsub 1, MusicSub_70A3
+	envelope $23
+	callsub 1, MusicSub_70A3
+
+Music1B_Ch4_Loop:
+	fixed_length 6
+	callsub 4, MusicSub_70A8
+	callsub 3, MusicSub_70C2
+	callsub 1, MusicSub_570B
+	callsub 1, MusicSub_70BC
+	callsub 2, MusicSub_70B9
+	callsub 1, MusicSub_570B
+	envelope $33
+	note NOISE_66
+	callsub 1, MusicSub_570B
+	envelope $33
+	note NOISE_66
+	callsub 2, MusicSub_70B9
+	callsub 1, MusicSub_7100
+	variable_length
+	callsub 1, MusicSub_70CF
+	callsub 1, MusicSub_7100
+	envelope $33
+	callsub 4, MusicSub_70A3
+	variable_length
+	rest 12
+	envelope $81
+	callsub 7, MusicSub_70FD
+	note NOISE_63, 12
+	fixed_length 6
+	callsub 2, MusicSub_70B9
+	variable_length
+	envelope $25
+	note NOISE_66, 24
+	fixed_length 3
+	envelope $13
+	callsub 1, MusicSub_70A3
+	envelope $23
+	callsub 1, MusicSub_70A3
+	variable_length
+	transpose 0
+	fixed_length 6
+	callsub 4, MusicSub_70A8
+	jumpback Music1B_Ch4_Loop
 
 ; music subroutine
 MusicSub_70A3:
-	baserom $0001
+	note NOISE_66
 
 ; music subroutine
 MusicSub_70A4:
-	baserom $0004
+	note NOISE_66
+	note NOISE_66
+	note NOISE_66
+	endsub
 
 ; music subroutine
 MusicSub_70A8:
-	baserom $0003
+	callsub 1, MusicSub_70B9
 
 ; music subroutine
 MusicSub_70AB:
-	baserom $000e
+	callsub 2, MusicSub_70B9
+	envelope $33
+	note NOISE_66
+	envelope $22
+	note NOISE_66
+	note NOISE_66
+	envelope $33
+	note NOISE_66
+	endsub
 
 ; music subroutine
 MusicSub_70B9:
-	baserom $0003
+	envelope $33
+	note NOISE_66
 
 ; music subroutine
 MusicSub_70BC:
-	baserom $0006
+	envelope $22
+	callsub 1, MusicSub_70A4
+	endsub
 
 ; music subroutine
 MusicSub_70C2:
-	baserom $000d
+	callsub 1, MusicSub_570B
+	callsub 1, MusicSub_70BC
+	callsub 1, MusicSub_70AB
+	callsub 1, MusicSub_70A8
+	endsub
 
 ; music subroutine
 MusicSub_70CF:
-	baserom $0020
+	envelope $65
+	note NOISE_48, 156
+	callsub 1, MusicSub_70EF
+	envelope $65
+	note NOISE_48, 168
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 12
+	envelope $33
+	note NOISE_63, 12
+	envelope $65
+	note NOISE_48, 156
+	callsub 1, MusicSub_70EF
+	envelope $65
+	note NOISE_48, 96
+	endsub
 
 ; music subroutine
 MusicSub_70EF:
-	baserom $000e
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 12
+	envelope $33
+	note NOISE_63, 12
+	envelope $82
+	note NOISE_63, 12
+	endsub
 
 ; music subroutine
 MusicSub_70FD:
-	baserom $0003
+	note NOISE_63, 24
+	endsub
 
 ; music subroutine
 MusicSub_7100:
-	baserom $000d
+	fixed_length 3
+	envelope $13
+	callsub 2, MusicSub_70A3
+	envelope $23
+	callsub 2, MusicSub_70A3
+	endsub
 
 ; music stream, song $13 channel 1 (Bazuka Bombard, Kuchuka Karnage, Barrel Boulevard)
 Music13_Ch1:
-	baserom $0008
+	transpose -12
+	rest 188
+	duty 1, $93
+	note F#4, 4
 
 ; music stream, song $27 channel 1 (song $13 entered after its intro)
 Music27_Ch1:
-	baserom $00f2
+	transpose -12
+	duty 1, $93
+	note G_4, 12
+	note C_4, 12
+	note D#4, 12
+	note C_4, 12
+	note F_4, 12
+	note C_4, 8
+	note F#4, 12
+	note C_4, 4
+	note G_4, 92
+	duty 1, $56
+	note C_4, 36
+	note C_4, 48
+	note D_4, 4
+	note D_4, 8
+	note F_4, 4
+	note A_4, 12
+	note G_4, 92
+	note C_4, 12
+	note C_4, 12
+	note C_4, 4
+	duty 0, $56
+	note D#4, 8
+	note F_4, 4
+	note F_4, 2
+	note F#4, 10
+	note F_4, 2
+	note F#4, 10
+	note F_4, 8
+	note D#4, 28
+	rest 240
+	rest 236
+	duty 2, $83
+	note A#3, 4
+	callsub 3, MusicSub_7207
+	note C_4, 2
+	note D#4, 2
+	note C_4, 2
+	note D#4, 18
+	callsub 3, MusicSub_7207
+	note A#4, 8
+	duty 0, $75
+	note C_4, 4
+	note D#4, 8
+	note F_4, 4
+	note F#4, 8
+	note F_4, 4
+	note F#4, 8
+	note F_4, 4
+	note F#4, 8
+	note F_4, 4
+	note D#4, 8
+	note A#3, 4
+	note C_4, 8
+	note D#4, 4
+	note F#4, 8
+	note C_4, 4
+	note F_4, 2
+	note F#4, 6
+	note F_4, 4
+	note D#4, 12
+	note C_4, 30
+	note C_5, 2
+	note C#5, 4
+	note D_5, 8
+	note A#4, 4
+	note C_5, 8
+	note D#5, 4
+	note F#5, 12
+	note F#5, 8
+	note F_5, 16
+	duty 1, $74
+	note C_5, 8
+	note F#4, 4
+	note F_4, 8
+	note F#4, 4
+	note F_4, 8
+	note D#4, 12
+	note C_4, 36
+	duty 0, $65
+	note A#4, 4
+	note C_5, 8
+	note D#5, 4
+	note F#5, 12
+	note F#5, 8
+	note F_5, 4
+	note F#5, 8
+	note F_5, 4
+	note C_5, 12
+	note D#5, 12
+	note C_5, 12
+	note C_5, 24
+	note G_4, 8
+	note A#4, 4
+	note B_4, 8
+	note C_5, 4
+	note F_4, 2
+	note F#4, 6
+	note F_4, 4
+	note D#4, 12
+	fixed_length 3
+	callsub 6, MusicSub_7210
+	note C_4
+	variable_length
+	note C_3, 9
+	rest 192
+	transpose 0
+	duty 2, $64
+	note G_3, 12
+	note C_3, 8
+	note F_3, 4
+	note F#3, 8
+	note F_3, 4
+	note D#3, 8
+	note C_3, 22
+	note C_3, 2
+	note F#3, 2
+	note G_3, 2
+	note C_4, 24
+	jumpback Music13_Ch1
 
 ; music subroutine
 MusicSub_7207:
-	baserom $0009
+	note C_4, 8
+	note D#4, 4
+	note F#4, 8
+	note G_4, 4
+	endsub
 
 ; music subroutine
 MusicSub_7210:
-	baserom $0003
+	note C_4
+	note C_3
+	endsub
 
 ; music stream, song $13 channel 2 (Bazuka Bombard, Kuchuka Karnage, Barrel Boulevard)
 Music13_Ch2:
-	baserom $0002
+	rest 192
 
 ; music stream, song $27 channel 2 (song $13 entered after its intro)
 Music27_Ch2:
-	baserom $00b4
+	transpose -12
+	rest 176
+	duty 2, $74
+	note C_5, 36
+	note C_5, 48
+	note F_4, 4
+	note G_4, 8
+	note A#4, 4
+	note C_5, 2
+	note D_5, 10
+	note C_5, 92
+	note C_5, 12
+	note C_5, 12
+	note C_5, 4
+	duty 1, $75
+	note A#4, 8
+	note C_5, 4
+	note C_5, 2
+	note C#5, 10
+	note C_5, 2
+	note C#5, 10
+	note C_5, 8
+	note A#4, 28
+	rest 192
+	rest 96
+	duty 1, $58
+	note C_3, 84
+	note C_4, 8
+	note A#3, 4
+	note C_4, 84
+	note C_5, 8
+	note A#4, 4
+	duty 0, $57
+	note C_5, 192
+	rest 96
+	duty 2, $64
+	note F_5, 4
+	note F#5, 2
+	note G_5, 4
+	note A#5, 2
+	fixed_length 3
+	add_transpose 24
+	callsub 7, MusicSub_7210
+	add_transpose -24
+	variable_length
+	note C_6, 4
+	note C_5, 10
+	note F#5, 4
+	note F_5, 8
+	note F#5, 4
+	note F_5, 8
+	note D#5, 100
+	note F_4, 4
+	note F#4, 2
+	note G_4, 4
+	note A#4, 2
+	fixed_length 3
+	add_transpose 12
+	callsub 9, MusicSub_7210
+	add_transpose -12
+	variable_length
+	note F_4, 2
+	note F#4, 4
+	note F_4, 8
+	note F#4, 4
+	note F_4, 8
+	note D#4, 16
+	note C_4, 8
+	note F#3, 4
+	note F_3, 8
+	note F#3, 4
+	note F_3, 8
+	note D#3, 4
+	note C_3, 44
+	duty 0, $64
+	note F#4, 4
+	note G_4, 12
+	note C_4, 8
+	note F_4, 4
+	note F#4, 8
+	note F_4, 4
+	note D#4, 8
+	note C_4, 52
+	duty 1, $64
+	transpose 0
+	callsub 3, MusicSub_72C9
+	note G_2, 8
+	note C_3, 112
+	jumpback Music13_Ch2
 
 ; music subroutine
 MusicSub_72C9:
-	baserom $0007
+	note G_2, 12
+	note G_2, 8
+	note F#2, 4
+	endsub
 
 ; music stream, song $13 channel 3 (Bazuka Bombard, Kuchuka Karnage, Barrel Boulevard)
 Music13_Ch3:
-	baserom $0002
+	rest 192
 
 ; music stream, song $27 channel 3 (song $13 entered after its intro)
 Music27_Ch3:
-	baserom $007d
+	rest 92
+	load_wave 2
+	transpose 0
+	instrument $c0, $40, $40
+	note C_4, 4
+	note C_3, 12
+	note D#3, 12
+	note F_3, 12
+	note F#3, 24
+	note F#3, 8
+	note G_3, 4
+	note F_3, 8
+	note D#3, 4
+	note C_3, 8
+	note A#2, 4
+	instrument $81, $40, $40
+	note C_3, 24
+	volume 6
+	note C_3, 24
+	note C_3, 12
+	volume 4
+	note A#2, 8
+	note C_3, 4
+	note C#3, 12
+	note C#2, 12
+	note C_3, 24
+	volume 6
+	note C_3, 12
+	volume 4
+	note D#3, 8
+	note C_3, 4
+	note G_2, 24
+	note A#2, 24
+	instrument $c8, $40, $40
+	note C_3, 12
+	instrument $a8, $40, $40
+	note C_3, 60
+	note G_2, 8
+	note C_3, 4
+	note D#3, 8
+	note F_3, 4
+	note F_3, 4
+	note F#3, 8
+	note F_3, 4
+	note F#3, 8
+	note F_3, 8
+	note D#3, 60
+	note F_3, 4
+	instrument $c0, $40, $40
+	callsub 1, MusicSub_734F
+	volume 6
+	callsub 1, MusicSub_734F
+	instrument $a8, $40, $40
+	fixed_length 24
+	callsub 10, MusicSub_7364
+	variable_length
+	rest 192
+	jumpback Music13_Ch3
 
 ; music subroutine
 MusicSub_734F:
-	baserom $0015
+	note G_3, 12
+	note G_2, 12
+	note A#2, 12
+	note C_3, 20
+	note C_3, 4
+	note C#3, 8
+	note D_3, 4
+	note C_3, 8
+	note A#2, 4
+	note G_2, 12
+	endsub
 
 ; music subroutine
 MusicSub_7364:
-	baserom $0005
+	note C_3
+	note A#2
+	note G#2
+	note G_2
+	endsub
 
 ; music stream, song $13 channel 4 (Bazuka Bombard, Kuchuka Karnage, Barrel Boulevard)
 Music13_Ch4:
-	baserom $0003
+	callsub 1, MusicSub_739E
 
 ; music stream, song $27 channel 4 (song $13 entered after its intro)
 Music27_Ch4:
-	baserom $0032
+	callsub 3, MusicSub_739E
+	callsub 1, MusicSub_73C0
+	callsub 4, MusicSub_73B7
+	fixed_length 4
+	callsub 6, MusicSub_6B04
+	variable_length
+	envelope $42
+	note NOISE_66, 4
+	fixed_length 2
+	envelope $71
+	callsub 4, MusicSub_6B04
+	variable_length
+	envelope $42
+	note NOISE_66, 12
+	callsub 46, MusicSub_73CA
+	note NOISE_63, 20
+	note NOISE_63, 4
+	fixed_length 2
+	envelope $42
+	note NOISE_66
+	envelope $71
+	callsub 5, MusicSub_6B04
+	variable_length
+	jumpback Music13_Ch4
 
 ; music subroutine
 MusicSub_739E:
-	baserom $000e
+	callsub 1, MusicSub_73C0
+	callsub 5, MusicSub_73B7
+	callsub 1, MusicSub_73AC
+	callsub 1, MusicSub_73B7
+	endsub
 
 ; music subroutine
 MusicSub_73AC:
-	baserom $000b
+	envelope $32
+	note NOISE_66, 8
+	envelope $51
+	note NOISE_63, 4
+	envelope $63
+	endsub
 
 ; music subroutine
 MusicSub_73B7:
-	baserom $0009
+	note NOISE_63, 8
+	envelope $52
+	note NOISE_63, 4
+	envelope $62
+	endsub
 
 ; music subroutine
 MusicSub_73C0:
-	baserom $000a
+	callsub 1, MusicSub_73AC
+	callsub 6, MusicSub_73B7
+	callsub 2, MusicSub_73AC
+	endsub
 
 ; music subroutine
 MusicSub_73CA:
-	baserom $0006
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 24
+	endsub
 
 ; music stream, song $14 channel 1 (never requested)
 Music14_Ch1:
-	baserom $0007
+	rest 192
+	rest 96
+	callsub 1, MusicSub_740E
 
 ; music stream, song $28 channel 1 (song $14 entered after its intro; never requested)
 Music28_Ch1:
-	baserom $0037
+	callsub 1, MusicSub_746E
+	add_transpose -20
+	callsub 1, MusicSub_7499
+	transpose 0
+	callsub 1, MusicSub_74B3
+	add_transpose -4
+	callsub 1, MusicSub_74B3
+	add_transpose -8
+	callsub 1, MusicSub_7499
+	add_transpose 12
+	callsub 1, MusicSub_746E
+	add_transpose -8
+	duty 1, $73
+	callsub 1, MusicSub_744F
+	note D_4, 30
+	add_transpose -12
+	note G_3, 6
+	callsub 1, MusicSub_744F
+	note D_4, 36
+	add_transpose -12
+	callsub 1, MusicSub_74A7
+	callsub 1, MusicSub_740E
+	jumpback Music28_Ch1
 
 ; music subroutine
 MusicSub_740E:
-	baserom $0003
+	transpose 0
+	duty 2, $81
 
 ; music subroutine
 MusicSub_7411:
-	baserom $0013
+	fixed_length 6
+	note C_3
+	note D#3
+	note C_3
+	note F_3
+	note C_3
+	note F#3
+	note C_3
+	note G_3
+	note C_3
+	note A#3
+	note C_3
+	note A#3
+	note C_4
+	note A#3
+	note G_3
+	note C_4
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_7424:
-	baserom $0018
+	callsub 1, MusicSub_743C
+	callsub 1, MusicSub_7444
+	callsub 1, MusicSub_743C
+	note D_4, 6
+	note G_4, 48
+	note D#5, 6
+	note D_5, 6
+	callsub 1, MusicSub_743C
+	callsub 1, MusicSub_7444
+	endsub
 
 ; music subroutine
 MusicSub_743C:
-	baserom $0008
+	fixed_length 6
+	note C_4
+	note D#4
+	note F_4
+	note G_4
+	note A#4
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_7444:
-	baserom $000b
+	note C_5, 30
+	note D#5, 6
+	note D_5, 12
+	note C_5, 6
+	note A#4, 12
+	endsub
 
 ; music subroutine
 MusicSub_744F:
-	baserom $000f
+	note F_4, 6
+	note G_4, 12
+	note D#4, 6
+	note F_4, 12
+	note D_4, 6
+	note D#4, 12
+	note C_4, 6
+	endsub
 
 ; music subroutine
 MusicSub_745E:
-	baserom $000d
+	fixed_length 6
+	note C_5
+	note D#5
+	note C_5
+	note F_5
+	note C_5
+	note F#5
+	callsub 5, MusicSub_746B
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_746B:
-	baserom $0003
+	note C_5
+	note G_5
+	endsub
 
 ; music subroutine
 MusicSub_746E:
-	baserom $002b
+	transpose -12
+	duty 0, $73
+	callsub 1, MusicSub_7424
+	note C_5, 6
+	note C_5, 30
+	note C_5, 6
+	note C_5, 30
+	fixed_length 3
+	duty 1, $71
+	note C_5
+	note A#4
+	note A_4
+	note G#4
+	note D_4
+	note C_4
+	note A#3
+	note A_3
+	variable_length
+	duty 1, $73
+	add_transpose -4
+	callsub 1, MusicSub_7424
+	add_transpose 24
+	duty 0, $62
+	callsub 1, MusicSub_7411
+	endsub
 
 ; music subroutine
 MusicSub_7499:
-	baserom $000e
+	duty 1, $74
+	callsub 1, MusicSub_744F
+	note D_4, 30
+	note G_3, 6
+	callsub 1, MusicSub_744F
+	note D_4, 36
 
 ; music subroutine
 MusicSub_74A7:
-	baserom $000c
+	callsub 1, MusicSub_744F
+	note D_4, 6
+	note C_4, 6
+	note D#4, 12
+	note F_4, 12
+	endsub
 
 ; music subroutine
 MusicSub_74B3:
-	baserom $000b
+	duty 2, $81
+	callsub 1, MusicSub_7411
+	duty 0, $52
+	callsub 1, MusicSub_745E
+	endsub
 
 ; music stream, song $14 channel 2 (never requested)
 Music14_Ch2:
-	baserom $0005
+	transpose -12
+	callsub 8, MusicSub_74EA
 
 ; music stream, song $28 channel 2 (song $14 entered after its intro; never requested)
 Music28_Ch2:
-	baserom $0027
+	transpose -12
+	callsub 8, MusicSub_74EA
+	add_transpose -4
+	callsub 8, MusicSub_74EA
+	add_transpose 4
+	callsub 10, MusicSub_74EA
+	add_transpose -4
+	callsub 4, MusicSub_74EA
+	add_transpose 4
+	callsub 14, MusicSub_74EA
+	add_transpose -4
+	callsub 8, MusicSub_74EA
+	add_transpose 4
+	callsub 8, MusicSub_74EA
+	jumpback Music28_Ch2
 
 ; music subroutine
 MusicSub_74EA:
-	baserom $000c
+	fixed_length 6
+	duty 1, $82
+	note C_4
+	callsub 2, MusicSub_74F6
+	duty 1, $62
+	note C_4
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_74F6:
-	baserom $000a
+	duty 1, $55
+	note C_4
+	duty 1, $44
+	note C_4
+	duty 1, $46
+	note C_4
+	endsub
 
 ; music stream, song $14 channel 3 (never requested)
 Music14_Ch3:
-	baserom $001e
+	rest 192
+	instrument $91, $40, $40
+	load_wave 2
+	transpose -7
+	fixed_length 12
+	note G_3
+	volume 6
+	callsub 5, MusicSub_6FED
+	transpose 0
+	variable_length
+	note C_3, 6
+	instrument $c8, $40, $40
+	note C_3, 12
+	note C_3, 102
 
 ; music stream, song $28 channel 3 (song $14 entered after its intro; never requested)
 Music28_Ch3:
-	baserom $004a
+	transpose 0
+	callsub 2, MusicSub_7568
+	add_transpose -4
+	callsub 2, MusicSub_7568
+	add_transpose 4
+	callsub 1, MusicSub_758A
+	callsub 1, MusicSub_7568
+	add_transpose -4
+	callsub 1, MusicSub_7568
+	add_transpose 4
+	callsub 1, MusicSub_758A
+	callsub 2, MusicSub_7568
+	add_transpose -4
+	callsub 2, MusicSub_7568
+	add_transpose 16
+	volume 6
+	callsub 1, MusicSub_75AA
+	note C_4, 18
+	note C_2, 12
+	note C_2, 6
+	add_transpose -12
+	callsub 1, MusicSub_75AA
+	callsub 1, MusicSub_75B7
+	add_transpose -12
+	callsub 1, MusicSub_75AA
+	add_transpose 12
+	note C_3, 12
+	note C_3, 6
+	note C_3, 6
+	note C_3, 6
+	note C_3, 102
+	jumpback Music28_Ch3
 
 ; music subroutine
 MusicSub_7568:
-	baserom $001b
+	instrument $c1, $40, $40
+	note C_3, 6
+	callsub 1, MusicSub_7583
+	note C_3, 60
+	callsub 1, MusicSub_7583
+	volume 4
+	note A#2, 6
+	callsub 1, MusicSub_7583
+	volume 4
+	note C_3, 6
+	volume 6
+	note C_3, 78
+	endsub
 
 ; music subroutine
 MusicSub_7583:
-	baserom $0007
+	volume 4
+	note C_3, 6
+	volume 6
+	note C_3, 6
+	endsub
 
 ; music subroutine
 MusicSub_758A:
-	baserom $0020
+	instrument $da, $50, $40
+	callsub 1, MusicSub_75AA
+	callsub 1, MusicSub_75B7
+	callsub 1, MusicSub_75AA
+	callsub 1, MusicSub_75B7
+	callsub 1, MusicSub_75AA
+	note C_4, 12
+	fixed_length 6
+	note C_4
+	note C_3
+	note C_4
+	note C_3
+	variable_length
+	instrument $c1, $40, $40
+	endsub
 
 ; music subroutine
 MusicSub_75AA:
-	baserom $000d
+	note C_4, 6
+	note C_4, 12
+	note C_4, 6
+	note C_4, 12
+	note C_4, 6
+	note C_4, 18
+	endsub
 
 ; music subroutine
 MusicSub_75B7:
-	baserom $0007
+	note C_4, 18
+	note C_3, 12
+	note C_3, 6
+	endsub
 
 ; music stream, song $14 channel 4 (never requested)
 Music14_Ch4:
-	baserom $0003
+	callsub 2, MusicSub_4F1C
 
 ; music stream, song $28 channel 4 (song $14 entered after its intro; never requested)
 Music28_Ch4:
-	baserom $0037
+	transpose 0
+	callsub 3, MusicSub_4F1C
+	rest 144
+	envelope $61
+	fixed_length 3
+	callsub 16, MusicSub_75F8
+	variable_length
+	callsub 1, MusicSub_75FA
+	callsub 32, MusicSub_763A
+	callsub 1, MusicSub_75FA
+	callsub 60, MusicSub_763A
+	envelope $61
+	fixed_length 3
+	callsub 16, MusicSub_75F8
+	fixed_length 24
+	envelope $77
+	note NOISE_63
+	envelope $67
+	note NOISE_63
+	envelope $57
+	note NOISE_63
+	variable_length
+	envelope $47
+	note NOISE_63, 120
+	rest 192
+	jumpback Music28_Ch4
 
 ; music subroutine
 MusicSub_75F8:
-	baserom $0002
+	note NOISE_63
+	endsub
 
 ; music subroutine
 MusicSub_75FA:
-	baserom $0033
+	callsub 3, MusicSub_762D
+	note NOISE_63, 12
+	envelope $42
+	note NOISE_66, 6
+	envelope $54
+	note NOISE_63, 6
+	callsub 3, MusicSub_762D
+	envelope $34
+	note NOISE_66, 12
+	note NOISE_66, 12
+	callsub 2, MusicSub_762D
+	envelope $34
+	fixed_length 6
+	note NOISE_66
+	note NOISE_66
+	note NOISE_66
+	note NOISE_66
+	envelope $54
+	note NOISE_63
+	envelope $34
+	note NOISE_66
+	variable_length
+	envelope $51
+	note NOISE_66, 3
+	note NOISE_66, 3
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 6
+	endsub
 
 ; music subroutine
 MusicSub_762D:
-	baserom $000d
+	envelope $92
+	note NOISE_63, 12
+	envelope $61
+	note NOISE_63, 6
+	note NOISE_63, 6
+	envelope $92
+	endsub
 
 ; music subroutine
 MusicSub_763A:
-	baserom $000b
+	envelope $46
+	note NOISE_63, 6
+	envelope $13
+	note NOISE_66, 3
+	note NOISE_66, 3
+	endsub
 
 ; music stream, song $15 channel 1 (Liftshaft Lottery, Miller Instinct, Stalagmite Frights, Haunted Hollows, Ghoulish Grotto)
 Music15_Ch1:
-	baserom $006d
+	transpose 0
+	duty 2, $51
+	fixed_length 6
+	callsub 9, MusicSub_76B8
+
+Music29_Ch1_Loop:
+	transpose 0
+	duty 2, $52
+	fixed_length 6
+	rest
+	note C_4
+	callsub 1, MusicSub_76D8
+	add_transpose 12
+	callsub 1, MusicSub_76D8
+	duty 2, $43
+	callsub 2, MusicSub_76DB
+	duty 2, $24
+	callsub 2, MusicSub_76DB
+	add_transpose -12
+	variable_length
+	callsub 1, MusicSub_770B
+	duty 2, $62
+	fixed_length 6
+	rest
+	note C_4
+	add_transpose -12
+	callsub 1, MusicSub_76D8
+	add_transpose 12
+	duty 2, $52
+	callsub 1, MusicSub_76D8
+	add_transpose 12
+	duty 2, $42
+	callsub 1, MusicSub_76DB
+	duty 2, $52
+	callsub 3, MusicSub_76E0
+	transpose 0
+	variable_length
+	callsub 1, MusicSub_770B
+	callsub 2, MusicSub_4F1C
+	duty 2, $72
+	callsub 1, MusicSub_76E6
+	duty 1, $65
+	callsub 1, MusicSub_76E6
+	duty 0, $56
+	callsub 1, MusicSub_76E6
+	duty 2, $47
+	callsub 1, MusicSub_76E6
+	duty 2, $82
+	add_transpose -12
+	callsub 3, MusicSub_76FC
+	duty 2, $56
+	callsub 1, MusicSub_76FC
+	jumpback Music15_Ch1
 
 ; music stream, song $29 channel 1 (song $15 entered after its intro)
 Music29_Ch1:
-	baserom $0006
+	callsub 5, MusicSub_4F1C
+	jumpback Music29_Ch1_Loop
 
 ; music subroutine
 MusicSub_76B8:
-	baserom $0017
+	callsub 1, MusicSub_76CF
+	note A#3
+	callsub 1, MusicSub_76D4
+	callsub 3, MusicSub_76CF
+	note A#3
+	callsub 1, MusicSub_76D4
+	note D#4
+	callsub 1, MusicSub_76D4
+	note D_4
+	callsub 1, MusicSub_76D4
+	endsub
 
 ; music subroutine
 MusicSub_76CF:
-	baserom $0005
+	note C_4
+	callsub 1, MusicSub_76D4
+	endsub
 
 ; music subroutine
 MusicSub_76D4:
-	baserom $0004
+	note G_4
+	note A#4
+	note C_5
+	endsub
 
 ; music subroutine
 MusicSub_76D8:
-	baserom $0003
+	note D_4
+	note D#4
+	note F_4
 
 ; music subroutine
 MusicSub_76DB:
-	baserom $0005
+	note G_4
+	note G#4
+	note A#4
+	note C_5
+	endsub
 
 ; music subroutine
 MusicSub_76E0:
-	baserom $0006
+	add_transpose -12
+	callsub 1, MusicSub_76DB
+	endsub
 
 ; music subroutine
 MusicSub_76E6:
-	baserom $0016
+	note C_4, 6
+	note G_4, 6
+	note F_4, 6
+	note G_4, 12
+	note G_4, 6
+	note A#4, 18
+	fixed_length 6
+	note G_4
+	note F_4
+	note G_4
+	note D#4
+	note G_4
+	note D_4
+	note G_4
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_76FC:
-	baserom $0006
+	callsub 1, MusicSub_7702
+	note C_6, 60
+	endsub
 
 ; music subroutine
 MusicSub_7702:
-	baserom $0009
+	fixed_length 6
+	note C_5
+	note D_5
+	note D#5
+	note C_5
+	note G_5
+	note C_5
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_770B:
-	baserom $000f
+	duty 1, $97
+	note C_4, 24
+	note D_4, 12
+	note D#4, 156
+	note G_3, 24
+	note F_3, 12
+	note C_3, 156
+	endsub
 
 ; music stream, song $15 channel 2 (Liftshaft Lottery, Miller Instinct, Stalagmite Frights, Haunted Hollows, Ghoulish Grotto)
 Music15_Ch2:
-	baserom $005e
+	rest 12
+	transpose 0
+	duty 2, $24
+	fixed_length 6
+	callsub 5, MusicSub_76B8
+	callsub 1, MusicSub_76CF
+	note A#3
+	callsub 1, MusicSub_76D4
+	callsub 1, MusicSub_76CF
+	note C_4
+	note G_4
+
+Music29_Ch2_Loop:
+	transpose 0
+	fixed_length 6
+	duty 2, $24
+	callsub 19, MusicSub_777E
+	variable_length
+	duty 2, $58
+	note C_3, 82
+	rest 2
+	note C_3, 12
+	note D_3, 96
+	note D#3, 82
+	rest 2
+	note D#3, 12
+	note F_3, 96
+	rest 12
+	duty 2, $53
+	callsub 1, MusicSub_76E6
+	duty 1, $44
+	callsub 1, MusicSub_76E6
+	duty 0, $35
+	callsub 1, MusicSub_76E6
+	duty 2, $26
+	callsub 1, MusicSub_76E6
+	duty 1, $44
+	rest 36
+	callsub 2, MusicSub_76FC
+	duty 1, $65
+	add_transpose -12
+	callsub 1, MusicSub_76FC
+	duty 0, $37
+	callsub 1, MusicSub_7702
+	note C_6, 12
+	jumpback Music15_Ch2
 
 ; music stream, song $29 channel 2 (song $15 entered after its intro)
 Music29_Ch2:
-	baserom $0006
+	rest 204
+	rest 84
+	jumpback Music29_Ch2_Loop
 
 ; music subroutine
 MusicSub_777E:
-	baserom $0011
+	callsub 2, MusicSub_778F
+	duty 0, $47
+	note G_2
+	rest
+	callsub 1, MusicSub_778F
+	duty 0, $66
+	note G_2
+	duty 0, $47
+	note C_3
+	endsub
 
 ; music subroutine
 MusicSub_778F:
-	baserom $000b
+	duty 0, $66
+	note G_3
+	duty 0, $47
+	note C_3
+	note G_3
+	duty 0, $38
+	note C_3
+	endsub
 
 ; music stream, song $15 channel 3 (Liftshaft Lottery, Miller Instinct, Stalagmite Frights, Haunted Hollows, Ghoulish Grotto)
 Music15_Ch3:
-	baserom $0047
+	transpose 0
+	instrument $81, $50, $40
+	load_wave 2
+	fixed_length 24
+	add_transpose -7
+	note G_3
+	volume 6
+	callsub 1, MusicSub_6FE7
+	add_transpose -5
+	load_wave 3
+	instrument $8a, $60, $40
+	note C_4, 24
+	note D_4, 12
+	note D#4, 24
+	note D#4, 12
+	note G_4, 24
+	note A#4, 24
+	note A_4, 12
+	note G_4, 24
+	instrument $c9, $70, $40
+	note A_4, 12
+	callsub 3, MusicSub_7802
+	instrument $95, $70, $40
+	note G_4, 240
+	instrument $8a, $60, $40
+	note C_4, 24
+	note D_4, 12
+	note D#4, 24
+	note D_4, 12
+	note C_4, 24
+	add_transpose 12
 
 ; music stream, song $29 channel 3 (song $15 entered after its intro)
 Music29_Ch3:
-	baserom $0021
+	transpose 0
+	load_wave 2
+	instrument $95, $40, $40
+	callsub 2, MusicSub_7807
+	callsub 1, MusicSub_780A
+	callsub 1, MusicSub_7834
+	rest 12
+	instrument $98, $50, $40
+	callsub 15, MusicSub_7852
+	note C_3, 12
+	callsub 1, MusicSub_7834
+	jumpback Music15_Ch3
 
 ; music subroutine
 MusicSub_7802:
-	baserom $0005
+	note G_4, 12
+	note A_4, 12
+	endsub
 
 ; music subroutine
 MusicSub_7807:
-	baserom $0003
+	callsub 1, MusicSub_7815
 
 ; music subroutine
 MusicSub_780A:
-	baserom $000b
+	callsub 2, MusicSub_7815
+	callsub 1, MusicSub_781D
+	note A#3, 12
+	note C_4, 12
+	endsub
 
 ; music subroutine
 MusicSub_7815:
-	baserom $0008
+	callsub 1, MusicSub_781D
+	note G_3, 12
+	note A#3, 12
+	endsub
 
 ; music subroutine
 MusicSub_781D:
-	baserom $0017
+	note C_3, 24
+	volume 6
+	note C_3, 24
+	note C_3, 24
+	volume 4
+	note C_3, 12
+	note A#2, 12
+	note C_3, 24
+	volume 6
+	note C_3, 24
+	volume 4
+	note F_3, 12
+	note C_3, 12
+	endsub
 
 ; music subroutine
 MusicSub_7834:
-	baserom $0009
+	callsub 10, MusicSub_783D
+	note C_3, 12
+	note C_3, 12
+	endsub
 
 ; music subroutine
 MusicSub_783D:
-	baserom $0015
+	instrument $d0, $40, $40
+	note C_3, 12
+	note C_3, 12
+	instrument $e0, $40, $40
+	note C_3, 6
+	note C_3, 6
+	instrument $d0, $40, $40
+	endsub
 
 ; music subroutine
 MusicSub_7852:
-	baserom $0003
+	note C_3, 24
+	endsub
 
 ; music stream, song $15 channel 4 (Liftshaft Lottery, Miller Instinct, Stalagmite Frights, Haunted Hollows, Ghoulish Grotto)
 Music15_Ch4:
-	baserom $0003
+	callsub 4, MusicSub_4F1C
 
 ; music stream, song $29 channel 4 (song $15 entered after its intro)
 Music29_Ch4:
-	baserom $0024
+	transpose 0
+	callsub 2, MusicSub_4F1C
+	rest 12
+	envelope $72
+	fixed_length 24
+	callsub 7, MusicSub_6B04
+	variable_length
+	note NOISE_63, 12
+	callsub 10, MusicSub_787C
+	rest 12
+	envelope $62
+	fixed_length 24
+	callsub 31, MusicSub_6B04
+	variable_length
+	note NOISE_63, 12
+	jumpback Music15_Ch4
 
 ; music subroutine
 MusicSub_787C:
-	baserom $002e
+	callsub 1, MusicSub_78AA
+	note NOISE_66, 12
+	callsub 1, MusicSub_78B0
+	callsub 1, MusicSub_78AA
+	envelope $72
+	note NOISE_63, 12
+	callsub 1, MusicSub_78B0
+	callsub 1, MusicSub_78AA
+	note NOISE_66, 12
+	callsub 1, MusicSub_78B0
+	note NOISE_66, 6
+	note NOISE_66, 6
+	envelope $91
+	fixed_length 3
+	callsub 4, MusicSub_6B04
+	variable_length
+	envelope $72
+	note NOISE_63, 12
+	callsub 1, MusicSub_78B0
+	endsub
 
 ; music subroutine
 MusicSub_78AA:
-	baserom $0006
+	envelope $41
+	note NOISE_66, 6
+	note NOISE_66, 6
 
 ; music subroutine
 MusicSub_78B0:
-	baserom $0009
+	envelope $76
+	note NOISE_63, 6
+	envelope $41
+	note NOISE_66, 6
+	endsub
 
 ; music stream, song $16 channel 1 (Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble, Krazy Kaos)
 Music16_Ch1:
-	baserom $000f
+	rest 192
+	transpose -12
+	duty 2, $b3
+	callsub 1, MusicSub_7906
+	transpose 0
+	duty 2, $66
+	callsub 1, MusicSub_7906
 
 ; music stream, song $2a channel 1 (song $16 entered after its intro)
 Music2A_Ch1:
-	baserom $003e
+	transpose 0
+	rest 192
+	callsub 1, MusicSub_7923
+	callsub 1, MusicSub_794C
+	callsub 1, MusicSub_7985
+	callsub 1, MusicSub_794C
+	callsub 1, MusicSub_7985
+	duty 0, $a1
+	callsub 1, MusicSub_79B1
+	duty 2, $82
+	callsub 1, MusicSub_79B1
+	callsub 1, MusicSub_79C9
+	duty 0, $a1
+	callsub 1, MusicSub_79B1
+	duty 2, $82
+	callsub 1, MusicSub_79B1
+	callsub 1, MusicSub_794C
+	callsub 1, MusicSub_7985
+	duty 2, $57
+	callsub 1, MusicSub_7906
+	callsub 2, MusicSub_4F1C
+	duty 2, $57
+	callsub 1, MusicSub_7906
+	jumpback Music2A_Ch1
 
 ; music subroutine
 MusicSub_7906:
-	baserom $0011
+	callsub 1, MusicSub_7917
+	note G_3, 12
+	callsub 4, MusicSub_7920
+	callsub 1, MusicSub_7917
+	note A#3, 12
+	callsub 4, MusicSub_7920
+	endsub
 
 ; music subroutine
 MusicSub_7917:
-	baserom $0009
+	note C_3, 12
+	note G_3, 24
+	note G_3, 24
+	note G_3, 24
+	endsub
 
 ; music subroutine
 MusicSub_7920:
-	baserom $0003
+	note G#3, 24
+	endsub
 
 ; music subroutine
 MusicSub_7923:
-	baserom $001e
+	duty 2, $52
+	callsub 1, MusicSub_7941
+	note G_4
+	note F#4
+	note F_4
+	note E_4
+	note D#4
+	note D_4
+	note C#4
+	add_transpose -12
+	duty 0, $53
+	callsub 1, MusicSub_7941
+	add_transpose 12
+	note A_3
+	note G#3
+	note G_3
+	note G#3
+	note A_3
+	note A#3
+	note B_3
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_7941:
-	baserom $000b
+	fixed_length 6
+	note C_4
+	note C#4
+	note D_4
+	note D#4
+	note E_4
+	note F_4
+	note F#4
+	note G_4
+	note G#4
+	endsub
 
 ; music subroutine
 MusicSub_794C:
-	baserom $001b
+	callsub 1, MusicSub_7967
+	fixed_length 12
+	callsub 3, MusicSub_797E
+	note A#4
+	note C_5
+	variable_length
+	callsub 1, MusicSub_7967
+	note A#4, 24
+	note A#4, 24
+	note A#4, 24
+	note A#4, 12
+	duty 2, $83
+	note C_5, 12
+	endsub
 
 ; music subroutine
 MusicSub_7967:
-	baserom $0017
+	duty 2, $86
+	note D_5, 12
+	note E_5, 12
+	duty 2, $75
+	note C_5, 13
+	duty 2, $76
+	note G_4, 35
+	note C_5, 12
+	duty 2, $84
+	note G_4, 12
+	duty 2, $75
+	endsub
 
 ; music subroutine
 MusicSub_797E:
-	baserom $0007
+	note A#4
+	duty 2, $64
+	note G_4
+	duty 2, $75
+	endsub
 
 ; music subroutine
 MusicSub_7985:
-	baserom $001c
+	fixed_length 12
+	callsub 8, MusicSub_79A1
+	duty 2, $87
+	note G#3
+	callsub 3, MusicSub_79A8
+	note D_4
+	duty 2, $83
+	note D_4
+	note E_4
+	duty 2, $65
+	note C_4
+	note D_4
+	note E_4
+	duty 2, $56
+	note C_4
+	note D_4
+	note E_4
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_79A1:
-	baserom $0007
+	duty 0, $85
+	note G_3
+	duty 0, $73
+	note C_3
+	endsub
 
 ; music subroutine
 MusicSub_79A8:
-	baserom $0009
+	duty 2, $74
+	note D_4
+	duty 2, $84
+	note D_4
+	duty 2, $74
+	endsub
 
 ; music subroutine
 MusicSub_79B1:
-	baserom $0010
+	fixed_length 12
+	callsub 1, MusicSub_79C2
+	callsub 2, MusicSub_79C1
+	callsub 1, MusicSub_79C6
+	callsub 2, MusicSub_79C5
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_79C1:
-	baserom $0001
+	note C_4
 
 ; music subroutine
 MusicSub_79C2:
-	baserom $0003
+	note C_3
+	note G_3
+	endsub
 
 ; music subroutine
 MusicSub_79C5:
-	baserom $0001
+	note C_4
 
 ; music subroutine
 MusicSub_79C6:
-	baserom $0003
+	note C_3
+	note F_3
+	endsub
 
 ; music subroutine
 MusicSub_79C9:
-	baserom $002b
+	duty 2, $68
+	add_transpose -12
+	note D#4, 12
+	note D_4, 24
+	note D#4, 72
+	note D_4, 12
+	note D#4, 12
+	note F_4, 12
+	note D#4, 24
+	note D_4, 12
+	note C_4, 12
+	note D#4, 12
+	note D_4, 24
+	note D#4, 72
+	note F_4, 12
+	note G_4, 12
+	note G#4, 12
+	note A#4, 24
+	note C_5, 12
+	note C_5, 12
+	add_transpose 12
+	endsub
 
 ; music stream, song $16 channel 2 (Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble, Krazy Kaos)
 Music16_Ch2:
-	baserom $001c
+	transpose 0
+	callsub 1, MusicSub_7A15
+	callsub 19, MusicSub_7A19
+
+Music16_Ch2_Loop:
+	callsub 67, MusicSub_7A19
+	fixed_length 6
+	callsub 1, MusicSub_7A25
+	callsub 1, MusicSub_7923
+	callsub 1, MusicSub_7A15
+	callsub 31, MusicSub_7A19
+	jumpback Music16_Ch2_Loop
 
 ; music stream, song $2a channel 2 (song $16 entered after its intro)
 Music2A_Ch2:
-	baserom $0005
+	transpose 0
+	rest 12
+	jumpback Music16_Ch2_Loop
 
 ; music subroutine
 MusicSub_7A15:
-	baserom $0004
+	duty 1, $54
+	note C_4, 12
 
 ; music subroutine
 MusicSub_7A19:
-	baserom $000c
+	fixed_length 6
+	callsub 1, MusicSub_7A25
+	duty 1, $54
+	note C_4
+	duty 1, $43
+	note C_4
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_7A25:
-	baserom $0013
+	duty 1, $52
+	note C_3
+	duty 1, $43
+	note C_4
+	duty 1, $52
+	note C_3
+	duty 1, $42
+	note C_3
+	duty 1, $54
+	note C_4
+	duty 1, $42
+	note C_3
+	endsub
 
 ; music stream, song $16 channel 3 (Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble, Krazy Kaos)
 Music16_Ch3:
-	baserom $0003
+	callsub 3, MusicSub_4F1C
 
 ; music stream, song $2a channel 3 (song $16 entered after its intro)
 Music2A_Ch3:
-	baserom $0008
+	transpose 0
+	load_wave 6
+	callsub 1, MusicSub_7A43
+	jumpback Music2A_Ch3
 
 ; music subroutine
 MusicSub_7A43:
-	baserom $0011
+	instrument $bd, $30, $40
+	callsub 1, MusicSub_7A54
+	volume 3
+	note C_3, 12
+	volume 5
+	note C_3, 36
+	callsub 1, MusicSub_7A5B
+	endsub
 
 ; music subroutine
 MusicSub_7A54:
-	baserom $0007
+	note C_3, 12
+	volume 5
+	note C_3, 24
+	note C_3, 12
 
 ; music subroutine
 MusicSub_7A5B:
-	baserom $0006
+	note C_3, 12
+	volume 6
+	note C_3, 36
+	endsub
 
 ; music stream, song $16 channel 4 (Jungle Jeopardy, Tropical Tightropes, Rainforest Rumble, Krazy Kaos)
 Music16_Ch4:
-	baserom $000c
+	callsub 4, MusicSub_4F1C
+	rest 144
+	callsub 1, MusicSub_5A52
+	fixed_length 6
+	callsub 8, MusicSub_6B04
 
 ; music stream, song $2a channel 4 (song $16 entered after its intro)
 Music2A_Ch4:
-	baserom $0006
+	callsub 13, MusicSub_7A73
+	jumpback Music2A_Ch4
 
 ; music subroutine
 MusicSub_7A73:
-	baserom $0010
+	fixed_length 12
+	callsub 1, MusicSub_7A83
+	callsub 1, MusicSub_7A98
+	callsub 1, MusicSub_7A83
+	callsub 1, MusicSub_7AAA
+	variable_length
+	endsub
 
 ; music subroutine
 MusicSub_7A83:
-	baserom $000b
+	callsub 1, MusicSub_7A8E
+	note NOISE_66
+	note NOISE_66
+	note NOISE_66
+	callsub 1, MusicSub_5A52
+	note NOISE_63
+	endsub
 
 ; music subroutine
 MusicSub_7A8E:
-	baserom $000a
+	callsub 1, MusicSub_5A52
+	note NOISE_63
+	envelope $22
+	note NOISE_66
+	note NOISE_66
+	note NOISE_66
+	endsub
 
 ; music subroutine
 MusicSub_7A98:
-	baserom $0012
+	callsub 1, MusicSub_7A8E
+	callsub 1, MusicSub_5A52
+	note NOISE_63
+	envelope $22
+	note NOISE_66
+	callsub 1, MusicSub_5A52
+	note NOISE_63
+	envelope $33
+	note NOISE_63
+	endsub
 
 ; music subroutine
 MusicSub_7AAA:
-	baserom $001a
+	callsub 1, MusicSub_7A8E
+	fixed_length 6
+	callsub 1, MusicSub_5A52
+	note NOISE_63
+	note NOISE_63
+	envelope $41
+	note NOISE_66
+	callsub 1, MusicSub_5A52
+	note NOISE_63
+	envelope $41
+	note NOISE_66
+	callsub 1, MusicSub_5A52
+	callsub 3, MusicSub_6B04
+	endsub
 
 ; music stream, song $06 channel 1 (bonus stage intro text (05:6296))
 Music06_Ch1:
-	baserom $0023
+	transpose 0
+	rest 15
+
+Music06_Ch1_Loop:
+	duty 0, $64
+	callsub 1, MusicSub_7AE7
+	note F#4, 20
+	note G_4, 16
+	duty 2, $83
+	note A_3, 12
+	note A_3, 24
+	duty 0, $64
+	callsub 1, MusicSub_7AE7
+	note F#4, 24
+	fixed_length 8
+	note G_4
+	note F#4
+	note G_4
+	note G#4
+	note A_4
+	note A#4
+	variable_length
+	jumpback Music06_Ch1_Loop
 
 ; music subroutine
 MusicSub_7AE7:
-	baserom $0011
+	rest 8
+	note E_4, 16
+	note F#4, 20
+	note G_4, 16
+	note F#4, 12
+	note E_4, 8
+	note F#4, 24
+	note E_4, 16
+	endsub
 
 ; music stream, song $06 channel 2 (bonus stage intro text (05:6296))
 Music06_Ch2:
-	baserom $001d
+	transpose 0
+	rest 15
+
+Music06_Ch2_Loop:
+	duty 1, $64
+	callsub 1, MusicSub_7B15
+	note D_4, 20
+	note E_4, 16
+	rest 36
+	callsub 1, MusicSub_7B15
+	note D_4, 24
+	fixed_length 8
+	note C#4
+	note G_3
+	note G#3
+	note A_3
+	note A#3
+	note B_3
+	variable_length
+	jumpback Music06_Ch2_Loop
 
 ; music subroutine
 MusicSub_7B15:
-	baserom $0011
+	rest 8
+	note C#4, 16
+	note D_4, 20
+	note E_4, 16
+	note D_4, 12
+	note C#4, 8
+	note D_4, 24
+	note C#4, 16
+	endsub
 
 ; music stream, song $06 channel 3 (bonus stage intro text (05:6296))
 Music06_Ch3:
-	baserom $001f
+	transpose 0
+	load_wave 3
+	instrument $c0, $50, $40
+	note E_2, 3
+	note G_2, 8
+	note G#2, 4
+
+Music06_Ch3_Loop:
+	callsub 3, MusicSub_7B45
+	fixed_length 12
+	callsub 4, MusicSub_7B54
+	fixed_length 8
+	note A_2
+	note A_2
+	note A#2
+	note B_2
+	note C_3
+	note C#3
+	variable_length
+	jumpback Music06_Ch3_Loop
 
 ; music subroutine
 MusicSub_7B45:
-	baserom $000f
+	fixed_length 12
+	callsub 6, MusicSub_7B54
+	variable_length
+	note A_2, 8
+	note E_2, 4
+	note G_2, 8
+	note G#2, 4
+	endsub
 
 ; music subroutine
 MusicSub_7B54:
-	baserom $0002
+	note A_2
+	endsub
 
 ; music stream, song $06 channel 4 (bonus stage intro text (05:6296))
 Music06_Ch4:
-	baserom $0018
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 3
+	fixed_length 4
+	callsub 3, MusicSub_6B04
+	variable_length
+
+Music06_Ch4_Loop:
+	callsub 14, MusicSub_7B6E
+	callsub 1, MusicSub_5A52
+	fixed_length 8
+	callsub 6, MusicSub_6B04
+	variable_length
+	jumpback Music06_Ch4_Loop
 
 ; music subroutine
 MusicSub_7B6E:
-	baserom $0012
+	envelope $71
+	note NOISE_48, 9
+	envelope $15
+	note NOISE_66, 3
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 9
+	envelope $13
+	note NOISE_66, 3
+	endsub
 
 ; music stream, song $07 channel 1 (bonus stages (header byte $f3 + $14))
 Music07_Ch1:
-	baserom $0188
+	rest 8
+
+Music07_Ch1_Loop:
+	transpose 0
+	duty 1, $73
+	note B_4, 10
+	note B_4, 16
+	duty 0, $75
+	note D_3, 22
+	duty 1, $73
+	note B_4, 10
+	note B_4, 16
+	duty 0, $77
+	note D_3, 32
+	duty 1, $74
+	note D_4, 6
+	note E_4, 10
+	note G_4, 48
+	note D_4, 6
+	note D#4, 10
+	note E_4, 16
+	note G_4, 32
+	note E_4, 6
+	note G_4, 10
+	note A_4, 2
+	note A#4, 14
+	note A_4, 2
+	note A#4, 14
+	note A#4, 6
+	note A_4, 10
+	note G_4, 6
+	note E_4, 16
+	note G_4, 10
+	duty 2, $74
+	note A_3, 6
+	note A#3, 10
+	note B_3, 16
+	duty 1, $74
+	note D_4, 6
+	note E_4, 10
+	note G_4, 32
+	note G_4, 16
+	note D_4, 6
+	note D#4, 10
+	note E_4, 32
+	note G_4, 16
+	note E_4, 6
+	note G_4, 10
+	note A_4, 2
+	note A#4, 14
+	note A_4, 2
+	note A#4, 14
+	note A#4, 6
+	note A_4, 10
+	note G_4, 6
+	note E_4, 10
+	duty 0, $82
+	note A_4, 2
+	note A#4, 14
+	note A#4, 16
+	note A#4, 6
+	note A_4, 10
+	note G_4, 6
+	note E_4, 10
+	duty 1, $74
+	note A_4, 2
+	note A#4, 14
+	note A_4, 2
+	note A#4, 14
+	note A#4, 6
+	note A_4, 10
+	note G_4, 6
+	note A_4, 10
+	note A#4, 6
+	note B_4, 10
+	note D_5, 6
+	note D#5, 10
+	note E_5, 32
+	duty 2, $93
+	note A#3, 6
+	note B_3, 10
+	note D_4, 16
+	note A#3, 6
+	note B_3, 10
+	note D_4, 6
+	note G_3, 10
+	note G#3, 6
+	note A_3, 10
+	note G_3, 6
+	note E_3, 10
+	note G_3, 32
+	note A_3, 6
+	note A#3, 10
+	note A#3, 6
+	note A_3, 5
+	note G_3, 6
+	note E_3, 5
+	note G_3, 10
+	note D_3, 6
+	note E_3, 10
+	note G_3, 16
+	duty 0, $83
+	note A_3, 6
+	note A#3, 10
+	note B_3, 6
+	note D_4, 10
+	note D#4, 6
+	note E_4, 10
+	note G_4, 32
+	duty 1, $74
+	note G_4, 16
+	note D_4, 6
+	note D#4, 10
+	note E_4, 32
+	note G_4, 16
+	note E_4, 6
+	note G_4, 10
+	note A_4, 2
+	note A#4, 14
+	note A_4, 2
+	note A#4, 14
+	note A#4, 6
+	note A_4, 10
+	note G_4, 6
+	note E_4, 10
+	duty 0, $82
+	note A_4, 2
+	note A#4, 14
+	note A#4, 16
+	note A#4, 6
+	note A_4, 10
+	note G_4, 6
+	note E_4, 10
+	duty 1, $74
+	note A_4, 2
+	note A#4, 14
+	note A_4, 2
+	note A#4, 14
+	note A#4, 6
+	note A_4, 10
+	note G_4, 6
+	note A_4, 10
+	note A#4, 6
+	note B_4, 10
+	note D_5, 6
+	note D#5, 10
+	note E_5, 16
+	duty 0, $85
+	note D_5, 6
+	note E_5, 10
+	note G_5, 32
+	note G_4, 16
+	note D_5, 6
+	note E_5, 10
+	note G_5, 32
+	note G_4, 16
+	note D_5, 6
+	note E_5, 16
+	note G_5, 16
+	note G_5, 16
+	note G_5, 10
+	note G_5, 16
+	note G_5, 54
+	note D_4, 10
+	note D#4, 6
+	note E_4, 10
+	note G_4, 16
+	note E_4, 6
+	note G_4, 16
+	note E_4, 10
+	note G_4, 16
+	note E_4, 6
+	note G_4, 16
+	note E_4, 10
+	note G_4, 6
+	note A_4, 10
+	note A#4, 6
+	note B_4, 16
+	note A_4, 16
+	note G_4, 10
+	note E_4, 16
+	note D_4, 54
+	note D_4, 10
+	note D#4, 6
+	note E_4, 10
+	note G_4, 16
+	note E_4, 6
+	note G_4, 16
+	note E_4, 10
+	note G_4, 16
+	note E_4, 6
+	note G_4, 16
+	note E_4, 10
+	note G_4, 6
+	note G#4, 5
+	note A_4, 6
+	note A#4, 5
+	music_jump Music07_Ch1_Loop
 
 ; music stream, song $07 channel 2 (bonus stages (header byte $f3 + $14))
 Music07_Ch2:
-	baserom $005d
+	rest 8
+
+Music07_Ch2_Loop:
+	transpose 0
+	duty 0, $74
+	note C_4, 10
+	note C_4, 38
+	note C_4, 10
+	note C_4, 38
+	rest 234
+	duty 2, $74
+	note F#3, 6
+	note F#3, 10
+	note G_3, 16
+	note A#3, 6
+	note B_3, 10
+	note D_4, 32
+	duty 0, $84
+	note D_4, 64
+	note C_4, 214
+	duty 2, $74
+	note F_4, 10
+	note F#4, 6
+	note G_4, 10
+	note A_4, 6
+	note A#4, 10
+	note B_4, 214
+	duty 0, $84
+	rest 106
+	note D_4, 64
+	note C_4, 214
+	duty 2, $57
+	note A_3, 10
+	note A#3, 6
+	note B_3, 10
+	note D_4, 6
+	note D#4, 10
+	note E_4, 16
+	rest 48
+	duty 0, $84
+	note D_4, 64
+	note E_4, 38
+	note D_4, 16
+	note D_4, 16
+	note E_4, 10
+	note E_4, 16
+	note D_4, 214
+	rest 240
+	jumpback Music07_Ch2_Loop
 
 ; music stream, song $07 channel 3 (bonus stages (header byte $f3 + $14))
 Music07_Ch3:
-	baserom $0050
+	rest 8
+
+Music07_Ch3_Loop:
+	transpose 0
+	load_wave 3
+	instrument $c0, $40, $40
+	note F#3, 10
+	note F#3, 16
+	instrument $90, $40, $40
+	note D_2, 22
+	instrument $c0, $40, $40
+	note F#3, 10
+	note F#3, 16
+	instrument $81, $40, $40
+	note D_2, 54
+	instrument $bc, $50, $40
+	callsub 2, MusicSub_7DB5
+	note G_2
+	note G_2
+	note A_2
+	note B_2
+	callsub 3, MusicSub_7DD8
+	note F#2
+	note G_2
+	note G_2
+	variable_length
+	note C_3, 10
+	note C_3, 16
+	note G_2, 16
+	note G_2, 6
+	fixed_length 16
+	note G_2
+	note A_2
+	note B_2
+	callsub 8, MusicSub_7DD8
+	add_transpose -5
+	callsub 8, MusicSub_7DD8
+	add_transpose 5
+	callsub 8, MusicSub_7DD8
+	variable_length
+	jumpback Music07_Ch3_Loop
 
 ; music subroutine
 MusicSub_7DB5:
-	baserom $0023
+	fixed_length 16
+	callsub 1, MusicSub_7DDA
+	note A_2
+	callsub 1, MusicSub_7DDB
+	note D_2
+	note D_2
+	note E_2
+	note F#2
+	callsub 2, MusicSub_7DDA
+	note A_2
+	note D_2
+	note A_2
+	note B_2
+	callsub 8, MusicSub_7DD8
+	add_transpose 2
+	callsub 5, MusicSub_7DD8
+	add_transpose -2
+	note D_2
+	note E_2
+	note F#2
+	endsub
 
 ; music subroutine
 MusicSub_7DD8:
-	baserom $0002
+	note C_3
+	endsub
 
 ; music subroutine
 MusicSub_7DDA:
-	baserom $0001
+	note G_2
 
 ; music subroutine
 MusicSub_7DDB:
-	baserom $0004
+	note E_2
+	note D_2
+	note E_2
+	endsub
 
 ; music stream, song $07 channel 4 (bonus stages (header byte $f3 + $14))
 Music07_Ch4:
-	baserom $0020
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 4
+	note NOISE_63, 4
+
+Music07_Ch4_Loop:
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 10
+	note NOISE_63, 16
+	envelope $71
+	note NOISE_48, 14
+	callsub 1, MusicSub_7DFF
+	note NOISE_48, 32
+	callsub 1, MusicSub_7E14
+	callsub 15, MusicSub_7E0D
+	jumpback Music07_Ch4_Loop
 
 ; music subroutine
 MusicSub_7DFF:
-	baserom $000e
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 4
+	note NOISE_63, 4
+	note NOISE_63, 10
+	note NOISE_63, 16
+	envelope $71
+	endsub
 
 ; music subroutine
 MusicSub_7E0D:
-	baserom $0007
+	callsub 3, MusicSub_7E20
+	envelope $71
+	note NOISE_48, 10
 
 ; music subroutine
 MusicSub_7E14:
-	baserom $000c
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 6
+	note NOISE_63, 10
+	envelope $23
+	note NOISE_66, 6
+	endsub
 
 ; music subroutine
 MusicSub_7E20:
-	baserom $0012
+	envelope $71
+	note NOISE_48, 10
+	envelope $25
+	note NOISE_66, 6
+	callsub 1, MusicSub_5A52
+	note NOISE_63, 10
+	envelope $23
+	note NOISE_66, 6
+	endsub
 IF !_JP
 
 ; unused end of bank: leftover non-zero bytes that differ in every build (zero-filled in the Japanese GBC version)
