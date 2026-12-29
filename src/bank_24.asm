@@ -116,7 +116,7 @@ ShowLogoScreen:
 	jr nz, .l58a5_jp
 	call SilenceSound
 	call BlankPalettesGBC
-	jp UnusedLcdOff
+	jp WaitAndDisableLCD
 
 ; zero fill
 Bank24Padding:

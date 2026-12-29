@@ -173,7 +173,7 @@ SoftReset:
 IF !_JP
 	call DisableLCD
 ELIF _JP
-	call UnusedLcdOff
+	call WaitAndDisableLCD
 ENDC
 	call SeedRandom
 IF !_JP
@@ -617,7 +617,7 @@ ENDC
 IF !_JP
 	call DisableLCD
 ELIF _JP
-	call UnusedLcdOff
+	call WaitAndDisableLCD
 ENDC
 	ld a, $05
 	ld [$2000], a
@@ -10818,8 +10818,8 @@ ClearMemory8:
 IF _ENGLISH
 	ret
 
-; dead code: waits for LY >= $91, then turns the LCD off
-UnusedLcdOff:
+; waits for LY >= $91, then turns the LCD off; only the Japanese release calls it
+WaitAndDisableLCD:
 	ld hl, rLCDC
 	bit 7, [hl]
 	ret z
@@ -10847,8 +10847,8 @@ DisableLCD:
 ELIF _JP
 	ret
 
-; dead code: waits for LY >= $91, then turns the LCD off
-UnusedLcdOff:
+; waits for LY >= $91, then turns the LCD off; only the Japanese release calls it
+WaitAndDisableLCD:
 	ld hl, rLCDC
 	bit 7, [hl]
 	ret z

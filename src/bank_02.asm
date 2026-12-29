@@ -5193,7 +5193,7 @@ IF !_JP
 	xor a, a
 	call DisableLCD
 ELIF _JP
-	call UnusedLcdOff
+	call WaitAndDisableLCD
 ENDC
 	ldh a, [hFFA6]
 	cp a, $7e
@@ -7653,7 +7653,7 @@ IF !_JP
 	xor a, a
 	call DisableLCD
 ELIF _JP
-	call UnusedLcdOff
+	call WaitAndDisableLCD
 ENDC
 	ld a, [wShopDoAction]
 	and a, a
@@ -7944,7 +7944,7 @@ ENDC
 IF !_JP
 	call DisableLCD
 ELIF _JP
-	call UnusedLcdOff
+	call WaitAndDisableLCD
 ENDC
 	ld a, [wShopDoAction]
 	and a, a
@@ -10103,7 +10103,7 @@ ENDC
 IF !_JP
 	jp DisableLCD
 ELIF _JP
-	jp UnusedLcdOff
+	jp WaitAndDisableLCD
 ENDC
 
 ; makes 10 8x16 digits: 8 blank bytes, 16 tile bytes, 8 blank bytes
@@ -10597,7 +10597,7 @@ ENDC
 IF !_JP
 	call DisableLCD
 ELIF _JP
-	call UnusedLcdOff
+	call WaitAndDisableLCD
 ENDC
 	ret
 IF _US || _REVA

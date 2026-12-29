@@ -90,8 +90,8 @@ Tiles_Ellie53_6:
 Tiles_Ellie53_7:
 	asset "Tiles_Ellie53_7"
 
-UnreferencedSpriteTiles_19:
-	asset "UnreferencedSpriteTiles_19"
+Tiles_UnusedEllieSpray:
+	asset "Tiles_UnusedEllieSpray"
 
 Tiles_Ellie53_13:
 	asset "Tiles_Ellie53_13"

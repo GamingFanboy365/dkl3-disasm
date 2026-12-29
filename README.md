@@ -22,11 +22,11 @@ The Japanese prototype calls itself `DONKEYKONGLAND 2` in its header, so dumps o
 <!-- progress -->
 | Version | Converted | Written in source | Editable files | Leftover bytes | Copied from ROM, identified | Unidentified | Unnamed routines |
 |---|---|--:|--:|--:|--:|--:|--:|
-| US/EU v1.0 | `██████████████████████████████` **100.00%** | 117,819 (22.47%) | 363,377 (69.30%) | 43,092 (8.21%) | 0 (0.00%) | 0 (0.00%) | 0 |
-| US/EU v1.1 (Rev A) | `██████████████████████████████` **100.00%** | 117,819 (22.47%) | 363,316 (69.29%) | 43,153 (8.23%) | 0 (0.00%) | 0 (0.00%) | 0 |
-| English prototype | `██████████████████████████████` **100.00%** | 117,705 (22.45%) | 363,371 (69.30%) | 43,212 (8.24%) | 0 (0.00%) | 0 (0.00%) | 0 |
-| Japanese GB prototype | `██████████████████████████████` **100.00%** | 118,090 (22.52%) | 367,272 (70.05%) | 38,926 (7.42%) | 0 (0.00%) | 0 (0.00%) | 0 |
-| Japanese GBC release | `██████████████████████████████` **100.00%** | 654,770 (62.44%) | 391,621 (37.34%) | 2,185 (0.20%) | 0 (0.00%) | 0 (0.00%) | 0 |
+| US/EU v1.0 | `██████████████████████████████` **100.00%** | 117,835 (22.47%) | 363,345 (69.30%) | 43,108 (8.22%) | 0 (0.00%) | 0 (0.00%) | 0 |
+| US/EU v1.1 (Rev A) | `██████████████████████████████` **100.00%** | 117,835 (22.47%) | 363,284 (69.29%) | 43,169 (8.23%) | 0 (0.00%) | 0 (0.00%) | 0 |
+| English prototype | `██████████████████████████████` **100.00%** | 117,721 (22.45%) | 363,339 (69.30%) | 43,228 (8.24%) | 0 (0.00%) | 0 (0.00%) | 0 |
+| Japanese GB prototype | `██████████████████████████████` **100.00%** | 118,106 (22.52%) | 367,240 (70.04%) | 38,942 (7.42%) | 0 (0.00%) | 0 (0.00%) | 0 |
+| Japanese GBC release | `██████████████████████████████` **100.00%** | 654,786 (62.44%) | 391,589 (37.34%) | 2,201 (0.20%) | 0 (0.00%) | 0 (0.00%) | 0 |
 <!-- /progress -->
 
 **Converted** counts bytes that are written out in the source or built from a file you can edit, plus leftover bytes: random memory
@@ -37,6 +37,8 @@ contents between the real data, which mean nothing and are copied from your own 
 ## Documentation
 
 - [Differences between the five builds](docs/version_differences.md): revisions, prototypes and the Japanese versions
+- [Unused content](docs/unused_content.md): what is in the ROM but never seen in play
+- [Bugs, cheat codes and hidden details](docs/bugs_and_quirks.md)
 - [Editing graphics and maps](docs/editing_assets.md)
 
 ## Asset extractor

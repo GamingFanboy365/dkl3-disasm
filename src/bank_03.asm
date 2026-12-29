@@ -4339,7 +4339,7 @@ GoalFlagRaiseAnim_Loop:
 	anim_jump GoalFlagRaiseAnim_Loop
 	anim_end
 
-; type $23: invisible area that ends the level (never placed)
+; type $23: invisible area that ends a stage; placed only in the six warp rooms
 ExitTriggerInit:
 	ld h, d
 	ld a, e
@@ -9891,7 +9891,7 @@ IF !_JP
 	xor a, a
 	jp DisableLCD
 ELIF _JP
-	jp UnusedLcdOff
+	jp WaitAndDisableLCD
 ENDC
 
 ; Lost World gate and last stage requirement messages
@@ -10217,7 +10217,7 @@ TextFinalReady:
 ELIF _JPPROTO
 	jp DisableLCD
 ELIF _JP
-	jp UnusedLcdOff
+	jp WaitAndDisableLCD
 ENDC
 
 ; the three file panels

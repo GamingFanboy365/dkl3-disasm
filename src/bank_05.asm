@@ -918,7 +918,7 @@ RunStaffRoll_JP:
 	jr z, .l40e8_jpproto
 	call BlankPalettesGBC
 	call SilenceSound
-	jp UnusedLcdOff
+	jp WaitAndDisableLCD
 .l416b_jpproto:
 	call ClearOamBuffer
 	call UpdateSound
@@ -1142,7 +1142,7 @@ RunCastRoll_JP:
 	jr z, .l4275_jpproto
 	call BlankPalettesGBC
 	call SilenceSound
-	jp UnusedLcdOff
+	jp WaitAndDisableLCD
 .l42f8_jpproto:
 	call ClearOamBuffer
 	call UpdateSound
@@ -5416,7 +5416,7 @@ IF !_JP
 	xor a, a
 	call DisableLCD
 ELIF _JP
-	call UnusedLcdOff
+	call WaitAndDisableLCD
 ENDC
 	ldh a, [hShopNoSkip]
 	cp a, $0c
@@ -6196,7 +6196,7 @@ ELIF _JPPROTO
 	xor a, a
 	jp DisableLCD
 ELIF _JP
-	jp UnusedLcdOff
+	jp WaitAndDisableLCD
 ENDC
 
 ; B as Squitter spawns object $1E every $22 frames
@@ -6512,7 +6512,7 @@ IF !_JP
 	xor a, a
 	jp DisableLCD
 ELIF _JP
-	jp UnusedLcdOff
+	jp WaitAndDisableLCD
 ENDC
 
 ; frames per time-bar step for worlds 0-6: FA F0 DC C8 AF AF AF
@@ -7314,7 +7314,7 @@ ELIF _JPPROTO
 	jp DisableLCD
 ELIF _JP
 	call BlankPalettesGBC
-	jp UnusedLcdOff
+	jp WaitAndDisableLCD
 ENDC
 
 ; returns b=0 when Start is pressed, $FF for any other button
@@ -7412,7 +7412,7 @@ ENDC
 IF !_JP
 	call DisableLCD
 ELIF _JP
-	call UnusedLcdOff
+	call WaitAndDisableLCD
 ENDC
 	xor a, a
 	pop bc

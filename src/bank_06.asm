@@ -335,8 +335,8 @@ Tiles_Koin_11:
 Tiles_Koin_12:
 	asset "Tiles_Koin_12"
 
-UnreferencedSpriteTiles_06:
-	asset "UnreferencedSpriteTiles_06"
+Tiles_UnusedKoinTumble:
+	asset "Tiles_UnusedKoinTumble"
 
 Sprite_BoosterBarrel:
 	db 4 ; frames

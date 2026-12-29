@@ -132,7 +132,7 @@ ShowGBCOnlyScreen:
 	dec d
 	jr nz, .l6c9a_jp
 	ld sp, wDFFF
-	call UnusedLcdOff
+	call WaitAndDisableLCD
 	ld hl, rLCDC
 	set 0, [hl]
 	res 1, [hl]
@@ -249,14 +249,14 @@ TitleScreen_GBC:
 	ld hl, rLCDC
 	res 1, [hl]
 	set 2, [hl]
-	jp UnusedLcdOff
+	jp WaitAndDisableLCD
 .l6dba_jp:
 	call SilenceSound
 	call BlankPalettesGBC
 	ld hl, rLCDC
 	res 1, [hl]
 	set 2, [hl]
-	call UnusedLcdOff
+	call WaitAndDisableLCD
 	ld a, $04
 	ld [hFFAA], a
 	xor a, a

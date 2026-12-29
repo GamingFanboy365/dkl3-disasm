@@ -343,8 +343,16 @@ Tiles_CoinOutlines_0:
 Tiles_CoinOutlines_1:
 	asset "Tiles_CoinOutlines_1"
 
-UnreferencedSpriteTiles_0c:
-	asset "UnreferencedSpriteTiles_0c"
+Sprite_UnusedChequeredFlag:
+	db 1 ; frames
+	sprite_frame 6, Tiles_UnusedChequeredFlag_0
+	db -23, -11,  16, 0,  -17, 5,  2, 8,  0, 8,  16, -10
+
+SpritePadding_0c_9:
+	leftover $0010
+
+Tiles_UnusedChequeredFlag_0:
+	asset "Tiles_UnusedChequeredFlag_0"
 
 Sprite_Bristles:
 	db 12 ; frames
@@ -376,7 +384,7 @@ Sprite_Bristles:
 	db -22, -16,  16, 0,  -20, 5,  16, 0,  16, 0,  -23, 8
 	db 16, 0,  -12, 8
 
-SpritePadding_0c_9:
+SpritePadding_0c_10:
 	leftover $0007
 
 Tiles_Bristles_10:
