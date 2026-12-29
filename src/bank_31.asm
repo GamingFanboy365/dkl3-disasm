@@ -1,0 +1,5 @@
+IF _JP
+
+SECTION "Bank 31", ROMX[$4000], BANK[$31]
+	ds 16384, $00
+ENDC

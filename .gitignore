@@ -1,0 +1,6 @@
+build/
+baseroms/
+*.gb
+*.gbc
+*.sav
+__pycache__/
