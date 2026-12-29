@@ -34,7 +34,7 @@ Sprite_Kiddy60:
 	db -23, -14,  16, 1,  -16, 7,  16, 1,  -22, 2,  0, 8
 
 SpritePadding_0f:
-	baserom $0009
+	leftover $0009
 
 Tiles_Kiddy60_0:
 	asset "Tiles_Kiddy60_0"
@@ -114,7 +114,7 @@ Sprite_Enguarde:
 	db -16, -14,  16, 0,  -11, 7,  -5, 8,  16, -1
 
 SpritePadding_0f_2:
-	baserom $0011
+	leftover $0011
 
 Tiles_Enguarde_0:
 	asset "Tiles_Enguarde_0"
@@ -192,7 +192,7 @@ Sprite_Kiddy5C:
 	db -16, 6,  10, 2,  22, -4,  -38, 10
 
 SpritePadding_0f_3:
-	baserom $0003
+	leftover $0003
 
 Tiles_Kiddy5C_1:
 	asset "Tiles_Kiddy5C_1"
@@ -234,7 +234,7 @@ Sprite_UnusedMarkedBarrels:
 	db -25, -12,  -1, 8,  1, 8,  16, -16,  -1, 8,  1, 8
 
 SpritePadding_0f_4:
-	baserom $0005
+	leftover $0005
 
 Tiles_UnusedMarkedBarrels_0:
 	asset "Tiles_UnusedMarkedBarrels_0"
@@ -270,7 +270,7 @@ Sprite_UnusedParrot:
 	db -27, -12,  4, 4,  16, 0,  -16, 8,  16, -1,  -12, 9
 
 SpritePadding_0f_5:
-	baserom $000d
+	leftover $000d
 
 Tiles_UnusedParrot_0:
 	asset "Tiles_UnusedParrot_0"
@@ -330,7 +330,7 @@ Sprite_GoalFlag:
 	db 16, 0,  16, 0,  -35, 5
 
 SpritePadding_0f_6:
-	baserom $0009
+	leftover $0009
 
 Tiles_GoalFlag_4:
 	asset "Tiles_GoalFlag_4"
@@ -383,7 +383,7 @@ Sprite_Kaos:
 	db 0, 0
 
 SpritePadding_0f_7:
-	baserom $0002
+	leftover $0002
 
 Sprite_KaosFlame:
 	db 4 ; frames
@@ -408,7 +408,7 @@ Sprite_KaosBar:
 	db -1, 0
 
 SpritePadding_0f_8:
-	baserom $0019
+	leftover $0019
 
 Tiles_Kaos_0:
 	asset "Tiles_Kaos_0"
@@ -439,7 +439,7 @@ Tiles_BaronKRoolenstein_6:
 IF !_JP
 
 Padding_0f:
-	baserom_rest
+	leftover $0040
 ELIF _JP
 
 Padding_0f:

@@ -1371,7 +1371,7 @@ WorldToScreenCoords:
 	sub a, $28
 	ld d, a
 	ret
-IF _US || _PROTO
+IF !_JP
 
 ; loads the title screen and its music, runs the input loop
 TitleScreen:
@@ -1510,11 +1510,17 @@ StartTitleDemo:
 
 ; level ids 0e 17 23 02
 DemoLevels:
-	db $0e, $17, $23, $02
+	db LEVEL_JETTY_JITTERS
+	db LEVEL_RICKETY_RAPIDS
+	db LEVEL_WHIPLASH_DASH
+	db LEVEL_DEEP_REEF_GRIEF
 
 ; 4 big-endian pointers into bank $14: 73ba 74da 7707 77ab
 DemoRecordingPointers:
-	db $73, $ba, $74, $da, $77, $07, $77, $ab
+	dwbe DemoInput0
+	dwbe DemoInput1
+	dwbe DemoInput2
+	dwbe DemoInput3
 
 ; stores every d-pad/Select press in the $D100 ring; Right alone submits the code
 TitleLogInput:
@@ -1578,454 +1584,19 @@ CheckCheatCode:
 
 ; count, presses (1 Right, 2 Left, 4 Up, 8 Down), flag: Up Up Down Left, flag 1
 CheatCode_CardGame:
-	db $04, $04, $04, $08, $02, $01
+	title_code $01,  PAD_UP, PAD_UP, PAD_DOWN, PAD_LEFT
 
 ; Down Down Up Left, flag 2
 CheatCode_FiftyLives:
-	db $04, $08, $08, $04, $02, $02
+	title_code $02,  PAD_DOWN, PAD_DOWN, PAD_UP, PAD_LEFT
 
 ; Up Down Left Left Down Up, flag 4
 CheatCode_UnlockLevels:
-	db $06, $04, $08, $02, $02, $08, $04, $04
+	title_code $04,  PAD_UP, PAD_DOWN, PAD_LEFT, PAD_LEFT, PAD_DOWN, PAD_UP
 
 ; 08 04 08 02 04 08 02 05: not read by any code
 CheatCodeRemnant_Unused:
 	db $08, $04, $08, $02, $04, $08, $02, $05
-ELIF _REVA
-
-; loads the title screen and its music, runs the input loop
-TitleScreen:
-	ld hl, rLCDC
-	set 0, [hl]
-	res 1, [hl]
-	xor a, a
-	ldh [rSCX], a
-	ldh [rSCY], a
-	ldh [hDemoActive], a
-	ldh [hTimeAttack], a
-	ldh [hFFF9], a
-	ldh [hShopNoSkip], a
-	ld a, $ff
-	ld [wDEA1], a
-	ld de, $9000
-	ld hl, TitleScreenTiles
-	ld a, $14
-	call DecompressTiles
-	call ClearTilemaps
-	ld hl, wC000
-	ld d, $14
-	call ClearMemory8
-	ld bc, TitleScreenTilemap
-	ld hl, $9800
-	ld a, $1b
-	call DecompressTilemap
-	call SetSgbTitle
-	call BlankPalettes
-	ld hl, rLCDC
-	set 1, [hl]
-	res 2, [hl]
-	res 5, [hl]
-	call EnableLCD
-	ld a, $1a
-	ld [wTemp], a
-	ld a, $02
-	call PlayMusic
-
-; A, B or Start leaves; wTemp0 counts $1A ticks of 64 frames before a demo starts
-TitleScreenLoop:
-	ld b, $00
-	call WaitForScanline
-	call UpdateFadeIn
-	call ReadJoypad
-	call TitleLogInput
-	call UpdateSound
-	call PlayQueuedSfx
-	ld b, $90
-	call WaitForScanline
-	call hFF80
-	ld b, $24
-	call SetOBP0
-	ld hl, wDE9E
-	inc [hl]
-	ld a, [hl]
-	and a, $3f
-	jr nz, .l40db
-	ld a, [wTemp]
-	dec a
-	ld [wTemp], a
-	jr z, StartTitleDemo
-.l40db:
-	ld a, [wDEA2]
-	and a, $0b
-	jr z, TitleScreenLoop
-	di
-	call DisableVBlankInterrupt
-	call DisableStatInterrupt
-	ei
-	call SilenceSound
-	ld hl, rLCDC
-	res 1, [hl]
-	set 2, [hl]
-	call FadeToWhite
-	xor a, a
-	jp DisableLCD
-
-; title timeout: resets counters, picks demo hTitleInputCount & 3 and plays it
-StartTitleDemo:
-	call SilenceSound
-	ld hl, rLCDC
-	res 1, [hl]
-	set 2, [hl]
-	call FadeToWhite
-	xor a, a
-	call DisableLCD
-	ld a, $04
-	ldh [hFFAA], a
-	xor a, a
-	ldh [hFFAB], a
-	ldh [hFFB3], a
-	ldh [hFFA9], a
-	ldh [hFFAD], a
-	ldh [hDemoButtons], a
-	dec a
-	ldh [hCheckpointLevel], a
-	ldh [hDemoActive], a
-	ld hl, hShopNoSkip
-	ld a, [hl]
-	and a, $03
-	inc [hl]
-	ld e, a
-	ld hl, DemoLevels
-	add a, l
-	ld l, a
-	ld a, h
-	adc a, $00
-	ld h, a
-	ld a, [hl]
-	ldh [hFFA6], a
-	ld a, e
-	sla a
-	ld hl, DemoRecordingPointers
-	add a, l
-	ld l, a
-	ld a, h
-	adc a, $00
-	ld h, a
-	ld a, [hl+]
-	ld e, [hl]
-	ld d, a
-	ld hl, hDemoPointer
-	ld a, d
-	ld [hl+], a
-	ld [hl], e
-	ld a, $01
-	ldh [hDemoFrames], a
-	xor a, a
-	ldh [hFFAC], a
-	xor a, a
-	ld [wDE9E], a
-	ld [wGfxPhase], a
-	call FarPlayLevel
-	jp TitleScreen
-
-; level ids 0e 17 23 02
-DemoLevels:
-	db $0e, $17, $23, $02
-
-DemoRecordingPointers:
-	db $73, $59, $74, $79, $76, $a6, $77, $4a
-
-; stores every d-pad/Select press in the $D100 ring; Right alone submits the code
-TitleLogInput:
-	ld a, [wDEA2]
-	and a, a
-	ret z
-	swap a
-	cp a, $01
-	jr z, CheckAllCheatCodes
-	res 0, a
-	and a, a
-	ret z
-	ld b, a
-	ld hl, wTitleInputRing
-	ldh a, [hShopNoSkip]
-	ld l, a
-	inc a
-	ldh [hShopNoSkip], a
-	ld [hl], b
-	ret
-
-; tests the three title codes in turn
-CheckAllCheatCodes:
-	ld hl, wTitleInputRing
-	ld bc, CheatCode_CardGame
-	call CheckCheatCode
-	ld bc, CheatCode_FiftyLives
-	call CheckCheatCode
-	ld bc, CheatCode_UnlockLevels
-
-; bc -> count, presses, flag; on a match with the last presses ORs the flag into hCheatFlags and plays sound 4
-CheckCheatCode:
-	ld a, [bc]
-	inc bc
-	ld d, a
-	ld e, a
-	ldh a, [hShopNoSkip]
-	sub a, d
-	ld l, a
-.l419e:
-	ld a, [bc]
-	inc bc
-	cp a, [hl]
-	jr nz, .l41a4
-	dec e
-.l41a4:
-	inc l
-	dec d
-	jr nz, .l419e
-	ld a, e
-	and a, a
-	ret nz
-	ld a, [bc]
-	ld b, a
-	ldh a, [hFFF9]
-	or a, b
-	ldh [hFFF9], a
-	ld a, $04
-	ld [wSfxRequest1], a
-	ret
-
-; count, presses (1 Right, 2 Left, 4 Up, 8 Down), flag: Up Up Down Left, flag 1
-CheatCode_CardGame:
-	db $04, $04, $04, $08, $02, $01
-
-; Down Down Up Left, flag 2
-CheatCode_FiftyLives:
-	db $04, $08, $08, $04, $02, $02
-
-; Up Down Left Left Down Up, flag 4
-CheatCode_UnlockLevels:
-	db $06, $04, $08, $02, $02, $08, $04, $04
-
-; 08 04 08 02 04 08 02 05: not read by any code
-CheatCodeRemnant_Unused:
-	db $08, $04, $08, $02, $04, $08, $02, $05
-ELIF _JPPROTO
-
-; loads the title screen and its music, runs the input loop
-TitleScreen:
-	ld hl, rLCDC
-	set 0, [hl]
-	res 1, [hl]
-	xor a, a
-	ldh [rSCX], a
-	ldh [rSCY], a
-	ldh [hDemoActive], a
-	ldh [hTimeAttack], a
-	ldh [hFFF9], a
-	ldh [hShopNoSkip], a
-	ld a, $ff
-	ld [wDEA1], a
-	ld de, $9000
-	ld hl, TitleScreenTiles
-	ld a, $14
-	call DecompressTiles
-	call ClearTilemaps
-	ld hl, wC000
-	ld d, $14
-	call ClearMemory8
-	ld bc, TitleScreenTilemap
-	ld hl, $9800
-	ld a, $1b
-	call DecompressTilemap
-	call SetSgbTitle
-	call BlankPalettes
-	ld hl, rLCDC
-	set 1, [hl]
-	res 2, [hl]
-	res 5, [hl]
-	call EnableLCD
-	ld a, $1a
-	ld [wTemp], a
-	ld a, $02
-	call PlayMusic
-
-; A, B or Start leaves; wTemp0 counts $1A ticks of 64 frames before a demo starts
-TitleScreenLoop:
-	ld b, $00
-	call WaitForScanline
-	call UpdateFadeIn
-	call ReadJoypad
-	call TitleLogInput
-	call UpdateSound
-	call PlayQueuedSfx
-	ld b, $90
-	call WaitForScanline
-	call hFF80
-	ld b, $24
-	call SetOBP0
-	ld hl, wDE9E
-	inc [hl]
-	ld a, [hl]
-	and a, $3f
-	jr nz, .l40db
-	ld a, [wTemp]
-	dec a
-	ld [wTemp], a
-	jr z, StartTitleDemo
-.l40db:
-	ld a, [wDEA2]
-	and a, $0b
-	jr z, TitleScreenLoop
-	di
-	call DisableVBlankInterrupt
-	call DisableStatInterrupt
-	ei
-	call SilenceSound
-	ld hl, rLCDC
-	res 1, [hl]
-	set 2, [hl]
-	call FadeToWhite
-	xor a, a
-	jp DisableLCD
-
-; title timeout: resets counters, picks demo hTitleInputCount & 3 and plays it
-StartTitleDemo:
-	call SilenceSound
-	ld hl, rLCDC
-	res 1, [hl]
-	set 2, [hl]
-	call FadeToWhite
-	xor a, a
-	call DisableLCD
-	ld a, $04
-	ldh [hFFAA], a
-	xor a, a
-	ldh [hFFAB], a
-	ldh [hFFB3], a
-	ldh [hFFA9], a
-	ldh [hFFAD], a
-	ldh [hDemoButtons], a
-	dec a
-	ldh [hCheckpointLevel], a
-	ldh [hDemoActive], a
-	ld hl, hShopNoSkip
-	ld a, [hl]
-	and a, $03
-	inc [hl]
-	ld e, a
-	ld hl, DemoLevels
-	add a, l
-	ld l, a
-	ld a, h
-	adc a, $00
-	ld h, a
-	ld a, [hl]
-	ldh [hFFA6], a
-	ld a, e
-	sla a
-	ld hl, TitleDemoInputs_JPProto
-	add a, l
-	ld l, a
-	ld a, h
-	adc a, $00
-	ld h, a
-	ld a, [hl+]
-	ld e, [hl]
-	ld d, a
-	ld hl, hDemoPointer
-	ld a, d
-	ld [hl+], a
-	ld [hl], e
-	ld a, $01
-	ldh [hDemoFrames], a
-	xor a, a
-	ldh [hFFAC], a
-	xor a, a
-	ld [wDE9E], a
-	ld [wGfxPhase], a
-	call FarPlayLevel
-	jp TitleScreen
-
-; level ids 0e 17 23 02
-DemoLevels:
-	db $0e, $17, $23, $02
-
-; US 05:4161; prototype only, the final build has its table at 23:6e2a
-TitleDemoInputs_JPProto:
-	db $73, $5d, $74, $7d, $76, $aa, $77, $4e
-
-; stores every d-pad/Select press in the $D100 ring; Right alone submits the code
-TitleLogInput:
-	ld a, [wDEA2]
-	and a, a
-	ret z
-	swap a
-	cp a, $01
-	jr z, CheckAllCheatCodes
-	res 0, a
-	and a, a
-	ret z
-	ld b, a
-	ld hl, wTitleInputRing
-	ldh a, [hShopNoSkip]
-	ld l, a
-	inc a
-	ldh [hShopNoSkip], a
-	ld [hl], b
-	ret
-
-; tests the three title codes in turn
-CheckAllCheatCodes:
-	ld hl, wTitleInputRing
-	ld bc, CheatCode_CardGame
-	call CheckCheatCode
-	ld bc, CheatCode_FiftyLives
-	call CheckCheatCode
-	ld bc, CheatCode_UnlockLevels_JPProto
-
-; bc -> count, presses, flag; on a match with the last presses ORs the flag into hCheatFlags and plays sound 4
-CheckCheatCode:
-	ld a, [bc]
-	inc bc
-	ld d, a
-	ld e, a
-	ldh a, [hShopNoSkip]
-	sub a, d
-	ld l, a
-.l419e:
-	ld a, [bc]
-	inc bc
-	cp a, [hl]
-	jr nz, .l41a4
-	dec e
-.l41a4:
-	inc l
-	dec d
-	jr nz, .l419e
-	ld a, e
-	and a, a
-	ret nz
-	ld a, [bc]
-	ld b, a
-	ldh a, [hFFF9]
-	or a, b
-	ldh [hFFF9], a
-	ld a, $04
-	ld [wSfxRequest1], a
-	ret
-
-; count, presses (1 Right, 2 Left, 4 Up, 8 Down), flag: Up Up Down Left, flag 1
-CheatCode_CardGame:
-	db $04, $04, $04, $08, $02, $01
-
-; Down Down Up Left, flag 2
-CheatCode_FiftyLives:
-	db $04, $08, $08, $04, $02, $02
-
-; US 05:41c4
-CheatCode_UnlockLevels_JPProto:
-	db $06, $04, $08, $02, $02, $08, $04, $04, $08, $04, $08, $02, $04, $08, $02, $05
 ENDC
 
 ; updates hLevelFlags on a finished level (bit 6 all bonuses, bit 7 finishing Kong) and writes them to SRAM $A31C+level; for bosses also flags the world
@@ -5951,7 +5522,18 @@ TimeAttackCursorAddr:
 
 ; level id for each course line
 TimeAttackLevels:
-	db $0d, $04, $0a, $07, $00, $11, $14, $1f, $17, $18, $1c, $23
+	db LEVEL_FORD_KNOCKS
+	db LEVEL_LIFTSHAFT_LOTTERY
+	db LEVEL_POLAR_PITFALLS
+	db LEVEL_RIVERBANK_RIOT
+	db LEVEL_SEABED_SHANTY
+	db LEVEL_SIMIAN_SHIMMY
+	db LEVEL_CLIFFTOP_CRITTERS
+	db LEVEL_BAZUKA_BOMBARD
+	db LEVEL_RICKETY_RAPIDS
+	db LEVEL_STALAGMITE_FRIGHTS
+	db LEVEL_TROPICAL_TIGHTROPES
+	db LEVEL_WHIPLASH_DASH
 IF _ENGLISH
 
 ; course names, best times, last time and beaten marks
@@ -7413,8 +6995,7 @@ Text_Copyright2:
 
 ; two 2bpp tiles copied to $8BD0
 CopyrightGlyphTiles:
-	db $1f, $1f, $09, $0f, $09, $0d, $09, $0d, $09, $0d, $09, $0d, $1f, $1f, $00, $0f
-	db $f0, $f0, $20, $f8, $20, $b0, $20, $b0, $20, $b0, $20, $b0, $f0, $f0, $00, $f8
+	asset "CopyrightGlyphTiles"
 
 ; FIND THE TOKEN / COLLECT THE STARS / BASH THE BADDIES by stage type; warps return at once
 BonusStageIntroScreen:
@@ -7491,8 +7072,7 @@ Text_Copyright2:
 
 ; two 2bpp tiles copied to $8BD0
 CopyrightGlyphTiles:
-	db $1f, $1f, $09, $0f, $09, $0d, $09, $0d, $09, $0d, $09, $0d, $1f, $1f, $00, $0f
-	db $f0, $f0, $20, $f8, $20, $b0, $20, $b0, $20, $b0, $20, $b0, $f0, $f0, $00, $f8
+	asset "CopyrightGlyphTiles"
 
 ; FIND THE TOKEN / COLLECT THE STARS / BASH THE BADDIES by stage type; warps return at once
 BonusStageIntroScreen:
@@ -8542,53 +8122,148 @@ CreditsSetDelay:
 
 ; records: column, text, $FF, delay; $FE, delay = pause and next character; $FF = end. Line wait is delay*8+7 ticks
 StaffRollScript:
-	baserom $0303
+	credits_line 2, " ", 0
+	credits_line 2, "GAME DEVELOPMENT", 0
+	credits_line 2, "----------------", 1
+	credits_line 2, "PROGRAMMER", 0
+	credits_line 2, "----------", 1
+	credits_line 2, "I.MANDERS", 3
+	credits_line 2, "GAME DESIGNERS", 0
+	credits_line 2, "--------------", 1
+	credits_line 2, "G.RICHARDS", 0
+	credits_line 2, "H.WARD", 3
+	credits_line 2, "GRAPHICS", 0
+	credits_line 2, "--------", 1
+	credits_line 2, "K.WOOD", 3
+	credits_line 2, "MUSIC AND SOUND", 0
+	credits_line 2, "---------------", 1
+	credits_line 2, "E.FISCHER", 3
+	credits_line 2, "GAME STORY", 0
+	credits_line 2, "----------", 1
+	credits_line 2, "L.LOVEDAY", 3
+	credits_line 2, "TESTING RARE UK", 0
+	credits_line 2, "---------------", 0
+	credits_line 2, "M.PENNY", 0
+	credits_line 2, "G.JONES", 0
+	credits_line 2, "J.WILLIAMS", 0
+	credits_line 2, "D.WONG", 0
+	credits_line 2, "G.HOOD", 3
+	credits_line 2, "TESTING NOA", 0
+	credits_line 2, "-----------", 1
+	credits_line 2, "M.KELBAUGH", 0
+	credits_line 2, "S.OSBORNE", 0
+	credits_line 2, "T.BECHTEL", 0
+	credits_line 2, "K.BUCHANAN", 0
+	credits_line 2, "C.NEEDHAM", 0
+	credits_line 2, "B.SMITH", 0
+	credits_line 2, "D.BRIDGHAM", 0
+	credits_line 2, "R.JOHNSON", 0
+	credits_line 2, "T.HERTZOG", 0
+	credits_line 2, "C.DOLAN", 0
+	credits_line 2, "M.FORREST", 0
+	credits_line 2, "S.HOSIER", 0
+	credits_line 2, "A.MYERS", 0
+	credits_line 2, "C.PHILLIPS", 0
+	credits_line 2, "E.RIDGEWAY", 3
+	credits_line 2, "SPECIAL THANKS", 0
+	credits_line 2, "--------------", 1
+	credits_line 2, "P.MACHACEK", 0
+	credits_line 2, "R.HARRISON", 0
+	credits_line 2, "C.TILLEY", 0
+	credits_line 2, "S.FARMER", 0
+	credits_line 2, "T.STAMPER", 0
+	credits_line 2, "C.STAMPER", 0
+	credits_line 2, "J.HOCHBERG", 0
+	credits_line 2, "M.ARAKAWA", 0
+	credits_line 2, "H.LINCOLN", 0
+	credits_line 2, "K.LOBB", 0
+	credits_line 2, "A.WILLIAMS", 17
+	credits_line 4, "PRESENTED BY", 0
+	credits_line 6, "NINTENDO", 17
+	credits_line 5, "PRODUCED BY", 0
+	credits_line 8, "RARE", 17
+	credits_line 5, "THE END ?", 20
+	credits_end
 
 ; same format; $FE advances the animated character
 CastRollScript:
-	db $02, $54, $48, $45, $20, $43, $41, $53, $54, $ff
-	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $ff, $14, $02, $42, $41, $44
-	db "DIES", $ff
-	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $ff, $14, $02, $53, $4e, $45, $45
-	db $4b, $ff
-	db $0a, $fe, $0a, $02, $52, $45, $4b, $4f, $49, $4c, $ff
-	db $0a, $fe, $0a, $02, $42, $55, $5a, $5a, $ff
-	db $0a, $fe, $0a, $02, $4e, $49, $4b, $4e, $41, $4b, $ff
-	db $0a, $fe, $0a, $02, $4b, $52, $49, $4d, $50, $ff
-	db $0a, $fe, $0a, $02, $53, $4b, $49, $44, $44, $41, $ff
-	db $0a, $fe, $0a, $02, $4b, $4f, $42, $42, $4c, $45, $ff
-	db $0a, $fe, $0a, $02, $4b, $4f, $43, $4f, $ff
-	db $0a, $fe, $0a, $02, $42, $4f, $4f, $54, $59, $20, $42, $49, $52, $44, $ff
-	db $0a, $fe, $0a, $02, $4b, $52, $55, $53, $48, $41, $ff
-	db $0a, $fe, $0a, $02, $4b, $55, $43, $48, $55, $4b, $41, $ff
-	db $0a, $fe, $0a, $02, $42, $4f, $55, $4e, $54, $59, $20, $42, $41, $53, $53, $ff
-	db $0a, $fe, $0a, $02, $4c, $55, $52, $43, $48, $49, $4e, $ff
-	db $0a, $fe, $0a, $02, $42, $41, $5a, $5a, $41, $ff
-	db $0a, $fe, $0a, $02, $4b, $4c, $41, $53, $50, $ff
-	db $0a, $fe, $0a, $02, $42, $52, $49, $53, $54, $4c, $45, $53, $ff
-	db $0a, $fe, $0a, $02, $4e, $49, $44, $ff
-	db $0a, $fe, $0a, $02, $4b, $52, $55, $4d, $50, $4c, $45, $ff
-	db $0a, $fe, $0a, $02, $4c, $45, $4d, $47, $55, $49, $4e, $ff
-	db $0a, $fe, $0a, $02, $4d, $49, $4e, $4b, $59, $ff
-	db $0a, $fe, $0a, $02, $4b, $4f, $50, $54, $45, $52, $ff
-	db $0a, $fe, $0a, $02, $42, $41, $5a, $55, $4b, $41, $ff
-	db $0a, $fe, $0a, $02, $4b, $41, $52, $42, $49, $4e, $45, $ff
-	db $0a, $fe, $14, $02, $42, $4f, $53, $53, $45, $53, $ff
-	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $ff, $14, $02, $42, $41, $52, $42, $4f
-	db $53, $ff
-	db $0a, $fe, $0a, $02, $42, $4c, $45, $41, $4b, $ff
-	db $0a, $fe, $0a, $02, $41, $52, $49, $43, $48, $ff
-	db $0a, $fe, $0a, $02, $4b, $41, $4f, $53, $ff
-	db $0a, $fe, $0a, $02, $4b, $2e, $52, $4f, $4f, $4c, $ff
-	db $0a, $fe, $14, $02, $47, $4f, $4f, $44, $49, $45, $53, $ff
-	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $ff, $14, $02, $57, $52, $49, $4e
-	db "KLY", $ff
-	db $0a, $fe, $0a, $02, $42, $45, $41, $52, $ff
-	db $0a, $fe, $0a, $02, $45, $4c, $4c, $49, $45, $ff
-	db $0a, $fe, $0a, $02, $45, $4e, $47, $55, $41, $52, $44, $45, $ff
-	db $0a, $fe, $0a, $02, $53, $51, $55, $49, $54, $54, $45, $52, $ff
-	db $0a, $fe, $0a, $02, $53, $51, $55, $41, $57, $4b, $53, $ff
-	db $0a, $fe, $0a, $ff
+	credits_line 2, "THE CAST", 0
+	credits_line 2, "--------", 20
+	credits_line 2, "BADDIES", 0
+	credits_line 2, "-------", 20
+	credits_line 2, "SNEEK", 10
+	credits_actor 10
+	credits_line 2, "REKOIL", 10
+	credits_actor 10
+	credits_line 2, "BUZZ", 10
+	credits_actor 10
+	credits_line 2, "NIKNAK", 10
+	credits_actor 10
+	credits_line 2, "KRIMP", 10
+	credits_actor 10
+	credits_line 2, "SKIDDA", 10
+	credits_actor 10
+	credits_line 2, "KOBBLE", 10
+	credits_actor 10
+	credits_line 2, "KOCO", 10
+	credits_actor 10
+	credits_line 2, "BOOTY BIRD", 10
+	credits_actor 10
+	credits_line 2, "KRUSHA", 10
+	credits_actor 10
+	credits_line 2, "KUCHUKA", 10
+	credits_actor 10
+	credits_line 2, "BOUNTY BASS", 10
+	credits_actor 10
+	credits_line 2, "LURCHIN", 10
+	credits_actor 10
+	credits_line 2, "BAZZA", 10
+	credits_actor 10
+	credits_line 2, "KLASP", 10
+	credits_actor 10
+	credits_line 2, "BRISTLES", 10
+	credits_actor 10
+	credits_line 2, "NID", 10
+	credits_actor 10
+	credits_line 2, "KRUMPLE", 10
+	credits_actor 10
+	credits_line 2, "LEMGUIN", 10
+	credits_actor 10
+	credits_line 2, "MINKY", 10
+	credits_actor 10
+	credits_line 2, "KOPTER", 10
+	credits_actor 10
+	credits_line 2, "BAZUKA", 10
+	credits_actor 10
+	credits_line 2, "KARBINE", 10
+	credits_actor 20
+	credits_line 2, "BOSSES", 0
+	credits_line 2, "------", 20
+	credits_line 2, "BARBOS", 10
+	credits_actor 10
+	credits_line 2, "BLEAK", 10
+	credits_actor 10
+	credits_line 2, "ARICH", 10
+	credits_actor 10
+	credits_line 2, "KAOS", 10
+	credits_actor 10
+	credits_line 2, "K.ROOL", 10
+	credits_actor 20
+	credits_line 2, "GOODIES", 0
+	credits_line 2, "-------", 20
+	credits_line 2, "WRINKLY", 10
+	credits_actor 10
+	credits_line 2, "BEAR", 10
+	credits_actor 10
+	credits_line 2, "ELLIE", 10
+	credits_actor 10
+	credits_line 2, "ENGUARDE", 10
+	credits_actor 10
+	credits_line 2, "SQUITTER", 10
+	credits_actor 10
+	credits_line 2, "SQUAWKS", 10
+	credits_actor 10
+	credits_end
 ELIF _REVA
 
 ; per-world map tile animation, a table of seven routines
@@ -9233,53 +8908,148 @@ CreditsSetDelay:
 
 ; records: column, text, $FF, delay; $FE, delay = pause and next character; $FF = end. Line wait is delay*8+7 ticks
 StaffRollScript:
-	baserom $0303
+	credits_line 2, " ", 0
+	credits_line 2, "GAME DEVELOPMENT", 0
+	credits_line 2, "----------------", 1
+	credits_line 2, "PROGRAMMER", 0
+	credits_line 2, "----------", 1
+	credits_line 2, "I.MANDERS", 3
+	credits_line 2, "GAME DESIGNERS", 0
+	credits_line 2, "--------------", 1
+	credits_line 2, "G.RICHARDS", 0
+	credits_line 2, "H.WARD", 3
+	credits_line 2, "GRAPHICS", 0
+	credits_line 2, "--------", 1
+	credits_line 2, "K.WOOD", 3
+	credits_line 2, "MUSIC AND SOUND", 0
+	credits_line 2, "---------------", 1
+	credits_line 2, "E.FISCHER", 3
+	credits_line 2, "GAME STORY", 0
+	credits_line 2, "----------", 1
+	credits_line 2, "L.LOVEDAY", 3
+	credits_line 2, "TESTING RARE UK", 0
+	credits_line 2, "---------------", 0
+	credits_line 2, "M.PENNY", 0
+	credits_line 2, "G.JONES", 0
+	credits_line 2, "J.WILLIAMS", 0
+	credits_line 2, "D.WONG", 0
+	credits_line 2, "G.HOOD", 3
+	credits_line 2, "TESTING NOA", 0
+	credits_line 2, "-----------", 1
+	credits_line 2, "M.KELBAUGH", 0
+	credits_line 2, "S.OSBORNE", 0
+	credits_line 2, "T.BECHTEL", 0
+	credits_line 2, "K.BUCHANAN", 0
+	credits_line 2, "C.NEEDHAM", 0
+	credits_line 2, "B.SMITH", 0
+	credits_line 2, "D.BRIDGHAM", 0
+	credits_line 2, "R.JOHNSON", 0
+	credits_line 2, "T.HERTZOG", 0
+	credits_line 2, "C.DOLAN", 0
+	credits_line 2, "M.FORREST", 0
+	credits_line 2, "S.HOSIER", 0
+	credits_line 2, "A.MYERS", 0
+	credits_line 2, "C.PHILLIPS", 0
+	credits_line 2, "E.RIDGEWAY", 3
+	credits_line 2, "SPECIAL THANKS", 0
+	credits_line 2, "--------------", 1
+	credits_line 2, "P.MACHACEK", 0
+	credits_line 2, "R.HARRISON", 0
+	credits_line 2, "C.TILLEY", 0
+	credits_line 2, "S.FARMER", 0
+	credits_line 2, "T.STAMPER", 0
+	credits_line 2, "C.STAMPER", 0
+	credits_line 2, "J.HOCHBERG", 0
+	credits_line 2, "M.ARAKAWA", 0
+	credits_line 2, "H.LINCOLN", 0
+	credits_line 2, "K.LOBB", 0
+	credits_line 2, "A.WILLIAMS", 17
+	credits_line 4, "PRESENTED BY", 0
+	credits_line 6, "NINTENDO", 17
+	credits_line 5, "PRODUCED BY", 0
+	credits_line 8, "RARE", 17
+	credits_line 5, "THE END ?", 20
+	credits_end
 
 ; same format; $FE advances the animated character
 CastRollScript:
-	db $02, $54, $48, $45, $20, $43, $41, $53, $54, $ff
-	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $ff, $14, $02, $42, $41, $44
-	db "DIES", $ff
-	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $ff, $14, $02, $53, $4e, $45, $45
-	db $4b, $ff
-	db $0a, $fe, $0a, $02, $52, $45, $4b, $4f, $49, $4c, $ff
-	db $0a, $fe, $0a, $02, $42, $55, $5a, $5a, $ff
-	db $0a, $fe, $0a, $02, $4e, $49, $4b, $4e, $41, $4b, $ff
-	db $0a, $fe, $0a, $02, $4b, $52, $49, $4d, $50, $ff
-	db $0a, $fe, $0a, $02, $53, $4b, $49, $44, $44, $41, $ff
-	db $0a, $fe, $0a, $02, $4b, $4f, $42, $42, $4c, $45, $ff
-	db $0a, $fe, $0a, $02, $4b, $4f, $43, $4f, $ff
-	db $0a, $fe, $0a, $02, $42, $4f, $4f, $54, $59, $20, $42, $49, $52, $44, $ff
-	db $0a, $fe, $0a, $02, $4b, $52, $55, $53, $48, $41, $ff
-	db $0a, $fe, $0a, $02, $4b, $55, $43, $48, $55, $4b, $41, $ff
-	db $0a, $fe, $0a, $02, $42, $4f, $55, $4e, $54, $59, $20, $42, $41, $53, $53, $ff
-	db $0a, $fe, $0a, $02, $4c, $55, $52, $43, $48, $49, $4e, $ff
-	db $0a, $fe, $0a, $02, $42, $41, $5a, $5a, $41, $ff
-	db $0a, $fe, $0a, $02, $4b, $4c, $41, $53, $50, $ff
-	db $0a, $fe, $0a, $02, $42, $52, $49, $53, $54, $4c, $45, $53, $ff
-	db $0a, $fe, $0a, $02, $4e, $49, $44, $ff
-	db $0a, $fe, $0a, $02, $4b, $52, $55, $4d, $50, $4c, $45, $ff
-	db $0a, $fe, $0a, $02, $4c, $45, $4d, $47, $55, $49, $4e, $ff
-	db $0a, $fe, $0a, $02, $4d, $49, $4e, $4b, $59, $ff
-	db $0a, $fe, $0a, $02, $4b, $4f, $50, $54, $45, $52, $ff
-	db $0a, $fe, $0a, $02, $42, $41, $5a, $55, $4b, $41, $ff
-	db $0a, $fe, $0a, $02, $4b, $41, $52, $42, $49, $4e, $45, $ff
-	db $0a, $fe, $14, $02, $42, $4f, $53, $53, $45, $53, $ff
-	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $ff, $14, $02, $42, $41, $52, $42, $4f
-	db $53, $ff
-	db $0a, $fe, $0a, $02, $42, $4c, $45, $41, $4b, $ff
-	db $0a, $fe, $0a, $02, $41, $52, $49, $43, $48, $ff
-	db $0a, $fe, $0a, $02, $4b, $41, $4f, $53, $ff
-	db $0a, $fe, $0a, $02, $4b, $2e, $52, $4f, $4f, $4c, $ff
-	db $0a, $fe, $14, $02, $47, $4f, $4f, $44, $49, $45, $53, $ff
-	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $ff, $14, $02, $57, $52, $49, $4e
-	db "KLY", $ff
-	db $0a, $fe, $0a, $02, $42, $45, $41, $52, $ff
-	db $0a, $fe, $0a, $02, $45, $4c, $4c, $49, $45, $ff
-	db $0a, $fe, $0a, $02, $45, $4e, $47, $55, $41, $52, $44, $45, $ff
-	db $0a, $fe, $0a, $02, $53, $51, $55, $49, $54, $54, $45, $52, $ff
-	db $0a, $fe, $0a, $02, $53, $51, $55, $41, $57, $4b, $53, $ff
-	db $0a, $fe, $0a, $ff
+	credits_line 2, "THE CAST", 0
+	credits_line 2, "--------", 20
+	credits_line 2, "BADDIES", 0
+	credits_line 2, "-------", 20
+	credits_line 2, "SNEEK", 10
+	credits_actor 10
+	credits_line 2, "REKOIL", 10
+	credits_actor 10
+	credits_line 2, "BUZZ", 10
+	credits_actor 10
+	credits_line 2, "NIKNAK", 10
+	credits_actor 10
+	credits_line 2, "KRIMP", 10
+	credits_actor 10
+	credits_line 2, "SKIDDA", 10
+	credits_actor 10
+	credits_line 2, "KOBBLE", 10
+	credits_actor 10
+	credits_line 2, "KOCO", 10
+	credits_actor 10
+	credits_line 2, "BOOTY BIRD", 10
+	credits_actor 10
+	credits_line 2, "KRUSHA", 10
+	credits_actor 10
+	credits_line 2, "KUCHUKA", 10
+	credits_actor 10
+	credits_line 2, "BOUNTY BASS", 10
+	credits_actor 10
+	credits_line 2, "LURCHIN", 10
+	credits_actor 10
+	credits_line 2, "BAZZA", 10
+	credits_actor 10
+	credits_line 2, "KLASP", 10
+	credits_actor 10
+	credits_line 2, "BRISTLES", 10
+	credits_actor 10
+	credits_line 2, "NID", 10
+	credits_actor 10
+	credits_line 2, "KRUMPLE", 10
+	credits_actor 10
+	credits_line 2, "LEMGUIN", 10
+	credits_actor 10
+	credits_line 2, "MINKY", 10
+	credits_actor 10
+	credits_line 2, "KOPTER", 10
+	credits_actor 10
+	credits_line 2, "BAZUKA", 10
+	credits_actor 10
+	credits_line 2, "KARBINE", 10
+	credits_actor 20
+	credits_line 2, "BOSSES", 0
+	credits_line 2, "------", 20
+	credits_line 2, "BARBOS", 10
+	credits_actor 10
+	credits_line 2, "BLEAK", 10
+	credits_actor 10
+	credits_line 2, "ARICH", 10
+	credits_actor 10
+	credits_line 2, "KAOS", 10
+	credits_actor 10
+	credits_line 2, "K.ROOL", 10
+	credits_actor 20
+	credits_line 2, "GOODIES", 0
+	credits_line 2, "-------", 20
+	credits_line 2, "WRINKLY", 10
+	credits_actor 10
+	credits_line 2, "BEAR", 10
+	credits_actor 10
+	credits_line 2, "ELLIE", 10
+	credits_actor 10
+	credits_line 2, "ENGUARDE", 10
+	credits_actor 10
+	credits_line 2, "SQUITTER", 10
+	credits_actor 10
+	credits_line 2, "SQUAWKS", 10
+	credits_actor 10
+	credits_end
 ELIF _PROTO
 
 ; per-world map tile animation, a table of seven routines
@@ -9924,53 +9694,148 @@ CreditsSetDelay:
 
 ; records: column, text, $FF, delay; $FE, delay = pause and next character; $FF = end. Line wait is delay*8+7 ticks
 StaffRollScript:
-	baserom $0303
+	credits_line 2, " ", 0
+	credits_line 2, "GAME DEVELOPMENT", 0
+	credits_line 2, "----------------", 1
+	credits_line 2, "PROGRAMMER", 0
+	credits_line 2, "----------", 1
+	credits_line 2, "I.MANDERS", 3
+	credits_line 2, "GAME DESIGNERS", 0
+	credits_line 2, "--------------", 1
+	credits_line 2, "G.RICHARDS", 0
+	credits_line 2, "H.WARD", 3
+	credits_line 2, "GRAPHICS", 0
+	credits_line 2, "--------", 1
+	credits_line 2, "K.WOOD", 3
+	credits_line 2, "MUSIC AND SOUND", 0
+	credits_line 2, "---------------", 1
+	credits_line 2, "E.FISCHER", 3
+	credits_line 2, "GAME STORY", 0
+	credits_line 2, "----------", 1
+	credits_line 2, "L.LOVEDAY", 3
+	credits_line 2, "TESTING RARE UK", 0
+	credits_line 2, "---------------", 0
+	credits_line 2, "M.PENNY", 0
+	credits_line 2, "G.JONES", 0
+	credits_line 2, "J.WILLIAMS", 0
+	credits_line 2, "D.WONG", 0
+	credits_line 2, "G.HOOD", 3
+	credits_line 2, "TESTING NOA", 0
+	credits_line 2, "-----------", 1
+	credits_line 2, "M.KELBAUGH", 0
+	credits_line 2, "S.OSBORNE", 0
+	credits_line 2, "T.BECHTEL", 0
+	credits_line 2, "K.BUCHANAN", 0
+	credits_line 2, "C.NEEDHAM", 0
+	credits_line 2, "B.SMITH", 0
+	credits_line 2, "D.BRIDGHAM", 0
+	credits_line 2, "R.JOHNSON", 0
+	credits_line 2, "T.HERTZOG", 0
+	credits_line 2, "C.DOLAN", 0
+	credits_line 2, "M.FORREST", 0
+	credits_line 2, "S.HOSIER", 0
+	credits_line 2, "A.MYERS", 0
+	credits_line 2, "C.PHILLIPS", 0
+	credits_line 2, "E.RIDGEWAY", 3
+	credits_line 2, "SPECIAL THANKS", 0
+	credits_line 2, "--------------", 1
+	credits_line 2, "P.MACHACEK", 0
+	credits_line 2, "R.HARRISON", 0
+	credits_line 2, "C.TILLEY", 0
+	credits_line 2, "S.FARMER", 0
+	credits_line 2, "T.STAMPER", 0
+	credits_line 2, "C.STAMPER", 0
+	credits_line 2, "J.HOCHBERG", 0
+	credits_line 2, "M.ARAKAWA", 0
+	credits_line 2, "H.LINCOLN", 0
+	credits_line 2, "K.LOBB", 0
+	credits_line 2, "A.WILLIAMS", 17
+	credits_line 4, "PRESENTED BY", 0
+	credits_line 6, "NINTENDO", 17
+	credits_line 5, "PRODUCED BY", 0
+	credits_line 8, "RARE", 17
+	credits_line 5, "THE END ?", 20
+	credits_end
 
 ; same format; $FE advances the animated character
 CastRollScript:
-	db $02, $54, $48, $45, $20, $43, $41, $53, $54, $ff
-	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $ff, $14, $02, $42, $41, $44
-	db "DIES", $ff
-	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $ff, $14, $02, $53, $4e, $45, $45
-	db $4b, $ff
-	db $0a, $fe, $0a, $02, $52, $45, $4b, $4f, $49, $4c, $ff
-	db $0a, $fe, $0a, $02, $42, $55, $5a, $5a, $ff
-	db $0a, $fe, $0a, $02, $4e, $49, $4b, $4e, $41, $4b, $ff
-	db $0a, $fe, $0a, $02, $4b, $52, $49, $4d, $50, $ff
-	db $0a, $fe, $0a, $02, $53, $4b, $49, $44, $44, $41, $ff
-	db $0a, $fe, $0a, $02, $4b, $4f, $42, $42, $4c, $45, $ff
-	db $0a, $fe, $0a, $02, $4b, $4f, $43, $4f, $ff
-	db $0a, $fe, $0a, $02, $42, $4f, $4f, $54, $59, $20, $42, $49, $52, $44, $ff
-	db $0a, $fe, $0a, $02, $4b, $52, $55, $53, $48, $41, $ff
-	db $0a, $fe, $0a, $02, $4b, $55, $43, $48, $55, $4b, $41, $ff
-	db $0a, $fe, $0a, $02, $42, $4f, $55, $4e, $54, $59, $20, $42, $41, $53, $53, $ff
-	db $0a, $fe, $0a, $02, $4c, $55, $52, $43, $48, $49, $4e, $ff
-	db $0a, $fe, $0a, $02, $42, $41, $5a, $5a, $41, $ff
-	db $0a, $fe, $0a, $02, $4b, $4c, $41, $53, $50, $ff
-	db $0a, $fe, $0a, $02, $42, $52, $49, $53, $54, $4c, $45, $53, $ff
-	db $0a, $fe, $0a, $02, $4e, $49, $44, $ff
-	db $0a, $fe, $0a, $02, $4b, $52, $55, $4d, $50, $4c, $45, $ff
-	db $0a, $fe, $0a, $02, $4c, $45, $4d, $47, $55, $49, $4e, $ff
-	db $0a, $fe, $0a, $02, $4d, $49, $4e, $4b, $59, $ff
-	db $0a, $fe, $0a, $02, $4b, $4f, $50, $54, $45, $52, $ff
-	db $0a, $fe, $0a, $02, $42, $41, $5a, $55, $4b, $41, $ff
-	db $0a, $fe, $0a, $02, $4b, $41, $52, $42, $49, $4e, $45, $ff
-	db $0a, $fe, $14, $02, $42, $4f, $53, $53, $45, $53, $ff
-	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $ff, $14, $02, $42, $41, $52, $42, $4f
-	db $53, $ff
-	db $0a, $fe, $0a, $02, $42, $4c, $45, $41, $4b, $ff
-	db $0a, $fe, $0a, $02, $41, $52, $49, $43, $48, $ff
-	db $0a, $fe, $0a, $02, $4b, $41, $4f, $53, $ff
-	db $0a, $fe, $0a, $02, $4b, $52, $4f, $4f, $4c, $ff
-	db $0a, $fe, $14, $02, $47, $4f, $4f, $44, $49, $45, $53, $ff
-	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $ff, $14, $02, $57, $52, $49, $4e
-	db "KLY", $ff
-	db $0a, $fe, $0a, $02, $42, $45, $41, $52, $ff
-	db $0a, $fe, $0a, $02, $45, $4c, $4c, $49, $45, $ff
-	db $0a, $fe, $0a, $02, $45, $4e, $47, $55, $41, $52, $44, $45, $ff
-	db $0a, $fe, $0a, $02, $53, $51, $55, $49, $54, $54, $45, $52, $ff
-	db $0a, $fe, $0a, $02, $53, $51, $55, $41, $57, $4b, $53, $ff
-	db $0a, $fe, $0a, $ff
+	credits_line 2, "THE CAST", 0
+	credits_line 2, "--------", 20
+	credits_line 2, "BADDIES", 0
+	credits_line 2, "-------", 20
+	credits_line 2, "SNEEK", 10
+	credits_actor 10
+	credits_line 2, "REKOIL", 10
+	credits_actor 10
+	credits_line 2, "BUZZ", 10
+	credits_actor 10
+	credits_line 2, "NIKNAK", 10
+	credits_actor 10
+	credits_line 2, "KRIMP", 10
+	credits_actor 10
+	credits_line 2, "SKIDDA", 10
+	credits_actor 10
+	credits_line 2, "KOBBLE", 10
+	credits_actor 10
+	credits_line 2, "KOCO", 10
+	credits_actor 10
+	credits_line 2, "BOOTY BIRD", 10
+	credits_actor 10
+	credits_line 2, "KRUSHA", 10
+	credits_actor 10
+	credits_line 2, "KUCHUKA", 10
+	credits_actor 10
+	credits_line 2, "BOUNTY BASS", 10
+	credits_actor 10
+	credits_line 2, "LURCHIN", 10
+	credits_actor 10
+	credits_line 2, "BAZZA", 10
+	credits_actor 10
+	credits_line 2, "KLASP", 10
+	credits_actor 10
+	credits_line 2, "BRISTLES", 10
+	credits_actor 10
+	credits_line 2, "NID", 10
+	credits_actor 10
+	credits_line 2, "KRUMPLE", 10
+	credits_actor 10
+	credits_line 2, "LEMGUIN", 10
+	credits_actor 10
+	credits_line 2, "MINKY", 10
+	credits_actor 10
+	credits_line 2, "KOPTER", 10
+	credits_actor 10
+	credits_line 2, "BAZUKA", 10
+	credits_actor 10
+	credits_line 2, "KARBINE", 10
+	credits_actor 20
+	credits_line 2, "BOSSES", 0
+	credits_line 2, "------", 20
+	credits_line 2, "BARBOS", 10
+	credits_actor 10
+	credits_line 2, "BLEAK", 10
+	credits_actor 10
+	credits_line 2, "ARICH", 10
+	credits_actor 10
+	credits_line 2, "KAOS", 10
+	credits_actor 10
+	credits_line 2, "KROOL", 10
+	credits_actor 20
+	credits_line 2, "GOODIES", 0
+	credits_line 2, "-------", 20
+	credits_line 2, "WRINKLY", 10
+	credits_actor 10
+	credits_line 2, "BEAR", 10
+	credits_actor 10
+	credits_line 2, "ELLIE", 10
+	credits_actor 10
+	credits_line 2, "ENGUARDE", 10
+	credits_actor 10
+	credits_line 2, "SQUITTER", 10
+	credits_actor 10
+	credits_line 2, "SQUAWKS", 10
+	credits_actor 10
+	credits_end
 ENDC
 
 ; object $52
@@ -11834,13 +11699,13 @@ BarbosScript:
 
 ; animation script (sprite $1E)
 BarbosIdleAnim:
-	anim_sprite $1e
+	anim_sprite SPR_BARBOS
 	frame 0, 3
 	anim_end
 
 ; animation script
 BarbosSpinAnim:
-	anim_sprite $1e
+	anim_sprite SPR_BARBOS
 	anim_setloop $03
 
 BarbosSpinAnim_Loop:
@@ -11888,7 +11753,7 @@ BarbosHurtAnim_Loop:
 
 ; animation script
 BarbosDefeatAnim:
-	anim_sprite $1e
+	anim_sprite SPR_BARBOS
 	anim_velocity $0a, $00
 	frame 1, 5
 	frame 2, 5
@@ -12667,19 +12532,24 @@ SetObjectCollisionType:
 	or a, b
 	ld [hl], a
 	ret
-IF _ENGLISH
+IF _US || _REVA
 
 ; unused tail of the bank: memory residue, no structure and no reference
 Bank05Padding_2:
-	baserom_rest
+	leftover $0123
+ELIF _PROTO
+
+; unused tail of the bank: memory residue, no structure and no reference
+Bank05Padding_2:
+	leftover $014c
 ELIF _JPPROTO
 
 Bank05Padding:
-	baserom $0001
+	leftover $0001
 
 ; unused tail of the bank: memory residue, no structure and no reference
 Bank05Padding_2:
-	baserom_rest
+	leftover $03d7
 ELIF _JP
 
 ; zero fill

@@ -1,5 +1,4 @@
 SECTION "Bank 1f", ROMX[$4000], BANK[$1f]
-IF _ENGLISH
 
 ; bank number byte ($1f)
 BankNumber1f:
@@ -7,23 +6,155 @@ BankNumber1f:
 
 ; 88 entries x 4 bytes, object types $00-$57: VRAM allocation class passed to 00:26a0 (0,1,2,4), index into the routine table 03:4001 (3-byte pointers), initial value copied to object fields +$1e/+$1f, 
 ObjectDefinitions:
-	baserom $0160
+	object_def 0, OBJTYPE_SNEEK, OBJTYPE_SNEEK ; OBJ_UNUSED_00
+	object_def 2, OBJTYPE_SNEEK, OBJTYPE_SNEEK ; OBJ_SNEEK
+	object_def 2, OBJTYPE_REKOIL, OBJTYPE_REKOIL ; OBJ_REKOIL
+	object_def 2, OBJTYPE_BUZZ, OBJTYPE_BUZZ ; OBJ_BUZZ
+	object_def 2, OBJTYPE_BUZZ_VERTICAL, OBJTYPE_BUZZ_VERTICAL ; OBJ_BUZZ_VERTICAL
+	object_def 2, OBJTYPE_NIKNAK, OBJTYPE_NIKNAK ; OBJ_NIKNAK
+	object_def 2, OBJTYPE_KRIMP, OBJTYPE_KRIMP ; OBJ_KRIMP
+	object_def 2, OBJTYPE_SKIDDA, OBJTYPE_SKIDDA ; OBJ_SKIDDA
+	object_def 2, OBJTYPE_KONG_LETTER, OBJTYPE_KONG_LETTER ; OBJ_KONG_LETTER
+	object_def 1, OBJTYPE_EXTRA_LIFE_BALLOON, OBJTYPE_EXTRA_LIFE_BALLOON ; OBJ_EXTRA_LIFE_BALLOON
+	object_def 2, OBJTYPE_BANANA_BUNCH, OBJTYPE_BANANA_BUNCH ; OBJ_BANANA_BUNCH
+	object_def 2, OBJTYPE_BONUS_BARREL, OBJTYPE_BONUS_BARREL ; OBJ_BONUS_BARREL
+	object_def 2, OBJTYPE_STAR_BARREL, OBJTYPE_STAR_BARREL ; OBJ_STAR_BARREL
+	object_def 2, OBJTYPE_DK_BARREL, OBJTYPE_DK_BARREL ; OBJ_DK_BARREL
+	object_def 2, OBJTYPE_WOODEN_BARREL, OBJTYPE_WOODEN_BARREL ; OBJ_WOODEN_BARREL
+	object_def 2, OBJTYPE_DEFEATED_KONG, OBJTYPE_DEFEATED_KONG ; OBJ_DEFEATED_KONG
+	object_def 2, OBJTYPE_BONUS_STAGE_COIN, OBJTYPE_BONUS_STAGE_COIN ; OBJ_BONUS_STAGE_COIN
+	object_def 2, OBJTYPE_BONUS_STAGE_COIN, OBJTYPE_BONUS_STAGE_COIN ; OBJ_BONUS_STAGE_COIN_2
+	object_def 2, OBJTYPE_BONUS_STAGE_COIN, OBJTYPE_BONUS_STAGE_COIN ; OBJ_BONUS_STAGE_COIN_3
+	object_def 2, OBJTYPE_WATER_SPLASH, OBJTYPE_WATER_SPLASH ; OBJ_WATER_SPLASH
+	object_def 2, OBJTYPE_KOBBLE, OBJTYPE_KOBBLE ; OBJ_KOBBLE
+	object_def 1, OBJTYPE_COIN, OBJTYPE_COIN ; OBJ_COIN
+	object_def 1, OBJTYPE_KOCO, OBJTYPE_KOCO ; OBJ_KOCO
+	object_def 1, OBJTYPE_KOCO_VERTICAL, OBJTYPE_KOCO_VERTICAL ; OBJ_KOCO_VERTICAL
+	object_def 2, OBJTYPE_BOOTY_BIRD, OBJTYPE_BOOTY_BIRD ; OBJ_BOOTY_BIRD
+	object_def 2, OBJTYPE_BOOTY_BIRD_WALKER, OBJTYPE_BOOTY_BIRD_WALKER ; OBJ_BOOTY_BIRD_WALKER
+	object_def 2, OBJTYPE_KRUSHA, OBJTYPE_KRUSHA ; OBJ_KRUSHA
+	object_def 2, OBJTYPE_BARREL_CANNON, OBJTYPE_BARREL_CANNON ; OBJ_BARREL_CANNON
+	object_def 2, OBJTYPE_STEEL_KEG, OBJTYPE_STEEL_KEG ; OBJ_STEEL_KEG
+	object_def 2, OBJTYPE_ANIMAL_BARREL, OBJTYPE_ANIMAL_BARREL ; OBJ_ANIMAL_BARREL
+	object_def 1, OBJTYPE_SQUITTER_WEB, OBJTYPE_SQUITTER_WEB ; OBJ_SQUITTER_WEB
+	object_def 1, OBJTYPE_NO_ANIMAL_SIGN, OBJTYPE_NO_ANIMAL_SIGN ; OBJ_NO_ANIMAL_SIGN
+	object_def 2, OBJTYPE_MILL_PLATFORM, OBJTYPE_MILL_PLATFORM ; OBJ_MILL_PLATFORM
+	object_def 2, OBJTYPE_BOUNTY_BASS, OBJTYPE_BOUNTY_BASS ; OBJ_BOUNTY_BASS
+	object_def 2, OBJTYPE_GOAL_FLAG, OBJTYPE_GOAL_FLAG ; OBJ_GOAL_FLAG
+	object_def 2, OBJTYPE_BAZZA, OBJTYPE_BAZZA ; OBJ_BAZZA
+	object_def 1, OBJTYPE_EXIT_TRIGGER, OBJTYPE_EXIT_TRIGGER ; OBJ_EXIT_TRIGGER
+	object_def 2, OBJTYPE_LURCHIN, OBJTYPE_LURCHIN ; OBJ_LURCHIN
+	object_def 1, OBJTYPE_BAZZA_SPAWNER, OBJTYPE_BAZZA_SPAWNER ; OBJ_BAZZA_SPAWNER
+	object_def 2, OBJTYPE_COIN, OBJTYPE_COIN ; OBJ_COIN_2
+	object_def 2, OBJTYPE_KLASP, OBJTYPE_KLASP ; OBJ_KLASP
+	object_def 2, OBJTYPE_BRISTLES, OBJTYPE_BRISTLES ; OBJ_BRISTLES
+	object_def 1, OBJTYPE_SQUAWKS_EGG, OBJTYPE_SQUAWKS_EGG ; OBJ_SQUAWKS_EGG
+	object_def 2, OBJTYPE_NID, OBJTYPE_NID ; OBJ_NID
+	object_def 2, OBJTYPE_KRUMPLE, OBJTYPE_KRUMPLE ; OBJ_KRUMPLE
+	object_def 2, OBJTYPE_KLASP_2, OBJTYPE_KLASP_2 ; OBJ_KLASP_2
+	object_def 1, OBJTYPE_INVISIBLE_NO_ANIMAL_SIGN, OBJTYPE_INVISIBLE_NO_ANIMAL_SIGN ; OBJ_INVISIBLE_NO_ANIMAL_SIGN
+	object_def 2, OBJTYPE_LEMGUIN, OBJTYPE_LEMGUIN ; OBJ_LEMGUIN
+	object_def 1, OBJTYPE_LEMGUIN_SPAWNER, OBJTYPE_LEMGUIN_SPAWNER ; OBJ_LEMGUIN_SPAWNER
+	object_def 2, OBJTYPE_TOBOGGAN_RIDER, OBJTYPE_TOBOGGAN_RIDER ; OBJ_TOBOGGAN_RIDER
+	object_def 2, OBJTYPE_TOBOGGAN, OBJTYPE_TOBOGGAN ; OBJ_TOBOGGAN
+	object_def 2, OBJTYPE_KOIN, OBJTYPE_KOIN ; OBJ_KOIN
+	object_def 1, OBJTYPE_MINKY, OBJTYPE_MINKY ; OBJ_MINKY
+	object_def 2, OBJTYPE_VERTICAL_MOVER, OBJTYPE_VERTICAL_MOVER ; OBJ_VERTICAL_MOVER
+	object_def 2, OBJTYPE_MINKY_ACORN, OBJTYPE_MINKY_ACORN ; OBJ_MINKY_ACORN
+	object_def 2, OBJTYPE_CRUMBLING_PLATFORM, OBJTYPE_CRUMBLING_PLATFORM ; OBJ_CRUMBLING_PLATFORM
+	object_def 1, OBJTYPE_BARBOS_HOMING_LURCHIN, OBJTYPE_BARBOS_HOMING_LURCHIN ; OBJ_BARBOS_HOMING_LURCHIN
+	object_def 2, OBJTYPE_BOOSTER_BARREL, OBJTYPE_BOOSTER_BARREL ; OBJ_BOOSTER_BARREL
+	object_def 2, OBJTYPE_STEERABLE_BARREL, OBJTYPE_STEERABLE_BARREL ; OBJ_STEERABLE_BARREL
+	object_def 2, OBJTYPE_KOPTER, OBJTYPE_KOPTER ; OBJ_KOPTER
+	object_def 4, OBJTYPE_BARBOS, OBJTYPE_BARBOS ; OBJ_BARBOS
+	object_def 2, OBJTYPE_KUCHUKA, OBJTYPE_KUCHUKA ; OBJ_KUCHUKA
+	object_def 1, OBJTYPE_KUCHUKA_BOMB, OBJTYPE_KUCHUKA_BOMB ; OBJ_KUCHUKA_BOMB
+	object_def 2, OBJTYPE_BAZUKA, OBJTYPE_BAZUKA ; OBJ_BAZUKA
+	object_def 2, OBJTYPE_BLINKING_BARREL_CANNON, OBJTYPE_BLINKING_BARREL_CANNON ; OBJ_BLINKING_BARREL_CANNON
+	object_def 2, OBJTYPE_BAZUKA_BARREL, OBJTYPE_BAZUKA_BARREL ; OBJ_BAZUKA_BARREL
+	object_def 2, OBJTYPE_WRINKLY, OBJTYPE_WRINKLY ; OBJ_WRINKLY
+	object_def 1, OBJTYPE_FILE_SELECT_CURSOR, OBJTYPE_FILE_SELECT_CURSOR ; OBJ_FILE_SELECT_CURSOR
+	object_def 1, OBJTYPE_ELLIE_WATER_SHOT, OBJTYPE_ELLIE_WATER_SHOT ; OBJ_ELLIE_WATER_SHOT
+	object_def 1, OBJTYPE_KARBINE, OBJTYPE_KARBINE ; OBJ_KARBINE
+	object_def 1, OBJTYPE_KARBINE_FOLLOWER, OBJTYPE_KARBINE_FOLLOWER ; OBJ_KARBINE_FOLLOWER
+	object_def 2, OBJTYPE_KARBINE_FIREBALL, OBJTYPE_KARBINE_FIREBALL ; OBJ_KARBINE_FIREBALL
+	object_def 2, OBJTYPE_BEAR, OBJTYPE_BEAR ; OBJ_BEAR
+	object_def 2, OBJTYPE_IDLE_DIXIE, OBJTYPE_IDLE_DIXIE ; OBJ_IDLE_DIXIE
+	object_def 2, OBJTYPE_REWARD_ITEM, OBJTYPE_REWARD_ITEM ; OBJ_REWARD_ITEM
+	object_def 4, OBJTYPE_ARICH, OBJTYPE_ARICH ; OBJ_ARICH
+	object_def 1, OBJTYPE_ARICH_SHOT, OBJTYPE_ARICH_SHOT ; OBJ_ARICH_SHOT
+	object_def 4, OBJTYPE_KAOS, OBJTYPE_KAOS ; OBJ_KAOS
+	object_def 2, OBJTYPE_KAOS_FLAME, OBJTYPE_KAOS_FLAME ; OBJ_KAOS_FLAME
+	object_def 2, OBJTYPE_KAOS_BAR, OBJTYPE_KAOS_BAR ; OBJ_KAOS_BAR
+	object_def 4, OBJTYPE_BLEAK, OBJTYPE_BLEAK ; OBJ_BLEAK
+	object_def 2, OBJTYPE_BLEAK_SNOWBALL, OBJTYPE_BLEAK_SNOWBALL ; OBJ_BLEAK_SNOWBALL
+	object_def 4, OBJTYPE_K_ROOL, OBJTYPE_K_ROOL ; OBJ_K_ROOL
+	object_def 2, OBJTYPE_K_ROOL_LIGHTNING, OBJTYPE_K_ROOL_LIGHTNING ; OBJ_K_ROOL_LIGHTNING
+	object_def 4, OBJTYPE_CAST_MEMBER, OBJTYPE_CAST_MEMBER ; OBJ_CAST_MEMBER
+	object_def 1, OBJTYPE_K_ROOL_BOMB, OBJTYPE_K_ROOL_BOMB ; OBJ_K_ROOL_BOMB
+	object_def 4, OBJTYPE_BARON_K_ROOLENSTEIN, OBJTYPE_BARON_K_ROOLENSTEIN ; OBJ_BARON_K_ROOLENSTEIN
+	object_def 1, OBJTYPE_BARBOS_LURCHIN_SHOT, OBJTYPE_BARBOS_LURCHIN_SHOT ; OBJ_BARBOS_LURCHIN_SHOT
+IF _ENGLISH
 
 ; unreferenced filler that aligns the slope tables to $4200; random bytes that differ in every build
 Bank1fPageAlignGarbage:
-	baserom $009f
+	leftover $009f
+ELIF _JPPROTO
+
+; unreferenced filler that aligns the slope tables to $4200; random bytes that differ in every build
+Bank1fPageAlign:
+	leftover $009f
+ELIF _JP
+
+; zero fill
+Bank1fPageAlign:
+	ds 159, $00
+ENDC
 
 ; 8 rows x 16 bytes: surface height per pixel column of a sloped tile. Row = collision byte bits 5-7, column = X&15 (mirrored when flag bit 0 is set) (00:2c8f, 00:2cdd)
 SlopeHeightTables:
-	baserom $0080
+	db  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4 ; FLAT
+	db  1,  1,  1,  1,  2,  2,  2,  2,  3,  3,  3,  3,  4,  4,  4,  4 ; SLOPE_1_4
+	db  1,  1,  2,  2,  3,  3,  4,  4,  5,  5,  6,  6,  7,  7,  8,  8 ; SLOPE_1_2
+	db  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15, 16 ; SLOPE_1_1
+	db  2,  3,  5,  6,  8,  9, 11, 12, 14, 15, 17, 18, 20, 21, 23, 24 ; SLOPE_3_2
+	db  2,  4,  6,  8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32 ; SLOPE_2_1
+	db  4,  8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64 ; SLOPE_4_1
+	db 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32 ; WALL
 
 ; 64 pairs (cos, sin), amplitude 255, covering 0 to 90 degrees; no code reads it
 UnusedCosSinTable:
-	baserom $0080
+	db 255,   0,  254,   6,  254,  12,  254,  18 ; 0.0-4.2 degrees
+	db 253,  24,  253,  31,  252,  37,  251,  43 ; 5.6-9.8 degrees
+	db 250,  49,  248,  55,  247,  61,  245,  68 ; 11.2-15.5 degrees
+	db 244,  74,  242,  79,  240,  85,  237,  91 ; 16.9-21.1 degrees
+	db 235,  97,  233, 103,  230, 109,  227, 114 ; 22.5-26.7 degrees
+	db 224, 120,  221, 125,  218, 131,  215, 136 ; 28.1-32.3 degrees
+	db 212, 141,  208, 146,  204, 151,  201, 156 ; 33.8-38.0 degrees
+	db 197, 161,  193, 166,  188, 171,  184, 175 ; 39.4-43.6 degrees
+	db 180, 180,  175, 184,  171, 188,  166, 193 ; 45.0-49.2 degrees
+	db 161, 197,  156, 201,  151, 204,  146, 208 ; 50.6-54.8 degrees
+	db 141, 212,  136, 215,  131, 218,  125, 221 ; 56.2-60.5 degrees
+	db 120, 224,  114, 227,  109, 230,  103, 233 ; 61.9-66.1 degrees
+	db  97, 235,   91, 237,   85, 240,   79, 242 ; 67.5-71.7 degrees
+	db  74, 244,   68, 245,   61, 247,   55, 248 ; 73.1-77.3 degrees
+	db  49, 250,   43, 251,   37, 252,   31, 253 ; 78.8-83.0 degrees
+	db  24, 253,   18, 254,   12, 254,    6, 254 ; 84.4-88.6 degrees
 
 ; 12 bytes, one per level tileset, stored in hFFE0: Y offset within the metatile for objects whose layout byte has no Y offset of its own (00:30be, 00:23b2)
 TilesetObjectYOffsets:
-	baserom $000c
+	db 0 ; Mill
+	db 12 ; Snow
+	db 12 ; Stilt
+	db 18 ; River
+	db 12 ; Coral
+	db 18 ; Tree
+	db 12 ; Cliff
+	db 12 ; Falls
+	db 12 ; Cave
+	db 12 ; Jungle
+	db 0 ; Machine
+	db 24 ; Tube
 
 ; uncompressed 2bpp; 8 tiles, 4 frames of a 2-tile water surface wave; no code reads them
 UnusedAnimTiles_Waves:
@@ -75,7 +206,7 @@ BananaTiles:
 
 ; 8 frames, 4 game frames each: tile number (even) with bit 0 = X flip
 CollectibleSpinFrames:
-	baserom $0008
+	db $78, $7a, $7c, $7e, $7f, $7d, $7b, $79
 
 ; uncompressed 2bpp; 4 tile pairs (8x16), replace the banana tiles at $8780 in Collect the Stars stages (00:31bb)
 BonusStarTiles:
@@ -84,503 +215,10 @@ BonusStarTiles:
 ; uncompressed 2bpp; 7 icons x 4 tiles (16x16), indexed by character $DF00 (0-6: Kiddy, Dixie, Ellie, Squawks, Enguarde, Squitter, and the unused Rattly), copied to $8e20 (05:46af)
 HudCharacterIconTiles:
 	asset "HudCharacterIconTiles"
-ELIF _JPPROTO
-
-; identical to US; bank number byte ($1f)
-BankNumber1f:
-	db BANK(@)
-
-; identical to US; 88 entries x 4 bytes, object types $00-$57: VRAM allocation class passed to 00:26a0 (0,1,2,4), index into the routine table 03:4001 (3-byte pointers), initial value copied to object f
-ObjectDefinitions:
-	db $00, $00, $00, $00, $02, $00, $00, $00, $02, $01, $01, $00, $02, $02, $02, $00
-	db $02, $03, $03, $00, $02, $04, $04, $00, $02, $05, $05, $00, $02, $06, $06, $00
-	db $02, $07, $07, $00, $01, $08, $08, $00, $02, $09, $09, $00, $02, $0a, $0a, $00
-	db $02, $0b, $0b, $00, $02, $0c, $0c, $00, $02, $0d, $0d, $00, $02, $0e, $0e, $00
-	db $02, $0f, $0f, $00, $02, $0f, $0f, $00, $02, $0f, $0f, $00, $02, $12, $12, $00
-	db $02, $13, $13, $00, $01, $14, $14, $00, $01, $15, $15, $00, $01, $16, $16, $00
-	db $02, $17, $17, $00, $02, $18, $18, $00, $02, $19, $19, $00, $02, $1a, $1a, $00
-	db $02, $1b, $1b, $00, $02, $1c, $1c, $00, $01, $1d, $1d, $00, $01, $1e, $1e, $00
-	db $02, $1f, $1f, $00, $02, $20, $20, $00, $02, $21, $21, $00, $02, $22, $22, $00
-	db $01, $23, $23, $00, $02, $24, $24, $00, $01, $25, $25, $00, $02, $14, $14, $00
-	db $02, $27, $27, $00, $02, $28, $28, $00, $01, $29, $29, $00, $02, $2a, $2a, $00
-	db $02, $2b, $2b, $00, $02, $2c, $2c, $00, $01, $2d, $2d, $00, $02, $2e, $2e, $00
-	db $01, $2f, $2f, $00, $02, $30, $30, $00, $02, $31, $31, $00, $02, $32, $32, $00
-	db $01, $33, $33, $00, $02, $34, $34, $00, $02, $35, $35, $00, $02, $36, $36, $00
-	db $01, $37, $37, $00, $02, $38, $38, $00, $02, $39, $39, $00, $02, $3a, $3a, $00
-	db $04, $3b, $3b, $00, $02, $3c, $3c, $00, $01, $3d, $3d, $00, $02, $3e, $3e, $00
-	db $02, $3f, $3f, $00, $02, $40, $40, $00, $02, $41, $41, $00, $01, $42, $42, $00
-	db $01, $43, $43, $00, $01, $44, $44, $00, $01, $45, $45, $00, $02, $46, $46, $00
-	db $02, $47, $47, $00, $02, $48, $48, $00, $02, $49, $49, $00, $04, $4a, $4a, $00
-	db $01, $4b, $4b, $00, $04, $4c, $4c, $00, $02, $4d, $4d, $00, $02, $4e, $4e, $00
-	db $04, $4f, $4f, $00, $02, $50, $50, $00, $04, $51, $51, $00, $02, $52, $52, $00
-	db $04, $53, $53, $00, $01, $54, $54, $00, $04, $55, $55, $00, $01, $56, $56, $00
-
-; unreferenced filler that aligns the slope tables to $4200; random bytes that differ in every build
-Bank1fPageAlign:
-	db $77, $66, $7f, $7c, $7f, $66, $77, $66, $77, $66, $33, $00, $3c, $3c, $7e, $66
-	db $76, $60, $3f, $3c, $3f, $06, $77, $66, $3e, $3c, $1e, $00, $7e, $7e, $7f, $7e
-	db $3f, $18, $1c, $18, $1c, $18, $1c, $18, $1c, $18, $0c, $00, $66, $66, $77, $66
-	db $77, $66, $77, $66, $77, $66, $77, $66, $3f, $3c, $1e, $00, $66, $66, $77, $66
-	db $77, $66, $77, $66, $3e, $3c, $3e, $3c, $1c, $18, $08, $00, $c6, $c6, $e7, $c6
-	db $e7, $c6, $ff, $d6, $ff, $fe, $ff, $ee, $ef, $c6, $67, $00, $66, $66, $77, $66
-	db $7f, $66, $3f, $3c, $7e, $7e, $7f, $66, $77, $66, $33, $00, $66, $66, $77, $66
-	db $3f, $3c, $3e, $3c, $1e, $18, $1c, $18, $1c, $18, $0c, $00, $7e, $7e, $7f, $7e
-	db $3f, $0c, $1e, $18, $3c, $30, $7e, $7e, $7f, $7e, $3f, $00, $3c, $3c, $7e, $66
-	db $77, $66, $77, $66, $77, $66, $77, $66, $3f, $3c, $3e, $00, $18, $18, $3c
-
-; identical to US; 8 rows x 16 bytes: surface height per pixel column of a sloped tile. Row = collision byte bits 5-7, column = X&15 (mirrored when flag bit 0 is set) (00:2c8f, 00:2cdd)
-SlopeHeightTables:
-	db $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04
-	db $01, $01, $01, $01, $02, $02, $02, $02, $03, $03, $03, $03, $04, $04, $04, $04
-	db $01, $01, $02, $02, $03, $03, $04, $04, $05, $05, $06, $06, $07, $07, $08, $08
-	db $01, $02, $03, $04, $05, $06, $07, $08, $09, $0a, $0b, $0c, $0d, $0e, $0f, $10
-	db $02, $03, $05, $06, $08, $09, $0b, $0c, $0e, $0f, $11, $12, $14, $15, $17, $18
-	db $02, $04, $06, $08, $0a, $0c, $0e, $10, $12, $14, $16, $18, $1a, $1c, $1e, $20
-	db $04, $08, $0c, $10, $14, $18, $1c, $20, $24, $28, $2c, $30, $34, $38, $3c, $40
-	db $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20
-
-; identical to US; 64 pairs (cos, sin), amplitude 255, covering 0 to 90 degrees; no code reads it
-UnusedCosSinTable:
-	db $ff, $00, $fe, $06, $fe, $0c, $fe, $12, $fd, $18, $fd, $1f, $fc, $25, $fb, $2b
-	db $fa, $31, $f8, $37, $f7, $3d, $f5, $44, $f4, $4a, $f2, $4f, $f0, $55, $ed, $5b
-	db $eb, $61, $e9, $67, $e6, $6d, $e3, $72, $e0, $78, $dd, $7d, $da, $83, $d7, $88
-	db $d4, $8d, $d0, $92, $cc, $97, $c9, $9c, $c5, $a1, $c1, $a6, $bc, $ab, $b8, $af
-	db $b4, $b4, $af, $b8, $ab, $bc, $a6, $c1, $a1, $c5, $9c, $c9, $97, $cc, $92, $d0
-	db $8d, $d4, $88, $d7, $83, $da, $7d, $dd, $78, $e0, $72, $e3, $6d, $e6, $67, $e9
-	db $61, $eb, $5b, $ed, $55, $f0, $4f, $f2, $4a, $f4, $44, $f5, $3d, $f7, $37, $f8
-	db $31, $fa, $2b, $fb, $25, $fc, $1f, $fd, $18, $fd, $12, $fe, $0c, $fe, $06, $fe
-
-; identical to US; 12 bytes, one per level tileset, stored in hFFE0: Y offset within the metatile for objects whose layout byte has no Y offset of its own (00:30be, 00:23b2)
-TilesetObjectYOffsets:
-	db $00, $0c, $0c, $12, $0c, $12, $0c, $0c, $0c, $0c, $00, $18
-
-; identical to US; uncompressed 2bpp; 8 tiles, 4 frames of a 2-tile water surface wave; no code reads them
-UnusedAnimTiles_Waves:
-	db $ff, $ff, $ff, $ff, $ff, $ff, $c3, $c3, $78, $78, $ff, $0f, $ff, $e0, $ff, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $c3, $c3, $78, $78, $ff, $0f, $ff, $e0, $ff, $ff
-	db $ff, $ff, $ff, $ff, $f8, $f8, $e6, $e6, $1f, $11, $ff, $cc, $ff, $3e, $ff, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $79, $79, $00, $00, $ff, $f3, $ff, $0c, $ff, $ff
-	db $ff, $ff, $fe, $fe, $f9, $f9, $67, $64, $0f, $0b, $ff, $e7, $ff, $1f, $ff, $ff
-	db $ff, $ff, $1f, $1f, $cf, $cf, $ce, $4e, $c1, $41, $ff, $79, $ff, $84, $ff, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $9e, $9e, $01, $01, $ff, $3c, $ff, $c3, $ff, $ff
-	db $ff, $ff, $ff, $ff, $8f, $8f, $67, $67, $f0, $10, $ff, $cf, $ff, $e0, $ff, $ff
-
-; identical to US; uncompressed 2bpp; 10 tiles: a 2-tile bubble or ripple that grows and breaks up (4 frames) plus 2 blank tiles; no code reads them
-UnusedAnimTiles_Ripple:
-	db $00, $ff, $00, $ff, $07, $f8, $38, $c7, $50, $af, $34, $cf, $0f, $f0, $01, $ff
-	db $00, $ff, $00, $ff, $e0, $1f, $dc, $e3, $6b, $f5, $0d, $f3, $f6, $0f, $f8, $ff
-	db $03, $fc, $0c, $f3, $12, $ef, $20, $df, $68, $9f, $36, $cf, $1f, $e0, $01, $ff
-	db $c0, $3f, $30, $cf, $e8, $f7, $34, $fb, $06, $f9, $0d, $f3, $fe, $07, $f8, $ff
-	db $24, $db, $08, $f7, $02, $ff, $a0, $5f, $48, $bf, $76, $8f, $9c, $63, $43, $bc
-	db $a4, $5b, $10, $ef, $e7, $f8, $32, $fd, $02, $fd, $05, $fb, $3e, $c1, $fa, $3d
-	db $40, $bf, $00, $ff, $06, $fb, $40, $ff, $01, $fe, $00, $ff, $00, $ff, $22, $df
-	db $50, $ef, $00, $ff
-	db $00, $ff, $01, $fe, $04, $ff, $20, $ff, $00, $ff, $04, $fb, $00, $ff, $00, $ff
-	db $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff
-	db $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff
-
-; identical to US; uncompressed 2bpp; 7 tiles; 4-tile window sliding by 1 tile per frame, copied to $95e0 in tileset 7 levels when bit 3 of the doubled frame counter is set (05:4740)
-WaterfallAnimTilesA:
-	db $fe, $ab, $fe, $ab, $fe, $ab, $fe, $ab, $b2, $ef, $aa, $f7, $aa, $f7, $aa, $f7
-	db $a2, $ff, $a2, $ff, $ba, $ef, $b2, $ef, $da, $af, $de, $ab, $de, $ab, $fe, $ab
-	db $fc, $ab, $fc, $ab, $fc, $ab, $fa, $ad, $7a, $ad, $3a, $ed, $ba, $6d, $b8, $6f
-	db $b8, $6f, $3a, $ef, $6a, $bf, $ee, $bb, $ee, $bb, $ce, $bb, $ce, $bb, $de, $ab
-	db $fe, $ab, $fe, $ab, $fe, $ab, $fe, $ab, $b2, $ef, $aa, $f7, $aa, $f7, $aa, $f7
-	db $a2, $ff, $a2, $ff, $ba, $ef, $b2, $ef, $da, $af, $de, $ab, $de, $ab, $fe, $ab
-	db $fc, $ab, $fc, $ab, $fc, $ab, $fa, $ad, $7a, $ad, $3a, $ed, $ba, $6d, $b8, $6f
-
-; identical to US; uncompressed 2bpp; 7 tiles, the alternate set for the same $95e0 tiles (05:4747)
-WaterfallAnimTilesB:
-	db $ee, $bb, $ce, $bb, $ce, $bb, $de, $ab, $fe, $ab, $fe, $ab, $fe, $ab, $fe, $ab
-	db $b2, $ef, $aa, $f7, $aa, $f7, $aa, $f7, $a2, $ff, $a2, $ff, $ba, $ef, $b2, $ef
-	db $da, $af, $de, $ab, $de, $ab, $fe, $ab, $fc, $ab, $fc, $ab, $fc, $ab, $fa, $ad
-	db $7a, $ad, $3a, $ed, $ba, $6d, $b8, $6f, $b8, $6f, $3a, $ef, $6a, $bf, $ee, $bb
-	db $ee, $bb, $ce, $bb, $ce, $bb, $de, $ab, $fe, $ab, $fe, $ab, $fe, $ab, $fe, $ab
-	db $b2, $ef, $aa, $f7, $aa, $f7, $aa, $f7, $a2, $ff, $a2, $ff, $ba, $ef, $b2, $ef
-	db $da, $af, $de, $ab, $de, $ab, $fe, $ab, $fc, $ab, $fc, $ab, $fc, $ab, $fa, $ad
-
-; identical to US; uncompressed 2bpp; 4 frames x 1 tile of a horizontally moving strip, copied to $9320 in tileset 9 levels; direction and activity follow $DF9C (05:4716)
-JungleRopeAnimTiles:
-	db $ff, $ff, $ff, $ff, $00, $00, $00, $00, $00, $00, $aa, $44, $77, $00, $66, $00
-	db $ff, $ff, $ff, $ff, $00, $00, $00, $00, $00, $00, $55, $22, $bb, $00, $33, $00
-	db $ff, $ff, $ff, $ff, $00, $00, $00, $00, $00, $00, $aa, $11, $dd, $00, $99, $00
-	db $ff, $ff, $ff, $ff, $00, $00, $00, $00, $00, $00, $55, $88, $ee, $00, $cc, $00
-
-; identical to US; uncompressed 2bpp; 2 frames x 4 tiles for $8d70; only 05:476b points here and that handler (05:4755, index 0) can never run because 05:46dc returns when the index is 0
-UnusedAnimTiles_8D70:
-	db $ff, $ff, $ff, $ff, $ff, $ff, $00, $ff, $ff, $ff, $43, $ff, $ff, $ff, $0e, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $00, $ff, $ff, $ff, $be, $ff, $ff, $ff, $f3, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $00, $ff, $ff, $ff, $cf, $ff, $ff, $ff, $5c, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $67, $ff, $ff, $ff, $ff, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $00, $ff, $ff, $ff, $a1, $ff, $ff, $ff, $1d, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $00, $ff, $ff, $ff, $df, $ff, $ff, $ff, $e6, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $00, $ff, $ff, $ff, $67, $ff, $ff, $ff, $b8, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $b3, $ff, $ff, $ff, $ff, $ff
-
-; identical to US; uncompressed 2bpp; 8 tiles, 4 two-tile frames of a flickering flame or light; no code reads them
-UnusedAnimTiles_Flicker:
-	db $ff, $ff, $cf, $ff, $ef, $f7, $f7, $ff, $eb, $f7, $d5, $eb, $8b, $fd, $fc, $bf
-	db $7e, $bf, $b7, $6e, $7d, $be, $bc, $ff, $6f, $fd, $c9, $37, $a7, $db, $c7, $ff
-	db $ff, $ff, $fb, $ff, $f3, $ff, $ef, $f7, $cf, $f7, $b1, $df, $b7, $db, $3e, $f9
-	db $ed, $7e, $e7, $7e, $ff, $76, $76, $ff, $3d, $ff, $df, $b9, $d5, $fb, $9b, $e7
-	db $ff, $ff, $ef, $ff, $ff, $ef, $f3, $ef, $8b, $f7, $fd, $db, $d9, $ef, $eb, $fd
-	db $ff, $dd, $bd, $df, $3f, $fd, $f9, $7f, $79, $ff, $53, $bf, $ef, $97, $df, $e7
-	db $ff, $ff, $df, $ff, $ff, $df, $df, $ff, $df, $e7, $8f, $f3, $bb, $fd, $af, $7d
-	db $fe, $7d, $bc, $ff, $1c, $ff, $5e, $bd, $fb, $9d, $dd, $fb, $c7, $fb, $db, $e7
-
-; identical to US; uncompressed 2bpp; 10 tiles of white specks on black, last 2 blank; no code reads them
-UnusedAnimTiles_Twinkle:
-	db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $fe, $fe, $ff, $ff, $ff, $ff, $ff, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $bf, $bf, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-	db $ff, $ff, $ff, $ff, $f7, $f7, $ff, $ff, $ff, $ff, $ff, $ff, $fb, $fb, $ff, $ff
-	db $ff, $ff, $ff, $ff, $6f, $6f, $ff, $ff, $ff, $ff, $bf, $bf, $ff, $ff, $ff, $ff
-	db $ff, $ff, $df, $df, $ff, $ff, $ff, $ff, $ff, $ff, $ef, $ef, $ff, $ff, $ff, $ff
-	db $ff, $ff, $ef, $ef, $ff, $ff, $fd, $fd, $ff, $ff, $ff, $ff, $df, $df, $ff, $ff
-	db $7f, $7f, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $bf, $bf, $ff, $ff, $ff, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $fe, $fe, $ff, $ff, $ff, $ff, $ff, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-
-; identical to US; uncompressed 2bpp; 2 frames x 3 tiles, world maps 3, 4 and 5 (05:66e9); unused here, the map animation code was removed
-MapAnimTiles_SharedD:
-	db $86, $fb, $7a, $91, $fc, $f3, $7f, $d7, $e7, $de, $e7, $de, $ef, $1e, $cf, $3a
-	db $e7, $fe, $1f, $ee, $bf, $18, $7e, $98, $9e, $79, $18, $e7, $00, $ff, $33, $ff
-	db $fe, $19, $fe, $7d, $7f, $a8, $fe, $60, $fa, $c5, $e2, $9d, $c0, $3f, $00, $ff
-	db $86, $fb, $7a, $91, $fc, $f3, $79, $f7, $d3, $ff, $67, $de, $af, $5e, $5d, $be
-	db $e6, $ff, $19, $ee, $bd, $1a, $7e, $98, $96, $79, $18, $e7, $00, $ff, $33, $ff
-	db $f6, $1d, $fe, $75, $6f, $f0, $fe, $60, $ba, $c5, $e2, $9d, $c0, $3f, $00, $ff
-
-; identical to US; uncompressed 2bpp; digits 0-9, 2 tiles each (8x16 OBJ order), for banana, bonus timer and coin counters (00:1ca4, 02:73dc, 05:4502, 05:4873)
-HudDigits8x16:
-	db $00, $00, $38, $44, $38, $fe, $fe, $7c, $d6, $6c, $ee, $44, $ee, $44, $ee, $44
-	db $ee, $44, $ee, $44, $ee, $44, $ee, $44, $d6, $6c, $fe, $7c, $38, $fe, $38, $44
-	db $00, $00, $38, $00, $58, $30, $b8, $70, $f8, $70, $f8, $10, $38, $10, $38, $10
-	db $38, $10, $38, $10, $38, $10, $38, $10, $7c, $10, $fe, $7c, $fe, $7c, $fe, $00
-	db $00, $00, $38, $44, $38, $fe, $fe, $7c, $d6, $6c, $ee, $04, $0e, $04, $0e, $04
-	db $12, $0c, $1c, $08, $34, $18, $58, $30, $ae, $70, $fe, $7c, $fe, $7c, $fe, $00
-	db $00, $00, $38, $44, $38, $fe, $fe, $7c, $d6, $6c, $ee, $04, $0e, $04, $14, $2e
-	db $3c, $18, $14, $2e, $0e, $04, $ee, $04, $d6, $6c, $fe, $7c, $38, $fe, $38, $44
-	db $00, $00, $e0, $00, $e0, $40, $e0, $40, $e0, $40, $ee, $40, $ee, $44, $ee, $44
-	db $fe, $44, $fe, $7c, $fe, $7c, $fe, $04, $0e, $04, $0e, $04, $0e, $04, $0e, $00
-	db $00, $00, $fe, $00, $fe, $7c, $fe, $7c, $fe, $40, $e0, $40, $f8, $40, $f4, $78
-	db $ea, $1c, $16, $0c, $0e, $04, $ee, $04, $d6, $6c, $fe, $7c, $38, $fe, $38, $44
-	db $00, $00, $38, $44, $3c, $fe, $fe, $64, $c6, $60, $e0, $40, $f8, $44, $d8, $7e
-	db $fe, $7c, $d6, $6c, $ee, $44, $ee, $44, $d6, $6c, $fe, $7c, $38, $fe, $38, $44
-	db $00, $00, $fe, $00, $fe, $7c, $fe, $7c, $f8, $0e, $1c, $08, $0c, $18, $10, $3c
-	db $38, $10, $18, $30, $20, $78, $70, $20, $30, $60, $40, $f0, $e0, $40, $c0, $20
-	db $00, $00, $38, $44, $38, $fe, $fe, $7c, $d6, $6c, $ee, $44, $ee, $44, $54, $ee
-	db $7c, $38, $54, $ee, $ee, $44, $ee, $44, $d6, $6c, $fe, $7c, $38, $fe, $38, $44
-	db $00, $00, $38, $44, $38, $fe, $fe, $7c, $d6, $6c, $ee, $44, $ee, $44, $d6, $6c
-	db $fe, $7c, $36, $fc, $3e, $44, $0e, $04, $c6, $0c, $fe, $4c, $78, $fe, $38, $44
-
-; identical to US; uncompressed 2bpp; 2 tiles, heart-shaped life icon drawn once per life in the window, copied to $8e60 (00:1d9a)
-HudLifeIconTiles:
-	db $00, $00, $00, $00, $00, $00, $6c, $00, $92, $6c, $28, $fe, $50, $fe, $40, $fe
-	db $40, $fe, $82, $7c, $82, $7c, $44, $38, $44, $38, $28, $10, $10, $00, $00, $00
-
-; identical to US; uncompressed 2bpp; 4 frames of 8x16, copied to $8780 when a stage loads (00:31cb)
-BananaTiles:
-	db $10, $00, $10, $20, $20, $18, $38, $50, $58, $30, $70, $38, $58, $3c, $5c, $38
-	db $2c, $5e, $36, $0c, $1a, $24, $04, $18, $00, $00, $00, $00, $00, $00, $00, $00
-	db $10, $00, $10, $20, $30, $40, $70, $20, $70, $a0, $f0, $60, $b0, $68, $b8, $70
-	db $54, $b8, $2d, $5e, $1a, $25, $04, $0a, $00, $00, $00, $00, $00, $00, $00, $00
-	db $30, $00, $30, $40, $50, $20, $30, $e0, $f0, $60, $e0, $70, $b0, $78, $78, $b0
-	db $58, $34, $3c, $58, $1c, $28, $0c, $10, $00, $00, $00, $00, $00, $00, $00, $00
-	db $10, $00, $20, $10, $20, $18, $38, $70, $78, $30, $78, $30, $70, $38, $70, $3c
-	db $5c, $38, $3c, $58, $28, $1c, $10, $2c, $0c, $10, $00, $00, $00, $00, $00, $00
-
-; identical to US; 8 bytes, tile number per animation step; bit 0 = flip horizontally (00:1ab2, 00:1d04)
-BananaAnimFrames:
-	db $78, $7a, $7c, $7e, $7f, $7d, $7b, $79
-
-; identical to US; uncompressed 2bpp; 4 tile pairs (8x16), replace the banana tiles at $8780 in Collect the Stars stages (00:31bb)
-BonusStarTiles:
-	db $00, $00, $01, $01, $03, $03, $03, $03, $03, $03, $7f, $7f, $1f, $3f, $17, $0f
-	db $07, $0f, $0e, $0f, $0f, $0c, $0c, $18, $08, $10, $00, $00, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $80, $80, $80, $80, $80, $f8, $fc, $f0, $f8, $d0, $e0
-	db $c0, $e0, $e0, $e0, $e0, $60, $20, $70, $00, $30, $00, $00, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $18, $0c, $1c, $07, $0f, $07, $0f, $07, $0f, $1f, $1f
-	db $3f, $3f, $41, $7f, $00, $03, $00, $03, $02, $01, $00, $01, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $30, $60, $60, $c0, $e0, $c0, $e0, $80, $e0, $e0, $f0
-	db $f8, $f8, $0c, $fc, $00, $80, $00, $80, $00, $00, $00, $00, $00, $00, $00, $00
-
-; identical to US; uncompressed 2bpp; 7 icons x 4 tiles (16x16), indexed by character $DF00 (0-6: Kiddy, Dixie, Ellie, Squawks, Enguarde, Squitter, and the unused Rattly), copied to $8e20 (05:46af)
-HudCharacterIconTiles:
-	db $00, $00, $00, $00, $03, $00, $0f, $00, $1f, $00, $3f, $00, $3c, $03, $27, $3b
-	db $35, $3b, $01, $1f, $0f, $0f, $07, $0f, $03, $0f, $05, $02, $00, $00, $00, $00
-	db $00, $00, $00, $00, $e0, $00, $f0, $00, $f0, $00, $c0, $30, $00, $e0, $e0, $e0
-	db $40, $e0, $a0, $40, $c0, $e0, $e0, $f0, $e0, $f0, $00, $e0, $00, $00, $00, $00
-	db $00, $02, $06, $03, $0b, $07, $10, $0f, $10, $0f, $11, $0f, $19, $07, $14, $0f
-	db $2f, $1f, $2b, $1f, $14, $0f, $0b, $06, $05, $03, $02, $01, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $80, $80, $c0, $20, $c0, $a0, $e0, $e0, $f0, $d0, $a0
-	db $00, $f0, $f0, $f8, $f8, $f8, $f8, $00, $70, $88, $f0, $f0, $c0, $00, $00, $00
-	db $00, $00, $00, $00, $00, $01, $00, $07, $01, $0f, $07, $0f, $07, $0f, $8b, $4d
-	db $b9, $4f, $9f, $6f, $48, $3f, $5b, $3c, $2f, $18, $1e, $00, $00, $00, $00, $00
-	db $00, $00, $00, $00, $c0, $e0, $16, $ee, $02, $fe, $06, $fe, $0c, $fe, $3c, $fc
-	db $bc, $fc, $3c, $fc, $1c, $f8, $7c, $98, $f8, $10, $30, $00, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $00, $10, $30, $20, $78, $18, $64, $0e, $31, $07, $08
-	db $0e, $01, $4d, $33, $03, $c7, $06, $01, $07, $06, $0d, $0b, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $00, $30, $00, $50, $38, $90, $78, $2c, $f6, $3e, $fe
-	db $d2, $be, $a0, $d2, $a0, $c0, $40, $80, $80, $00, $80, $80, $00, $00, $00, $00
-	db $00, $00, $00, $01, $00, $01, $80, $01, $c0, $01, $42, $01, $68, $07, $40, $3f
-	db $66, $0f, $43, $07, $40, $09, $80, $03, $00, $00, $00, $00, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $80, $00, $80, $c0, $20, $30, $f0, $b8, $e0, $b4, $c8
-	db $1e, $ff, $8c, $f0, $f4, $fc, $20, $80, $00, $00, $00, $00, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $00, $00, $1c, $1c, $3e, $3e, $7f, $3f, $60, $2d, $56
-	db $3b, $6c, $75, $6a, $fd, $d6, $7f, $b6, $07, $00, $00, $00, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $78, $28, $28, $d4, $9c, $7a
-	db $7e, $b2, $3b, $c7, $50, $e0, $70, $f8, $00, $00, $00, $00, $00, $00, $00, $00
-	db $01, $03, $01, $03, $02, $01, $01, $03, $03, $01, $01, $03, $03, $01, $00, $01
-	db $01, $01, $0a, $05, $14, $0f, $13, $0c, $1d, $03, $17, $0c, $1a, $07, $01, $10
-	db $80, $80, $88, $7c, $18, $fc, $64, $98, $88, $88, $80, $80, $00, $80, $00, $80
-	db $80, $80, $00, $80, $80, $00, $00, $00, $00, $80, $80, $00, $00, $80, $00, $00
-ELIF _JP
-
-; identical to US; bank number byte ($1f)
-BankNumber1f:
-	db BANK(@)
-
-; identical to US; 88 entries x 4 bytes, object types $00-$57: VRAM allocation class passed to 00:26a0 (0,1,2,4), index into the routine table 03:4001 (3-byte pointers), initial value copied to object f
-ObjectDefinitions:
-	db $00, $00, $00, $00, $02, $00, $00, $00, $02, $01, $01, $00, $02, $02, $02, $00
-	db $02, $03, $03, $00, $02, $04, $04, $00, $02, $05, $05, $00, $02, $06, $06, $00
-	db $02, $07, $07, $00, $01, $08, $08, $00, $02, $09, $09, $00, $02, $0a, $0a, $00
-	db $02, $0b, $0b, $00, $02, $0c, $0c, $00, $02, $0d, $0d, $00, $02, $0e, $0e, $00
-	db $02, $0f, $0f, $00, $02, $0f, $0f, $00, $02, $0f, $0f, $00, $02, $12, $12, $00
-	db $02, $13, $13, $00, $01, $14, $14, $00, $01, $15, $15, $00, $01, $16, $16, $00
-	db $02, $17, $17, $00, $02, $18, $18, $00, $02, $19, $19, $00, $02, $1a, $1a, $00
-	db $02, $1b, $1b, $00, $02, $1c, $1c, $00, $01, $1d, $1d, $00, $01, $1e, $1e, $00
-	db $02, $1f, $1f, $00, $02, $20, $20, $00, $02, $21, $21, $00, $02, $22, $22, $00
-	db $01, $23, $23, $00, $02, $24, $24, $00, $01, $25, $25, $00, $02, $14, $14, $00
-	db $02, $27, $27, $00, $02, $28, $28, $00, $01, $29, $29, $00, $02, $2a, $2a, $00
-	db $02, $2b, $2b, $00, $02, $2c, $2c, $00, $01, $2d, $2d, $00, $02, $2e, $2e, $00
-	db $01, $2f, $2f, $00, $02, $30, $30, $00, $02, $31, $31, $00, $02, $32, $32, $00
-	db $01, $33, $33, $00, $02, $34, $34, $00, $02, $35, $35, $00, $02, $36, $36, $00
-	db $01, $37, $37, $00, $02, $38, $38, $00, $02, $39, $39, $00, $02, $3a, $3a, $00
-	db $04, $3b, $3b, $00, $02, $3c, $3c, $00, $01, $3d, $3d, $00, $02, $3e, $3e, $00
-	db $02, $3f, $3f, $00, $02, $40, $40, $00, $02, $41, $41, $00, $01, $42, $42, $00
-	db $01, $43, $43, $00, $01, $44, $44, $00, $01, $45, $45, $00, $02, $46, $46, $00
-	db $02, $47, $47, $00, $02, $48, $48, $00, $02, $49, $49, $00, $04, $4a, $4a, $00
-	db $01, $4b, $4b, $00, $04, $4c, $4c, $00, $02, $4d, $4d, $00, $02, $4e, $4e, $00
-	db $04, $4f, $4f, $00, $02, $50, $50, $00, $04, $51, $51, $00, $02, $52, $52, $00
-	db $04, $53, $53, $00, $01, $54, $54, $00, $04, $55, $55, $00, $01, $56, $56, $00
-
-; zero fill
-Bank1fPageAlign:
-	ds 159, $00
-
-; identical to US; 8 rows x 16 bytes: surface height per pixel column of a sloped tile. Row = collision byte bits 5-7, column = X&15 (mirrored when flag bit 0 is set) (00:2c8f, 00:2cdd)
-SlopeHeightTables:
-	db $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04
-	db $01, $01, $01, $01, $02, $02, $02, $02, $03, $03, $03, $03, $04, $04, $04, $04
-	db $01, $01, $02, $02, $03, $03, $04, $04, $05, $05, $06, $06, $07, $07, $08, $08
-	db $01, $02, $03, $04, $05, $06, $07, $08, $09, $0a, $0b, $0c, $0d, $0e, $0f, $10
-	db $02, $03, $05, $06, $08, $09, $0b, $0c, $0e, $0f, $11, $12, $14, $15, $17, $18
-	db $02, $04, $06, $08, $0a, $0c, $0e, $10, $12, $14, $16, $18, $1a, $1c, $1e, $20
-	db $04, $08, $0c, $10, $14, $18, $1c, $20, $24, $28, $2c, $30, $34, $38, $3c, $40
-	db $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20, $20
-
-; identical to US; 64 pairs (cos, sin), amplitude 255, covering 0 to 90 degrees; no code reads it
-UnusedCosSinTable:
-	db $ff, $00, $fe, $06, $fe, $0c, $fe, $12, $fd, $18, $fd, $1f, $fc, $25, $fb, $2b
-	db $fa, $31, $f8, $37, $f7, $3d, $f5, $44, $f4, $4a, $f2, $4f, $f0, $55, $ed, $5b
-	db $eb, $61, $e9, $67, $e6, $6d, $e3, $72, $e0, $78, $dd, $7d, $da, $83, $d7, $88
-	db $d4, $8d, $d0, $92, $cc, $97, $c9, $9c, $c5, $a1, $c1, $a6, $bc, $ab, $b8, $af
-	db $b4, $b4, $af, $b8, $ab, $bc, $a6, $c1, $a1, $c5, $9c, $c9, $97, $cc, $92, $d0
-	db $8d, $d4, $88, $d7, $83, $da, $7d, $dd, $78, $e0, $72, $e3, $6d, $e6, $67, $e9
-	db $61, $eb, $5b, $ed, $55, $f0, $4f, $f2, $4a, $f4, $44, $f5, $3d, $f7, $37, $f8
-	db $31, $fa, $2b, $fb, $25, $fc, $1f, $fd, $18, $fd, $12, $fe, $0c, $fe, $06, $fe
-
-; identical to US; 12 bytes, one per level tileset, stored in hFFE0: Y offset within the metatile for objects whose layout byte has no Y offset of its own (00:30be, 00:23b2)
-TilesetObjectYOffsets:
-	db $00, $0c, $0c, $12, $0c, $12, $0c, $0c, $0c, $0c, $00, $18
-
-; identical to US; uncompressed 2bpp; 8 tiles, 4 frames of a 2-tile water surface wave; no code reads them
-UnusedAnimTiles_Waves:
-	db $ff, $ff, $ff, $ff, $ff, $ff, $c3, $c3, $78, $78, $ff, $0f, $ff, $e0, $ff, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $c3, $c3, $78, $78, $ff, $0f, $ff, $e0, $ff, $ff
-	db $ff, $ff, $ff, $ff, $f8, $f8, $e6, $e6, $1f, $11, $ff, $cc, $ff, $3e, $ff, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $79, $79, $00, $00, $ff, $f3, $ff, $0c, $ff, $ff
-	db $ff, $ff, $fe, $fe, $f9, $f9, $67, $64, $0f, $0b, $ff, $e7, $ff, $1f, $ff, $ff
-	db $ff, $ff, $1f, $1f, $cf, $cf, $ce, $4e, $c1, $41, $ff, $79, $ff, $84, $ff, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $9e, $9e, $01, $01, $ff, $3c, $ff, $c3, $ff, $ff
-	db $ff, $ff, $ff, $ff, $8f, $8f, $67, $67, $f0, $10, $ff, $cf, $ff, $e0, $ff, $ff
-
-; identical to US; uncompressed 2bpp; 10 tiles: a 2-tile bubble or ripple that grows and breaks up (4 frames) plus 2 blank tiles; no code reads them
-UnusedAnimTiles_Ripple:
-	db $00, $ff, $00, $ff, $07, $f8, $38, $c7, $50, $af, $34, $cf, $0f, $f0, $01, $ff
-	db $00, $ff, $00, $ff, $e0, $1f, $dc, $e3, $6b, $f5, $0d, $f3, $f6, $0f, $f8, $ff
-	db $03, $fc, $0c, $f3, $12, $ef, $20, $df, $68, $9f, $36, $cf, $1f, $e0, $01, $ff
-	db $c0, $3f, $30, $cf, $e8, $f7, $34, $fb, $06, $f9, $0d, $f3, $fe, $07, $f8, $ff
-	db $24, $db, $08, $f7, $02, $ff, $a0, $5f, $48, $bf, $76, $8f, $9c, $63, $43, $bc
-	db $a4, $5b, $10, $ef, $e7, $f8, $32, $fd, $02, $fd, $05, $fb, $3e, $c1, $fa, $3d
-	db $40, $bf, $00, $ff, $06, $fb, $40, $ff, $01, $fe, $00, $ff, $00, $ff, $22, $df
-	db $50, $ef, $00, $ff
-	db $00, $ff, $01, $fe, $04, $ff, $20, $ff, $00, $ff, $04, $fb, $00, $ff, $00, $ff
-	db $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff
-	db $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff
-
-; identical to US; uncompressed 2bpp; 7 tiles; 4-tile window sliding by 1 tile per frame, copied to $95e0 in tileset 7 levels when bit 3 of the doubled frame counter is set (05:4740)
-WaterfallAnimTilesA:
-	db $fe, $ab, $fe, $ab, $fe, $ab, $fe, $ab, $b2, $ef, $aa, $f7, $aa, $f7, $aa, $f7
-	db $a2, $ff, $a2, $ff, $ba, $ef, $b2, $ef, $da, $af, $de, $ab, $de, $ab, $fe, $ab
-	db $fc, $ab, $fc, $ab, $fc, $ab, $fa, $ad, $7a, $ad, $3a, $ed, $ba, $6d, $b8, $6f
-	db $b8, $6f, $3a, $ef, $6a, $bf, $ee, $bb, $ee, $bb, $ce, $bb, $ce, $bb, $de, $ab
-	db $fe, $ab, $fe, $ab, $fe, $ab, $fe, $ab, $b2, $ef, $aa, $f7, $aa, $f7, $aa, $f7
-	db $a2, $ff, $a2, $ff, $ba, $ef, $b2, $ef, $da, $af, $de, $ab, $de, $ab, $fe, $ab
-	db $fc, $ab, $fc, $ab, $fc, $ab, $fa, $ad, $7a, $ad, $3a, $ed, $ba, $6d, $b8, $6f
-
-; identical to US; uncompressed 2bpp; 7 tiles, the alternate set for the same $95e0 tiles (05:4747)
-WaterfallAnimTilesB:
-	db $ee, $bb, $ce, $bb, $ce, $bb, $de, $ab, $fe, $ab, $fe, $ab, $fe, $ab, $fe, $ab
-	db $b2, $ef, $aa, $f7, $aa, $f7, $aa, $f7, $a2, $ff, $a2, $ff, $ba, $ef, $b2, $ef
-	db $da, $af, $de, $ab, $de, $ab, $fe, $ab, $fc, $ab, $fc, $ab, $fc, $ab, $fa, $ad
-	db $7a, $ad, $3a, $ed, $ba, $6d, $b8, $6f, $b8, $6f, $3a, $ef, $6a, $bf, $ee, $bb
-	db $ee, $bb, $ce, $bb, $ce, $bb, $de, $ab, $fe, $ab, $fe, $ab, $fe, $ab, $fe, $ab
-	db $b2, $ef, $aa, $f7, $aa, $f7, $aa, $f7, $a2, $ff, $a2, $ff, $ba, $ef, $b2, $ef
-	db $da, $af, $de, $ab, $de, $ab, $fe, $ab, $fc, $ab, $fc, $ab, $fc, $ab, $fa, $ad
-
-; identical to US; uncompressed 2bpp; 4 frames x 1 tile of a horizontally moving strip, copied to $9320 in tileset 9 levels; direction and activity follow $DF9C (05:4716)
-JungleRopeAnimTiles:
-	db $ff, $ff, $ff, $ff, $00, $00, $00, $00, $00, $00, $aa, $44, $77, $00, $66, $00
-	db $ff, $ff, $ff, $ff, $00, $00, $00, $00, $00, $00, $55, $22, $bb, $00, $33, $00
-	db $ff, $ff, $ff, $ff, $00, $00, $00, $00, $00, $00, $aa, $11, $dd, $00, $99, $00
-	db $ff, $ff, $ff, $ff, $00, $00, $00, $00, $00, $00, $55, $88, $ee, $00, $cc, $00
-
-; identical to US; uncompressed 2bpp; 2 frames x 4 tiles for $8d70; only 05:476b points here and that handler (05:4755, index 0) can never run because 05:46dc returns when the index is 0
-UnusedAnimTiles_8D70:
-	db $ff, $ff, $ff, $ff, $ff, $ff, $00, $ff, $ff, $ff, $43, $ff, $ff, $ff, $0e, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $00, $ff, $ff, $ff, $be, $ff, $ff, $ff, $f3, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $00, $ff, $ff, $ff, $cf, $ff, $ff, $ff, $5c, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $67, $ff, $ff, $ff, $ff, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $00, $ff, $ff, $ff, $a1, $ff, $ff, $ff, $1d, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $00, $ff, $ff, $ff, $df, $ff, $ff, $ff, $e6, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $00, $ff, $ff, $ff, $67, $ff, $ff, $ff, $b8, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $b3, $ff, $ff, $ff, $ff, $ff
-
-; identical to US; uncompressed 2bpp; 8 tiles, 4 two-tile frames of a flickering flame or light; no code reads them
-UnusedAnimTiles_Flicker:
-	db $ff, $ff, $cf, $ff, $ef, $f7, $f7, $ff, $eb, $f7, $d5, $eb, $8b, $fd, $fc, $bf
-	db $7e, $bf, $b7, $6e, $7d, $be, $bc, $ff, $6f, $fd, $c9, $37, $a7, $db, $c7, $ff
-	db $ff, $ff, $fb, $ff, $f3, $ff, $ef, $f7, $cf, $f7, $b1, $df, $b7, $db, $3e, $f9
-	db $ed, $7e, $e7, $7e, $ff, $76, $76, $ff, $3d, $ff, $df, $b9, $d5, $fb, $9b, $e7
-	db $ff, $ff, $ef, $ff, $ff, $ef, $f3, $ef, $8b, $f7, $fd, $db, $d9, $ef, $eb, $fd
-	db $ff, $dd, $bd, $df, $3f, $fd, $f9, $7f, $79, $ff, $53, $bf, $ef, $97, $df, $e7
-	db $ff, $ff, $df, $ff, $ff, $df, $df, $ff, $df, $e7, $8f, $f3, $bb, $fd, $af, $7d
-	db $fe, $7d, $bc, $ff, $1c, $ff, $5e, $bd, $fb, $9d, $dd, $fb, $c7, $fb, $db, $e7
-
-; identical to US; uncompressed 2bpp; 10 tiles of white specks on black, last 2 blank; no code reads them
-UnusedAnimTiles_Twinkle:
-	db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $fe, $fe, $ff, $ff, $ff, $ff, $ff, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $bf, $bf, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-	db $ff, $ff, $ff, $ff, $f7, $f7, $ff, $ff, $ff, $ff, $ff, $ff, $fb, $fb, $ff, $ff
-	db $ff, $ff, $ff, $ff, $6f, $6f, $ff, $ff, $ff, $ff, $bf, $bf, $ff, $ff, $ff, $ff
-	db $ff, $ff, $df, $df, $ff, $ff, $ff, $ff, $ff, $ff, $ef, $ef, $ff, $ff, $ff, $ff
-	db $ff, $ff, $ef, $ef, $ff, $ff, $fd, $fd, $ff, $ff, $ff, $ff, $df, $df, $ff, $ff
-	db $7f, $7f, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $bf, $bf, $ff, $ff, $ff, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $fe, $fe, $ff, $ff, $ff, $ff, $ff, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-
-; identical to US; uncompressed 2bpp; 2 frames x 3 tiles, world maps 3, 4 and 5 (05:66e9); unused here, the map animation code was removed
-MapAnimTiles_SharedD:
-	db $86, $fb, $7a, $91, $fc, $f3, $7f, $d7, $e7, $de, $e7, $de, $ef, $1e, $cf, $3a
-	db $e7, $fe, $1f, $ee, $bf, $18, $7e, $98, $9e, $79, $18, $e7, $00, $ff, $33, $ff
-	db $fe, $19, $fe, $7d, $7f, $a8, $fe, $60, $fa, $c5, $e2, $9d, $c0, $3f, $00, $ff
-	db $86, $fb, $7a, $91, $fc, $f3, $79, $f7, $d3, $ff, $67, $de, $af, $5e, $5d, $be
-	db $e6, $ff, $19, $ee, $bd, $1a, $7e, $98, $96, $79, $18, $e7, $00, $ff, $33, $ff
-	db $f6, $1d, $fe, $75, $6f, $f0, $fe, $60, $ba, $c5, $e2, $9d, $c0, $3f, $00, $ff
-
-; identical to US; uncompressed 2bpp; digits 0-9, 2 tiles each (8x16 OBJ order), for banana, bonus timer and coin counters (00:1ca4, 02:73dc, 05:4502, 05:4873)
-HudDigits8x16:
-	db $00, $00, $38, $44, $38, $fe, $fe, $7c, $d6, $6c, $ee, $44, $ee, $44, $ee, $44
-	db $ee, $44, $ee, $44, $ee, $44, $ee, $44, $d6, $6c, $fe, $7c, $38, $fe, $38, $44
-	db $00, $00, $38, $00, $58, $30, $b8, $70, $f8, $70, $f8, $10, $38, $10, $38, $10
-	db $38, $10, $38, $10, $38, $10, $38, $10, $7c, $10, $fe, $7c, $fe, $7c, $fe, $00
-	db $00, $00, $38, $44, $38, $fe, $fe, $7c, $d6, $6c, $ee, $04, $0e, $04, $0e, $04
-	db $12, $0c, $1c, $08, $34, $18, $58, $30, $ae, $70, $fe, $7c, $fe, $7c, $fe, $00
-	db $00, $00, $38, $44, $38, $fe, $fe, $7c, $d6, $6c, $ee, $04, $0e, $04, $14, $2e
-	db $3c, $18, $14, $2e, $0e, $04, $ee, $04, $d6, $6c, $fe, $7c, $38, $fe, $38, $44
-	db $00, $00, $e0, $00, $e0, $40, $e0, $40, $e0, $40, $ee, $40, $ee, $44, $ee, $44
-	db $fe, $44, $fe, $7c, $fe, $7c, $fe, $04, $0e, $04, $0e, $04, $0e, $04, $0e, $00
-	db $00, $00, $fe, $00, $fe, $7c, $fe, $7c, $fe, $40, $e0, $40, $f8, $40, $f4, $78
-	db $ea, $1c, $16, $0c, $0e, $04, $ee, $04, $d6, $6c, $fe, $7c, $38, $fe, $38, $44
-	db $00, $00, $38, $44, $3c, $fe, $fe, $64, $c6, $60, $e0, $40, $f8, $44, $d8, $7e
-	db $fe, $7c, $d6, $6c, $ee, $44, $ee, $44, $d6, $6c, $fe, $7c, $38, $fe, $38, $44
-	db $00, $00, $fe, $00, $fe, $7c, $fe, $7c, $f8, $0e, $1c, $08, $0c, $18, $10, $3c
-	db $38, $10, $18, $30, $20, $78, $70, $20, $30, $60, $40, $f0, $e0, $40, $c0, $20
-	db $00, $00, $38, $44, $38, $fe, $fe, $7c, $d6, $6c, $ee, $44, $ee, $44, $54, $ee
-	db $7c, $38, $54, $ee, $ee, $44, $ee, $44, $d6, $6c, $fe, $7c, $38, $fe, $38, $44
-	db $00, $00, $38, $44, $38, $fe, $fe, $7c, $d6, $6c, $ee, $44, $ee, $44, $d6, $6c
-	db $fe, $7c, $36, $fc, $3e, $44, $0e, $04, $c6, $0c, $fe, $4c, $78, $fe, $38, $44
-
-; identical to US; uncompressed 2bpp; 2 tiles, heart-shaped life icon drawn once per life in the window, copied to $8e60 (00:1d9a)
-HudLifeIconTiles:
-	db $00, $00, $00, $00, $00, $00, $6c, $00, $92, $6c, $28, $fe, $50, $fe, $40, $fe
-	db $40, $fe, $82, $7c, $82, $7c, $44, $38, $44, $38, $28, $10, $10, $00, $00, $00
-
-; identical to US; uncompressed 2bpp; 4 frames of 8x16, copied to $8780 when a stage loads (00:31cb)
-BananaTiles:
-	db $10, $00, $10, $20, $20, $18, $38, $50, $58, $30, $70, $38, $58, $3c, $5c, $38
-	db $2c, $5e, $36, $0c, $1a, $24, $04, $18, $00, $00, $00, $00, $00, $00, $00, $00
-	db $10, $00, $10, $20, $30, $40, $70, $20, $70, $a0, $f0, $60, $b0, $68, $b8, $70
-	db $54, $b8, $2d, $5e, $1a, $25, $04, $0a, $00, $00, $00, $00, $00, $00, $00, $00
-	db $30, $00, $30, $40, $50, $20, $30, $e0, $f0, $60, $e0, $70, $b0, $78, $78, $b0
-	db $58, $34, $3c, $58, $1c, $28, $0c, $10, $00, $00, $00, $00, $00, $00, $00, $00
-	db $10, $00, $20, $10, $20, $18, $38, $70, $78, $30, $78, $30, $70, $38, $70, $3c
-	db $5c, $38, $3c, $58, $28, $1c, $10, $2c, $0c, $10, $00, $00, $00, $00, $00, $00
-
-; identical to US; 8 bytes, tile number per animation step; bit 0 = flip horizontally (00:1ab2, 00:1d04)
-BananaAnimFrames:
-	db $78, $7a, $7c, $7e, $7f, $7d, $7b, $79
-
-; identical to US; uncompressed 2bpp; 4 tile pairs (8x16), replace the banana tiles at $8780 in Collect the Stars stages (00:31bb)
-BonusStarTiles:
-	db $00, $00, $01, $01, $03, $03, $03, $03, $03, $03, $7f, $7f, $1f, $3f, $17, $0f
-	db $07, $0f, $0e, $0f, $0f, $0c, $0c, $18, $08, $10, $00, $00, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $80, $80, $80, $80, $80, $f8, $fc, $f0, $f8, $d0, $e0
-	db $c0, $e0, $e0, $e0, $e0, $60, $20, $70, $00, $30, $00, $00, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $18, $0c, $1c, $07, $0f, $07, $0f, $07, $0f, $1f, $1f
-	db $3f, $3f, $41, $7f, $00, $03, $00, $03, $02, $01, $00, $01, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $30, $60, $60, $c0, $e0, $c0, $e0, $80, $e0, $e0, $f0
-	db $f8, $f8, $0c, $fc, $00, $80, $00, $80, $00, $00, $00, $00, $00, $00, $00, $00
-
-; identical to US; uncompressed 2bpp; 7 icons x 4 tiles (16x16), indexed by character $DF00 (0-6: Kiddy, Dixie, Ellie, Squawks, Enguarde, Squitter, and the unused Rattly), copied to $8e20 (05:46af)
-HudCharacterIconTiles:
-	db $00, $00, $00, $00, $03, $00, $0f, $00, $1f, $00, $3f, $00, $3c, $03, $27, $3b
-	db $35, $3b, $01, $1f, $0f, $0f, $07, $0f, $03, $0f, $05, $02, $00, $00, $00, $00
-	db $00, $00, $00, $00, $e0, $00, $f0, $00, $f0, $00, $c0, $30, $00, $e0, $e0, $e0
-	db $40, $e0, $a0, $40, $c0, $e0, $e0, $f0, $e0, $f0, $00, $e0, $00, $00, $00, $00
-	db $00, $02, $06, $03, $0b, $07, $10, $0f, $10, $0f, $11, $0f, $19, $07, $14, $0f
-	db $2f, $1f, $2b, $1f, $14, $0f, $0b, $06, $05, $03, $02, $01, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $80, $80, $c0, $20, $c0, $a0, $e0, $e0, $f0, $d0, $a0
-	db $00, $f0, $f0, $f8, $f8, $f8, $f8, $00, $70, $88, $f0, $f0, $c0, $00, $00, $00
-	db $00, $00, $00, $00, $00, $01, $00, $07, $01, $0f, $07, $0f, $07, $0f, $8b, $4d
-	db $b9, $4f, $9f, $6f, $48, $3f, $5b, $3c, $2f, $18, $1e, $00, $00, $00, $00, $00
-	db $00, $00, $00, $00, $c0, $e0, $16, $ee, $02, $fe, $06, $fe, $0c, $fe, $3c, $fc
-	db $bc, $fc, $3c, $fc, $1c, $f8, $7c, $98, $f8, $10, $30, $00, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $00, $10, $30, $20, $78, $18, $64, $0e, $31, $07, $08
-	db $0e, $01, $4d, $33, $03, $c7, $06, $01, $07, $06, $0d, $0b, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $00, $30, $00, $50, $38, $90, $78, $2c, $f6, $3e, $fe
-	db $d2, $be, $a0, $d2, $a0, $c0, $40, $80, $80, $00, $80, $80, $00, $00, $00, $00
-	db $00, $00, $00, $01, $00, $01, $80, $01, $c0, $01, $42, $01, $68, $07, $40, $3f
-	db $66, $0f, $43, $07, $40, $09, $80, $03, $00, $00, $00, $00, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $80, $00, $80, $c0, $20, $30, $f0, $b8, $e0, $b4, $c8
-	db $1e, $ff, $8c, $f0, $f4, $fc, $20, $80, $00, $00, $00, $00, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $00, $00, $1c, $1c, $3e, $3e, $7f, $3f, $60, $2d, $56
-	db $3b, $6c, $75, $6a, $fd, $d6, $7f, $b6, $07, $00, $00, $00, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $78, $28, $28, $d4, $9c, $7a
-	db $7e, $b2, $3b, $c7, $50, $e0, $70, $f8, $00, $00, $00, $00, $00, $00, $00, $00
-	db $01, $03, $01, $03, $02, $01, $01, $03, $03, $01, $01, $03, $03, $01, $00, $01
-	db $01, $01, $0a, $05, $14, $0f, $13, $0c, $1d, $03, $17, $0c, $1a, $07, $01, $10
-	db $80, $80, $88, $7c, $18, $fc, $64, $98, $88, $88, $80, $80, $00, $80, $00, $80
-	db $80, $80, $00, $80, $80, $00, $00, $00, $00, $80, $80, $00, $00, $80, $00, $00
-ENDC
 
 ; uncompressed 2bpp; 4 blank tiles, clears the character icon at $8e20 (05:46bd)
 HudBlankIconTiles:
 	ds 64, $00
-IF _ENGLISH
 
 ; uncompressed 2bpp; 1 tile, particle for weather type 0, copied to $8e00 (05:4cd2)
 WeatherTile_Snow:
@@ -660,251 +298,172 @@ MapAnimTiles_SharedC:
 
 ; 136 records x 2, indexed by sprite set: nibbles for forward/backward extent, then down/up extent, in units of 4 pixels
 SpriteHitboxes:
-	baserom $0110
+	hitbox 1, 1, 1, 0 ; SPR_NIKNAK
+	hitbox 2, 2, 8, 0 ; SPR_KOBBLE
+	hitbox 1, 1, 0, 0 ; SPR_KOCO
+	hitbox 1, 3, 2, 0 ; SPR_KRIMP
+	hitbox 2, 2, 8, 0 ; SPR_SKIDDA
+	hitbox 4, 2, 3, 2 ; SPR_BOOTY_BIRD
+	hitbox 1, 1, 5, 1 ; SPR_KLASP
+	hitbox 2, 2, 7, 0 ; SPR_KRUSHA
+	hitbox 3, 3, 6, 0 ; SPR_STEEL_KEG
+	hitbox 2, 2, 0, 0 ; SPR_BAZZA
+	hitbox 3, 2, 1, 1 ; SPR_BOUNTY_BASS
+	hitbox 2, 2, 6, 0 ; SPR_GOAL_FLAG_COMPLETE
+	hitbox 10, 7, 5, 2 ; SPR_BOX_PLATFORM
+	hitbox 1, 1, 2, 0 ; SPR_LURCHIN
+	hitbox 2, 2, 6, 0 ; SPR_GOAL_FLAG
+	hitbox 2, 2, 3, 0 ; SPR_BRISTLES
+	hitbox 1, 1, 2, 5 ; SPR_NID
+	hitbox 0, 0, 0, 0 ; SPR_ACORN_AND_EGG
+	hitbox 1, 1, 6, 0 ; SPR_REKOIL
+	hitbox 0, 0, 0, 0 ; SPR_MINKY
+	hitbox 2, 2, 1, 0 ; SPR_LEMGUIN
+	hitbox 0, 0, 1, 1 ; SPR_BUZZ
+	hitbox 2, 2, 8, 0 ; SPR_KRUMPLE
+	hitbox 6, 2, 0, 6 ; SPR_KOIN
+	hitbox 2, 2, 2, 0 ; SPR_SNEEK
+	hitbox 1, 0, 4, 4 ; SPR_VERTICAL_MOVER
+	hitbox 2, 2, 0, 0 ; SPR_CRUMBLING_PLATFORM
+	hitbox 2, 2, 0, 0 ; SPR_BOOSTER_BARREL
+	hitbox 0, 0, 0, 0 ; SPR_STEERABLE_BARREL
+	hitbox 4, 4, 0, 6 ; SPR_KOPTER
+	hitbox 2, 1, 8, 8 ; SPR_BARBOS
+	hitbox 0, 0, 0, 0 ; SPR_KUCHUKA
+	hitbox 1, 1, 0, 0 ; SPR_BOMB
+	hitbox 2, 2, 3, 0 ; SPR_BLINKING_BARREL_CANNON
+	hitbox 2, 2, 6, 0 ; SPR_DIXIE_22
+	hitbox 2, 2, 6, 0 ; SPR_DIXIE_23
+	hitbox 2, 2, 6, 0 ; SPR_DIXIE_24
+	hitbox 2, 2, 6, 0 ; SPR_DIXIE_25
+	hitbox 2, 2, 6, 1 ; SPR_DIXIE_26
+	hitbox 2, 2, 6, 0 ; SPR_DIXIE_27
+	hitbox 2, 0, 6, 0 ; SPR_DIXIE_28
+	hitbox 2, 0, 6, 0 ; SPR_DIXIE_29
+	hitbox 2, 3, 6, 0 ; SPR_DIXIE_2A
+	hitbox 2, 2, 6, 0 ; SPR_DIXIE_2B
+	hitbox 2, 2, 4, 0 ; SPR_DIXIE_2C
+	hitbox 2, 2, 4, 0 ; SPR_DIXIE_2D
+	hitbox 0, 0, 0, 0 ; SPR_BAZUKA
+	hitbox 0, 0, 0, 0 ; SPR_WRINKLY
+	hitbox 2, 2, 1, 0 ; SPR_UNUSED_ARROW
+	hitbox 1, 1, 1, 1 ; SPR_ELLIE_WATER_SHOT
+	hitbox 3, 3, 3, 1 ; SPR_DIXIE_32
+	hitbox 2, 2, 6, 0 ; SPR_DIXIE_33
+	hitbox 0, 0, 0, 0 ; SPR_KARBINE
+	hitbox 1, 1, 1, 1 ; SPR_KONG_LETTERS
+	hitbox 2, 2, 2, 2 ; SPR_BEAR_COIN
+	hitbox 2, 2, 0, 0 ; SPR_BONUS_COIN
+	hitbox 2, 2, 2, 2 ; SPR_DK_COIN
+	hitbox 2, 2, 0, 0 ; SPR_SMALL_WATCH_COIN
+	hitbox 1, 1, 1, 1 ; SPR_BANANA_BUNCH
+	hitbox 1, 1, 2, 2 ; SPR_BALLOON
+	hitbox 0, 0, 0, 0 ; SPR_PUFF
+	hitbox 2, 2, 0, 0 ; SPR_BARREL_CANNON
+	hitbox 1, 4, 2, 4 ; SPR_TNT_BARREL
+	hitbox 2, 2, 6, 0 ; SPR_DIXIE_3F
+	hitbox 2, 1, 6, 0 ; SPR_DIXIE_40
+	hitbox 2, 2, 6, 0 ; SPR_DIXIE_41
+	hitbox 2, 2, 6, 0 ; SPR_DIXIE_42
+	hitbox 2, 2, 6, 0 ; SPR_BARREL_PIECES
+	hitbox 2, 2, 2, 1 ; SPR_FIREBALL
+	hitbox 2, 2, 0, 6 ; SPR_BEAR
+	hitbox 2, 2, 8, 0 ; SPR_WATCH
+	hitbox 2, 2, 6, 0 ; SPR_KIDDY_47
+	hitbox 2, 2, 4, 0 ; SPR_KIDDY_48
+	hitbox 2, 0, 6, 0 ; SPR_KIDDY_49
+	hitbox 2, 0, 6, 0 ; SPR_KIDDY_4A
+	hitbox 2, 3, 6, 0 ; SPR_KIDDY_4B
+	hitbox 5, 5, 5, 0 ; SPR_ARICH
+	hitbox 2, 2, 6, 0 ; SPR_KIDDY_4D
+	hitbox 2, 2, 6, 0 ; SPR_KIDDY_4E
+	hitbox 2, 2, 6, 0 ; SPR_KIDDY_4F
+	hitbox 1, 1, 0, 0 ; SPR_ARICH_SHOT
+	hitbox 2, 2, 6, 0 ; SPR_KIDDY_51
+	hitbox 2, 2, 3, 0 ; SPR_KIDDY_52
+	hitbox 3, 4, 6, 0 ; SPR_ELLIE_53
+	hitbox 3, 4, 6, 0 ; SPR_ELLIE_54
+	hitbox 4, 5, 6, 2 ; SPR_ELLIE_55
+	hitbox 2, 2, 4, 0 ; SPR_KIDDY_56
+	hitbox 2, 2, 4, 0 ; SPR_KIDDY_57
+	hitbox 2, 2, 6, 0 ; SPR_KIDDY_58
+	hitbox 2, 2, 6, 0 ; SPR_KIDDY_59
+	hitbox 2, 2, 6, 0 ; SPR_UNUSED_TAILED_FIGURE
+	hitbox 2, 2, 6, 0 ; SPR_KIDDY_5B
+	hitbox 2, 2, 6, 0 ; SPR_KIDDY_5C
+	hitbox 2, 2, 4, 1 ; SPR_SQUITTER_5D
+	hitbox 2, 2, 4, 1 ; SPR_SQUITTER_5E
+	hitbox 2, 2, 4, 0 ; SPR_SQUAWKS
+	hitbox 2, 2, 6, 1 ; SPR_KIDDY_60
+	hitbox 2, 2, 3, 1 ; SPR_ENGUARDE
+	hitbox 2, 2, 8, 0 ; SPR_TOBOGGAN
+	hitbox 2, 2, 4, 0 ; SPR_WEB
+	hitbox 1, 1, 2, 4 ; SPR_KAOS
+	hitbox 0, 8, 1, 1 ; SPR_KAOS_FLAME
+	hitbox 15, 15, 0, 0 ; SPR_KAOS_BAR
+	hitbox 0, 0, 0, 0 ; SPR_SPLASH
+	hitbox 2, 2, 10, 0 ; SPR_BLEAK
+	hitbox 2, 3, 7, 2 ; SPR_BARON_K_ROOLENSTEIN
+	hitbox 1, 1, 2, 0 ; SPR_WOODEN_BARREL
+	hitbox 4, 4, 1, 1 ; SPR_LIGHTNING
+	hitbox 3, 3, 4, 0 ; $6c
+	hitbox 1, 1, 1, 1 ; SPR_BONUS_AND_WARP_BARREL
+	hitbox 1, 1, 1, 1 ; SPR_STAR_BARREL
+	hitbox 0, 0, 0, 0 ; SPR_BLANK
+	hitbox 2, 2, 2, 0 ; SPR_UNUSED_MARKED_BARRELS
+	hitbox 1, 1, 1, 1 ; SPR_DK_BARREL
+	hitbox 0, 0, 0, 0 ; SPR_NO_ANIMAL_SIGN
+	hitbox 0, 0, 0, 0 ; SPR_ANIMAL_BARRELS
+	hitbox 2, 2, 6, 0 ; $74
+	hitbox 0, 0, 0, 0 ; $75
+	hitbox 2, 2, 10, 0 ; $76
+IF !_PROTO
+	hitbox 4, 3, 8, 0 ; SPR_KIDDY_TOBOGGAN
+	hitbox 4, 3, 8, 0 ; SPR_DIXIE_TOBOGGAN
+ELIF _PROTO
+	hitbox 3, 3, 8, 0 ; SPR_KIDDY_TOBOGGAN
+	hitbox 3, 3, 8, 0 ; SPR_DIXIE_TOBOGGAN
+ENDC
+	hitbox 0, 0, 0, 0 ; $79
+	hitbox 0, 0, 0, 0 ; $7a
+	hitbox 0, 0, 0, 0 ; $7b
+	hitbox 0, 0, 0, 0 ; SPR_UNUSED_DUST
+	hitbox 0, 0, 0, 0 ; $7d
+	hitbox 0, 0, 0, 0 ; SPR_COIN_OUTLINES
+	hitbox 0, 0, 0, 0 ; $7f
+	hitbox 0, 0, 0, 0 ; $80
+	hitbox 0, 0, 2, 0 ; $81
+	hitbox 0, 0, 0, 0 ; $82
+	hitbox 0, 0, 0, 0 ; SPR_UNUSED_PARROT
+	hitbox 2, 2, 15, 15 ; $84
+	hitbox 2, 2, 2, 0 ; $85
+	hitbox 2, 2, 2, 0 ; $86
+	hitbox 2, 4, 6, 0 ; SPR_UNUSED_HORNED_ANIMAL
 
 ; 12 bytes, one per metatile set, stored in hFFF8: 0 none, 1 waterfall (05:4724), 2 moving rope (05:46ef) (00:309c)
 MetatileSetAnimTypes:
-	baserom $000c
+	db 0 ; Mill
+	db 0 ; Snow
+	db 0 ; Stilt
+	db 0 ; River
+	db 0 ; Coral
+	db 0 ; Tree
+	db 0 ; Cliff
+	db 1 ; Falls
+	db 0 ; Cave
+	db 2 ; Jungle
+	db 0 ; Machine
+	db 0 ; Tube
+IF _ENGLISH
 
 ; unused end of bank: 10976 leftover random bytes that differ in every build
 Bank1fGarbage:
-	baserom_rest
+	leftover $2ae0
 ELIF _JPPROTO
-
-; identical to US; uncompressed 2bpp; 1 tile, particle for weather type 0, copied to $8e00 (05:4cd2)
-WeatherTile_Snow:
-	db $00, $08, $08, $2a, $08, $00, $3e, $6b, $08, $00, $08, $2a, $00, $08, $00, $00
-
-; identical to US; uncompressed 2bpp; 1 tile, particle for other weather types, copied to $8e00 (05:4cdb)
-WeatherTile_Rain:
-	db $04, $00, $0c, $00, $14, $08, $24, $18, $14, $38, $2c, $10, $18, $00, $00, $00
-
-; identical to US; uncompressed 2bpp; 1 tile, bubble for $8e10 in stages with water, used when hSGBFlag = 0 (00:3124)
-BubbleTile_SGB:
-	db $00, $00, $00, $1c, $08, $2a, $04, $26, $00, $22, $00, $1c, $00, $00, $00, $00
-
-; identical to US; uncompressed 2bpp; 1 tile, lighter bubble used when hSGBFlag != 0 (00:312c)
-BubbleTile_DMG:
-	db $00, $00, $1c, $00, $22, $08, $22, $04, $22, $00, $1c, $00, $00, $00, $00, $00
-
-; identical to US; uncompressed 2bpp; 26 tiles A-Z (copied by 00:3724)
-FontLetters:
-	db $18, $18, $3c, $3c, $7e, $66, $77, $66, $7f, $7e, $77, $66, $77, $66, $33, $00
-	db $7c, $7c, $7e, $66, $77, $66, $7f, $7c, $7e, $66, $77, $66, $7f, $7c, $3e, $00
-	db $3c, $3c, $7e, $66, $7f, $66, $73, $60, $76, $66, $77, $66, $3f, $3c, $1e, $00
-	db $7c, $7c, $7e, $66, $77, $66, $77, $66, $77, $66, $77, $66, $7f, $7c, $3e, $00
-	db $7e, $7e, $7f, $60, $70, $60, $78, $78, $7c, $60, $70, $60, $7f, $7e, $3f, $00
-	db $7e, $7e, $7f, $60, $70, $60, $78, $78, $7c, $60, $70, $60, $70, $60, $30, $00
-	db $3c, $3c, $7e, $66, $77, $66, $73, $60, $76, $66, $7f, $66, $3f, $3e, $1f, $00
-	db $66, $66, $77, $66, $77, $66, $7f, $7e, $7f, $66, $77, $66, $77, $66, $33, $00
-	db $3c, $3c, $1e, $18, $1c, $18, $1c, $18, $1c, $18, $1c, $18, $3c, $3c, $1e, $00
-	db $3c, $3c, $1e, $18, $1c, $18, $1c, $18, $1c, $18, $7c, $58, $7c, $70, $38, $00
-	db $76, $66, $7f, $6e, $7f, $7c, $7e, $78, $7c, $7c, $7e, $6e, $7f, $66, $37, $00
-	db $60, $60, $70, $60, $70, $60, $70, $60, $70, $60, $7e, $7e, $7f, $7e, $3f, $00
-	db $e6, $c6, $ff, $ee, $ff, $fe, $ff, $d6, $f7, $c6, $e7, $c6, $e7, $c6, $63, $00
-	db $66, $66, $77, $76, $7f, $76, $7f, $7e, $7f, $6e, $7f, $6e, $7f, $66, $37, $00
-	db $3c, $3c, $7e, $66, $77, $66, $77, $66, $77, $66, $77, $66, $3f, $3c, $3e, $00
-	db $7c, $7c, $7e, $66, $77, $66, $77, $66, $7e, $7c, $7c, $60, $70, $60, $30, $00
-	db $3c, $3c, $7e, $66, $77, $66, $77, $66, $77, $66, $7f, $6e, $3f, $3e, $3f, $00
-	db $7c, $7c, $7e, $66, $77, $66, $7f, $7c, $7f, $66, $77, $66, $77, $66, $33, $00
-	db $3c, $3c, $7e, $66, $76, $60, $3f, $3c, $3f, $06, $77, $66, $3e, $3c, $1e, $00
-	db $7e, $7e, $7f, $7e, $3f, $18, $1c, $18, $1c, $18, $1c, $18, $1c, $18, $0c, $00
-	db $66, $66, $77, $66, $77, $66, $77, $66, $77, $66, $77, $66, $3f, $3c, $1e, $00
-	db $66, $66, $77, $66, $77, $66, $77, $66, $3e, $3c, $3e, $3c, $1c, $18, $08, $00
-	db $c6, $c6, $e7, $c6, $e7, $c6, $ff, $d6, $ff, $fe, $ff, $ee, $ef, $c6, $67, $00
-	db $66, $66, $77, $66, $7f, $66, $3f, $3c, $7e, $7e, $7f, $66, $77, $66, $33, $00
-	db $66, $66, $77, $66, $3f, $3c, $3e, $3c, $1e, $18, $1c, $18, $1c, $18, $0c, $00
-	db $7e, $7e, $7f, $7e, $3f, $0c, $1e, $18, $3c, $30, $7e, $7e, $7f, $7e, $3f, $00
-
-; identical to US; uncompressed 2bpp; 10 tiles 0-9 (copied by 00:3743; single digits by 05:4604)
-FontDigits:
-	db $3c, $3c, $7e, $66, $77, $66, $77, $66, $77, $66, $77, $66, $3f, $3c, $3e, $00
-	db $18, $18, $3c, $38, $3c, $18, $1c, $18, $1c, $18, $3c, $3c, $3e, $3c, $3e, $00
-	db $3c, $3c, $7e, $66, $76, $66, $3e, $0c, $1c, $18, $7f, $7e, $7f, $7e, $3e, $00
-	db $3c, $3c, $7e, $66, $27, $06, $1f, $1c, $0e, $06, $67, $46, $3f, $3c, $3e, $00
-	db $60, $60, $70, $60, $7c, $6c, $7e, $7e, $7f, $7e, $3f, $0c, $0e, $0c, $06, $00
-	db $7e, $7e, $7f, $60, $70, $60, $7c, $7c, $3e, $06, $77, $66, $3f, $3c, $3e, $00
-	db $3c, $3c, $7e, $66, $73, $60, $7c, $7c, $77, $66, $77, $66, $3f, $3c, $3e, $00
-	db $7e, $7e, $3f, $06, $07, $06, $0f, $0c, $0e, $0c, $1e, $18, $1c, $18, $0c, $00
-	db $3c, $3c, $7e, $66, $77, $66, $3f, $3c, $76, $66, $77, $66, $3f, $3c, $3e, $00
-	db $3c, $3c, $7e, $66, $77, $66, $3f, $3e, $1f, $06, $77, $66, $3f, $3c, $1e, $00
-
-; identical to US; uncompressed 2bpp; 7 tiles: slash, !, %, apostrophe, comma, period, dash; 00:3754 copies 15 tiles starting here
-FontPunctuation:
-	db $00, $00, $06, $06, $0f, $0e, $1f, $1c, $3e, $38, $7c, $70, $78, $60, $30, $00
-	db $18, $18, $1c, $18, $1c, $18, $1c, $18, $0c, $00, $18, $18, $1c, $18, $0c, $00
-	db $00, $00, $62, $62, $77, $64, $3e, $08, $1c, $10, $3e, $26, $77, $46, $23, $00
-	db $06, $06, $07, $06, $03, $02, $07, $04, $02, $00, $00, $00, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $00, $00, $00, $06, $06, $07, $06, $03, $02, $06, $04
-	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $06, $06, $07, $06, $03, $00
-	db $00, $00, $00, $00, $00, $00, $7e, $7e, $7f, $7e, $3f, $00, $00, $00, $00, $00
-
-; identical to US; uncompressed 2bpp; 1 tile, colon; also copied alone to $8e70 for the time attack clock (00:1d8a)
-FontColon:
-	db $00, $00, $18, $18, $1c, $18, $0c, $00, $00, $00, $18, $18, $1c, $18, $0c, $00
-
-; identical to US; uncompressed 2bpp; 7 tiles: semicolon, ?, copyright sign, down, right and up arrows, hanging strip
-FontSymbols:
-	db $00, $00, $18, $18, $1c, $18, $0c, $00, $18, $18, $1c, $18, $0c, $08, $18, $00
-	db $3c, $3c, $7e, $66, $77, $66, $3f, $0c, $1e, $18, $0c, $00, $1c, $18, $0c, $00
-	db $38, $38, $7c, $44, $fe, $9a, $ff
-	db $a2, $df, $9a, $7f, $44, $3e, $38, $1c, $00, $00, $00, $00, $00, $00, $00, $7e
-	db $7e, $3c, $3c, $18, $18, $00, $00, $00, $00, $60, $00, $70, $20, $78, $30, $7c
-	db $38, $7c, $38, $78, $30, $70, $20, $60, $00, $00, $00, $00, $00, $18, $18, $3c
-	db $3c, $7e, $7e, $00, $00, $00, $00, $00, $00, $ee, $ee, $55, $55, $55, $55, $51
-	db $51, $00, $00, $00, $00, $00, $00, $00, $00
-
-; identical to US; uncompressed 2bpp; 3 groups x 3 frames x 1 tile for $9290/$9370/$9490 (05:6456); unused here, the map animation code was removed
-MapAnimTiles_World0A:
-	db $00, $ff, $00, $ff, $00, $ff, $70, $07, $24, $19, $02, $1c, $80, $00, $89, $06
-	db $00, $ff, $00, $ff, $00, $ff, $70, $07, $24, $01, $12, $0c, $8e, $00, $80, $00
-	db $00, $ff, $00, $ff, $00, $ff, $70, $07, $3c, $01, $10, $00, $88, $06, $8f, $00
-	db $86, $07, $60, $00, $f5, $02, $f6, $07, $f4, $00, $64, $03, $a7, $06, $c0, $00
-	db $81, $06, $66, $07, $f4, $00, $f5, $02, $f6, $07, $66, $00, $a4, $03, $cc, $0e
-	db $80, $00, $61, $06, $f6, $07, $f4, $00, $f5, $02, $66, $07, $a4, $00, $c9, $06
-	db $1c, $00, $00, $00, $a0, $1c, $fe, $01, $c3, $05, $9f, $00, $9f, $00, $05, $1a
-	db $00, $00, $00, $00, $a0, $1c, $fe, $01, $c3, $05, $9f, $00, $9f, $00, $05, $1a
-	db $22, $1c, $00, $00, $a0, $1c, $fe, $01, $c3, $05, $9f, $00, $9f, $00, $05, $1a
-
-; identical to US; uncompressed 2bpp; 2 frames x 4 tiles, world maps 0, 3, 4 and 5 (05:66c0); unused here, the map animation code was removed
-MapAnimTiles_SharedA:
-	db $26, $fc, $7b, $e6, $30, $8f, $c6, $09, $a3, $44, $b2, $41, $9c, $21, $86, $18
-	db $93, $03, $31, $09, $55, $e0, $d2, $e0, $8b, $60, $ea, $00, $da, $00, $9a, $00
-	db $a6, $28, $83, $0c, $41, $aa, $c0, $38, $c2, $3a, $f2, $0a, $f4, $08, $fd, $02
-	db $2e, $00, $be, $00, $19, $a0, $a5, $04, $15, $a4, $13, $a0, $bf, $00, $2a, $80
-	db $26, $fc, $7b, $e6, $30, $8f, $c6, $09, $a3, $44, $b2, $41, $9c, $21, $86, $18
-	db $93, $03, $31, $09, $55, $e0, $d2, $e0, $8b, $60, $ea, $00, $da, $00, $9a, $00
-	db $86, $08, $83, $0c, $41, $aa, $c0, $38, $c0, $38, $f0, $08, $f4, $08, $fd, $02
-	db $2e, $00, $be, $00, $19, $a0, $a1, $00, $11, $a0, $13, $a0, $bf, $00, $2a, $80
-
-; identical to US; uncompressed 2bpp; 4 frames x 5 tiles of water for $9010, all world maps (05:662d); unused here, the map animation code was removed
-MapAnimTiles_Water:
-	db $ff, $ff, $3c, $ff, $c7, $ff, $ba, $ff, $ff, $ff, $63, $ff, $ef, $ff, $1c, $ff
-	db $e0, $ff, $5f, $ff, $e3, $ff, $5c, $ff, $ff, $ff, $60, $ff, $ef, $ff, $3a, $ff
-	db $ff, $ff, $c0, $ff, $ff, $ff, $00, $ff, $ff, $ff, $87, $ff, $ff, $ff, $18, $ff
-	db $ff, $ff, $be, $ff, $ff, $ff, $c2, $ff, $ff, $ff, $e0, $ff, $0f, $ff, $fe, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $9b, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-	db $ff, $ff, $78, $ff, $e3, $ff, $5d, $ff, $ff, $ff, $b1, $ff, $df, $ff, $38, $ff
-	db $c1, $ff, $bf, $ff, $f1, $ff, $2e, $ff, $ff, $ff, $b0, $ff, $df, $ff, $74, $ff
-	db $ff, $ff, $80, $ff, $ff, $ff, $00, $ff, $ff, $ff, $43, $ff, $ff, $ff, $30, $ff
-	db $ff, $ff, $7d, $ff, $ff, $ff, $e1, $ff, $ff, $ff, $f0, $ff, $1f, $ff, $fc, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $cd, $ff, $ff, $ff, $ff, $ff, $fe, $ff, $ff, $ff
-	db $ff, $ff, $f1, $ff, $c7, $ff, $ba, $ff, $ff, $ff, $d8, $ff, $ef, $ff, $1c, $ff
-	db $83, $ff, $7f, $ff, $e3, $ff, $5c, $ff, $ff, $ff, $d8, $ff, $ef, $ff, $3a, $ff
-	db $ff, $ff, $00, $ff, $ff, $ff, $00, $ff, $ff, $ff, $21, $ff, $ff, $ff, $18, $ff
-	db $ff, $ff, $fb, $ff, $ff, $ff, $c2, $ff, $ff, $ff, $f8, $ff, $0f, $ff, $fe, $ff
-	db $ff, $ff, $fe, $ff, $ff, $ff, $9b, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-	db $ff, $ff, $78, $ff, $8f, $ff, $74, $ff, $ff, $ff, $b1, $ff, $f7, $ff, $0e, $ff
-	db $c1, $ff, $bf, $ff, $c7, $ff, $b8, $ff, $ff, $ff, $b0, $ff, $f7, $ff, $1d, $ff
-	db $ff, $ff, $80, $ff, $ff, $ff, $01, $ff, $ff, $ff, $43, $ff, $ff, $ff, $0c, $ff
-	db $ff, $ff, $7d, $ff, $ff, $ff, $84, $ff, $ff, $ff, $f0, $ff, $87, $ff, $ff, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $37, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-
-; identical to US; uncompressed 2bpp; 2 frames x 2 tiles for $9390/$94c0 (05:64a8); unused here, the map animation code was removed
-MapAnimTiles_World0B:
-	db $09, $f6, $06, $f9, $00, $ff, $6f, $9f, $9f, $7f, $78, $ff, $6f, $f0, $db, $e4
-	db $d1, $ee, $b1, $ce, $a1, $de, $a3, $dc, $2e, $d0, $a8, $50, $b0, $40, $14, $f8
-	db $09, $f6, $06, $f9, $00, $ff, $6f, $9f, $9f, $7f, $78, $ff, $6f, $f0, $db, $e4
-	db $d5, $ee, $bd, $ce, $bd, $de, $b3, $dc, $2e, $d0, $a8, $50, $b0, $40, $14, $f8
-
-; identical to US; uncompressed 2bpp; 2 frames x 4 tiles for $9490/$9550 (05:64e0); unused here, the map animation code was removed
-MapAnimTiles_World1A:
-	db $b9, $fe, $50, $ff
-	db $db, $e7, $27, $df, $de, $bf, $1b, $fc, $36, $f9, $74, $fb, $9e, $61, $07, $f8
-	db $e3, $fc, $f0, $ff, $1d, $fe, $e5, $1e, $fd, $0e, $54, $8f, $ec, $f3, $e8, $f7
-	db $e8, $f7, $0b, $f4, $6a, $94, $2c, $d0, $05, $fe, $06, $ff, $56, $8f, $56, $8f
-	db $df, $07, $9d, $07, $14, $0f, $11, $0e, $24, $1f, $11, $ee, $b9, $fe, $50, $ff
-	db $db, $e7, $27, $df, $de, $bf, $1b, $fc, $36, $f9, $75, $fb, $9e, $61, $07, $f8
-	db $e3, $fc, $f0, $ff, $1d, $fe, $e5, $1e, $fd, $0e, $54, $8f, $ef, $f3, $ef, $f7
-	db $ec, $f7, $0b, $f4, $6a, $94, $2c, $d0, $05, $fe, $06, $ff, $56, $8f, $56, $8f
-	db $df, $07, $9d, $07, $14, $0f, $11, $0e, $24, $1f, $11, $ee
-
-; identical to US; uncompressed 2bpp; 2 frames x 2 tiles, world maps 2, 3, 4 and 5 (05:669b); unused here, the map animation code was removed
-MapAnimTiles_SharedB:
-	db $0d, $fe, $3b, $fc, $3a, $fd, $76, $f9, $f4, $fb, $f4, $fb, $05, $fa, $35, $ca
-	db $f2, $0f, $7e, $87, $2a, $c7, $2b, $c7, $2b, $c7, $6f, $83, $ce, $03, $0a, $07
-	db $0d, $fe, $3b, $fc, $3a, $fd, $77, $f9, $f7, $fb, $f6, $fb, $05, $fa, $35, $ca
-	db $f2, $0f, $7e, $87, $aa, $c7, $ab, $c7, $ab, $c7, $6f, $83, $ce, $03, $0a, $07
-
-; identical to US; uncompressed 2bpp; 3 groups x 3 frames x 1 tile for $9400/$94f0/$95e0 (05:651d); unused here, the map animation code was removed
-MapAnimTiles_World1B:
-	db $01, $ff, $01, $ff, $07, $ff, $0c, $ff, $1c, $ff, $30, $ff, $0e, $e0, $24, $98
-	db $01, $ff, $01, $ff, $07, $ff, $0c, $ff, $1c, $ff, $30, $ff, $0e, $e0, $24, $80
-	db $01, $ff, $01, $ff, $07, $ff, $0c, $ff, $1c, $ff, $30, $ff, $0e, $e0, $3c, $80
-	db $40, $38, $01, $00, $91, $60, $61, $e0, $06, $00, $af, $40, $6f, $e0, $2f, $00
-	db $48, $30, $71, $00, $01, $00, $81, $60, $66, $e0, $2f, $00, $af, $40, $6f, $e0
-	db $08, $00, $11, $60, $f1, $00, $01, $00, $86, $60, $6f, $e0, $2f, $00, $af, $40
-	db $26, $c0, $e5, $60, $03, $00, $38, $00, $44, $38, $05, $38, $7f, $80, $c3, $a0
-	db $66, $00, $25, $c0, $33, $70, $00, $00, $44, $38, $05, $38, $7f, $80, $c3, $a0
-	db $66, $e0, $25, $00, $93, $60, $44, $38, $00, $00, $05, $38, $7f, $80, $c3, $a0
-
-; identical to US; uncompressed 2bpp; 2 frames x 2 tiles for $88e0 (05:6562); unused here, the map animation code was removed
-MapAnimTiles_World1C:
-	db $f1, $00, $1d, $60, $08, $15, $1d, $00, $18, $05, $18, $05, $1d, $00, $19, $84
-	db $74, $01, $f5, $00, $cd, $00, $0d, $00, $8d, $00, $9d, $00, $fd, $00, $55, $00
-	db $f1, $00, $1d, $60, $08, $15, $5d, $40, $58, $45, $58, $45, $5d, $40, $19, $84
-	db $74, $01, $f5, $00, $cd, $00, $2d, $20, $ad, $20, $9d, $00, $fd, $00, $55, $00
-
-; identical to US; uncompressed 2bpp; 2 frames x 3 tiles for $9410/$94e0 (05:6592); unused here, the map animation code was removed
-MapAnimTiles_World2:
-	db $f9, $02, $cd, $30, $fc, $00, $c7, $18, $c2, $05, $87, $40, $86, $41, $c6, $01
-	db $b4, $00, $34, $00, $5c, $00, $7c, $00, $32, $40, $42, $00, $22, $40, $26, $40
-	db $87, $40, $46, $e1, $e4, $f1, $e9, $f0, $fd, $f8, $fe, $f8, $fc, $ff
-	db $ff, $ff, $f9, $02, $cd, $30, $fc, $00, $e7, $38, $fa, $3d, $bf, $78, $be, $79
-	db $fe, $39, $b4, $00, $34, $00, $5c, $00, $7c, $00, $3e, $4c, $5e, $1c, $3e, $5c
-	db $3e, $58, $bf, $78, $5e, $f9, $ec, $f9, $e9, $f0, $fd, $f8, $fe, $f8, $fc, $ff
-	db $ff, $ff
-
-; identical to US; uncompressed 2bpp; 3 frames x 2 tiles, world maps 2, 3 and 4 (05:6669); unused here, the map animation code was removed
-MapAnimTiles_SharedC:
-	db $3e, $ff, $e7, $ff, $00, $ff, $55, $ee, $e6, $bb, $f6, $ab, $fa, $af, $fb, $8c
-	db $7f, $aa, $6f, $ba, $6e, $b3, $e6, $bb, $f6, $ab, $fa, $af, $fb, $8c, $99, $ee
-	db $3e, $ff, $e7, $ff, $00, $ff, $fa, $af, $6f, $ba, $6e, $b3, $e6, $bb, $f6, $ab
-	db $fa, $af, $fb, $8c, $99, $ee, $7f, $aa, $6f, $ba, $6e, $b3, $e6, $bb, $f6, $ab
-	db $3e, $ff, $e7, $ff, $00, $ff, $fa, $af, $fb, $8c, $99, $ee, $7f, $aa, $6f, $ba
-	db $6e, $b3, $e6, $bb, $f6, $ab, $fa, $af, $fb, $8c, $99, $ee, $7f, $aa, $6f, $ba
-
-; identical to US; 136 entries x 2 bytes indexed by sprite id; four nibbles n give the box extents: byte 0 low/high = right/left (swapped when facing the other way), byte 1 = the two vertical extents; e
-SpriteHitboxes:
-	db $11, $10, $22, $80, $11, $00, $13, $20, $22, $80, $42, $32, $11, $51, $22, $70
-	db $33, $60, $22, $00, $32, $11, $22, $60, $a7, $52, $11, $20, $22, $60, $22, $30
-	db $11, $25, $00, $00, $11, $60, $00, $00, $22, $10, $00, $11, $22, $80, $62, $06
-	db $22, $20, $10, $44, $22, $00, $22, $00, $00, $00, $44, $06, $21, $88, $00, $00
-	db $11, $00, $22, $30, $22, $60, $22, $60, $22, $60, $22, $60, $22, $61, $22, $60
-	db $20, $60, $20, $60, $23, $60, $22, $60, $22, $40, $22, $40, $00, $00, $00, $00
-	db $22, $10, $11, $11, $33, $31, $22, $60, $00, $00, $11, $11, $22, $22, $22, $00
-	db $22, $22, $22, $00, $11, $11, $11, $22, $00, $00, $22, $00, $14, $24, $22, $60
-	db $21, $60, $22, $60, $22, $60, $22, $60, $22, $21, $22, $06, $22, $80, $22, $60
-	db $22, $40, $20, $60, $20, $60, $23, $60, $55, $50, $22, $60, $22, $60, $22, $60
-	db $11, $00, $22, $60, $22, $30, $34, $60, $34, $60, $45, $62, $22, $40, $22, $40
-	db $22, $60, $22, $60, $22, $60, $22, $60, $22, $60, $22, $41, $22, $41, $22, $40
-	db $22, $61, $22, $31, $22, $80, $22, $40, $11, $24, $08, $11, $ff, $00, $00, $00
-	db $22, $a0, $23, $72, $11, $20, $44, $11, $33, $40, $11, $11, $11, $11, $00, $00
-	db $22, $20, $11, $11, $00, $00, $00, $00, $22, $60, $00, $00, $22, $a0, $43, $80
-	db $43, $80, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
-	db $00, $00, $00, $20, $00, $00, $00, $00, $22, $ff, $22, $20, $22, $20, $24, $60
-
-; identical to US; 12 bytes, one per metatile set, stored in hFFF8: 0 none, 1 waterfall (05:4724), 2 moving rope (05:46ef) (00:309c)
-MetatileSetAnimTypes:
-	db $00, $00, $00, $00, $00, $00, $00, $01, $00, $02, $00, $00
 
 ; unused, leftover bytes
 Bank1fTextAlign:
-	db $c0, $ff, $20, $cf, $00, $af, $00, $ff, $26, $f9, $12, $fd, $00, $df, $20, $ff
-	db $65, $ff, $08, $de, $02, $f9, $04, $ff, $08, $be, $14, $7b, $00, $ff, $23, $db
-	db $a2, $ff, $06, $ff, $00, $79, $00, $ff, $22, $7f, $20, $c7, $02, $7f, $00, $ff
-	db $a9, $bf, $01, $af, $00, $de, $10, $be, $80, $ad, $00, $f9, $00, $cf, $50, $ff
-	db $78, $bf, $28, $ff, $00, $bb, $00, $7f, $02, $a6, $40, $ff, $34, $ff, $00, $ff
-	db $fb, $ff, $c0, $fe, $10, $ff, $00, $bf, $00, $fb, $80, $f7, $c0, $ff, $00, $ff
-	db $a3, $7f, $88, $fd, $41, $fb, $01, $fe, $00, $eb, $9c, $bf, $00, $ff
-	db $80, $ff, $20, $ff, $49, $bf, $45, $d5, $02, $ff, $01, $ef, $58, $df, $04, $7f
-	db $50, $ef, $d8, $cb, $2b, $fc, $a0, $fd, $40, $db, $00, $9f, $41, $ff
-	db $48, $fd, $b2, $fe, $02, $f6, $29, $ff
-	db $94, $bb, $00, $ff, $49, $bf, $05, $e7, $dd, $cc, $00, $ff, $04, $f5, $00, $bf
-	db $00, $ff, $20, $df, $05, $fb, $00, $fc, $00, $f7, $a0, $7c, $10, $df, $41, $fd
-	db $00, $ef, $00, $37, $90, $ff, $22, $ff, $4e, $f7, $05, $bf, $12, $fd, $01, $f5
-	db $08, $bf, $02, $cf, $24, $fd, $00, $ff, $01, $7d, $25, $fd, $00, $f6, $22, $ff
-	db $41, $ae, $24, $bd, $01, $bf, $00, $f5, $00, $7f, $08, $fe
+	leftover $00e0
 
 ; bc=text, d=first tile, hl=VRAM: expands the text on the first call, then uploads one character per call; wC5C0 = state
 TypeTextChar_JP:
@@ -1902,7 +1461,7 @@ LoadKanaFont_JP:
 
 ; unused, leftover bytes
 Bank1fFontAlign:
-	baserom $0011
+	leftover $0011
 
 ; 212 uncompressed 2bpp tiles: kana, letters, kanji, digits; code = tile index
 JapaneseFont:
@@ -1910,229 +1469,12 @@ JapaneseFont:
 
 ; the same font from tile $7f on, loaded to $8800
 JapaneseFont_From7f:
-	baserom $0550
+	asset "JapaneseFont_From7f"
 
 ; unused, leftover bytes
 Bank1fPadding:
-	baserom_rest
+	leftover $0cc0
 ELIF _JP
-
-; identical to US; uncompressed 2bpp; 1 tile, particle for weather type 0, copied to $8e00 (05:4cd2)
-WeatherTile_Snow:
-	db $00, $08, $08, $2a, $08, $00, $3e, $6b, $08, $00, $08, $2a, $00, $08, $00, $00
-
-; identical to US; uncompressed 2bpp; 1 tile, particle for other weather types, copied to $8e00 (05:4cdb)
-WeatherTile_Rain:
-	db $04, $00, $0c, $00, $14, $08, $24, $18, $14, $38, $2c, $10, $18, $00, $00, $00
-
-; identical to US; uncompressed 2bpp; 1 tile, bubble for $8e10 in stages with water, used when hSGBFlag = 0 (00:3124)
-BubbleTile_SGB:
-	db $00, $00, $00, $1c, $08, $2a, $04, $26, $00, $22, $00, $1c, $00, $00, $00, $00
-
-; identical to US; uncompressed 2bpp; 1 tile, lighter bubble used when hSGBFlag != 0 (00:312c)
-BubbleTile_DMG:
-	db $00, $00, $1c, $00, $22, $08, $22, $04, $22, $00, $1c, $00, $00, $00, $00, $00
-
-; identical to US; uncompressed 2bpp; 26 tiles A-Z (copied by 00:3724)
-FontLetters:
-	db $18, $18, $3c, $3c, $7e, $66, $77, $66, $7f, $7e, $77, $66, $77, $66, $33, $00
-	db $7c, $7c, $7e, $66, $77, $66, $7f, $7c, $7e, $66, $77, $66, $7f, $7c, $3e, $00
-	db $3c, $3c, $7e, $66, $7f, $66, $73, $60, $76, $66, $77, $66, $3f, $3c, $1e, $00
-	db $7c, $7c, $7e, $66, $77, $66, $77, $66, $77, $66, $77, $66, $7f, $7c, $3e, $00
-	db $7e, $7e, $7f, $60, $70, $60, $78, $78, $7c, $60, $70, $60, $7f, $7e, $3f, $00
-	db $7e, $7e, $7f, $60, $70, $60, $78, $78, $7c, $60, $70, $60, $70, $60, $30, $00
-	db $3c, $3c, $7e, $66, $77, $66, $73, $60, $76, $66, $7f, $66, $3f, $3e, $1f, $00
-	db $66, $66, $77, $66, $77, $66, $7f, $7e, $7f, $66, $77, $66, $77, $66, $33, $00
-	db $3c, $3c, $1e, $18, $1c, $18, $1c, $18, $1c, $18, $1c, $18, $3c, $3c, $1e, $00
-	db $3c, $3c, $1e, $18, $1c, $18, $1c, $18, $1c, $18, $7c, $58, $7c, $70, $38, $00
-	db $76, $66, $7f, $6e, $7f, $7c, $7e, $78, $7c, $7c, $7e, $6e, $7f, $66, $37, $00
-	db $60, $60, $70, $60, $70, $60, $70, $60, $70, $60, $7e, $7e, $7f, $7e, $3f, $00
-	db $e6, $c6, $ff, $ee, $ff, $fe, $ff, $d6, $f7, $c6, $e7, $c6, $e7, $c6, $63, $00
-	db $66, $66, $77, $76, $7f, $76, $7f, $7e, $7f, $6e, $7f, $6e, $7f, $66, $37, $00
-	db $3c, $3c, $7e, $66, $77, $66, $77, $66, $77, $66, $77, $66, $3f, $3c, $3e, $00
-	db $7c, $7c, $7e, $66, $77, $66, $77, $66, $7e, $7c, $7c, $60, $70, $60, $30, $00
-	db $3c, $3c, $7e, $66, $77, $66, $77, $66, $77, $66, $7f, $6e, $3f, $3e, $3f, $00
-	db $7c, $7c, $7e, $66, $77, $66, $7f, $7c, $7f, $66, $77, $66, $77, $66, $33, $00
-	db $3c, $3c, $7e, $66, $76, $60, $3f, $3c, $3f, $06, $77, $66, $3e, $3c, $1e, $00
-	db $7e, $7e, $7f, $7e, $3f, $18, $1c, $18, $1c, $18, $1c, $18, $1c, $18, $0c, $00
-	db $66, $66, $77, $66, $77, $66, $77, $66, $77, $66, $77, $66, $3f, $3c, $1e, $00
-	db $66, $66, $77, $66, $77, $66, $77, $66, $3e, $3c, $3e, $3c, $1c, $18, $08, $00
-	db $c6, $c6, $e7, $c6, $e7, $c6, $ff, $d6, $ff, $fe, $ff, $ee, $ef, $c6, $67, $00
-	db $66, $66, $77, $66, $7f, $66, $3f, $3c, $7e, $7e, $7f, $66, $77, $66, $33, $00
-	db $66, $66, $77, $66, $3f, $3c, $3e, $3c, $1e, $18, $1c, $18, $1c, $18, $0c, $00
-	db $7e, $7e, $7f, $7e, $3f, $0c, $1e, $18, $3c, $30, $7e, $7e, $7f, $7e, $3f, $00
-
-; identical to US; uncompressed 2bpp; 10 tiles 0-9 (copied by 00:3743; single digits by 05:4604)
-FontDigits:
-	db $3c, $3c, $7e, $66, $77, $66, $77, $66, $77, $66, $77, $66, $3f, $3c, $3e, $00
-	db $18, $18, $3c, $38, $3c, $18, $1c, $18, $1c, $18, $3c, $3c, $3e, $3c, $3e, $00
-	db $3c, $3c, $7e, $66, $76, $66, $3e, $0c, $1c, $18, $7f, $7e, $7f, $7e, $3e, $00
-	db $3c, $3c, $7e, $66, $27, $06, $1f, $1c, $0e, $06, $67, $46, $3f, $3c, $3e, $00
-	db $60, $60, $70, $60, $7c, $6c, $7e, $7e, $7f, $7e, $3f, $0c, $0e, $0c, $06, $00
-	db $7e, $7e, $7f, $60, $70, $60, $7c, $7c, $3e, $06, $77, $66, $3f, $3c, $3e, $00
-	db $3c, $3c, $7e, $66, $73, $60, $7c, $7c, $77, $66, $77, $66, $3f, $3c, $3e, $00
-	db $7e, $7e, $3f, $06, $07, $06, $0f, $0c, $0e, $0c, $1e, $18, $1c, $18, $0c, $00
-	db $3c, $3c, $7e, $66, $77, $66, $3f, $3c, $76, $66, $77, $66, $3f, $3c, $3e, $00
-	db $3c, $3c, $7e, $66, $77, $66, $3f, $3e, $1f, $06, $77, $66, $3f, $3c, $1e, $00
-
-; identical to US; uncompressed 2bpp; 7 tiles: slash, !, %, apostrophe, comma, period, dash; 00:3754 copies 15 tiles starting here
-FontPunctuation:
-	db $00, $00, $06, $06, $0f, $0e, $1f, $1c, $3e, $38, $7c, $70, $78, $60, $30, $00
-	db $18, $18, $1c, $18, $1c, $18, $1c, $18, $0c, $00, $18, $18, $1c, $18, $0c, $00
-	db $00, $00, $62, $62, $77, $64, $3e, $08, $1c, $10, $3e, $26, $77, $46, $23, $00
-	db $06, $06, $07, $06, $03, $02, $07, $04, $02, $00, $00, $00, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $00, $00, $00, $06, $06, $07, $06, $03, $02, $06, $04
-	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $06, $06, $07, $06, $03, $00
-	db $00, $00, $00, $00, $00, $00, $7e, $7e, $7f, $7e, $3f, $00, $00, $00, $00, $00
-
-; identical to US; uncompressed 2bpp; 1 tile, colon; also copied alone to $8e70 for the time attack clock (00:1d8a)
-FontColon:
-	db $00, $00, $18, $18, $1c, $18, $0c, $00, $00, $00, $18, $18, $1c, $18, $0c, $00
-
-; identical to US; uncompressed 2bpp; 7 tiles: semicolon, ?, copyright sign, down, right and up arrows, hanging strip
-FontSymbols:
-	db $00, $00, $18, $18, $1c, $18, $0c, $00, $18, $18, $1c, $18, $0c, $08, $18, $00
-	db $3c, $3c, $7e, $66, $77, $66, $3f, $0c, $1e, $18, $0c, $00, $1c, $18, $0c, $00
-	db $38, $38, $7c, $44, $fe, $9a, $ff
-	db $a2, $df, $9a, $7f, $44, $3e, $38, $1c, $00, $00, $00, $00, $00, $00, $00, $7e
-	db $7e, $3c, $3c, $18, $18, $00, $00, $00, $00, $60, $00, $70, $20, $78, $30, $7c
-	db $38, $7c, $38, $78, $30, $70, $20, $60, $00, $00, $00, $00, $00, $18, $18, $3c
-	db $3c, $7e, $7e, $00, $00, $00, $00, $00, $00, $ee, $ee, $55, $55, $55, $55, $51
-	db $51, $00, $00, $00, $00, $00, $00, $00, $00
-
-; identical to US; uncompressed 2bpp; 3 groups x 3 frames x 1 tile for $9290/$9370/$9490 (05:6456); unused here, the map animation code was removed
-MapAnimTiles_World0A:
-	db $00, $ff, $00, $ff, $00, $ff, $70, $07, $24, $19, $02, $1c, $80, $00, $89, $06
-	db $00, $ff, $00, $ff, $00, $ff, $70, $07, $24, $01, $12, $0c, $8e, $00, $80, $00
-	db $00, $ff, $00, $ff, $00, $ff, $70, $07, $3c, $01, $10, $00, $88, $06, $8f, $00
-	db $86, $07, $60, $00, $f5, $02, $f6, $07, $f4, $00, $64, $03, $a7, $06, $c0, $00
-	db $81, $06, $66, $07, $f4, $00, $f5, $02, $f6, $07, $66, $00, $a4, $03, $cc, $0e
-	db $80, $00, $61, $06, $f6, $07, $f4, $00, $f5, $02, $66, $07, $a4, $00, $c9, $06
-	db $1c, $00, $00, $00, $a0, $1c, $fe, $01, $c3, $05, $9f, $00, $9f, $00, $05, $1a
-	db $00, $00, $00, $00, $a0, $1c, $fe, $01, $c3, $05, $9f, $00, $9f, $00, $05, $1a
-	db $22, $1c, $00, $00, $a0, $1c, $fe, $01, $c3, $05, $9f, $00, $9f, $00, $05, $1a
-
-; identical to US; uncompressed 2bpp; 2 frames x 4 tiles, world maps 0, 3, 4 and 5 (05:66c0); unused here, the map animation code was removed
-MapAnimTiles_SharedA:
-	db $26, $fc, $7b, $e6, $30, $8f, $c6, $09, $a3, $44, $b2, $41, $9c, $21, $86, $18
-	db $93, $03, $31, $09, $55, $e0, $d2, $e0, $8b, $60, $ea, $00, $da, $00, $9a, $00
-	db $a6, $28, $83, $0c, $41, $aa, $c0, $38, $c2, $3a, $f2, $0a, $f4, $08, $fd, $02
-	db $2e, $00, $be, $00, $19, $a0, $a5, $04, $15, $a4, $13, $a0, $bf, $00, $2a, $80
-	db $26, $fc, $7b, $e6, $30, $8f, $c6, $09, $a3, $44, $b2, $41, $9c, $21, $86, $18
-	db $93, $03, $31, $09, $55, $e0, $d2, $e0, $8b, $60, $ea, $00, $da, $00, $9a, $00
-	db $86, $08, $83, $0c, $41, $aa, $c0, $38, $c0, $38, $f0, $08, $f4, $08, $fd, $02
-	db $2e, $00, $be, $00, $19, $a0, $a1, $00, $11, $a0, $13, $a0, $bf, $00, $2a, $80
-
-; identical to US; uncompressed 2bpp; 4 frames x 5 tiles of water for $9010, all world maps (05:662d); unused here, the map animation code was removed
-MapAnimTiles_Water:
-	db $ff, $ff, $3c, $ff, $c7, $ff, $ba, $ff, $ff, $ff, $63, $ff, $ef, $ff, $1c, $ff
-	db $e0, $ff, $5f, $ff, $e3, $ff, $5c, $ff, $ff, $ff, $60, $ff, $ef, $ff, $3a, $ff
-	db $ff, $ff, $c0, $ff, $ff, $ff, $00, $ff, $ff, $ff, $87, $ff, $ff, $ff, $18, $ff
-	db $ff, $ff, $be, $ff, $ff, $ff, $c2, $ff, $ff, $ff, $e0, $ff, $0f, $ff, $fe, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $9b, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-	db $ff, $ff, $78, $ff, $e3, $ff, $5d, $ff, $ff, $ff, $b1, $ff, $df, $ff, $38, $ff
-	db $c1, $ff, $bf, $ff, $f1, $ff, $2e, $ff, $ff, $ff, $b0, $ff, $df, $ff, $74, $ff
-	db $ff, $ff, $80, $ff, $ff, $ff, $00, $ff, $ff, $ff, $43, $ff, $ff, $ff, $30, $ff
-	db $ff, $ff, $7d, $ff, $ff, $ff, $e1, $ff, $ff, $ff, $f0, $ff, $1f, $ff, $fc, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $cd, $ff, $ff, $ff, $ff, $ff, $fe, $ff, $ff, $ff
-	db $ff, $ff, $f1, $ff, $c7, $ff, $ba, $ff, $ff, $ff, $d8, $ff, $ef, $ff, $1c, $ff
-	db $83, $ff, $7f, $ff, $e3, $ff, $5c, $ff, $ff, $ff, $d8, $ff, $ef, $ff, $3a, $ff
-	db $ff, $ff, $00, $ff, $ff, $ff, $00, $ff, $ff, $ff, $21, $ff, $ff, $ff, $18, $ff
-	db $ff, $ff, $fb, $ff, $ff, $ff, $c2, $ff, $ff, $ff, $f8, $ff, $0f, $ff, $fe, $ff
-	db $ff, $ff, $fe, $ff, $ff, $ff, $9b, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-	db $ff, $ff, $78, $ff, $8f, $ff, $74, $ff, $ff, $ff, $b1, $ff, $f7, $ff, $0e, $ff
-	db $c1, $ff, $bf, $ff, $c7, $ff, $b8, $ff, $ff, $ff, $b0, $ff, $f7, $ff, $1d, $ff
-	db $ff, $ff, $80, $ff, $ff, $ff, $01, $ff, $ff, $ff, $43, $ff, $ff, $ff, $0c, $ff
-	db $ff, $ff, $7d, $ff, $ff, $ff, $84, $ff, $ff, $ff, $f0, $ff, $87, $ff, $ff, $ff
-	db $ff, $ff, $ff, $ff, $ff, $ff, $37, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-
-; identical to US; uncompressed 2bpp; 2 frames x 2 tiles for $9390/$94c0 (05:64a8); unused here, the map animation code was removed
-MapAnimTiles_World0B:
-	db $09, $f6, $06, $f9, $00, $ff, $6f, $9f, $9f, $7f, $78, $ff, $6f, $f0, $db, $e4
-	db $d1, $ee, $b1, $ce, $a1, $de, $a3, $dc, $2e, $d0, $a8, $50, $b0, $40, $14, $f8
-	db $09, $f6, $06, $f9, $00, $ff, $6f, $9f, $9f, $7f, $78, $ff, $6f, $f0, $db, $e4
-	db $d5, $ee, $bd, $ce, $bd, $de, $b3, $dc, $2e, $d0, $a8, $50, $b0, $40, $14, $f8
-
-; identical to US; uncompressed 2bpp; 2 frames x 4 tiles for $9490/$9550 (05:64e0); unused here, the map animation code was removed
-MapAnimTiles_World1A:
-	db $b9, $fe, $50, $ff
-	db $db, $e7, $27, $df, $de, $bf, $1b, $fc, $36, $f9, $74, $fb, $9e, $61, $07, $f8
-	db $e3, $fc, $f0, $ff, $1d, $fe, $e5, $1e, $fd, $0e, $54, $8f, $ec, $f3, $e8, $f7
-	db $e8, $f7, $0b, $f4, $6a, $94, $2c, $d0, $05, $fe, $06, $ff, $56, $8f, $56, $8f
-	db $df, $07, $9d, $07, $14, $0f, $11, $0e, $24, $1f, $11, $ee, $b9, $fe, $50, $ff
-	db $db, $e7, $27, $df, $de, $bf, $1b, $fc, $36, $f9, $75, $fb, $9e, $61, $07, $f8
-	db $e3, $fc, $f0, $ff, $1d, $fe, $e5, $1e, $fd, $0e, $54, $8f, $ef, $f3, $ef, $f7
-	db $ec, $f7, $0b, $f4, $6a, $94, $2c, $d0, $05, $fe, $06, $ff, $56, $8f, $56, $8f
-	db $df, $07, $9d, $07, $14, $0f, $11, $0e, $24, $1f, $11, $ee
-
-; identical to US; uncompressed 2bpp; 2 frames x 2 tiles, world maps 2, 3, 4 and 5 (05:669b); unused here, the map animation code was removed
-MapAnimTiles_SharedB:
-	db $0d, $fe, $3b, $fc, $3a, $fd, $76, $f9, $f4, $fb, $f4, $fb, $05, $fa, $35, $ca
-	db $f2, $0f, $7e, $87, $2a, $c7, $2b, $c7, $2b, $c7, $6f, $83, $ce, $03, $0a, $07
-	db $0d, $fe, $3b, $fc, $3a, $fd, $77, $f9, $f7, $fb, $f6, $fb, $05, $fa, $35, $ca
-	db $f2, $0f, $7e, $87, $aa, $c7, $ab, $c7, $ab, $c7, $6f, $83, $ce, $03, $0a, $07
-
-; identical to US; uncompressed 2bpp; 3 groups x 3 frames x 1 tile for $9400/$94f0/$95e0 (05:651d); unused here, the map animation code was removed
-MapAnimTiles_World1B:
-	db $01, $ff, $01, $ff, $07, $ff, $0c, $ff, $1c, $ff, $30, $ff, $0e, $e0, $24, $98
-	db $01, $ff, $01, $ff, $07, $ff, $0c, $ff, $1c, $ff, $30, $ff, $0e, $e0, $24, $80
-	db $01, $ff, $01, $ff, $07, $ff, $0c, $ff, $1c, $ff, $30, $ff, $0e, $e0, $3c, $80
-	db $40, $38, $01, $00, $91, $60, $61, $e0, $06, $00, $af, $40, $6f, $e0, $2f, $00
-	db $48, $30, $71, $00, $01, $00, $81, $60, $66, $e0, $2f, $00, $af, $40, $6f, $e0
-	db $08, $00, $11, $60, $f1, $00, $01, $00, $86, $60, $6f, $e0, $2f, $00, $af, $40
-	db $26, $c0, $e5, $60, $03, $00, $38, $00, $44, $38, $05, $38, $7f, $80, $c3, $a0
-	db $66, $00, $25, $c0, $33, $70, $00, $00, $44, $38, $05, $38, $7f, $80, $c3, $a0
-	db $66, $e0, $25, $00, $93, $60, $44, $38, $00, $00, $05, $38, $7f, $80, $c3, $a0
-
-; identical to US; uncompressed 2bpp; 2 frames x 2 tiles for $88e0 (05:6562); unused here, the map animation code was removed
-MapAnimTiles_World1C:
-	db $f1, $00, $1d, $60, $08, $15, $1d, $00, $18, $05, $18, $05, $1d, $00, $19, $84
-	db $74, $01, $f5, $00, $cd, $00, $0d, $00, $8d, $00, $9d, $00, $fd, $00, $55, $00
-	db $f1, $00, $1d, $60, $08, $15, $5d, $40, $58, $45, $58, $45, $5d, $40, $19, $84
-	db $74, $01, $f5, $00, $cd, $00, $2d, $20, $ad, $20, $9d, $00, $fd, $00, $55, $00
-
-; identical to US; uncompressed 2bpp; 2 frames x 3 tiles for $9410/$94e0 (05:6592); unused here, the map animation code was removed
-MapAnimTiles_World2:
-	db $f9, $02, $cd, $30, $fc, $00, $c7, $18, $c2, $05, $87, $40, $86, $41, $c6, $01
-	db $b4, $00, $34, $00, $5c, $00, $7c, $00, $32, $40, $42, $00, $22, $40, $26, $40
-	db $87, $40, $46, $e1, $e4, $f1, $e9, $f0, $fd, $f8, $fe, $f8, $fc, $ff
-	db $ff, $ff, $f9, $02, $cd, $30, $fc, $00, $e7, $38, $fa, $3d, $bf, $78, $be, $79
-	db $fe, $39, $b4, $00, $34, $00, $5c, $00, $7c, $00, $3e, $4c, $5e, $1c, $3e, $5c
-	db $3e, $58, $bf, $78, $5e, $f9, $ec, $f9, $e9, $f0, $fd, $f8, $fe, $f8, $fc, $ff
-	db $ff, $ff
-
-; identical to US; uncompressed 2bpp; 3 frames x 2 tiles, world maps 2, 3 and 4 (05:6669); unused here, the map animation code was removed
-MapAnimTiles_SharedC:
-	db $3e, $ff, $e7, $ff, $00, $ff, $55, $ee, $e6, $bb, $f6, $ab, $fa, $af, $fb, $8c
-	db $7f, $aa, $6f, $ba, $6e, $b3, $e6, $bb, $f6, $ab, $fa, $af, $fb, $8c, $99, $ee
-	db $3e, $ff, $e7, $ff, $00, $ff, $fa, $af, $6f, $ba, $6e, $b3, $e6, $bb, $f6, $ab
-	db $fa, $af, $fb, $8c, $99, $ee, $7f, $aa, $6f, $ba, $6e, $b3, $e6, $bb, $f6, $ab
-	db $3e, $ff, $e7, $ff, $00, $ff, $fa, $af, $fb, $8c, $99, $ee, $7f, $aa, $6f, $ba
-	db $6e, $b3, $e6, $bb, $f6, $ab, $fa, $af, $fb, $8c, $99, $ee, $7f, $aa, $6f, $ba
-
-; identical to US; 136 entries x 2 bytes indexed by sprite id; four nibbles n give the box extents: byte 0 low/high = right/left (swapped when facing the other way), byte 1 = the two vertical extents; e
-SpriteHitboxes:
-	db $11, $10, $22, $80, $11, $00, $13, $20, $22, $80, $42, $32, $11, $51, $22, $70
-	db $33, $60, $22, $00, $32, $11, $22, $60, $a7, $52, $11, $20, $22, $60, $22, $30
-	db $11, $25, $00, $00, $11, $60, $00, $00, $22, $10, $00, $11, $22, $80, $62, $06
-	db $22, $20, $10, $44, $22, $00, $22, $00, $00, $00, $44, $06, $21, $88, $00, $00
-	db $11, $00, $22, $30, $22, $60, $22, $60, $22, $60, $22, $60, $22, $61, $22, $60
-	db $20, $60, $20, $60, $23, $60, $22, $60, $22, $40, $22, $40, $00, $00, $00, $00
-	db $22, $10, $11, $11, $33, $31, $22, $60, $00, $00, $11, $11, $22, $22, $22, $00
-	db $22, $22, $22, $00, $11, $11, $11, $22, $00, $00, $22, $00, $14, $24, $22, $60
-	db $21, $60, $22, $60, $22, $60, $22, $60, $22, $21, $22, $06, $22, $80, $22, $60
-	db $22, $40, $20, $60, $20, $60, $23, $60, $55, $50, $22, $60, $22, $60, $22, $60
-	db $11, $00, $22, $60, $22, $30, $34, $60, $34, $60, $45, $62, $22, $40, $22, $40
-	db $22, $60, $22, $60, $22, $60, $22, $60, $22, $60, $22, $41, $22, $41, $22, $40
-	db $22, $61, $22, $31, $22, $80, $22, $40, $11, $24, $08, $11, $ff, $00, $00, $00
-	db $22, $a0, $23, $72, $11, $20, $44, $11, $33, $40, $11, $11, $11, $11, $00, $00
-	db $22, $20, $11, $11, $00, $00, $00, $00, $22, $60, $00, $00, $22, $a0, $43, $80
-	db $43, $80, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
-	db $00, $00, $00, $20, $00, $00, $00, $00, $22, $ff, $22, $20, $22, $20, $24, $60
-
-; identical to US; 12 bytes, one per metatile set, stored in hFFF8: 0 none, 1 waterfall (05:4724), 2 moving rope (05:46ef) (00:309c)
-MetatileSetAnimTypes:
-	db $00, $00, $00, $00, $00, $00, $00, $01, $00, $02, $00, $00
 
 ; zero fill
 Bank1fTextAlign:
@@ -3144,7 +2486,7 @@ JapaneseFont:
 
 ; the same font from tile $7f on, loaded to $8800
 JapaneseFont_From7f:
-	baserom $0550
+	asset "JapaneseFont_From7f"
 
 ; zero fill
 Bank1fPadding:

@@ -2,7 +2,7 @@ SECTION "Bank 09", ROMX[$4000], BANK[$09]
 	db BANK(@)
 
 SpritePadding_09:
-	baserom $001f
+	leftover $001f
 
 Tiles_BaronKRoolenstein_0:
 	asset "Tiles_BaronKRoolenstein_0"
@@ -16,7 +16,7 @@ Sprite_UnusedTailedFigure:
 	db -20, -16,  -4, 7,  16, -1,  -17, 9,  16, -1
 
 SpritePadding_09_2:
-	baserom $0012
+	leftover $0012
 
 Tiles_UnusedTailedFigure_0:
 	asset "Tiles_UnusedTailedFigure_0"
@@ -41,7 +41,7 @@ Sprite_DKBarrel:
 	db -15, -12,  16, 0,  -18, 6,  16, 0,  -19, 8,  16, 0
 
 SpritePadding_09_3:
-	baserom $0007
+	leftover $0007
 
 Tiles_DKBarrel_0:
 	asset "Tiles_DKBarrel_0"
@@ -87,7 +87,7 @@ Sprite_Dixie22:
 	db -9, -14,  -14, 2,  16, 6,  -16, 2,  18, 7,  -16, 1
 
 SpritePadding_09_4:
-	baserom $000d
+	leftover $000d
 
 Tiles_Dixie22_0:
 	asset "Tiles_Dixie22_0"
@@ -135,7 +135,7 @@ Sprite_Dixie23:
 	db -18, -16,  -2, 8,  16, 0,  -16, 8,  16, 0,  -19, 6
 
 SpritePadding_09_5:
-	baserom $0005
+	leftover $0005
 
 Tiles_Dixie23_0:
 	asset "Tiles_Dixie23_0"
@@ -195,7 +195,7 @@ Sprite_NikNak:
 	db -11, -6,  1, 8,  5, 4
 
 SpritePadding_09_6:
-	baserom $001c
+	leftover $001c
 
 Tiles_NikNak_0:
 	asset "Tiles_NikNak_0"
@@ -262,7 +262,7 @@ Sprite_StarBarrel:
 	db -15, -11,  16, 0,  -17, 8,  16, 0,  -15, 8,  16, 0
 
 SpritePadding_09_7:
-	baserom $0007
+	leftover $0007
 
 Tiles_StarBarrel_0:
 	asset "Tiles_StarBarrel_0"
@@ -300,7 +300,7 @@ Sprite_Splash:
 	db -7, -18,  -3, 6,  0, 8,  -7, 8,  -2, 5
 
 SpritePadding_09_8:
-	baserom $0015
+	leftover $0015
 
 Tiles_Splash_0:
 	asset "Tiles_Splash_0"
@@ -324,7 +324,7 @@ Sprite_BonusAndWarpBarrel:
 	db -32, 4,  16, -2,  -2, 3
 
 SpritePadding_09_9:
-	baserom $0017
+	leftover $0017
 
 Tiles_BonusAndWarpBarrel_0:
 	asset "Tiles_BonusAndWarpBarrel_0"
@@ -338,7 +338,7 @@ Sprite_Blank:
 	db 0, 0
 
 SpritePadding_09_10:
-	baserom $001a
+	leftover $001a
 
 Tiles_Arich_3:
 	asset "Tiles_Arich_3"
@@ -355,7 +355,7 @@ Sprite_UnusedDust:
 	db -3, -1,  0, 8
 
 SpritePadding_09_11:
-	baserom $0003
+	leftover $0003
 
 Tiles_UnusedDust_0:
 	asset "Tiles_UnusedDust_0"
@@ -389,7 +389,7 @@ Sprite_Nid:
 	db -8, -11,  16, 3,  -16, 5,  0, 7,  16, -4
 
 SpritePadding_09_12:
-	baserom $001d
+	leftover $001d
 
 Tiles_Nid_0:
 	asset "Tiles_Nid_0"
@@ -451,7 +451,7 @@ Sprite_Squawks:
 	db -10, 8
 
 SpritePadding_09_13:
-	baserom $0007
+	leftover $0007
 
 Tiles_Squawks_0:
 	asset "Tiles_Squawks_0"
@@ -497,7 +497,7 @@ Tiles_Squawks_13:
 IF !_JP
 
 Padding_09:
-	baserom_rest
+	leftover $0140
 ELIF _JP
 
 Padding_09:

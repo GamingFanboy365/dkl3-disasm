@@ -195,10 +195,14 @@ Map_GhoulishGrotto_Bonus2:
 
 Map_StalagmiteFrights:
 	asset "Map_StalagmiteFrights"
-IF !_JP
+IF _US || _REVA || _JPPROTO
 
 Padding_18:
-	baserom_rest
+	leftover $00f5
+ELIF _PROTO
+
+Padding_18:
+	leftover $00f4
 ELIF _JP
 
 Padding_18:

@@ -49,7 +49,7 @@ Sprite_Ellie53:
 	db -26, -4,  16, 2,  -16, 6,  16, 2,  -16, 3
 
 SpritePadding_19:
-	baserom $001f
+	leftover $001f
 
 Tiles_Ellie53_8:
 	asset "Tiles_Ellie53_8"
@@ -118,7 +118,7 @@ Sprite_Ellie54:
 	db 16, -3,  -16, 11,  16, -3,  -5, 11,  8, -29
 
 SpritePadding_19_2:
-	baserom $001a
+	leftover $001a
 
 Tiles_Ellie54_0:
 	asset "Tiles_Ellie54_0"
@@ -148,7 +148,7 @@ Sprite_Ellie55:
 	db -16, 7,  2, 8
 
 SpritePadding_19_3:
-	baserom $0004
+	leftover $0004
 
 Tiles_Ellie55_0:
 	asset "Tiles_Ellie55_0"
@@ -181,7 +181,7 @@ Sprite_UnusedHornedAnimal:
 	db -15, 6,  16, 2,  -16, 6
 
 SpritePadding_19_4:
-	baserom $0001
+	leftover $0001
 
 Tiles_UnusedHornedAnimal_0:
 	asset "Tiles_UnusedHornedAnimal_0"
@@ -249,7 +249,7 @@ Sprite_BlinkingBarrelCannon:
 	db 10, 3
 
 SpritePadding_19_5:
-	baserom $0007
+	leftover $0007
 
 Tiles_BlinkingBarrelCannon_0:
 	asset "Tiles_BlinkingBarrelCannon_0"
@@ -297,7 +297,7 @@ Sprite_Bazuka:
 	db 16, -5,  -31, 12,  30, -3
 
 SpritePadding_19_6:
-	baserom $0007
+	leftover $0007
 
 Tiles_Bazuka_0:
 	asset "Tiles_Bazuka_0"
@@ -333,7 +333,7 @@ Sprite_Wrinkly:
 	db 16, 0,  19, -1,  -16, 5
 
 SpritePadding_19_7:
-	baserom $000b
+	leftover $000b
 
 Tiles_Wrinkly_0:
 	asset "Tiles_Wrinkly_0"
@@ -353,7 +353,7 @@ Sprite_UnusedArrow:
 	db -22, -3
 
 SpritePadding_19_8:
-	baserom $001a
+	leftover $001a
 
 Tiles_UnusedArrow_0:
 	asset "Tiles_UnusedArrow_0"
@@ -386,7 +386,7 @@ Sprite_EllieWaterShot:
 	db 4, 18
 
 SpritePadding_19_9:
-	baserom $000b
+	leftover $000b
 
 Tiles_EllieWaterShot_0:
 	asset "Tiles_EllieWaterShot_0"
@@ -432,7 +432,7 @@ Tiles_KaosFlame_3:
 IF !_JP
 
 Padding_19:
-	baserom_rest
+	leftover $0100
 ELIF _JP
 
 Padding_19:

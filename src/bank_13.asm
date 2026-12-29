@@ -18,10 +18,14 @@ Tiles_Tree:
 
 Tiles_Tube:
 	asset "Tiles_Tube"
-IF !_JP
+IF _ENGLISH
 
 Padding_13:
-	baserom_rest
+	leftover $007a
+ELIF _JPPROTO
+
+Padding_13:
+	leftover $007c
 ELIF _JP
 
 Padding_13:

@@ -6,6 +6,7 @@ change shows up in the next build. Unedited files give back the original bytes, 
 | Folder | Files | Contents |
 |---|---|---|
 | `maps/` | JSON | Level, boss, warp and bonus maps |
+| `metatiles/` | JSON | The 4x4 tiles of every 32x32 block, one line per block, and their colour attributes in the Game Boy Color release |
 | `tilemaps/` | JSON | Layouts of menus, world maps and other screens |
 | `tiles/` | PNG | Tilesets, screens, fonts, icons |
 | `sprites/` | PNG | Tiles of each sprite frame, one 8x16 column per piece |

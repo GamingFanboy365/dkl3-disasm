@@ -205,7 +205,7 @@ WaterSplashUpdate:
 
 ; object animation script, sprite $67
 SplashAnim:
-	anim_sprite $67
+	anim_sprite SPR_SPLASH
 	frame 0, 6
 	frame 1, 6
 	frame 2, 6
@@ -240,7 +240,7 @@ SneekUpdate:
 SneekAnim:
 	anim_state $80
 	anim_velocity $0f, $00
-	anim_sprite $18
+	anim_sprite SPR_SNEEK
 
 SneekAnim_Loop:
 	frame 0, 6
@@ -255,7 +255,7 @@ SneekAnim_Loop:
 
 ; object animation script, sprite $18
 SneekTurnAnim:
-	anim_sprite $18
+	anim_sprite SPR_SNEEK
 	anim_velocity $00, $00
 	frame 8, 3
 	anim_flip
@@ -319,7 +319,7 @@ BuzzAnim:
 	anim_velocity $0a, $00
 
 BuzzAnim_Loop:
-	anim_sprite $15
+	anim_sprite SPR_BUZZ
 
 BuzzAnim_Loop2:
 	frame 0, 3
@@ -334,7 +334,7 @@ BuzzAnim_Loop2:
 
 ; object animation script, sprite $15
 BuzzTurnAnim:
-	anim_sprite $15
+	anim_sprite SPR_BUZZ
 	anim_velocity $00, $00
 	frame 8, 3
 	frame 9, 3
@@ -484,7 +484,7 @@ ReKoilUpdate:
 ; object animation script, sprite $12
 ReKoilAnim:
 	anim_state $80
-	anim_sprite $12
+	anim_sprite SPR_REKOIL
 	anim_xvel $00
 	anim_velocity $00, $00
 	frame 0, 4
@@ -507,7 +507,7 @@ ReKoilAnim:
 	frame 11, 4
 	frame 12, 4
 	anim_end
-	anim_sprite $12
+	anim_sprite SPR_REKOIL
 
 ReKoilAnim_Loop:
 	frame 0, 4
@@ -555,7 +555,7 @@ NikNakUpdate:
 ; object animation script, sprite $00
 NikNakAnim:
 	anim_state $80
-	anim_sprite $00
+	anim_sprite SPR_NIKNAK
 
 NikNakAnim_Loop:
 	frame 0, 3
@@ -570,7 +570,7 @@ NikNakAnim_Loop:
 
 ; object animation script, sprite $00
 NikNakTurnAnim:
-	anim_sprite $00
+	anim_sprite SPR_NIKNAK
 	frame 8, 3
 	frame 9, 3
 	anim_flip
@@ -648,7 +648,7 @@ KrimpUpdate:
 KrimpAnim:
 	anim_state $80
 	anim_velocity $0f, $00
-	anim_sprite $03
+	anim_sprite SPR_KRIMP
 
 KrimpAnim_Loop:
 	frame 0, 6
@@ -702,7 +702,7 @@ SkiddaUpdate:
 SkiddaAnim:
 	anim_state $80
 	anim_velocity $0a, $00
-	anim_sprite $04
+	anim_sprite SPR_SKIDDA
 
 SkiddaAnim_Loop:
 	frame 0, 4
@@ -713,7 +713,7 @@ SkiddaAnim_Loop:
 
 ; object animation script, sprite $04
 SkiddaTurnAnim:
-	anim_sprite $04
+	anim_sprite SPR_SKIDDA
 	anim_velocity $00, $00
 	frame 4, 3
 	anim_flip
@@ -723,7 +723,7 @@ SkiddaTurnAnim:
 
 ; object animation script, sprite $04
 WalkerDefeatAnim:
-	anim_sprite $04
+	anim_sprite SPR_SKIDDA
 	anim_yvel $bd
 	anim_xvel $dd
 	frame 6, 6
@@ -894,7 +894,7 @@ IF _PROTO
 
 BalloonCollectAnim_2:
 	anim_extralife
-	anim_sprite $3b
+	anim_sprite SPR_BALLOON
 	frame 0, 6
 	frame 1, 6
 	frame 0, 6
@@ -904,7 +904,7 @@ ENDC
 
 ; object animation script, sprite $3B
 BalloonAnim:
-	anim_sprite $3b
+	anim_sprite SPR_BALLOON
 	anim_velocity $00, $00
 
 BalloonAnim_Loop:
@@ -914,7 +914,7 @@ BalloonAnim_Loop:
 
 ; object animation script, sprite $3B
 BalloonHiddenAnim:
-	anim_sprite $3b
+	anim_sprite SPR_BALLOON
 	anim_velocity $00, $00
 
 BalloonHiddenAnim_Loop:
@@ -927,7 +927,7 @@ BalloonCollectAnim:
 
 ; object animation script, sprite $3C
 PuffAnim:
-	anim_sprite $3c
+	anim_sprite SPR_PUFF
 	frame 0, 3
 	frame 1, 3
 	frame 2, 3
@@ -1079,7 +1079,7 @@ BananaBunchUpdate:
 
 ; object animation script, sprite $3A
 BananaBunchAnim:
-	anim_sprite $3a
+	anim_sprite SPR_BANANA_BUNCH
 	frame 0, 5
 	frame 1, 6
 	frame 2, 6
@@ -1208,14 +1208,14 @@ BonusBarrelUpdate:
 ; object animation script, sprite $6D
 BonusBarrelAnim:
 	anim_velocity $00, $00
-	anim_sprite $6d
+	anim_sprite SPR_BONUS_AND_WARP_BARREL
 	frame 0, 3
 	anim_end
 
 ; object animation script, sprite $6D
 WarpBarrelAnim:
 	anim_velocity $00, $00
-	anim_sprite $6d
+	anim_sprite SPR_BONUS_AND_WARP_BARREL
 	frame 1, 3
 	anim_end
 
@@ -1284,7 +1284,7 @@ StarBarrelUpdate:
 
 ; object animation script, sprite $6E
 StarBarrelAnim:
-	anim_sprite $6e
+	anim_sprite SPR_STAR_BARREL
 
 StarBarrelAnim_Loop:
 	frame 0, 6
@@ -1299,7 +1299,7 @@ StarBarrelAnim_Loop:
 
 ; object animation script, sprite $6E
 StarBarrelBreakAnim:
-	anim_sprite $6e
+	anim_sprite SPR_STAR_BARREL
 	anim_xvel $04
 	frame 0, 3
 	anim_xvel $fb
@@ -1367,7 +1367,7 @@ DKBarrelUpdate:
 
 ; object animation script, sprite $71
 DKBarrelAnim:
-	anim_sprite $71
+	anim_sprite SPR_DK_BARREL
 
 DKBarrelAnim_Loop:
 	frame 0, 6
@@ -1480,12 +1480,12 @@ WoodenBarrelUpdate:
 
 ; object animation script, sprite $6A
 WoodenBarrelAnim:
-	anim_sprite $6a
+	anim_sprite SPR_WOODEN_BARREL
 	anim_end
 
 ; object animation script, sprite $6A
 WoodenBarrelRollAnim:
-	anim_sprite $6a
+	anim_sprite SPR_WOODEN_BARREL
 	anim_velocity $28, $00
 
 WoodenBarrelRollAnim_Loop:
@@ -1538,12 +1538,12 @@ InitThrowableBarrel:
 
 ; object animation script, sprite $3E
 TNTBarrelAnim:
-	anim_sprite $3e
+	anim_sprite SPR_TNT_BARREL
 	anim_end
 
 ; object animation script, sprite $43
 BarrelBreakAnim:
-	anim_sprite $43
+	anim_sprite SPR_BARREL_PIECES
 	anim_xvel $00
 	anim_yvel $00
 	frame 0, 3
@@ -1718,7 +1718,7 @@ DefeatedKongUpdate:
 DefeatedKiddyAnim:
 	anim_yvel $c4
 	anim_velocity $f3, $c4
-	anim_sprite $51
+	anim_sprite SPR_KIDDY_51
 	frame 0, 6
 	anim_velocity $f3, $14
 	frame 1, 6
@@ -1733,7 +1733,7 @@ DefeatedKiddyAnim:
 DefeatedDixieAnim:
 	anim_yvel $c4
 	anim_velocity $f3, $c4
-	anim_sprite $33
+	anim_sprite SPR_DIXIE_33
 	frame 0, 6
 	anim_velocity $f3, $14
 	frame 1, 6
@@ -2020,9 +2020,9 @@ CoinUpdate:
 	ld [hl], e
 .l4b91:
 	ret
-	anim_sprite $38
+	anim_sprite SPR_DK_COIN
 	anim_jump CoinRewardFlyAnim
-	anim_sprite $36
+	anim_sprite SPR_BEAR_COIN
 
 ; object animation script
 CoinRewardFlyAnim:
@@ -2044,13 +2044,13 @@ CoinSpinAnim:
 
 ; object animation script, sprite $7E
 CollectedDKCoinAnim:
-	anim_sprite $7e
+	anim_sprite SPR_COIN_OUTLINES
 	frame 0, 3
 	anim_end
 
 ; object animation script, sprite $7E
 CollectedBonusCoinAnim:
-	anim_sprite $7e
+	anim_sprite SPR_COIN_OUTLINES
 	frame 1, 3
 	anim_end
 
@@ -2076,7 +2076,7 @@ KobbleUpdate:
 KobbleAnim:
 	anim_state $80
 	anim_velocity $0a, $00
-	anim_sprite $01
+	anim_sprite SPR_KOBBLE
 
 KobbleAnim_Loop:
 	frame 0, 6
@@ -2091,7 +2091,7 @@ KobbleAnim_Loop:
 
 ; object animation script, sprite $01
 KobbleTurnAnim:
-	anim_sprite $01
+	anim_sprite SPR_KOBBLE
 	anim_velocity $00, $00
 	frame 1, 3
 	anim_flip
@@ -2151,7 +2151,7 @@ KocoAnim:
 ; object animation script, sprite $02
 KocoSwimAnim:
 	anim_state $80
-	anim_sprite $02
+	anim_sprite SPR_KOCO
 
 KocoSwimAnim_Loop:
 	frame 0, 6
@@ -2166,7 +2166,7 @@ KocoSwimAnim_Loop:
 
 ; object animation script, sprite $02
 KocoTurnAnim:
-	anim_sprite $02
+	anim_sprite SPR_KOCO
 	anim_velocity $00, $00
 	frame 8, 3
 	frame 9, 3
@@ -2651,13 +2651,13 @@ KrushaSetHitType:
 
 ; object animation script, sprite $07
 KrushaHiddenAnim:
-	anim_sprite $07
+	anim_sprite SPR_KRUSHA
 	frame 0, 3
 	anim_end
 
 ; object animation script, sprite $07
 KrushaWalkAnim:
-	anim_sprite $07
+	anim_sprite SPR_KRUSHA
 
 KrushaWalkAnim_Loop:
 	frame 6, 3
@@ -2674,7 +2674,7 @@ KrushaWalkAnim_Loop:
 KrushaRiseAnim:
 	anim_state $80
 	anim_velocity $00, $00
-	anim_sprite $07
+	anim_sprite SPR_KRUSHA
 	frame 0, 6
 	frame 1, 6
 	frame 2, 6
@@ -2688,7 +2688,7 @@ KrushaRiseAnim:
 KrushaHideAnim:
 	anim_state $80
 	anim_velocity $00, $00
-	anim_sprite $07
+	anim_sprite SPR_KRUSHA
 	frame 5, 6
 	frame 4, 6
 	frame 3, 6
@@ -3383,11 +3383,7 @@ SteelKegUpdate:
 	ld l, a
 	ld a, $03
 	ld [hl], a
-IF !_PROTO
-	ld bc, MapAnimTiles_World2
-ELIF _PROTO
 	ld bc, SteelKegRollAnim
-ENDC
 	jp SetObjectScript
 .l52fe:
 	ld a, e
@@ -3436,7 +3432,7 @@ ENDC
 
 ; object animation script, sprite $08
 SteelKegRollAnim:
-	anim_sprite $08
+	anim_sprite SPR_STEEL_KEG
 	anim_velocity $28, $00
 
 SteelKegRollAnim_Loop:
@@ -3453,7 +3449,7 @@ SteelKegReboundAnim:
 
 ; object animation script, sprite $08
 SteelKegAnim:
-	anim_sprite $08
+	anim_sprite SPR_STEEL_KEG
 	anim_end
 
 ; object animation script
@@ -3596,7 +3592,7 @@ AnimalBarrelBreakAnim:
 	anim_xvel $00
 	anim_sfx $03, $03
 	anim_state $83
-	anim_sprite $43
+	anim_sprite SPR_BARREL_PIECES
 	anim_xvel $00
 	anim_yvel $00
 	frame 0, 3
@@ -3608,7 +3604,7 @@ AnimalBarrelBreakAnim:
 	frame 6, 3
 	frame 7, 3
 	frame 8, 3
-	anim_sprite $6f
+	anim_sprite SPR_BLANK
 	frame 0, 3
 	anim_state $80
 	anim_end
@@ -3831,7 +3827,7 @@ SquitterWebUpdate:
 
 ; object animation script, sprite $63
 WebShotAnim:
-	anim_sprite $63
+	anim_sprite SPR_WEB
 	frame 0, 3
 	anim_end
 
@@ -3842,7 +3838,7 @@ RemoveShotAnim:
 ; object animation script, sprite $63
 WebPlatformAnim:
 	anim_velocity $00, $00
-	anim_sprite $63
+	anim_sprite SPR_WEB
 	frame 1, 6
 	frame 2, 6
 	frame 3, 3
@@ -3851,7 +3847,7 @@ WebPlatformAnim:
 ; object animation script, sprite $63
 WebVanishAnim:
 	anim_velocity $00, $00
-	anim_sprite $63
+	anim_sprite SPR_WEB
 	anim_setloop $03
 
 WebVanishAnim_Loop:
@@ -4064,13 +4060,13 @@ ENDC
 
 ; object animation script, sprite $72
 NoAnimalSignAnim:
-	anim_sprite $72
+	anim_sprite SPR_NO_ANIMAL_SIGN
 	frame 0, 3
 	anim_end
 
 ; object animation script, sprite $72
 InvisibleNoAnimalSignAnim:
-	anim_sprite $72
+	anim_sprite SPR_NO_ANIMAL_SIGN
 	frame 1, 3
 	anim_end
 
@@ -4105,7 +4101,7 @@ MillPlatformUpdate:
 ; object animation script, sprite $0C
 MillPlatformAnim:
 	anim_state $80
-	anim_sprite $0c
+	anim_sprite SPR_BOX_PLATFORM
 
 MillPlatformAnim_Loop:
 	frame 0, 3
@@ -4139,7 +4135,7 @@ BountyBassUpdate:
 BountyBassAnim:
 	anim_state $80
 	anim_velocity $0a, $00
-	anim_sprite $0a
+	anim_sprite SPR_BOUNTY_BASS
 
 BountyBassAnim_Loop:
 	frame 0, 6
@@ -4150,7 +4146,7 @@ BountyBassAnim_Loop:
 
 ; object animation script, sprite $0A
 BountyBassTurnAnim:
-	anim_sprite $0a
+	anim_sprite SPR_BOUNTY_BASS
 	anim_velocity $04, $00
 	frame 5, 3
 	anim_flip
@@ -4298,7 +4294,7 @@ UnusedBlowUpAllObjects:
 
 ; object animation script, sprite $0B
 GoalFlagCompletedAnim:
-	anim_sprite $0b
+	anim_sprite SPR_GOAL_FLAG_COMPLETE
 	anim_velocity $00, $00
 	frame 0, 3
 	anim_end
@@ -4325,7 +4321,7 @@ GoalFlagCompletedRaiseAnim_Loop:
 
 ; object animation script, sprite $0E
 GoalFlagRaiseAnim:
-	anim_sprite $0e
+	anim_sprite SPR_GOAL_FLAG
 	anim_velocity $00, $00
 	frame 1, 4
 	frame 2, 4
@@ -4386,7 +4382,7 @@ ExitTriggerUpdate:
 
 ; object animation script, sprite $6F
 InvisibleAnim:
-	anim_sprite $6f
+	anim_sprite SPR_BLANK
 	frame 0, 3
 	anim_end
 
@@ -4430,7 +4426,7 @@ LurchinUpdate:
 ; object animation script, sprite $0D
 LurchinAnim:
 	anim_state $80
-	anim_sprite $0d
+	anim_sprite SPR_LURCHIN
 
 LurchinAnim_Loop:
 	frame 0, 4
@@ -4635,7 +4631,7 @@ UnusedRet10:
 ; object animation script, sprite $09
 BazzaAnim:
 	anim_velocity $1a, $00
-	anim_sprite $09
+	anim_sprite SPR_BAZZA
 
 BazzaAnim_Loop:
 	frame 0, 6
@@ -4689,7 +4685,7 @@ KlaspUpdate:
 KlaspAnim:
 	anim_state $80
 	anim_velocity $0f, $00
-	anim_sprite $06
+	anim_sprite SPR_KLASP
 
 KlaspAnim_Loop:
 	frame 0, 6
@@ -4702,7 +4698,7 @@ KlaspAnim_Loop:
 
 ; object animation script, sprite $06
 KlaspTurnAnim:
-	anim_sprite $06
+	anim_sprite SPR_KLASP
 	anim_velocity $00, $00
 	frame 10, 3
 	anim_flip
@@ -4762,7 +4758,7 @@ BristlesUpdate:
 BristlesAnim:
 	anim_state $80
 	anim_velocity $0c, $00
-	anim_sprite $0f
+	anim_sprite SPR_BRISTLES
 
 BristlesAnim_Loop:
 	frame 0, 6
@@ -4777,7 +4773,7 @@ BristlesAnim_Loop:
 
 ; object animation script, sprite $0F
 BristlesTurnAnim:
-	anim_sprite $0f
+	anim_sprite SPR_BRISTLES
 	anim_velocity $00, $00
 	frame 8, 3
 	anim_flip
@@ -4787,7 +4783,7 @@ BristlesTurnAnim:
 
 ; object animation script, sprite $0F
 BristlesDefeatAnim:
-	anim_sprite $0f
+	anim_sprite SPR_BRISTLES
 	anim_yvel $bd
 	anim_xvel $ec
 	frame 10, 6
@@ -4930,7 +4926,7 @@ NidUpdate:
 ; object animation script, sprite $10
 NidAnim:
 	anim_state $80
-	anim_sprite $10
+	anim_sprite SPR_NID
 	anim_xvel $00
 	anim_velocity $00, $00
 	frame 0, 3
@@ -4956,7 +4952,7 @@ NidBounceAnim:
 	frame 1, 4
 	anim_state $80
 	anim_end
-	anim_sprite $10
+	anim_sprite SPR_NID
 
 NidCastAnim_Loop:
 	frame 0, 4
@@ -5077,7 +5073,7 @@ SquawksEggUpdate:
 
 ; object animation script, sprite $11
 SquawksEggAnim:
-	anim_sprite $11
+	anim_sprite SPR_ACORN_AND_EGG
 
 SquawksEggAnim_Loop:
 	frame 0, 3
@@ -5131,7 +5127,7 @@ KrumpleUpdate:
 ; object animation script, sprite $16
 KrumpleAnim:
 	anim_velocity $0a, $00
-	anim_sprite $16
+	anim_sprite SPR_KRUMPLE
 
 KrumpleAnim_Loop:
 	frame 0, 3
@@ -5162,7 +5158,7 @@ KrumpleTurnAnim:
 ; object animation script, sprite $16
 KrumpleDefeatAnim:
 	anim_state $80
-	anim_sprite $16
+	anim_sprite SPR_KRUMPLE
 	anim_yvel $dd
 	anim_xvel $ec
 	frame 13, 4
@@ -5324,7 +5320,7 @@ LemguinUpdate:
 ; object animation script, sprite $14
 LemguinAnim:
 	anim_state $80
-	anim_sprite $14
+	anim_sprite SPR_LEMGUIN
 	anim_velocity $1c, $00
 	anim_yvel $d1
 	frame 0, 5
@@ -5337,7 +5333,7 @@ LemguinAnim:
 	frame 6, 3
 	anim_state $81
 	anim_end
-	anim_sprite $14
+	anim_sprite SPR_LEMGUIN
 	frame 0, 5
 	frame 1, 5
 	frame 2, 5
@@ -5599,7 +5595,7 @@ TobogganUpdate:
 
 ; object animation script, sprite $62
 TobogganAnim:
-	anim_sprite $62
+	anim_sprite SPR_TOBOGGAN
 	frame 5, 3
 	anim_end
 
@@ -5758,7 +5754,7 @@ Abs:
 
 ; object animation script, sprite $17
 KoinAnim:
-	anim_sprite $17
+	anim_sprite SPR_KOIN
 	anim_velocity $00, $00
 	frame 0, 3
 	anim_end
@@ -5853,7 +5849,7 @@ UnusedRet4:
 
 ; object animation script, sprite $13
 MinkyAnim:
-	anim_sprite $13
+	anim_sprite SPR_MINKY
 	anim_velocity $00, $00
 	frame 1, 3
 	anim_end
@@ -5867,7 +5863,7 @@ MinkyThrowAnim:
 
 ; object animation script, sprite $13
 MinkyCastAnim:
-	anim_sprite $13
+	anim_sprite SPR_MINKY
 	frame 2, 4
 	frame 3, 4
 	frame 0, 4
@@ -5899,7 +5895,7 @@ VerticalMoverUpdate:
 ; object animation script, sprite $19
 VerticalMoverAnim:
 	anim_state $80
-	anim_sprite $19
+	anim_sprite SPR_VERTICAL_MOVER
 
 VerticalMoverAnim_Loop:
 	frame 0, 3
@@ -6173,7 +6169,7 @@ BarbosHomingLurchinUpdate:
 ; object animation script, sprite $0D
 HomingLurchinAnim:
 	anim_state $80
-	anim_sprite $0d
+	anim_sprite SPR_LURCHIN
 	frame 0, 3
 	anim_end
 
@@ -6233,7 +6229,7 @@ BarbosLurchinShotUpdate:
 ; object animation script, sprite $0D
 LurchinShotAnim:
 	anim_state $80
-	anim_sprite $0d
+	anim_sprite SPR_LURCHIN
 	frame 0, 3
 	anim_end
 
@@ -6274,7 +6270,7 @@ CrumblingPlatformUpdate:
 
 ; object animation script, sprite $1A
 CrumblingPlatformAnim:
-	anim_sprite $1a
+	anim_sprite SPR_CRUMBLING_PLATFORM
 	anim_velocity $00, $00
 	anim_state $80
 	frame 0, 3
@@ -6294,7 +6290,7 @@ CrumblingPlatformBreakAnim:
 	frame 4, 6
 	frame 5, 6
 	frame 5, 6
-	anim_sprite $6f
+	anim_sprite SPR_BLANK
 	anim_velocity $3c, $3c
 	frame 0, 6
 	frame 0, 6
@@ -6413,7 +6409,7 @@ BoosterBarrelUpdate:
 
 ; object animation script, sprite $1B
 BoosterBarrelAnim:
-	anim_sprite $1b
+	anim_sprite SPR_BOOSTER_BARREL
 	anim_velocity $00, $00
 
 BoosterBarrelAnim_Loop:
@@ -6558,7 +6554,7 @@ SteerableBarrelUpdate:
 
 ; object animation script, sprite $1C
 SteerableBarrelAnim:
-	anim_sprite $1c
+	anim_sprite SPR_STEERABLE_BARREL
 	anim_velocity $00, $00
 	frame 0, 3
 
@@ -6678,7 +6674,7 @@ KopterUpdate:
 ; object animation script, sprite $1D
 KopterAnim:
 	anim_state $80
-	anim_sprite $1d
+	anim_sprite SPR_KOPTER
 
 KopterAnim_Loop:
 	frame 0, 6
@@ -6762,7 +6758,7 @@ UnusedRet5:
 ; object animation script, sprite $1F
 KuchukaAnim:
 	anim_state $80
-	anim_sprite $1f
+	anim_sprite SPR_KUCHUKA
 	anim_velocity $00, $00
 
 KuchukaAnim_Loop:
@@ -6890,7 +6886,7 @@ KuchukaBombUpdate:
 
 ; object animation script, sprite $20
 KuchukaBombAnim:
-	anim_sprite $20
+	anim_sprite SPR_BOMB
 	frame 0, 3
 	anim_yvel $bd
 	anim_xvel $dd
@@ -6906,7 +6902,7 @@ BombExplodeAnim:
 
 ; object animation script, sprite $20
 KRoolBombAnim:
-	anim_sprite $20
+	anim_sprite SPR_BOMB
 	frame 0, 3
 	anim_wait $03
 	anim_wait $03
@@ -7191,7 +7187,7 @@ UnusedRet7:
 ; object animation script, sprite $2E
 BazukaAnim:
 	anim_state $80
-	anim_sprite $2e
+	anim_sprite SPR_BAZUKA
 	anim_velocity $00, $00
 
 BazukaAnim_Loop:
@@ -7256,7 +7252,7 @@ BazukaBarrelUpdate:
 
 ; object animation script, sprite $6A
 BazukaBarrelAnim:
-	anim_sprite $6a
+	anim_sprite SPR_WOODEN_BARREL
 	anim_velocity $28, $00
 
 BazukaBarrelAnim_Loop:
@@ -7288,7 +7284,7 @@ WrinklyUpdate:
 
 ; object animation script, sprite $2F
 WrinklyAnim:
-	anim_sprite $2f
+	anim_sprite SPR_WRINKLY
 	anim_velocity $00, $00
 
 WrinklyAnim_Loop:
@@ -7349,7 +7345,7 @@ BaronKRoolensteinUpdate:
 
 ; object animation script, sprite $69
 KRoolensteinTalkAnim:
-	anim_sprite $69
+	anim_sprite SPR_BARON_K_ROOLENSTEIN
 	anim_velocity $00, $00
 
 KRoolensteinTalkAnim_Loop:
@@ -7384,7 +7380,7 @@ BearInit:
 
 ; object animation script, sprite $45
 BearAnim:
-	anim_sprite $45
+	anim_sprite SPR_BEAR
 	anim_velocity $00, $00
 IF _JAPANESE
 	frame 0, 3
@@ -7437,7 +7433,7 @@ IdleDixieInit:
 ; object animation script, sprite $24
 IdleDixieAnim:
 	anim_velocity $00, $00
-	anim_sprite $24
+	anim_sprite SPR_DIXIE_24
 
 IdleDixieAnim_Loop:
 	frame 0, 6
@@ -7560,7 +7556,7 @@ FileSelectCursorUpdate:
 
 ; object animation script, sprite $24
 CursorDixieAnim:
-	anim_sprite $24
+	anim_sprite SPR_DIXIE_24
 
 CursorDixieAnim_Loop:
 	frame 0, 6
@@ -7692,7 +7688,7 @@ EllieWaterShotUpdate:
 
 ; object animation script, sprite $31
 WaterShotAnim:
-	anim_sprite $31
+	anim_sprite SPR_ELLIE_WATER_SHOT
 	frame 0, 4
 	frame 1, 4
 	frame 2, 4
@@ -7806,7 +7802,7 @@ KarbineUpdate:
 
 ; object animation script, sprite $34
 KarbineAnim:
-	anim_sprite $34
+	anim_sprite SPR_KARBINE
 	anim_velocity $00, $00
 
 KarbineAnim_Loop:
@@ -7818,7 +7814,7 @@ KarbineAnim_Loop:
 
 ; object animation script, sprite $34
 KarbineDefeatAnim:
-	anim_sprite $34
+	anim_sprite SPR_KARBINE
 	frame 4, 4
 	frame 5, 4
 	frame 6, 4
@@ -7878,7 +7874,7 @@ KarbineFireballUpdate:
 
 ; object animation script, sprite $44
 KarbineFireballAnim:
-	anim_sprite $44
+	anim_sprite SPR_FIREBALL
 	anim_velocity $00, $00
 	frame 0, 5
 	frame 1, 5
@@ -7921,7 +7917,7 @@ BleakSnowballUpdate:
 
 ; object animation script, sprite $44
 BleakSnowballAnim:
-	anim_sprite $44
+	anim_sprite SPR_FIREBALL
 	frame 5, 3
 	anim_end
 
@@ -8063,9 +8059,9 @@ RewardItemUpdate:
 	ld [hl], a
 .l6bb2:
 	ret
-	anim_sprite $46
+	anim_sprite SPR_WATCH
 	anim_jump CoinRewardFlyAnim
-	anim_sprite $3b
+	anim_sprite SPR_BALLOON
 	anim_yvel $d8
 	anim_velocity $00, $28
 	anim_xvel $e2
@@ -8137,7 +8133,7 @@ ArichShotUpdate:
 
 ; object animation script, sprite $50
 ArichShotAnim:
-	anim_sprite $50
+	anim_sprite SPR_ARICH_SHOT
 
 ArichShotAnim_Loop:
 	frame 0, 4
@@ -8172,7 +8168,7 @@ KaosFlameUpdate:
 
 ; object animation script, sprite $65
 KaosFlameAnim:
-	anim_sprite $65
+	anim_sprite SPR_KAOS_FLAME
 	frame 0, 6
 	frame 1, 6
 	frame 2, 6
@@ -8207,7 +8203,7 @@ KaosBarUpdate:
 
 ; object animation script, sprite $66
 KaosBarAnim:
-	anim_sprite $66
+	anim_sprite SPR_KAOS_BAR
 	frame 3, 6
 	frame 3, 6
 	frame 2, 6
@@ -8273,7 +8269,7 @@ KRoolLightningUpdate:
 
 ; object animation script, sprite $6B
 KRoolLightningAnim:
-	anim_sprite $6b
+	anim_sprite SPR_LIGHTNING
 
 KRoolLightningAnim_Loop:
 	frame 0, 3
@@ -10533,21 +10529,26 @@ ENDC
 
 ; tile row, address loaded at 03:7926 and then overwritten without being read
 UnusedFileInfoRow1:
-	baserom $0011
+	db $b0, $b0, $b1, $b0, $b0, $00, $b0, $b0, $b0, $ac, $00, $e0, $e2, $00, $00, $00, $00
 
 ; tile row, address loaded and then overwritten without being read
 UnusedFileInfoRow2:
-	baserom $0011
-IF _ENGLISH
+	db $00, $e5, $e7, $b0, $b0, $00, $e1, $e3, $b0, $b0, $00, $00, $b0, $b0, $b0, $ac, $00
+IF _US || _REVA
 
 ; unused end of the bank, uninitialised bytes; differs in every build
 EndFiller:
-	baserom_rest
+	leftover $0558
+ELIF _PROTO
+
+; unused end of the bank, uninitialised bytes; differs in every build
+EndFiller:
+	leftover $0561
 ELIF _JPPROTO
 
 ; unused end of the bank, leftover bytes
 Bank03Padding:
-	baserom_rest
+	leftover $0706
 ELIF _JP
 
 ; zero fill

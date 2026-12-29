@@ -2,7 +2,7 @@ SECTION "Bank 0c", ROMX[$4000], BANK[$0c]
 	db BANK(@)
 
 SpritePadding_0c:
-	baserom $001f
+	leftover $001f
 
 Tiles_BarrelCannon_8:
 	asset "Tiles_BarrelCannon_8"
@@ -42,7 +42,7 @@ Sprite_TNTBarrel:
 	db -24, -11,  16, 0,  -16, 8,  16, 0,  -14, 8,  16, 0
 
 SpritePadding_0c_2:
-	baserom $0014
+	leftover $0014
 
 Tiles_TNTBarrel_0:
 	asset "Tiles_TNTBarrel_0"
@@ -126,7 +126,7 @@ Sprite_Dixie40:
 	db 16, -1
 
 SpritePadding_0c_3:
-	baserom $0011
+	leftover $0011
 
 Tiles_Dixie40_0:
 	asset "Tiles_Dixie40_0"
@@ -188,7 +188,7 @@ Sprite_Dixie41:
 	db -10, -10,  -15, 8,  16, 0,  -17, 8,  16, -2,  -20, 8
 
 SpritePadding_0c_4:
-	baserom $0015
+	leftover $0015
 
 Tiles_Dixie41_0:
 	asset "Tiles_Dixie41_0"
@@ -239,7 +239,7 @@ Sprite_Dixie42:
 	db 16, 0
 
 SpritePadding_0c_5:
-	baserom $000c
+	leftover $000c
 
 Tiles_Dixie42_0:
 	asset "Tiles_Dixie42_0"
@@ -272,7 +272,7 @@ Sprite_BarrelPieces:
 	db 6, -30,  2, 15,  2, 25,  -9, 16
 
 SpritePadding_0c_6:
-	baserom $001a
+	leftover $001a
 
 Tiles_BarrelPieces_0:
 	asset "Tiles_BarrelPieces_0"
@@ -313,7 +313,7 @@ Sprite_Web:
 	db -11, -16,  6, 8,  0, 8,  -3, 7,  7, 3
 
 SpritePadding_0c_7:
-	baserom $001b
+	leftover $001b
 
 Tiles_Web_0:
 	asset "Tiles_Web_0"
@@ -335,7 +335,7 @@ Sprite_CoinOutlines:
 	db -10, -8,  16, 2,  -16, 6,  5, 2
 
 SpritePadding_0c_8:
-	baserom $0005
+	leftover $0005
 
 Tiles_CoinOutlines_0:
 	asset "Tiles_CoinOutlines_0"
@@ -377,7 +377,7 @@ Sprite_Bristles:
 	db 16, 0,  -12, 8
 
 SpritePadding_0c_9:
-	baserom $0007
+	leftover $0007
 
 Tiles_Bristles_10:
 	asset "Tiles_Bristles_10"
@@ -420,7 +420,7 @@ Tiles_Kaos_2:
 IF !_JP
 
 Padding_0c:
-	baserom_rest
+	leftover $02e0
 ELIF _JP
 
 Padding_0c:

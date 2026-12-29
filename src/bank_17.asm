@@ -69,10 +69,18 @@ Map_WhiplashDash_Bonus2:
 
 Map_WhiplashDash:
 	asset "Map_WhiplashDash"
-IF !_JP
+IF _US
 
 Padding_17:
-	baserom_rest
+	leftover $009c
+ELIF _REVA || _JPPROTO
+
+Padding_17:
+	leftover $0083
+ELIF _PROTO
+
+Padding_17:
+	leftover $00a4
 ELIF _JP
 
 Padding_17:

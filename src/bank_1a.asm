@@ -66,10 +66,14 @@ Map_KRoolDuel:
 
 Map_KRoolsLastStand:
 	asset "Map_KRoolsLastStand"
-IF !_JP
+IF _US || _REVA || _JPPROTO
 
 Padding_1a:
-	baserom_rest
+	leftover $01a1
+ELIF _PROTO
+
+Padding_1a:
+	leftover $0195
 ELIF _JP
 
 Padding_1a:

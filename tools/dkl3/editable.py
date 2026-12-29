@@ -9,7 +9,7 @@ from .image import GREY, Image, tiles2bpp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FOLDERS = {'huffman': 'tiles', '2bpp': 'tiles', '2bpp16': 'sprites', 'map': 'maps',
-           'tilemap': 'tilemaps', 'rawmap': 'tilemaps'}
+           'tilemap': 'tilemaps', 'rawmap': 'tilemaps', 'metatiles': 'metatiles'}
 
 
 def manifest(version):
@@ -19,7 +19,7 @@ def manifest(version):
 
 
 def file_name(name, kind):
-    return os.path.join(FOLDERS[kind], name + ('.json' if FOLDERS[kind].endswith('maps') else '.png'))
+    return os.path.join(FOLDERS[kind], name + ('.json' if FOLDERS[kind] in ('maps', 'tilemaps', 'metatiles') else '.png'))
 
 
 # ---------------------------------------------------------------- PNG
@@ -138,9 +138,18 @@ def read_rows(path):
 
 
 # ---------------------------------------------------------------- one asset
+def original(rom, entry):
+    """Bytes of an asset as the build packs it. A metatile set is stored in 16 planes, $100 apart."""
+    kind, bank, addr, size = entry
+    start = codecs.fo(bank, addr)
+    if kind == 'metatiles':
+        return b''.join(rom[start + 256 * i:start + 256 * i + size // 16] for i in range(16))
+    return rom[start:start + size]
+
+
 def unpack(rom, entry, path):
     kind, bank, addr, size = entry
-    raw = rom[codecs.fo(bank, addr):][:size]
+    raw = original(rom, entry)
     if kind == 'map':
         m = codecs.level_map(rom, bank, addr)[0]
         n = m['width'] * m['height']
@@ -148,6 +157,12 @@ def unpack(rom, entry, path):
                   extra_cells=m['cells'][n:].hex(' '))
     elif kind == 'tilemap':
         rows_json(path, *codecs.tilemap(rom, bank, addr)[0])
+    elif kind == 'metatiles':
+        n = size // 16
+        with open(path, 'w') as f:
+            f.write('{\n "blocks": [\n%s\n ]\n}\n' % ',\n'.join(
+                '  "%s"' % ' | '.join(bytes(raw[m + n * i] for i in range(4 * r, 4 * r + 4)).hex(' ') for r in range(4))
+                for m in range(n)))
     elif kind == 'rawmap':
         rows_json(path, raw[0], raw[1], raw[2:])
     else:
@@ -168,6 +183,12 @@ def pack(rom, entry, path):
                                  % (path, sum(c >> 7 for c in cells), len(ids)))
             return encoders.encode_level_map(w, h, cells, ids)
         return encoders.encode_tilemap(w, h, cells) if kind == 'tilemap' else bytes((w, h)) + cells
+    if kind == 'metatiles':
+        with open(path) as f:
+            blocks = [bytes.fromhex(b.replace('|', ' ')) for b in json.load(f)['blocks']]
+        if len(blocks) != size // 16 or any(len(b) != 16 for b in blocks):
+            raise ValueError('%s: need %d blocks of 16 tile numbers' % (path, size // 16))
+        return bytes(b[i] for i in range(16) for b in blocks)
     count = rom[codecs.fo(bank, addr)] or 256
     data = png_to_tiles(path, kind == '2bpp16', count if kind == 'huffman' else size // 16)
     return encoders.encode_tiles(data, rom) if kind == 'huffman' else data

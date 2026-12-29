@@ -2,7 +2,7 @@ SECTION "Bank 1d", ROMX[$4000], BANK[$1d]
 	db BANK(@)
 
 SpritePadding_1d:
-	baserom $001f
+	leftover $001f
 
 Sprite_Klasp:
 	db 11 ; frames
@@ -41,7 +41,7 @@ Sprite_Klasp:
 	db 16, 0,  16, -1
 
 SpritePadding_1d_2:
-	baserom $000e
+	leftover $000e
 
 Tiles_Klasp_0:
 	asset "Tiles_Klasp_0"
@@ -119,7 +119,7 @@ Sprite_GoalFlagComplete:
 	db 16, 0,  16, 0,  -39, 7
 
 SpritePadding_1d_3:
-	baserom $0014
+	leftover $0014
 
 Tiles_GoalFlagComplete_5:
 	asset "Tiles_GoalFlagComplete_5"
@@ -210,7 +210,7 @@ Sprite_Krusha:
 	db 16, 0,  16, 0,  16, -2
 
 SpritePadding_1d_4:
-	baserom $0003
+	leftover $0003
 
 Tiles_Krusha_6:
 	asset "Tiles_Krusha_6"
@@ -292,7 +292,7 @@ Sprite_Toboggan:
 	db -6, -17,  -4, 8,  16, 0,  -23, 8,  16, 0,  -14, 8
 
 SpritePadding_1d_5:
-	baserom $000e
+	leftover $000e
 
 Tiles_Toboggan_0:
 	asset "Tiles_Toboggan_0"
@@ -335,7 +335,7 @@ Sprite_Kuchuka:
 	db 6, -10,  16, 0,  -16, 8,  16, 0,  -22, 5,  16, 0
 
 SpritePadding_1d_6:
-	baserom $0001
+	leftover $0001
 
 Tiles_Kuchuka_0:
 	asset "Tiles_Kuchuka_0"
@@ -367,7 +367,7 @@ Sprite_Bomb:
 	db -8, -3
 
 SpritePadding_1d_7:
-	baserom $001a
+	leftover $001a
 
 Tiles_Bomb_0:
 	asset "Tiles_Bomb_0"
@@ -392,7 +392,7 @@ Sprite_Watch:
 	db -16, -9,  16, 0,  -17, 8,  16, 0,  -6, 3
 
 SpritePadding_1d_8:
-	baserom $001f
+	leftover $001f
 
 Tiles_Watch_0:
 	asset "Tiles_Watch_0"
@@ -420,7 +420,7 @@ Tiles_Watch_7:
 IF !_JP
 
 Padding_1d:
-	baserom_rest
+	leftover $00e0
 ELIF _JP
 
 Padding_1d:

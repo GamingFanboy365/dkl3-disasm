@@ -18,7 +18,7 @@ Sprite_Squitter5E:
 	db -7, 12
 
 SpritePadding_0b:
-	baserom $000f
+	leftover $000f
 
 Tiles_Squitter5E_0:
 	asset "Tiles_Squitter5E_0"
@@ -56,7 +56,7 @@ Sprite_Dixie2D:
 	db -18, -18,  0, 8,  18, 6,  -16, 0,  14, -2,  -10, 10
 
 SpritePadding_0b_2:
-	baserom $0009
+	leftover $0009
 
 Tiles_Dixie2D_0:
 	asset "Tiles_Dixie2D_0"
@@ -102,7 +102,7 @@ Sprite_Dixie32:
 	db -16, -10,  -2, 8,  16, -6,  -1, 8
 
 SpritePadding_0b_3:
-	baserom $001f
+	leftover $001f
 
 Tiles_Dixie32_0:
 	asset "Tiles_Dixie32_0"
@@ -162,7 +162,7 @@ Sprite_Dixie33:
 	db -6, -16,  -13, 8,  16, 0,  -16, 8,  16, 0,  -3, 8
 
 SpritePadding_0b_4:
-	baserom $0014
+	leftover $0014
 
 Tiles_Dixie33_0:
 	asset "Tiles_Dixie33_0"
@@ -210,7 +210,7 @@ Sprite_KongLetters:
 	db 0, 0,  0, 0
 
 SpritePadding_0b_5:
-	baserom $000c
+	leftover $000c
 
 Tiles_KongLetters_0:
 	asset "Tiles_KongLetters_0"
@@ -235,7 +235,7 @@ Sprite_BearCoin:
 	db -9, -7,  16, 2,  -29, 2,  16, 3
 
 SpritePadding_0b_6:
-	baserom $000f
+	leftover $000f
 
 Tiles_BearCoin_0:
 	asset "Tiles_BearCoin_0"
@@ -281,7 +281,7 @@ Sprite_SmallWatchCoin:
 	db -8, -5,  1, 8
 
 SpritePadding_0b_7:
-	baserom $000b
+	leftover $000b
 
 Tiles_SmallWatchCoin_0:
 	asset "Tiles_SmallWatchCoin_0"
@@ -327,7 +327,7 @@ Sprite_DKCoin:
 	db -14, -5,  16, 0,  -15, 4,  16, 0
 
 SpritePadding_0b_8:
-	baserom $0017
+	leftover $0017
 
 Tiles_DKCoin_0:
 	asset "Tiles_DKCoin_0"
@@ -373,7 +373,7 @@ Sprite_BonusCoin:
 	db -10, -6,  16, 2,  -16, 5,  16, -1
 
 SpritePadding_0b_9:
-	baserom $000f
+	leftover $000f
 
 Tiles_BonusCoin_0:
 	asset "Tiles_BonusCoin_0"
@@ -411,7 +411,7 @@ Sprite_BananaBunch:
 	db -9, -9,  1, 8
 
 SpritePadding_0b_10:
-	baserom $001f
+	leftover $001f
 
 Tiles_BananaBunch_0:
 	asset "Tiles_BananaBunch_0"
@@ -463,7 +463,7 @@ Sprite_Puff:
 	db -8, -9,  -2, 8,  3, 8
 
 SpritePadding_0b_11:
-	baserom $0001
+	leftover $0001
 
 Tiles_Puff_0:
 	asset "Tiles_Puff_0"
@@ -541,7 +541,7 @@ Sprite_BarrelCannon:
 	db 16, 0,  16, 0,  -23, 8,  16, 0
 
 SpritePadding_0b_12:
-	baserom $0013
+	leftover $0013
 
 Tiles_BarrelCannon_0:
 	asset "Tiles_BarrelCannon_0"
@@ -569,7 +569,7 @@ Tiles_BarrelCannon_7:
 IF !_JP
 
 Padding_0b:
-	baserom_rest
+	leftover $02c0
 ELIF _JP
 
 Padding_0b:

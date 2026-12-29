@@ -26,8 +26,7 @@ def main():
             data = editable.pack(rom, entry, source)
         except (ValueError, KeyError) as e:
             sys.exit('Cannot pack %s: %s' % (name, e))
-        start = editable.codecs.fo(entry[1], entry[2])
-        if data != rom[start:start + entry[3]]:
+        if data != editable.original(rom, entry):
             changed.append('%s (%d bytes, was %d)' % (name, len(data), entry[3]))
         with open(os.path.join(out, name + '.bin'), 'wb') as f:
             f.write(data)

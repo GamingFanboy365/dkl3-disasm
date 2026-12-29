@@ -1748,7 +1748,7 @@ UnusedMusicSub_4A5C:
 
 ; single $00 after the last overlay song
 MusicOverlayPadding:
-	baserom $0001
+	leftover $0001
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 178 tiles; Sheepy Shop background, with TELEPORT sign (02:6ec1); ends with 1 zero pad byte
 SheepyShopTiles:
@@ -1785,7 +1785,7 @@ KRoolPictureTiles:
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 94 tiles; 103% trophy of the congratulations screen (05:5bbb); ends with 1 zero pad byte
 TrophyTiles:
 	asset "TrophyTiles"
-IF _ENGLISH
+IF _US || _PROTO
 
 ; bit-packed tilemap (00:3ab0): width, height, LSB-first bitstream, 20x18; Sheepy Shop (02:6ecb)
 SheepyShopTilemap:
@@ -1793,11 +1793,20 @@ SheepyShopTilemap:
 
 ; unused end of bank: leftover non-zero bytes that differ between the US release and the US prototype
 Bank1cGarbage:
-	baserom_rest
+	leftover $011a
+ELIF _REVA
+
+; bit-packed tilemap (00:3ab0): width, height, LSB-first bitstream, 20x18; Sheepy Shop (02:6ecb)
+SheepyShopTilemap:
+	asset "SheepyShopTilemap"
+
+; unused end of bank: leftover non-zero bytes that differ between the US release and the US prototype
+Bank1cGarbage:
+	leftover $0118
 ELIF _JPPROTO
 
 Padding_1c:
-	baserom_rest
+	leftover $004d
 ELIF _JP
 
 Padding_1c:

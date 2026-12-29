@@ -2,7 +2,7 @@ SECTION "Bank 08", ROMX[$4000], BANK[$08]
 	db BANK(@)
 
 SpritePadding_08:
-	baserom $001f
+	leftover $001f
 
 Tiles_Sneek_10:
 	asset "Tiles_Sneek_10"
@@ -78,7 +78,7 @@ Sprite_ReKoil:
 	db -7, 4,  7, 6
 
 SpritePadding_08_2:
-	baserom $001b
+	leftover $001b
 
 Tiles_ReKoil_0:
 	asset "Tiles_ReKoil_0"
@@ -166,7 +166,7 @@ Sprite_AcornAndEgg:
 	db -5, -4
 
 SpritePadding_08_3:
-	baserom $0004
+	leftover $0004
 
 Tiles_AcornAndEgg_0:
 	asset "Tiles_AcornAndEgg_0"
@@ -227,7 +227,7 @@ Sprite_Buzz:
 	db 16, 0,  -3, 8
 
 SpritePadding_08_4:
-	baserom $0006
+	leftover $0006
 
 Tiles_Buzz_0:
 	asset "Tiles_Buzz_0"
@@ -293,7 +293,7 @@ Sprite_AnimalBarrels:
 	db 16, 0
 
 SpritePadding_08_5:
-	baserom $0008
+	leftover $0008
 
 Tiles_AnimalBarrels_2:
 	asset "Tiles_AnimalBarrels_2"
@@ -318,7 +318,7 @@ Sprite_NoAnimalSign:
 	db 0, 0
 
 SpritePadding_08_6:
-	baserom $000f
+	leftover $000f
 
 Tiles_NoAnimalSign_0:
 	asset "Tiles_NoAnimalSign_0"
@@ -342,7 +342,7 @@ Sprite_Kiddy4D:
 	db 20, 2
 
 SpritePadding_08_7:
-	baserom $0004
+	leftover $0004
 
 Tiles_Kiddy4D_0:
 	asset "Tiles_Kiddy4D_0"
@@ -413,7 +413,7 @@ Sprite_BountyBass:
 	db -12, -12,  10, 8
 
 SpritePadding_08_8:
-	baserom $000a
+	leftover $000a
 
 Tiles_BountyBass_0:
 	asset "Tiles_BountyBass_0"
@@ -456,7 +456,7 @@ Tiles_Bleak_5:
 IF !_JP
 
 Padding_08:
-	baserom_rest
+	leftover $0080
 ELIF _JP
 
 Padding_08:

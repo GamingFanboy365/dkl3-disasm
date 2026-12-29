@@ -15,6 +15,20 @@ MACRO asset ; name
 	INCBIN STRCAT(ASSETS, \1, ".bin")
 ENDM
 
+; One of the 16 pages of a metatile set: byte n of every 4x4 block, from data/VERSION/metatiles/
+MACRO metatile_plane ; name, number of metatiles, byte 0-15
+	INCBIN STRCAT(ASSETS, \1, ".bin"), (\2) * (\3), \2
+ENDM
+
+; Bytes that belong to nothing: whatever was in the memory of the machine that built the ROM. They differ
+; between builds and only matter for a byte-exact copy.
+IF !DEF(LEFTOVERS)
+DEF LEFTOVERS EQUS "{BASEROM}"
+ENDC
+MACRO leftover ; length
+	INCBIN LEFTOVERS, BANK(@) * $4000 + (@ & $3fff), \1
+ENDM
+
 ; The game stores most pointers big-endian.
 MACRO dwbe ; address
 	db HIGH(\1), LOW(\1)
@@ -162,7 +176,9 @@ ENDM
 ; ---------------------------------------------------------------------------
 MACRO cartridge_header
 NintendoLogo:
-	baserom $30
+	db $ce, $ed, $66, $66, $cc, $0d, $00, $0b, $03, $73, $00, $83, $00, $0c, $00, $0d
+	db $00, $08, $11, $1f, $88, $89, $00, $0e, $dc, $cc, $6e, $e6, $dd, $dd, $d9, $99
+	db $bb, $bb, $67, $63, $6e, $0e, $ec, $cc, $dd, $dc, $99, $9f, $bb, $b9, $33, $3e
 IF _US
 	db "DONKEYKONGLAND " ; title
 	db $33 ; CGB flag / last title byte

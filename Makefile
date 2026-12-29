@@ -25,8 +25,9 @@ all: $(AVAILABLE)
 
 $(VERSIONS): %: build/dkl3-%.gb
 
-# Editable graphics and maps: unpacked from the ROM once, then packed into build/VERSION/ whenever one changes
-data/%/.unpacked: baseroms/%.gb
+# Editable graphics and maps: missing files are unpacked from the ROM, existing ones are never overwritten.
+# They are packed into build/VERSION/ whenever one changes.
+data/%/.unpacked: baseroms/%.gb tools/dkl3/build_assets.json
 	python3 tools/unpack.py $*
 
 .SECONDEXPANSION:

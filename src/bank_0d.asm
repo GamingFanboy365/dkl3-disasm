@@ -14,7 +14,7 @@ Sprite_Kiddy48:
 	db 6, 8,  -29, -21
 
 SpritePadding_0d:
-	baserom $0009
+	leftover $0009
 
 Tiles_Kiddy48_0:
 	asset "Tiles_Kiddy48_0"
@@ -53,7 +53,7 @@ Sprite_Kiddy49:
 	db 16, 5,  -20, 5
 
 SpritePadding_0d_2:
-	baserom $000f
+	leftover $000f
 
 Tiles_Kiddy49_0:
 	asset "Tiles_Kiddy49_0"
@@ -92,7 +92,7 @@ Sprite_Kiddy4A:
 	db 16, -1
 
 SpritePadding_0d_3:
-	baserom $000c
+	leftover $000c
 
 Tiles_Kiddy4A_0:
 	asset "Tiles_Kiddy4A_0"
@@ -138,7 +138,7 @@ Sprite_Kiddy4B:
 	db -3, 6
 
 SpritePadding_0d_4:
-	baserom $0012
+	leftover $0012
 
 Tiles_Kiddy4B_0:
 	asset "Tiles_Kiddy4B_0"
@@ -207,7 +207,7 @@ Sprite_Kiddy4E:
 	db 3, 5
 
 SpritePadding_0d_5:
-	baserom $0011
+	leftover $0011
 
 Tiles_Kiddy4E_0:
 	asset "Tiles_Kiddy4E_0"
@@ -255,7 +255,7 @@ Sprite_WoodenBarrel:
 	db -24, -11,  16, 0,  -16, 8,  16, 0,  -14, 8,  16, 0
 
 SpritePadding_0d_6:
-	baserom $0018
+	leftover $0018
 
 Tiles_WoodenBarrel_0:
 	asset "Tiles_WoodenBarrel_0"
@@ -312,7 +312,7 @@ Sprite_Kiddy47:
 	db 4, 5,  6, 8
 
 SpritePadding_0d_7:
-	baserom $0009
+	leftover $0009
 
 Tiles_Kiddy47_0:
 	asset "Tiles_Kiddy47_0"
@@ -352,7 +352,7 @@ Sprite_Minky:
 	db -13, 0,  16, 0,  -9, 8,  -5, 5
 
 SpritePadding_0d_8:
-	baserom $000c
+	leftover $000c
 
 Tiles_Minky_0:
 	asset "Tiles_Minky_0"
@@ -376,7 +376,7 @@ Sprite_VerticalMover:
 	db -29, 3,  16, 0
 
 SpritePadding_0d_9:
-	baserom $000c
+	leftover $000c
 
 Tiles_VerticalMover_0:
 	asset "Tiles_VerticalMover_0"
@@ -412,7 +412,7 @@ Sprite_Lemguin:
 	db -16, 4
 
 SpritePadding_0d_10:
-	baserom $000a
+	leftover $000a
 
 Tiles_Lemguin_0:
 	asset "Tiles_Lemguin_0"
@@ -458,7 +458,7 @@ Tiles_BaronKRoolenstein_5:
 IF !_JP
 
 Padding_0d:
-	baserom_rest
+	leftover $0040
 ELIF _JP
 
 Padding_0d:

@@ -2,7 +2,7 @@
 
 ![Progress](docs/progress.svg)
 
-A work-in-progress disassembly of *Donkey Kong Land III* for the Game Boy, covering five builds from **one shared source**.
+A disassembly of *Donkey Kong Land III* for the Game Boy, covering five builds from **one shared source**.
 Each build is reproduced byte for byte.
 
 | Build | `make` target | SHA-1 of the ROM |
@@ -20,18 +20,24 @@ The Japanese prototype calls itself `DONKEYKONGLAND 2` in its header, so dumps o
 ## Progress
 
 <!-- progress -->
-| Version | Converted | Written in source | Editable files | Copied from ROM, identified | Unidentified | Unnamed routines |
-|---|---|--:|--:|--:|--:|--:|
-| US/EU v1.0 | `█████████████████████████░░░░░` **85.06%** | 100,205 (19.11%) | 345,777 (65.95%) | 78,306 (14.93%) | 0 (0.00%) | 0 |
-| US/EU v1.1 (Rev A) | `█████████████████████████░░░░░` **85.05%** | 100,205 (19.11%) | 345,716 (65.94%) | 78,367 (14.94%) | 0 (0.00%) | 0 |
-| English prototype | `█████████████████████████░░░░░` **85.05%** | 100,139 (19.09%) | 345,771 (65.95%) | 78,378 (14.94%) | 0 (0.00%) | 0 |
-| Japanese GB prototype | `█████████████████████████░░░░░` **85.96%** | 106,814 (20.37%) | 343,864 (65.58%) | 73,610 (14.03%) | 0 (0.00%) | 0 |
-| Japanese GBC release | `███████████████████████████░░░` **92.28%** | 628,640 (59.95%) | 339,033 (32.33%) | 80,903 (7.71%) | 0 (0.00%) | 0 |
+| Version | Converted | Written in source | Editable files | Leftover bytes | Copied from ROM, identified | Unidentified | Unnamed routines |
+|---|---|--:|--:|--:|--:|--:|--:|
+| US/EU v1.0 | `██████████████████████████████` **100.00%** | 117,819 (22.47%) | 363,377 (69.30%) | 43,092 (8.21%) | 0 (0.00%) | 0 (0.00%) | 0 |
+| US/EU v1.1 (Rev A) | `██████████████████████████████` **100.00%** | 117,819 (22.47%) | 363,316 (69.29%) | 43,153 (8.23%) | 0 (0.00%) | 0 (0.00%) | 0 |
+| English prototype | `██████████████████████████████` **100.00%** | 117,705 (22.45%) | 363,371 (69.30%) | 43,212 (8.24%) | 0 (0.00%) | 0 (0.00%) | 0 |
+| Japanese GB prototype | `██████████████████████████████` **100.00%** | 118,090 (22.52%) | 367,272 (70.05%) | 38,926 (7.42%) | 0 (0.00%) | 0 (0.00%) | 0 |
+| Japanese GBC release | `██████████████████████████████` **100.00%** | 654,770 (62.44%) | 391,621 (37.34%) | 2,185 (0.20%) | 0 (0.00%) | 0 (0.00%) | 0 |
 <!-- /progress -->
 
-Every byte is identified, but not everything is converted yet: some labelled data is still copied from your own ROM.
+**Converted** counts bytes that are written out in the source or built from a file you can edit, plus leftover bytes: random memory
+contents between the real data, which mean nothing and are copied from your own ROM.
 
 [PROGRESS.md](PROGRESS.md) explains the columns. Refresh the numbers with `make progress`.
+
+## Documentation
+
+- [Differences between the five builds](docs/version_differences.md): revisions, prototypes and the Japanese versions
+- [Editing graphics and maps](docs/editing_assets.md)
 
 ## Asset extractor
 
@@ -66,4 +72,4 @@ Those pictures are for viewing. To **change** graphics or maps and build them in
 Where builds differ, the source says so with `IF _REVA`, `IF _JAPANESE` and similar blocks, so searching for `IF ` finds
 every revisional and regional change. The switches are defined in `include/version.inc`.
 
-Sections sit at fixed addresses and some data still holds unlabelled pointers, so inserting code will not work everywhere yet.
+Every bank is a section at a fixed address, and a few pointers may still be plain numbers, so code that is moved or resized needs testing.

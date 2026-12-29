@@ -1281,7 +1281,6 @@
 ["TextFindTheToken","textlayout",31,25978,21],
 ["TextEraseGamePrompt","textblock",31,25999,41],
 ["JapaneseFont","2bpp",31,26368,3392],
-["GBCPalettes_Coral","rgb555",33,20475,64],
 ["GBCPalettes_Mill","rgb555",33,20539,64],
 ["GBCPalettes_River","rgb555",33,20603,64],
 ["GBCPalettes_Snow","rgb555",33,20667,64],

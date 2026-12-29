@@ -10830,7 +10830,7 @@ IF !_JP
 
 ; unused end of bank: leftover non-zero bytes that differ in every build (zero-filled in the Japanese GBC version)
 Bank01Garbage:
-	baserom_rest
+	leftover $01ce
 ELIF _JP
 
 ; zero fill

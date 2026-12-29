@@ -20,14 +20,50 @@ TitleTilemap_GBC:
 
 ; 32x32 attribute map with size bytes
 TitleAttributeMap_GBC:
-	asset "TitleAttributeMap_GBC"
+	db 32, 32 ; width, height
+	attr_row "11111111111111111111000000000000"
+	attr_row "11111111111111111111000000000000"
+	attr_row "11111111111111111111000000000000"
+	attr_row "11111111111111111111000000000000"
+	attr_row "11112222222221111111000000000000"
+	attr_row "11012222222221110111000000000000"
+	attr_row "11111702222222222011000000000000"
+	attr_row "11111102222222220011000000000000"
+	attr_row "77777777777777777111000000000000"
+	attr_row "00004000001111000000000000000000"
+	attr_row "00444770001116333000000000000000"
+	attr_row "00455000001033333000000000000000"
+	attr_row "00455000000000770000000000000000"
+	attr_row "00445000000330000000000000000000"
+	attr_row "00444400003030000000000000000000"
+	attr_row "00444111000000000000000000000000"
+	attr_row "00111111111100000001000000000000"
+	attr_row "11111111111100111111000000000000"
+	attr_row "00444770001116333000000000000000"
+	attr_row "00455000001033333000000000000000"
+	attr_row "00455000000000770000000000000000"
+	attr_row "00445000000330000000000000000000"
+	attr_row "00444400003030000000000000000000"
+	attr_row "00444111000000000000000000000000"
+	attr_row "00111111111100000001000000000000"
+	attr_row "11111111111100111111000000000000"
+	attr_row "00000000000000000000000000000000"
+	attr_row "00000000000000000000000000000000"
+	attr_row "00000000000000000000000000000000"
+	attr_row "00000000000000000000000000000000"
+	attr_row "00000000000000000000000000000000"
+	attr_row "00000000000000000000000000000000"
 
 ; 8 BG palettes
 TitlePalettes_GBC:
-	db $00, $00, $16, $01, $3f, $02, $3f, $4b, $00, $00, $1f, $14, $3f, $02, $df, $03
-	db $00, $00, $a0, $36, $3f, $02, $ff, $7f, $00, $00, $0d, $18, $1f, $70, $df, $71
-	db $00, $00, $e0, $48, $3f, $02, $60, $7e, $00, $00, $16, $01, $3f, $02, $60, $7e
-	db $00, $00, $16, $01, $3f, $02, $df, $71, $00, $00, $16, $01, $3f, $02, $ff, $7f
+	rgb  0, 0, 0,  22, 8, 0,  31,17, 0,  31,25,18
+	rgb  0, 0, 0,  31, 0, 5,  31,17, 0,  31,30, 0
+	rgb  0, 0, 0,   0,21,13,  31,17, 0,  31,31,31
+	rgb  0, 0, 0,  13, 0, 6,  31, 0,28,  31,14,28
+	rgb  0, 0, 0,   0, 7,18,  31,17, 0,   0,19,31
+	rgb  0, 0, 0,  22, 8, 0,  31,17, 0,   0,19,31
+	rgb  0, 0, 0,  22, 8, 0,  31,17, 0,  31,14,28
+	rgb  0, 0, 0,  22, 8, 0,  31,17, 0,  31,31,31
 
 ; 128 2bpp tiles
 LockoutTiles1:
@@ -272,11 +308,17 @@ TitleScreen_GBC:
 
 ; 4 level ids: Jetty Jitters, Rickety Rapids, Whiplash Dash, Deep Reef Grief
 TitleDemoLevels_JP:
-	db $0e, $17, $23, $02
+	db LEVEL_JETTY_JITTERS
+	db LEVEL_RICKETY_RAPIDS
+	db LEVEL_WHIPLASH_DASH
+	db LEVEL_DEEP_REEF_GRIEF
 
 ; 4 big-endian pointers into bank $14: 7014 7134 7361 7405
 TitleDemoInputs_JP:
-	db $70, $14, $71, $34, $73, $61, $74, $05
+	dwbe DemoInput0
+	dwbe DemoInput1
+	dwbe DemoInput2
+	dwbe DemoInput3
 
 ; logs d-pad presses to $D100; compares the cheat codes when Right is pressed
 RecordTitleInput_JP:
@@ -338,19 +380,19 @@ CheckCheatCode_JP:
 
 ; count, presses, flag
 CheatCode_CardGame:
-	baserom $0006
+	title_code $01,  PAD_UP, PAD_UP, PAD_DOWN, PAD_LEFT
 
 ; count, presses, flag
 CheatCode_FiftyLives:
-	baserom $0006
+	title_code $02,  PAD_DOWN, PAD_DOWN, PAD_UP, PAD_LEFT
 
 ; count, presses, flag
 CheatCode_UnlockLevels:
-	baserom $0008
+	title_code $04,  PAD_UP, PAD_DOWN, PAD_LEFT, PAD_LEFT, PAD_DOWN, PAD_UP
 
 ; 08 04 08 02 04 08 02 05, also after the US codes; unread
 UnusedCheatBytes:
-	baserom $0008
+	db $08, $04, $08, $02, $04, $08, $02, $05
 
 ; zero fill
 Bank23Padding:

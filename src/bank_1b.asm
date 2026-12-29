@@ -89,7 +89,19 @@ FindTheTokenTilemap:
 ; bit-packed tilemap (00:3ab0): width, height, LSB-first bitstream, 15x15; COLLECT THE STARS bonus intro (05:6253)
 CollectTheStarsTilemap:
 	asset "CollectTheStarsTilemap"
+IF _US || _PROTO
 
 ; unused end of bank: leftover non-zero bytes that differ between the US release and the US prototype
 Bank1bGarbage:
-	baserom_rest
+	leftover $0034
+ELIF _REVA
+
+; unused end of bank: leftover non-zero bytes that differ between the US release and the US prototype
+Bank1bGarbage:
+	leftover $002b
+ELIF _JAPANESE
+
+; unused end of bank: leftover non-zero bytes that differ between the US release and the US prototype
+Bank1bGarbage:
+	leftover $0028
+ENDC

@@ -27,6 +27,12 @@ Map_BarrelBoulevard:
 
 Map_RiverbankRiot:
 	asset "Map_RiverbankRiot"
+IF !_PROTO
 
 Padding_16:
-	baserom_rest
+	leftover $0019
+ELIF _PROTO
+
+Padding_16:
+	leftover $0026
+ENDC

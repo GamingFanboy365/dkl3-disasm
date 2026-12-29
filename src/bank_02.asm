@@ -252,7 +252,7 @@ SquawksState_Fly:
 
 ; player animation script; states: Squawks $00
 SquawksAnim_Fly:
-	panim_sprite $5f
+	panim_sprite SPR_SQUAWKS
 	panim_end
 
 ; on frame $0b spawns object $2a (egg) and sets a $14-frame cooldown; states: Squawks $01
@@ -320,7 +320,7 @@ ENDC
 
 ; player animation script; states: Squawks $01
 SquawksAnim_SpitEgg:
-	panim_sprite $5f
+	panim_sprite SPR_SQUAWKS
 	frame 7, 3
 	frame 8, 3
 	frame 9, 3
@@ -347,7 +347,7 @@ SwimmerFlierState_Launched:
 
 ; player animation script; states: Squawks $15, Squawks $18
 SquawksAnim_Launched:
-	panim_sprite $5f
+	panim_sprite SPR_SQUAWKS
 
 ; loop point inside SquawksAnim_Launched
 SquawksAnim_Launched_Loop:
@@ -362,7 +362,7 @@ SquawksAnim_Launched_Loop:
 
 ; player animation script; states: Squawks $14
 SquawksAnim_Defeated:
-	panim_sprite $5f
+	panim_sprite SPR_SQUAWKS
 	panim_velocity $f3, $00
 	frame 13, 6
 	frame 13, 6
@@ -370,7 +370,7 @@ SquawksAnim_Defeated:
 
 ; player animation script; states: Squawks $16, Squawks $2b
 SquawksAnim_KnockbackSwap:
-	panim_sprite $5f
+	panim_sprite SPR_SQUAWKS
 	panim_velocity $ec, $00
 	frame 13, 6
 	frame 13, 6
@@ -608,7 +608,7 @@ EnguardeVerticalControl:
 
 ; player animation script; states: Enguarde $00, Enguarde $03, Enguarde $23
 EnguardeAnim_Swim:
-	panim_sprite $61
+	panim_sprite SPR_ENGUARDE
 	panim_end
 
 ; stops X, keeps him below the surface; also used for knockback and swap spin; states: Enguarde $01, Enguarde $16, Enguarde $2b
@@ -634,7 +634,7 @@ EnguardeState_Turn:
 
 ; player animation script; states: Enguarde $01
 EnguardeAnim_Turn:
-	panim_sprite $61
+	panim_sprite SPR_ENGUARDE
 	frame 8, 3
 	frame 9, 3
 	panim_flip
@@ -655,7 +655,7 @@ EnguardeState_Stab:
 
 ; player animation script; states: Enguarde $02
 EnguardeAnim_Stab:
-	panim_sprite $61
+	panim_sprite SPR_ENGUARDE
 	frame 10, 3
 	frame 11, 3
 	frame 12, 3
@@ -671,7 +671,7 @@ EnguardeAnim_Stab:
 
 ; player animation script; states: Enguarde $15, Enguarde $18
 EnguardeAnim_BounceLaunched:
-	panim_sprite $61
+	panim_sprite SPR_ENGUARDE
 
 ; loop point inside EnguardeAnim_BounceLaunched
 EnguardeAnim_BounceLaunched_Loop:
@@ -687,7 +687,7 @@ EnguardeAnim_BounceLaunched_Loop:
 
 ; player animation script; states: Enguarde $14
 EnguardeAnim_Defeated:
-	panim_sprite $61
+	panim_sprite SPR_ENGUARDE
 	panim_velocity $f1, $fb
 	frame 15, 6
 	frame 15, 6
@@ -695,7 +695,7 @@ EnguardeAnim_Defeated:
 
 ; player animation script; states: Enguarde $16, Enguarde $2b
 EnguardeAnim_KnockbackSwap:
-	panim_sprite $61
+	panim_sprite SPR_ENGUARDE
 	panim_velocity $c9, $b5
 	frame 15, 6
 	frame 15, 6
@@ -1039,7 +1039,7 @@ EllieState_Launched:
 
 ; player animation script; states: Ellie $00
 EllieAnim_Idle:
-	panim_sprite $54
+	panim_sprite SPR_ELLIE_54
 	panim_velocity $00, $00
 
 ; loop point inside EllieAnim_Idle
@@ -1054,7 +1054,7 @@ EllieAnim_Idle_Loop:
 
 ; player animation script; states: Ellie $01
 EllieAnim_Turn:
-	panim_sprite $53
+	panim_sprite SPR_ELLIE_53
 	panim_velocity $0d, $00
 	frame 14, 3
 	panim_flip
@@ -1064,13 +1064,13 @@ EllieAnim_Turn:
 ; player animation script; states: Ellie $02, Ellie $03
 EllieAnim_Walk:
 	panim_velocity $19, $00
-	panim_sprite $53
+	panim_sprite SPR_ELLIE_53
 	frame 0, 3
 	panim_end
 
 ; player animation script; states: Ellie $04, Ellie $09
 EllieAnim_WaterSpray:
-	panim_sprite $53
+	panim_sprite SPR_ELLIE_53
 	frame 8, 3
 	frame 9, 3
 	frame 10, 3
@@ -1080,7 +1080,7 @@ EllieAnim_WaterSpray:
 
 ; player animation script; states: Ellie $0a
 EllieAnim_LaunchedSpray:
-	panim_sprite $55
+	panim_sprite SPR_ELLIE_55
 	frame 8, 3
 	frame 9, 3
 	frame 10, 3
@@ -1091,7 +1091,7 @@ EllieAnim_LaunchedSpray:
 
 ; player animation script; states: Ellie $05
 EllieAnim_Jump:
-	panim_sprite $55
+	panim_sprite SPR_ELLIE_55
 	panim_ytarget $00
 	frame 0, 3
 	panim_jumphold $07
@@ -1106,7 +1106,7 @@ EllieAnim_Jump:
 
 ; player animation script; states: Ellie $06
 EllieAnim_Fall:
-	panim_sprite $55
+	panim_sprite SPR_ELLIE_55
 	panim_ytarget $00
 	panim_landing $0f, $80
 	frame 2, 3
@@ -1114,7 +1114,7 @@ EllieAnim_Fall:
 
 ; player animation script; states: Ellie $07
 EllieAnim_Land:
-	panim_sprite $55
+	panim_sprite SPR_ELLIE_55
 	frame 2, 3
 	frame 2, 3
 	frame 2, 3
@@ -1123,7 +1123,7 @@ EllieAnim_Land:
 
 ; player animation script; states: Ellie $08
 EllieAnim_Slide:
-	panim_sprite $55
+	panim_sprite SPR_ELLIE_55
 
 ; loop point inside EllieAnim_Slide
 EllieAnim_Slide_Loop:
@@ -1133,7 +1133,7 @@ EllieAnim_Slide_Loop:
 
 ; player animation script; states: Ellie $15, Ellie $16
 EllieAnim_BounceKnockback:
-	panim_sprite $55
+	panim_sprite SPR_ELLIE_55
 	frame 2, 3
 	frame 2, 6
 	panim_ytarget $00
@@ -1145,7 +1145,7 @@ EllieAnim_BounceKnockback:
 
 ; player animation script; states: Ellie $18
 EllieAnim_Launched:
-	panim_sprite $55
+	panim_sprite SPR_ELLIE_55
 	frame 2, 3
 	frame 2, 6
 	frame 2, 6
@@ -1156,7 +1156,7 @@ EllieAnim_Launched:
 
 ; player animation script; states: Ellie $14
 EllieAnim_Defeated:
-	panim_sprite $54
+	panim_sprite SPR_ELLIE_54
 	panim_velocity $f3, $00
 	frame 4, 6
 	frame 4, 6
@@ -1164,7 +1164,7 @@ EllieAnim_Defeated:
 
 ; player animation script; states: Ellie $2b
 EllieAnim_SwapSpin:
-	panim_sprite $54
+	panim_sprite SPR_ELLIE_54
 	frame 4, 6
 	panim_yvel $00
 	panim_velocity $05, $00
@@ -1321,7 +1321,7 @@ SquitterState_Idle:
 
 ; player animation script; states: Squitter $00
 SquitterAnim_Idle:
-	panim_sprite $5d
+	panim_sprite SPR_SQUITTER_5D
 	panim_velocity $00, $00
 
 ; loop point inside SquitterAnim_Idle
@@ -1336,7 +1336,7 @@ SquitterAnim_Idle_Loop:
 
 ; player animation script; states: Squitter $01
 SquitterAnim_Turn:
-	panim_sprite $5d
+	panim_sprite SPR_SQUITTER_5D
 	panim_velocity $00, $00
 	frame 8, 3
 	panim_flip
@@ -1346,7 +1346,7 @@ SquitterAnim_Turn:
 ; player animation script; states: Squitter $02, Squitter $03
 SquitterAnim_Walk:
 	panim_velocity $19, $00
-	panim_sprite $5d
+	panim_sprite SPR_SQUITTER_5D
 	frame 0, 3
 	panim_end
 
@@ -1360,7 +1360,7 @@ SquitterAnim_WebShot:
 
 ; player animation script; states: Squitter $05
 SquitterAnim_Jump:
-	panim_sprite $5e
+	panim_sprite SPR_SQUITTER_5E
 	panim_ytarget $00
 	frame 1, 3
 	panim_jumphold $07
@@ -1377,7 +1377,7 @@ SquitterAnim_Jump:
 
 ; player animation script; states: Squitter $06
 SquitterAnim_Fall:
-	panim_sprite $5e
+	panim_sprite SPR_SQUITTER_5E
 	panim_ytarget $00
 	panim_landing $0f, $87
 	frame 4, 3
@@ -1385,7 +1385,7 @@ SquitterAnim_Fall:
 
 ; player animation script; states: Squitter $07
 SquitterAnim_Land:
-	panim_sprite $5e
+	panim_sprite SPR_SQUITTER_5E
 	frame 3, 3
 	frame 2, 3
 	frame 1, 3
@@ -1395,7 +1395,7 @@ SquitterAnim_Land:
 
 ; player animation script; states: Squitter $08
 SquitterAnim_Slide:
-	panim_sprite $5e
+	panim_sprite SPR_SQUITTER_5E
 
 ; loop point inside SquitterAnim_Slide
 SquitterAnim_Slide_Loop:
@@ -1405,7 +1405,7 @@ SquitterAnim_Slide_Loop:
 
 ; player animation script; states: Squitter $15, Squitter $16
 SquitterAnim_BounceKnockback:
-	panim_sprite $5e
+	panim_sprite SPR_SQUITTER_5E
 	frame 3, 3
 	frame 4, 6
 	panim_ytarget $00
@@ -1417,7 +1417,7 @@ SquitterAnim_BounceKnockback:
 
 ; player animation script; states: Squitter $18
 SquitterAnim_Launched:
-	panim_sprite $5e
+	panim_sprite SPR_SQUITTER_5E
 	frame 3, 3
 	frame 4, 6
 	frame 4, 6
@@ -1428,14 +1428,14 @@ SquitterAnim_Launched:
 
 ; player animation script; states: Squitter $14
 SquitterAnim_Defeated:
-	panim_sprite $5d
+	panim_sprite SPR_SQUITTER_5D
 	panim_velocity $f3, $00
 	frame 12, 6
 	panim_end
 
 ; player animation script; states: Squitter $2b
 SquitterAnim_SwapSpin:
-	panim_sprite $5d
+	panim_sprite SPR_SQUITTER_5D
 	frame 12, 6
 	panim_yvel $00
 	panim_velocity $fb, $00
@@ -1928,7 +1928,7 @@ UnusedKiddyFallBoost:
 ; player animation script; states: Kiddy $00
 KiddyAnim_Idle:
 	panim_velocity $00, $00
-	panim_sprite $5b
+	panim_sprite SPR_KIDDY_5B
 
 ; loop point inside KiddyAnim_Idle
 KiddyAnim_Idle_Loop:
@@ -1949,7 +1949,7 @@ KiddyAnim_Idle_Loop:
 ; player animation script; states: Kiddy $01
 KiddyAnim_Turn:
 	panim_velocity $00, $00
-	panim_sprite $58
+	panim_sprite SPR_KIDDY_58
 	frame 0, 3
 	panim_flip
 	frame 0, 3
@@ -1958,20 +1958,20 @@ KiddyAnim_Turn:
 ; player animation script; states: Kiddy $03
 KiddyAnim_Run:
 	panim_velocity $23, $00
-	panim_sprite $59
+	panim_sprite SPR_KIDDY_59
 	frame 0, 3
 	panim_end
 
 ; player animation script; states: Kiddy $02
 KiddyAnim_Walk:
 	panim_velocity $19, $00
-	panim_sprite $47
+	panim_sprite SPR_KIDDY_47
 	frame 0, 3
 	panim_end
 
 ; player animation script; states: Kiddy $12
 KiddyAnim_Duck:
-	panim_sprite $48
+	panim_sprite SPR_KIDDY_48
 	panim_velocity $00, $00
 	frame 0, 3
 	frame 1, 3
@@ -1983,7 +1983,7 @@ KiddyAnim_Duck_Loop:
 
 ; player animation script; states: Kiddy $13
 KiddyAnim_StandUp:
-	panim_sprite $48
+	panim_sprite SPR_KIDDY_48
 	panim_velocity $00, $00
 	frame 1, 3
 	frame 0, 3
@@ -1991,7 +1991,7 @@ KiddyAnim_StandUp:
 
 ; player animation script; states: Kiddy $04
 KiddyAnim_Roll:
-	panim_sprite $4b
+	panim_sprite SPR_KIDDY_4B
 	frame 1, 3
 	frame 2, 3
 
@@ -2013,7 +2013,7 @@ KiddyAnim_Roll_Loop:
 
 ; player animation script; states: Kiddy $0a
 KiddyAnim_ClimbIdle:
-	panim_sprite $49
+	panim_sprite SPR_KIDDY_49
 	panim_velocity $00, $ba
 
 ; loop point inside KiddyAnim_ClimbIdle
@@ -2023,7 +2023,7 @@ KiddyAnim_ClimbIdle_Loop:
 
 ; player animation script; states: Kiddy $0b, Kiddy $0c
 KiddyAnim_ClimbUpDown:
-	panim_sprite $49
+	panim_sprite SPR_KIDDY_49
 	panim_velocity $00, $ba
 	frame 0, 3
 	panim_end
@@ -2031,7 +2031,7 @@ KiddyAnim_ClimbUpDown:
 ; player animation script; states: Kiddy $0d
 KiddyAnim_ClimbTurn:
 	panim_velocity $00, $ba
-	panim_sprite $4a
+	panim_sprite SPR_KIDDY_4A
 	frame 0, 3
 	frame 2, 3
 	panim_flip
@@ -2041,7 +2041,7 @@ KiddyAnim_ClimbTurn:
 
 ; player animation script; states: Kiddy $15
 KiddyAnim_Bounce:
-	panim_sprite $4b
+	panim_sprite SPR_KIDDY_4B
 
 ; loop point inside KiddyAnim_Bounce
 KiddyAnim_Bounce_Loop:
@@ -2058,7 +2058,7 @@ KiddyAnim_Bounce_Loop:
 
 ; player animation script; states: Kiddy $18
 KiddyAnim_Launched:
-	panim_sprite $4b
+	panim_sprite SPR_KIDDY_4B
 
 ; loop point inside KiddyAnim_Launched
 KiddyAnim_Launched_Loop:
@@ -2077,7 +2077,7 @@ KiddyAnim_Launched_Loop:
 ; player animation script; states: Kiddy $20
 KiddyAnim_SnapToObject:
 	panim_velocity $00, $ba
-	panim_sprite $4c
+	panim_sprite SPR_ARICH
 	frame 1, 3
 	frame 2, 3
 	frame 3, 3
@@ -2086,7 +2086,7 @@ KiddyAnim_SnapToObject:
 
 ; player animation script; states: Kiddy $14
 KiddyAnim_Defeated:
-	panim_sprite $51
+	panim_sprite SPR_KIDDY_51
 	frame 0, 6
 	panim_ytarget $00
 	frame 1, 6
@@ -2127,7 +2127,7 @@ KiddyAnim_Defeated_Loop2:
 ; player animation script; states: Kiddy $19
 KiddyAnim_PickUp:
 	panim_velocity $00, $00
-	panim_sprite $4d
+	panim_sprite SPR_KIDDY_4D
 	frame 0, 3
 	frame 1, 3
 	frame 2, 3
@@ -2137,7 +2137,7 @@ KiddyAnim_PickUp:
 
 ; player animation script; states: Kiddy $1a
 KiddyAnim_CarryIdle:
-	panim_sprite $4e
+	panim_sprite SPR_KIDDY_4E
 	panim_velocity $00, $00
 	frame 0, 6
 	panim_end
@@ -2145,13 +2145,13 @@ KiddyAnim_CarryIdle:
 ; player animation script; states: Kiddy $1b
 KiddyAnim_CarryWalk:
 	panim_velocity $1e, $00
-	panim_sprite $4e
+	panim_sprite SPR_KIDDY_4E
 	frame 0, 3
 	panim_end
 
 ; player animation script; states: Kiddy $1c
 KiddyAnim_CarryJump:
-	panim_sprite $4e
+	panim_sprite SPR_KIDDY_4E
 	panim_ytarget $00
 	panim_wait $03
 	panim_jumphold $07
@@ -2161,7 +2161,7 @@ KiddyAnim_CarryJump:
 
 ; player animation script; states: Kiddy $1d
 KiddyAnim_CarryFall:
-	panim_sprite $4e
+	panim_sprite SPR_KIDDY_4E
 	panim_ytarget $00
 	panim_landing $0f, $9a
 	panim_end
@@ -2169,7 +2169,7 @@ KiddyAnim_CarryFall:
 ; player animation script; states: Kiddy $1e
 KiddyAnim_Throw:
 	panim_velocity $00, $ba
-	panim_sprite $4f
+	panim_sprite SPR_KIDDY_4F
 	frame 0, 3
 	frame 1, 3
 	frame 2, 6
@@ -2187,7 +2187,7 @@ KiddyAnim_Throw:
 ; player animation script; states: Kiddy $1f
 KiddyAnim_PutDown:
 	panim_velocity $00, $00
-	panim_sprite $4d
+	panim_sprite SPR_KIDDY_4D
 	frame 4, 3
 	frame 3, 3
 	frame 2, 3
@@ -2197,7 +2197,7 @@ KiddyAnim_PutDown:
 
 ; player animation script; states: Kiddy $22
 KiddyAnim_CarryLand:
-	panim_sprite $4e
+	panim_sprite SPR_KIDDY_4E
 	panim_ytarget $00
 	frame 0, 3
 	frame 1, 3
@@ -2206,7 +2206,7 @@ KiddyAnim_CarryLand:
 
 ; player animation script; states: Kiddy $21
 KiddyAnim_CarrySlide:
-	panim_sprite $4e
+	panim_sprite SPR_KIDDY_4E
 
 ; loop point inside KiddyAnim_CarrySlide
 KiddyAnim_CarrySlide_Loop:
@@ -2216,12 +2216,12 @@ KiddyAnim_CarrySlide_Loop:
 
 ; player animation script; states: Kiddy $23
 KiddyAnim_Swim:
-	panim_sprite $52
+	panim_sprite SPR_KIDDY_52
 	panim_end
 
 ; player animation script; states: Kiddy $24
 KiddyAnim_SwimTurn:
-	panim_sprite $57
+	panim_sprite SPR_KIDDY_57
 	frame 0, 3
 	frame 1, 3
 	panim_flip
@@ -2230,19 +2230,19 @@ KiddyAnim_SwimTurn:
 
 ; player animation script; states: Kiddy $0f
 KiddyAnim_HangIdle:
-	panim_sprite $5c
+	panim_sprite SPR_KIDDY_5C
 	frame 7, 3
 	panim_end
 
 ; player animation script; states: Kiddy $10
 KiddyAnim_HangMove:
-	panim_sprite $5c
+	panim_sprite SPR_KIDDY_5C
 	frame 0, 3
 	panim_end
 
 ; player animation script; states: Kiddy $05
 KiddyAnim_Jump:
-	panim_sprite $60
+	panim_sprite SPR_KIDDY_60
 	panim_ytarget $14
 	frame 0, 3
 	panim_jumphold $07
@@ -2262,7 +2262,7 @@ KiddyAnim_Jump:
 
 ; player animation script; states: Kiddy $06
 KiddyAnim_Fall:
-	panim_sprite $60
+	panim_sprite SPR_KIDDY_60
 	panim_ytarget $00
 	panim_landing $0f, $87
 	frame 9, 3
@@ -2270,7 +2270,7 @@ KiddyAnim_Fall:
 
 ; player animation script; states: Kiddy $07
 KiddyAnim_Land:
-	panim_sprite $60
+	panim_sprite SPR_KIDDY_60
 	frame 8, 3
 	frame 9, 3
 	frame 10, 3
@@ -2279,7 +2279,7 @@ KiddyAnim_Land:
 
 ; player animation script; states: Kiddy $08
 KiddyAnim_Slide:
-	panim_sprite $60
+	panim_sprite SPR_KIDDY_60
 
 ; loop point inside KiddyAnim_Slide
 KiddyAnim_Slide_Loop:
@@ -2289,7 +2289,7 @@ KiddyAnim_Slide_Loop:
 
 ; player animation script; states: Kiddy $16
 KiddyAnim_Knockback:
-	panim_sprite $60
+	panim_sprite SPR_KIDDY_60
 	panim_ytarget $00
 	panim_landing $0f, $87
 	frame 6, 3
@@ -2299,7 +2299,7 @@ KiddyAnim_Knockback:
 
 ; player animation script; states: Kiddy $11
 KiddyAnim_ClimbEnterFromTop:
-	panim_sprite $60
+	panim_sprite SPR_KIDDY_60
 	panim_ytarget $00
 	frame 6, 3
 	frame 7, 3
@@ -2307,7 +2307,7 @@ KiddyAnim_ClimbEnterFromTop:
 
 ; player animation script; states: Kiddy $0e
 KiddyAnim_ClimbDismount:
-	panim_sprite $60
+	panim_sprite SPR_KIDDY_60
 	panim_velocity $28, $ba
 	frame 0, 3
 	frame 2, 3
@@ -2442,7 +2442,7 @@ KongState_Idle:
 ; player animation script; states: Dixie $00
 DixieAnim_Idle:
 	panim_velocity $00, $00
-	panim_sprite $24
+	panim_sprite SPR_DIXIE_24
 
 ; loop point inside DixieAnim_Idle
 DixieAnim_Idle_Loop:
@@ -2525,7 +2525,7 @@ PlayerState_Turn:
 
 ; player animation script; states: Dixie $01
 DixieAnim_Turn:
-	panim_sprite $27
+	panim_sprite SPR_DIXIE_27
 	frame 1, 3
 	panim_flip
 	frame 1, 3
@@ -2614,7 +2614,7 @@ KongState_Walk:
 ; player animation script; states: Dixie $02
 DixieAnim_Walk:
 	panim_velocity $19, $00
-	panim_sprite $22
+	panim_sprite SPR_DIXIE_22
 	frame 0, 3
 	panim_end
 
@@ -2714,7 +2714,7 @@ KongState_Run:
 ; player animation script; states: Dixie $03
 DixieAnim_Run:
 	panim_velocity $23, $00
-	panim_sprite $23
+	panim_sprite SPR_DIXIE_23
 	frame 0, 3
 	panim_end
 
@@ -2843,7 +2843,7 @@ KongState_Attack:
 
 ; player animation script; states: Dixie $04
 DixieAnim_PonytailSpin:
-	panim_sprite $2a
+	panim_sprite SPR_DIXIE_2A
 	frame 1, 3
 	frame 2, 3
 	frame 4, 3
@@ -2864,14 +2864,14 @@ DixieAnim_PonytailSpin:
 
 ; loop point inside DixieAnim_PonytailSpin
 DixieAnim_PonytailSpin_Loop:
-	panim_sprite $25
+	panim_sprite SPR_DIXIE_25
 	frame 0, 3
 	frame 2, 3
 	frame 3, 3
 	frame 4, 3
 	frame 5, 3
 	panim_jumpif $00, DixieAnim_PonytailSpin_Loop
-	panim_sprite $2a
+	panim_sprite SPR_DIXIE_2A
 	frame 10, 3
 	frame 11, 3
 	panim_velocity $00, $00
@@ -2946,7 +2946,7 @@ DixieEllieState_Jump:
 
 ; player animation script; states: Dixie $05
 DixieAnim_Jump:
-	panim_sprite $26
+	panim_sprite SPR_DIXIE_26
 	panim_ytarget $14
 	frame 2, 3
 	panim_jumphold $07
@@ -3002,7 +3002,7 @@ UnusedDixieFallBoost:
 
 ; player animation script; states: Dixie $06
 DixieAnim_Fall:
-	panim_sprite $26
+	panim_sprite SPR_DIXIE_26
 	panim_ytarget $00
 	panim_landing $0f, $87
 
@@ -3079,7 +3079,7 @@ PlayerState_Slide:
 
 ; player animation script; states: Dixie $08
 DixieAnim_Slide:
-	panim_sprite $26
+	panim_sprite SPR_DIXIE_26
 
 ; loop point inside DixieAnim_Slide
 DixieAnim_Slide_Loop:
@@ -3147,7 +3147,7 @@ KongState_HelicopterSpin:
 
 ; player animation script; states: Kiddy $09, Dixie $09
 KongAnim_HelicopterSpin:
-	panim_sprite $25
+	panim_sprite SPR_DIXIE_25
 
 ; loop point inside KongAnim_HelicopterSpin
 KongAnim_HelicopterSpin_Loop:
@@ -3188,7 +3188,7 @@ KongState_ClimbIdle:
 
 ; player animation script; states: Dixie $0a
 DixieAnim_ClimbIdle:
-	panim_sprite $28
+	panim_sprite SPR_DIXIE_28
 	panim_velocity $00, $ba
 	frame 0, 3
 	panim_end
@@ -3297,7 +3297,7 @@ KongState_ClimbUp:
 
 ; player animation script; states: Dixie $0b, Dixie $0c
 DixieAnim_ClimbUpDown:
-	panim_sprite $28
+	panim_sprite SPR_DIXIE_28
 	panim_velocity $00, $ba
 	frame 0, 3
 	panim_end
@@ -3432,7 +3432,7 @@ KongState_ClimbTurn:
 ; player animation script; states: Dixie $0d
 DixieAnim_ClimbTurn:
 	panim_velocity $00, $ba
-	panim_sprite $29
+	panim_sprite SPR_DIXIE_29
 	frame 0, 3
 	frame 2, 3
 	panim_flip
@@ -3446,7 +3446,7 @@ KongState_ClimbDismount:
 
 ; player animation script; states: Dixie $0e
 DixieAnim_ClimbDismount:
-	panim_sprite $26
+	panim_sprite SPR_DIXIE_26
 	panim_velocity $28, $ba
 	frame 4, 3
 	frame 6, 3
@@ -3463,7 +3463,7 @@ KongState_ClimbEnterFromTop:
 
 ; player animation script; states: Dixie $11
 DixieAnim_ClimbEnterFromTop:
-	panim_sprite $26
+	panim_sprite SPR_DIXIE_26
 	panim_ytarget $00
 	frame 9, 3
 	frame 10, 3
@@ -3490,7 +3490,7 @@ KongState_HangIdle:
 
 ; player animation script; states: Dixie $0f
 DixieAnim_HangIdle:
-	panim_sprite $2b
+	panim_sprite SPR_DIXIE_2B
 	panim_velocity $00, $ba
 
 ; loop point inside DixieAnim_HangIdle
@@ -3609,7 +3609,7 @@ KongState_HangMove:
 
 ; player animation script; states: Dixie $10
 DixieAnim_HangMove:
-	panim_sprite $2b
+	panim_sprite SPR_DIXIE_2B
 	panim_velocity $00, $ba
 	frame 0, 3
 	panim_end
@@ -3649,7 +3649,7 @@ SlideOutOfDuck:
 
 ; player animation script; states: Dixie $12
 DixieAnim_Duck:
-	panim_sprite $2c
+	panim_sprite SPR_DIXIE_2C
 	panim_velocity $00, $00
 	frame 0, 3
 	frame 1, 3
@@ -3665,7 +3665,7 @@ KongState_StandUp:
 
 ; player animation script; states: Dixie $13
 DixieAnim_StandUp:
-	panim_sprite $2c
+	panim_sprite SPR_DIXIE_2C
 	panim_velocity $00, $00
 	frame 1, 3
 	frame 0, 3
@@ -3677,7 +3677,7 @@ PlayerState_Defeated:
 
 ; player animation script; states: Dixie $14
 DixieAnim_Defeated:
-	panim_sprite $33
+	panim_sprite SPR_DIXIE_33
 	frame 0, 6
 	panim_ytarget $00
 	frame 1, 6
@@ -3743,7 +3743,7 @@ PlayerState_Bounce:
 
 ; player animation script; states: Dixie $15
 DixieAnim_Bounce:
-	panim_sprite $32
+	panim_sprite SPR_DIXIE_32
 
 ; loop point inside DixieAnim_Bounce
 DixieAnim_Bounce_Loop:
@@ -3764,7 +3764,7 @@ PlayerState_Knockback:
 
 ; player animation script; states: Dixie $16
 DixieAnim_Knockback:
-	panim_sprite $26
+	panim_sprite SPR_DIXIE_26
 	panim_ytarget $00
 	panim_landing $0f, $87
 
@@ -3866,7 +3866,7 @@ PlayerState_Launched:
 
 ; player animation script; states: Dixie $18
 DixieAnim_Launched:
-	panim_sprite $32
+	panim_sprite SPR_DIXIE_32
 
 ; loop point inside DixieAnim_Launched
 DixieAnim_Launched_Loop:
@@ -3889,7 +3889,7 @@ KongState_PickUp:
 ; player animation script; states: Dixie $19
 DixieAnim_PickUp:
 	panim_velocity $00, $00
-	panim_sprite $3f
+	panim_sprite SPR_DIXIE_3F
 	frame 0, 3
 	frame 1, 3
 	frame 2, 3
@@ -3963,7 +3963,7 @@ KongState_CarryIdle:
 
 ; player animation script; states: Dixie $1a
 DixieAnim_CarryIdle:
-	panim_sprite $42
+	panim_sprite SPR_DIXIE_42
 	panim_velocity $00, $00
 
 ; loop point inside DixieAnim_CarryIdle
@@ -4105,7 +4105,7 @@ KongState_CarryWalk:
 ; player animation script; states: Dixie $1b
 DixieAnim_CarryWalk:
 	panim_velocity $1e, $00
-	panim_sprite $40
+	panim_sprite SPR_DIXIE_40
 	frame 0, 3
 	panim_end
 
@@ -4155,7 +4155,7 @@ KongState_CarryJump:
 
 ; player animation script; states: Dixie $1c
 DixieAnim_CarryJump:
-	panim_sprite $40
+	panim_sprite SPR_DIXIE_40
 	panim_ytarget $00
 	panim_wait $03
 	panim_jumphold $07
@@ -4169,7 +4169,7 @@ KongState_CarryFall:
 
 ; player animation script; states: Dixie $1d
 DixieAnim_CarryFall:
-	panim_sprite $40
+	panim_sprite SPR_DIXIE_40
 	panim_ytarget $00
 	panim_landing $0f, $9a
 	panim_end
@@ -4181,7 +4181,7 @@ KongState_Throw:
 ; player animation script; states: Dixie $1e
 DixieAnim_Throw:
 	panim_velocity $00, $ba
-	panim_sprite $41
+	panim_sprite SPR_DIXIE_41
 	frame 0, 3
 	frame 1, 3
 	frame 2, 6
@@ -4204,7 +4204,7 @@ KongState_PutDown:
 ; player animation script; states: Dixie $1f
 DixieAnim_PutDown:
 	panim_velocity $00, $00
-	panim_sprite $3f
+	panim_sprite SPR_DIXIE_3F
 	frame 6, 3
 	frame 5, 3
 	frame 4, 3
@@ -4250,7 +4250,7 @@ KongState_CarryLand:
 
 ; player animation script; states: Dixie $22
 DixieAnim_CarryLand:
-	panim_sprite $40
+	panim_sprite SPR_DIXIE_40
 	panim_xtarget $00
 	frame 0, 3
 	frame 1, 3
@@ -4270,7 +4270,7 @@ KongState_CarrySlide:
 
 ; player animation script; states: Dixie $21
 DixieAnim_CarrySlide:
-	panim_sprite $40
+	panim_sprite SPR_DIXIE_40
 
 ; loop point inside DixieAnim_CarrySlide
 DixieAnim_CarrySlide_Loop:
@@ -4285,7 +4285,7 @@ KongState_SnapToObject:
 ; player animation script; states: Dixie $20
 DixieAnim_SnapToObject:
 	panim_velocity $00, $ba
-	panim_sprite $45
+	panim_sprite SPR_BEAR
 	frame 1, 3
 	frame 2, 3
 	frame 3, 3
@@ -4423,7 +4423,7 @@ PlayerState_Swim:
 
 ; player animation script; states: Dixie $23, Ellie $23, Squawks $23, Squitter $23, Toboggan $23
 PlayerAnim_Swim:
-	panim_sprite $2d
+	panim_sprite SPR_DIXIE_2D
 	panim_end
 
 ; ret; states: Kiddy $24, Dixie $24, Ellie $24, Squawks $24, Squitter $24, Toboggan $24
@@ -4432,7 +4432,7 @@ PlayerState_SwimTurn:
 
 ; player animation script; states: Dixie $24, Ellie $24, Squawks $24, Squitter $24, Toboggan $24
 PlayerAnim_SwimTurn:
-	panim_sprite $56
+	panim_sprite SPR_KIDDY_56
 	frame 0, 3
 	frame 1, 3
 	panim_flip
@@ -4447,7 +4447,7 @@ PlayerState_DoNothing:
 KongAnim_SwapSpin:
 	panim_velocity $00, $ba
 	panim_yvel $00
-	panim_sprite $3c
+	panim_sprite SPR_PUFF
 	frame 0, 3
 	frame 1, 3
 	frame 2, 3
@@ -4463,7 +4463,7 @@ KongAnim_TagInSpin:
 	panim_velocity $00, $ba
 	panim_xvel $00
 	panim_yvel $00
-	panim_sprite $3c
+	panim_sprite SPR_PUFF
 	panim_setloop $02
 
 ; loop point inside KongAnim_TagInSpin
@@ -4583,7 +4583,7 @@ KongState_Updraft:
 
 ; player animation script; states: Dixie $2d
 DixieAnim_Updraft:
-	panim_sprite $14
+	panim_sprite SPR_LEMGUIN
 	frame 0, 6
 
 DixieAnim_Updraft_Loop:
@@ -4595,7 +4595,7 @@ DixieAnim_Updraft_Loop:
 
 ; player animation script; states: Kiddy $2d
 KiddyAnim_Updraft:
-	panim_sprite $14
+	panim_sprite SPR_LEMGUIN
 	frame 5, 6
 
 KiddyAnim_Updraft_Loop:
@@ -5859,10 +5859,8 @@ LoadMapGraphics:
 	ld hl, $9800
 	ld a, e
 	call DecompressTilemap
-IF _US
-	ld hl, MapAutoWalkTinCanValley
-ELIF _REVA || _PROTO || _JPPROTO
-	ld hl, MapAutoWalkTinCanValley_2
+IF !_JP
+	ld hl, MapSpriteTiles_Overview
 ELIF _JP
 	ldh a, [hFFAE]
 	add a, a
@@ -6163,7 +6161,7 @@ ELIF _REVA
 MapLinksLostWorld:
 	db $00, $01, $00, $01, $ff, $00, $ff, $01, $00, $01, $ff
 
-MapAutoWalkTinCanValley_2:
+Data_02_6240_RevA:
 	db $01, $ff, $00, $00, $01, $00, $00, $ff, $01, $01, $00, $ff, $01, $01, $ff, $00
 	db $00, $01, $ff, $01, $ff, $00, $ff, $ff, $00
 ELIF _JPPROTO
@@ -6173,7 +6171,7 @@ MapLinksLostWorld:
 	db $00, $01, $00, $01, $ff, $00, $ff, $01, $00, $01, $ff, $01, $ff, $00, $00, $01
 	db $00, $00, $ff, $01, $01, $00, $ff, $01, $01, $ff, $00, $00, $01
 
-MapAutoWalkTinCanValley_2:
+Data_02_6245_JPProto:
 	db $ff, $01, $ff, $00, $ff, $ff, $00
 ENDC
 
@@ -6237,7 +6235,7 @@ ELIF _PROTO
 MapAutoWalkOverworld:
 	db $40, $40, $10, $10
 
-MapAutoWalkTinCanValley_2:
+Data_02_62a3_Proto:
 	db $80, $00
 
 MapNodeCoordTables:
@@ -6293,52 +6291,104 @@ MapNodeCoordsLostWorld:
 ; 6 x (X, Y) pixel position
 MapNodeCoordsOverworld:
 	db $d0, $6a, $2d, $47, $3d, $18, $61, $17, $b4, $18, $d5, $4b
-IF _US || _REVA
 
 ; 7 big-endian pointers to node content tables, index hWorld (6 = overworld)
 MapNodeTables:
-	db $63, $4f, $63, $59, $63, $63, $63, $6d, $63, $77, $63, $81, $63, $8b
-ELIF _PROTO
-
-MapNodeTables:
-	db $63, $39, $63, $43, $63, $4d, $63, $57, $63, $61, $63, $6b, $63, $75
-ELIF _JPPROTO
-
-MapNodeTables:
-	db $63, $42, $63, $4c, $63, $56, $63, $60, $63, $6a, $63, $74, $63, $7e
-ELIF _JP
-
-MapNodeTables:
-	db $63, $75, $63, $7f, $63, $89, $63, $93, $63, $9d, $63, $a7, $63, $b1
-ENDC
+	dwbe MapNodesCapeCodswallop
+	dwbe MapNodesPrimatePlains
+	dwbe MapNodesBlackforestPlateau
+	dwbe MapNodesGreatApeLakes
+	dwbe MapNodesTinCanValley
+	dwbe MapNodesLostWorld
+	dwbe MapNodesOverworld
 
 ; 9 bytes: $80|level id, $fd = Wrinkly, $fe = Bear shop; $ff end
 MapNodesCapeCodswallop:
-	db $8c, $80, $fd, $8d, $83, $fe, $86, $84, $a4, $ff
+	db NODE_LEVEL | LEVEL_RED_WHARF
+	db NODE_LEVEL | LEVEL_SEABED_SHANTY
+	db NODE_WRINKLY
+	db NODE_LEVEL | LEVEL_FORD_KNOCKS
+	db NODE_LEVEL | LEVEL_TOTAL_REKOIL
+	db NODE_BEAR
+	db NODE_LEVEL | LEVEL_KOCO_CHANNEL
+	db NODE_LEVEL | LEVEL_LIFTSHAFT_LOTTERY
+	db NODE_LEVEL | LEVEL_BARBOS_BASTION
+	db NODE_END
 
 ; 9 bytes: $80|level id, $fd = Wrinkly, $fe = Bear shop; $ff end
 MapNodesPrimatePlains:
-	db $81, $8f, $8e, $fd, $89, $fe, $87, $85, $a5, $ff
+	db NODE_LEVEL | LEVEL_CORAL_QUARREL
+	db NODE_LEVEL | LEVEL_MINKY_MISCHIEF
+	db NODE_LEVEL | LEVEL_JETTY_JITTERS
+	db NODE_WRINKLY
+	db NODE_LEVEL | LEVEL_BLACK_ICE_BLITZ
+	db NODE_BEAR
+	db NODE_LEVEL | LEVEL_RIVERBANK_RIOT
+	db NODE_LEVEL | LEVEL_MILLER_INSTINCT
+	db NODE_LEVEL | LEVEL_BLEAK_MAGIC
+	db NODE_END
 
 ; 9 bytes: $80|level id, $fd = Wrinkly, $fe = Bear shop; $ff end
 MapNodesBlackforestPlateau:
-	db $95, $92, $8a, $fe, $88, $fd, $8b, $90, $a6, $ff
+	db NODE_LEVEL | LEVEL_ROCKETEER_RALLY
+	db NODE_LEVEL | LEVEL_VERTIGO_VERGE
+	db NODE_LEVEL | LEVEL_POLAR_PITFALLS
+	db NODE_BEAR
+	db NODE_LEVEL | LEVEL_SURFACE_TENSION
+	db NODE_WRINKLY
+	db NODE_LEVEL | LEVEL_TUNDRA_BLUNDA
+	db NODE_LEVEL | LEVEL_REDWOOD_RAMPAGE
+	db NODE_LEVEL | LEVEL_ARICH_ATTACK
+	db NODE_END
 
 ; 9 bytes: $80|level id, $fd = Wrinkly, $fe = Bear shop; $ff end
 MapNodesGreatApeLakes:
-	db $9b, $96, $82, $fd, $fe, $9e, $91, $93, $a7, $ff
+	db NODE_LEVEL | LEVEL_JUNGLE_JEOPARDY
+	db NODE_LEVEL | LEVEL_FOOTLOOSE_FALLS
+	db NODE_LEVEL | LEVEL_DEEP_REEF_GRIEF
+	db NODE_WRINKLY
+	db NODE_BEAR
+	db NODE_LEVEL | LEVEL_KARBINE_KAOS
+	db NODE_LEVEL | LEVEL_SIMIAN_SHIMMY
+	db NODE_LEVEL | LEVEL_ROCKFACE_CHASE
+	db NODE_LEVEL | LEVEL_KRAZY_KAOS
+	db NODE_END
 
 ; 9 bytes: $80|level id, $fd = Wrinkly, $fe = Bear shop; $ff end
 MapNodesTinCanValley:
-	db $9c, $94, $97, $9f, $fe, $fd, $a2, $98, $a8, $ff
+	db NODE_LEVEL | LEVEL_TROPICAL_TIGHTROPES
+	db NODE_LEVEL | LEVEL_CLIFFTOP_CRITTERS
+	db NODE_LEVEL | LEVEL_RICKETY_RAPIDS
+	db NODE_LEVEL | LEVEL_BAZUKA_BOMBARD
+	db NODE_BEAR
+	db NODE_WRINKLY
+	db NODE_LEVEL | LEVEL_UGLY_DUCTING
+	db NODE_LEVEL | LEVEL_STALAGMITE_FRIGHTS
+	db NODE_LEVEL | LEVEL_K_ROOL_DUEL
+	db NODE_END
 
 ; 9 bytes: $80|level id, $fd = Wrinkly, $fe = Bear shop; $ff end
 MapNodesLostWorld:
-	db $a3, $a0, $99, $9d, $fd, $fe, $a1, $9a, $a9, $ff
+	db NODE_LEVEL | LEVEL_WHIPLASH_DASH
+	db NODE_LEVEL | LEVEL_KUCHUKA_KARNAGE
+	db NODE_LEVEL | LEVEL_HAUNTED_HOLLOWS
+	db NODE_LEVEL | LEVEL_RAINFOREST_RUMBLE
+	db NODE_WRINKLY
+	db NODE_BEAR
+	db NODE_LEVEL | LEVEL_BARREL_BOULEVARD
+	db NODE_LEVEL | LEVEL_GHOULISH_GROTTO
+	db NODE_LEVEL | LEVEL_K_ROOLS_LAST_STAND
+	db NODE_END
 
 ; 6 bytes: $80|world, $fd = Wrinkly, $fe = Bear shop; $ff end
 MapNodesOverworld:
-	db $80, $81, $82, $83, $84, $85, $ff
+	db NODE_LEVEL | 0
+	db NODE_LEVEL | 1
+	db NODE_LEVEL | 2
+	db NODE_LEVEL | 3
+	db NODE_LEVEL | 4
+	db NODE_LEVEL | 5
+	db NODE_END
 IF _US || _REVA
 
 ; 7 big-endian pointers to path list tables, index hWorld (6 = overworld)
@@ -10554,25 +10604,25 @@ IF _US || _REVA
 
 ; last byte of the bank, unused
 Bank02Pad7fff:
-	baserom_rest
+	leftover $0001
 ELIF _PROTO
 
 Padding_02:
-	baserom_rest
+	leftover $0014
 ELIF _JPPROTO
 
 ; 11 uncompressed 2bpp tiles: digits 0-9 and a blank
 TextDigitTiles:
-	baserom $00b0
+	asset "TextDigitTiles"
 
 ; unused end of the bank, leftover bytes
 Bank02Padding:
-	baserom_rest
+	leftover $09c6
 ELIF _JP
 
 ; 11 uncompressed 2bpp tiles: digits 0-9 and a blank
 TextDigitTiles:
-	baserom $00b0
+	asset "TextDigitTiles"
 
 ; zero fill
 Bank02Padding:

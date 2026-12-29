@@ -27,7 +27,7 @@ Sprite_BaronKRoolenstein:
 	db 16, 0,  16, -2,  -32, 10,  16, 0,  16, -2,  -15, 10
 
 SpritePadding_07:
-	baserom $0003
+	leftover $0003
 
 Tiles_BaronKRoolenstein_2:
 	asset "Tiles_BaronKRoolenstein_2"
@@ -63,7 +63,7 @@ Sprite_Skidda:
 	db 16, -6,  16, 3,  -16, 5,  0, 8
 
 SpritePadding_07_2:
-	baserom $0013
+	leftover $0013
 
 Tiles_Skidda_0:
 	asset "Tiles_Skidda_0"
@@ -120,7 +120,7 @@ Sprite_Krimp:
 	db -11, -10,  -9, 8,  16, 0,  -11, 7
 
 SpritePadding_07_3:
-	baserom $001a
+	leftover $001a
 
 Tiles_Krimp_0:
 	asset "Tiles_Krimp_0"
@@ -214,7 +214,7 @@ Sprite_Kiddy51:
 	db -5, 8,  5, 1
 
 SpritePadding_07_4:
-	baserom $0011
+	leftover $0011
 
 Tiles_Kiddy51_0:
 	asset "Tiles_Kiddy51_0"
@@ -296,7 +296,7 @@ Sprite_Karbine:
 	db -12, -10,  -3, 5,  16, 1,  -24, 7
 
 SpritePadding_07_5:
-	baserom $0009
+	leftover $0009
 
 Tiles_Karbine_0:
 	asset "Tiles_Karbine_0"
@@ -342,7 +342,7 @@ Sprite_Fireball:
 	db -28, -10,  16, -1,  -10, 8,  16, 0,  -14, 6,  16, 0
 
 SpritePadding_07_6:
-	baserom $000d
+	leftover $000d
 
 Tiles_Fireball_0:
 	asset "Tiles_Fireball_0"
@@ -387,7 +387,7 @@ Sprite_Bear:
 	db -16, 4,  14, 4
 
 SpritePadding_07_7:
-	baserom $001a
+	leftover $001a
 
 Tiles_Bear_0:
 	asset "Tiles_Bear_0"
@@ -433,7 +433,7 @@ Sprite_Sneek:
 	db 2, 8
 
 SpritePadding_07_8:
-	baserom $0005
+	leftover $0005
 
 Tiles_Sneek_0:
 	asset "Tiles_Sneek_0"
@@ -461,7 +461,7 @@ Tiles_Sneek_7:
 IF !_JP
 
 Padding_07:
-	baserom_rest
+	leftover $00e0
 ELIF _JP
 
 Padding_07:

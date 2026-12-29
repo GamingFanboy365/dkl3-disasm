@@ -2,7 +2,7 @@ SECTION "Bank 1e", ROMX[$4000], BANK[$1e]
 	db BANK(@)
 
 SpritePadding_1e:
-	baserom $001f
+	leftover $001f
 
 Sprite_Kobble:
 	db 10 ; frames
@@ -38,7 +38,7 @@ Sprite_Kobble:
 	db -27, 8,  16, 0
 
 SpritePadding_1e_2:
-	baserom $000d
+	leftover $000d
 
 Tiles_Kobble_0:
 	asset "Tiles_Kobble_0"
@@ -107,7 +107,7 @@ Sprite_Kiddy4F:
 	db -14, 8,  -4, 8
 
 SpritePadding_1e_3:
-	baserom $0016
+	leftover $0016
 
 Tiles_Kiddy4F_0:
 	asset "Tiles_Kiddy4F_0"
@@ -174,7 +174,7 @@ Sprite_Koco:
 	db 2, -15,  -10, 4,  -2, 8
 
 SpritePadding_1e_4:
-	baserom $0003
+	leftover $0003
 
 Tiles_Koco_0:
 	asset "Tiles_Koco_0"
@@ -267,7 +267,7 @@ Sprite_BootyBird:
 	db -5, -10,  1, 8,  -10, 2
 
 SpritePadding_1e_5:
-	baserom $0015
+	leftover $0015
 
 Tiles_BootyBird_0:
 	asset "Tiles_BootyBird_0"
@@ -343,7 +343,7 @@ Sprite_Lurchin:
 	db -9, -8,  -1, 8,  5, 1
 
 SpritePadding_1e_6:
-	baserom $000a
+	leftover $000a
 
 Tiles_Lurchin_0:
 	asset "Tiles_Lurchin_0"
@@ -385,7 +385,7 @@ Sprite_BoxPlatform:
 	db -16, 5,  16, 3,  -16, 5
 
 SpritePadding_1e_7:
-	baserom $000a
+	leftover $000a
 
 Tiles_BoxPlatform_0:
 	asset "Tiles_BoxPlatform_0"
@@ -412,7 +412,7 @@ Sprite_SteelKeg:
 	db -20, -10,  16, 2,  -16, 6,  16, 2,  -13, 2
 
 SpritePadding_1e_8:
-	baserom $0006
+	leftover $0006
 
 Tiles_SteelKeg_0:
 	asset "Tiles_SteelKeg_0"
@@ -465,7 +465,7 @@ Sprite_Bleak:
 	db 16, 0
 
 SpritePadding_1e_9:
-	baserom $0013
+	leftover $0013
 
 Tiles_Bleak_0:
 	asset "Tiles_Bleak_0"
@@ -480,4 +480,4 @@ Tiles_Bleak_3:
 	asset "Tiles_Bleak_3"
 
 Padding_1e:
-	baserom_rest
+	leftover $0020

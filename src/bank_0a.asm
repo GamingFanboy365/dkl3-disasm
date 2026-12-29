@@ -15,7 +15,7 @@ Sprite_Dixie24:
 	db -23, -11,  16, 2,  -16, 6,  16, 1,  -18, 4
 
 SpritePadding_0a:
-	baserom $001d
+	leftover $001d
 
 Tiles_Dixie24_0:
 	asset "Tiles_Dixie24_0"
@@ -54,7 +54,7 @@ Sprite_Dixie25:
 	db 1, 8
 
 SpritePadding_0a_2:
-	baserom $0013
+	leftover $0013
 
 Tiles_Dixie25_0:
 	asset "Tiles_Dixie25_0"
@@ -116,7 +116,7 @@ Sprite_Dixie26:
 	db -17, -16,  -4, 5,  0, 8,  16, -1,  -16, 9,  16, -1
 
 SpritePadding_0a_3:
-	baserom $0009
+	leftover $0009
 
 Tiles_Dixie26_0:
 	asset "Tiles_Dixie26_0"
@@ -176,7 +176,7 @@ Sprite_Dixie27:
 	db -26, -3,  16, -2,  -13, 6,  16, 0
 
 SpritePadding_0a_4:
-	baserom $001c
+	leftover $001c
 
 Tiles_Dixie27_0:
 	asset "Tiles_Dixie27_0"
@@ -207,7 +207,7 @@ Sprite_Dixie28:
 	db -23, -18,  16, 0,  -18, 8,  16, 0,  -10, 8,  16, 0
 
 SpritePadding_0a_5:
-	baserom $0017
+	leftover $0017
 
 Tiles_Dixie28_0:
 	asset "Tiles_Dixie28_0"
@@ -243,7 +243,7 @@ Sprite_Dixie29:
 	db -24, -8,  16, 0,  -13, 7,  16, 0
 
 SpritePadding_0a_6:
-	baserom $001a
+	leftover $001a
 
 Tiles_Dixie29_0:
 	asset "Tiles_Dixie29_0"
@@ -291,7 +291,7 @@ Sprite_Dixie2A:
 	db -25, -10,  16, 2,  -15, 6,  16, 2,  -14, 4
 
 SpritePadding_0a_7:
-	baserom $0019
+	leftover $0019
 
 Tiles_Dixie2A_0:
 	asset "Tiles_Dixie2A_0"
@@ -361,7 +361,7 @@ Sprite_Dixie2B:
 	db -27, -10,  16, -1,  -16, 9,  16, -3
 
 SpritePadding_0a_8:
-	baserom $001f
+	leftover $001f
 
 Tiles_Dixie2B_0:
 	asset "Tiles_Dixie2B_0"
@@ -397,7 +397,7 @@ Sprite_Dixie2C:
 	db -16, -8,  16, 0,  -16, 8,  16, 0,  -11, 8
 
 SpritePadding_0a_9:
-	baserom $0016
+	leftover $0016
 
 Tiles_Dixie2C_0:
 	asset "Tiles_Dixie2C_0"
@@ -444,7 +444,7 @@ Sprite_Squitter5D:
 	db 16, -3,  -16, 11,  16, -3,  0, 8
 
 SpritePadding_0a_10:
-	baserom $000c
+	leftover $000c
 
 Tiles_Squitter5D_0:
 	asset "Tiles_Squitter5D_0"
@@ -487,7 +487,7 @@ Tiles_Squitter5D_12:
 IF !_JP
 
 Padding_0a:
-	baserom_rest
+	leftover $0060
 ELIF _JP
 
 Padding_0a:

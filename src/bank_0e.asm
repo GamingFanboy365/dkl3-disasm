@@ -41,7 +41,7 @@ Sprite_Kiddy52:
 	db 16, 1
 
 SpritePadding_0e:
-	baserom $000f
+	leftover $000f
 
 Tiles_Kiddy52_0:
 	asset "Tiles_Kiddy52_0"
@@ -75,7 +75,7 @@ Sprite_Kiddy56:
 	db -4, -15,  -10, 13,  -2, -6,  6, 14
 
 SpritePadding_0e_2:
-	baserom $0009
+	leftover $0009
 
 Tiles_Kiddy56_0:
 	asset "Tiles_Kiddy56_0"
@@ -93,7 +93,7 @@ Sprite_Kiddy57:
 	db 10, 6
 
 SpritePadding_0e_3:
-	baserom $001b
+	leftover $001b
 
 Tiles_Kiddy57_0:
 	asset "Tiles_Kiddy57_0"
@@ -111,7 +111,7 @@ Sprite_Kiddy58:
 	db -1, 8
 
 SpritePadding_0e_4:
-	baserom $001d
+	leftover $001d
 
 Tiles_Kiddy58_0:
 	asset "Tiles_Kiddy58_0"
@@ -148,7 +148,7 @@ Sprite_Kiddy59:
 	db -16, -18,  -6, 7,  16, 0,  -21, 8,  16, -1,  -15, 9
 
 SpritePadding_0e_5:
-	baserom $0006
+	leftover $0006
 
 Tiles_Kiddy59_0:
 	asset "Tiles_Kiddy59_0"
@@ -195,7 +195,7 @@ Sprite_Kiddy5B:
 	db -22, -12,  16, -1,  -19, 7,  16, 0,  -25, 7,  16, 1
 
 SpritePadding_0e_6:
-	baserom $0016
+	leftover $0016
 
 Tiles_Kiddy5B_0:
 	asset "Tiles_Kiddy5B_0"
@@ -276,7 +276,7 @@ Sprite_Krumple:
 	db 16, -5,  15, 2,  -16, 6
 
 SpritePadding_0e_7:
-	baserom $0001
+	leftover $0001
 
 Tiles_Krumple_0:
 	asset "Tiles_Krumple_0"
@@ -369,7 +369,7 @@ Sprite_DixieToboggan:
 	db 16, 0,  -6, 8
 
 SpritePadding_0e_8:
-	baserom $000c
+	leftover $000c
 
 Tiles_DixieToboggan_0:
 	asset "Tiles_DixieToboggan_0"
@@ -426,7 +426,7 @@ Sprite_KiddyToboggan:
 	db -19, 8,  16, 0,  -14, 8
 
 SpritePadding_0e_9:
-	baserom $0018
+	leftover $0018
 
 Tiles_KiddyToboggan_0:
 	asset "Tiles_KiddyToboggan_0"
@@ -447,4 +447,4 @@ Tiles_KiddyToboggan_8:
 	asset "Tiles_KiddyToboggan_8"
 
 Padding_0e:
-	baserom_rest
+	leftover $0020

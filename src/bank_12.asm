@@ -18,10 +18,18 @@ Tiles_Coral:
 
 Tiles_Jungle:
 	asset "Tiles_Jungle"
-IF !_JP
+IF _US || _PROTO
 
 Padding_12:
-	baserom_rest
+	leftover $02cb
+ELIF _REVA
+
+Padding_12:
+	leftover $02c8
+ELIF _JPPROTO
+
+Padding_12:
+	leftover $02c9
 ELIF _JP
 
 Padding_12:
