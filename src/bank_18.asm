@@ -1,5 +1,5 @@
 SECTION "Bank 18", ROMX[$4000], BANK[$18]
-	baserom $0001
+	db BANK(@)
 
 Map_RocketeerRally:
 	baserom $046c

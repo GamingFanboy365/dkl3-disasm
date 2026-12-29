@@ -11,7 +11,8 @@ Data_1f_488c:
 Data_1f_48ac:
 	baserom $0080
 
-Data_1f_492c:
+; 8 frames, 4 game frames each: tile number (even) with bit 0 = X flip
+CollectibleSpinFrames_2:
 	baserom $0008
 
 Data_1f_4934:
@@ -26,7 +27,8 @@ Data_1f_4bf4:
 Data_1f_4ea4:
 	baserom $0560
 
-Data_1f_5404:
+; 136 records x 2, indexed by sprite set: nibbles for forward/backward extent, then down/up extent, in units of 4 pixels
+SpriteHitboxes_2:
 	baserom $0110
 ELIF _JPPROTO
 
@@ -44,7 +46,7 @@ Data_1f_48ac_JPProto:
 	db $10, $00, $20, $10, $20, $18, $38, $70, $78, $30, $78, $30, $70, $38, $70, $3c
 	db $5c, $38, $3c, $58, $28, $1c, $10, $2c, $0c, $10, $00, $00, $00, $00, $00, $00
 
-Data_1f_492c_JPProto:
+CollectibleSpinFrames:
 	db $78, $7a, $7c, $7e, $7f, $7d, $7b, $79
 
 Data_1f_4934_JPProto:
@@ -59,7 +61,7 @@ Data_1f_488c:
 Data_1f_48ac:
 	baserom $0560
 
-Data_1f_5404_JPProto:
+SpriteHitboxes:
 	db $11, $10, $22, $80, $11, $00, $13, $20, $22, $80, $42, $32, $11, $51, $22, $70
 	db $33, $60, $22, $00, $32, $11, $22, $60, $a7, $52, $11, $20, $22, $60, $22, $30
 	db $11, $25, $00, $00, $11, $60, $00, $00, $22, $10, $00, $11, $22, $80, $62, $06
@@ -111,7 +113,7 @@ Func_1f_5600_JPProto:
 	ret z
 	ld b, $90
 	call Func_00_3655
-	ld hl, wC5C1
+	ld hl, wParticleRise
 	ld a, [hl+]
 	ld l, [hl]
 	ld h, a
@@ -145,7 +147,7 @@ Func_1f_5600_JPProto:
 	and a, $e0
 	add a, $20
 	ld [wC5C3], a
-	ld de, wC5C1
+	ld de, wParticleRise
 	ld a, h
 	ld [de], a
 	inc de
@@ -155,7 +157,7 @@ Func_1f_5600_JPProto:
 .l565c_jpproto:
 	ld [hl+], a
 	ld b, a
-	ld de, wC5C1
+	ld de, wParticleRise
 	ld a, h
 	ld [de], a
 	inc de
@@ -200,7 +202,7 @@ Func_1f_5600_JPProto:
 	pop de
 	pop bc
 	push hl
-	ld hl, wC600
+	ld hl, wMapRowPointers
 .l56a0_jpproto:
 	ld a, [bc]
 	inc bc
@@ -223,7 +225,7 @@ Func_1f_5600_JPProto:
 .l56ba_jpproto:
 	ld [hl+], a
 	xor a, a
-	ld [wC5C0], a
+	ld [wParticleType], a
 	ld de, wD200_JPProto
 .l56c2_jpproto:
 	ld a, [bc]
@@ -232,14 +234,14 @@ Func_1f_5600_JPProto:
 	jr z, .l56d7_jpproto
 	call Func_1f_5706_JPProto
 	call Func_1f_5719_JPProto
-	ld a, [wC5C0]
+	ld a, [wParticleType]
 	inc a
-	ld [wC5C0], a
+	ld [wParticleType], a
 	jr .l56c2_jpproto
 .l56d7_jpproto:
 	xor a, a
 	ld [wC5C3], a
-	ld hl, wC5C1
+	ld hl, wParticleRise
 	pop bc
 	ld [hl], b
 	inc hl
@@ -260,7 +262,7 @@ Func_1f_56e8_JPProto:
 	call Func_1f_572d_JPProto
 	xor a, a
 	ld [wC5C3], a
-	ld hl, wC5C1
+	ld hl, wParticleRise
 	pop bc
 	ld [hl], b
 	inc hl
@@ -277,7 +279,7 @@ Func_1f_5706_JPProto:
 	swap a
 	and a, $f0
 	ld c, a
-	ld hl, Data_1f_5404
+	ld hl, Data_1f_4be4
 	add hl, bc
 	pop bc
 	ret
@@ -304,7 +306,7 @@ Func_1f_5719_JPProto:
 	ret
 
 Func_1f_572d_JPProto:
-	ld hl, wC600
+	ld hl, wMapRowPointers
 .l5730_jpproto:
 	ld a, [bc]
 	inc bc
@@ -325,7 +327,7 @@ Func_1f_572d_JPProto:
 	jr .l5730_jpproto
 .l5749_jpproto:
 	xor a, a
-	ld [wC5C0], a
+	ld [wParticleType], a
 	ld de, wD200_JPProto
 .l5750_jpproto:
 	ld a, [bc]
@@ -334,9 +336,9 @@ Func_1f_572d_JPProto:
 	jr z, .l5765_jpproto
 	call Func_1f_5706_JPProto
 	call Func_1f_5719_JPProto
-	ld a, [wC5C0]
+	ld a, [wParticleType]
 	inc a
-	ld [wC5C0], a
+	ld [wParticleType], a
 	jr .l5750_jpproto
 .l5765_jpproto:
 	ret
@@ -345,7 +347,7 @@ Jump_1f_5766_jpproto:
 	push hl
 	ld a, $02
 	ld [wC5C0_JPProto], a
-	ld hl, wC600
+	ld hl, wMapRowPointers
 	ld e, $08
 	xor a, a
 .l5772_jpproto:
@@ -359,7 +361,7 @@ Jump_1f_5766_jpproto:
 	ld [hl+], a
 	dec e
 	jr nz, .l5772_jpproto
-	ld hl, wC600
+	ld hl, wMapRowPointers
 	ld d, $00
 	pop bc
 	ld e, $04
@@ -397,12 +399,12 @@ Jump_1f_57aa_jpproto:
 	ld hl, wD200_JPProto
 	ld bc, $8df0
 	ld d, $00
-	ld a, [wC5C0]
+	ld a, [wParticleType]
 	ld e, a
 	call Func_00_3423
 	pop bc
 	push af
-	ld hl, wC600
+	ld hl, wMapRowPointers
 	ld d, $00
 	ld e, $04
 	call Func_00_3423
@@ -428,7 +430,7 @@ Func_1f_57d6_JPProto:
 	jr .l57d7_jpproto
 .l57e6_jpproto:
 	pop de
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	ld b, a
 .l57eb_jpproto:
 	ld a, [hl+]
@@ -449,8 +451,6 @@ Func_1f_57d6_JPProto:
 	add a, b
 	ld e, a
 	jr .l57eb_jpproto
-
-Data_1f_492c:
 	baserom $0d9c
 
 Func_1f_659f_JPProto:
@@ -492,7 +492,7 @@ Func_1f_659f_JPProto:
 	inc de
 	dec b
 	jr nz, .l65c9_jpproto
-	ld hl, Data_1f_5404
+	ld hl, Data_1f_4be4
 	ld b, $fe
 .l65d3_jpproto:
 	ld a, [hl+]
@@ -523,10 +523,10 @@ Func_1f_659f_JPProto:
 	jr nz, .l65d3_jpproto
 	ret
 
-Data_1f_4ea4:
+Data_1f_4934:
 	baserom $0011
 
-Data_1f_5404:
+Data_1f_4be4:
 	baserom $07f0
 ELIF _JP
 
@@ -544,7 +544,7 @@ Data_1f_48ac_JPProto:
 	db $10, $00, $20, $10, $20, $18, $38, $70, $78, $30, $78, $30, $70, $38, $70, $3c
 	db $5c, $38, $3c, $58, $28, $1c, $10, $2c, $0c, $10, $00, $00, $00, $00, $00, $00
 
-Data_1f_492c_JPProto:
+CollectibleSpinFrames:
 	db $78, $7a, $7c, $7e, $7f, $7d, $7b, $79
 
 Data_1f_4934_JPProto:
@@ -559,7 +559,7 @@ Data_1f_488c:
 Data_1f_48ac:
 	baserom $0560
 
-Data_1f_5404_JPProto:
+SpriteHitboxes:
 	db $11, $10, $22, $80, $11, $00, $13, $20, $22, $80, $42, $32, $11, $51, $22, $70
 	db $33, $60, $22, $00, $32, $11, $22, $60, $a7, $52, $11, $20, $22, $60, $22, $30
 	db $11, $25, $00, $00, $11, $60, $00, $00, $22, $10, $00, $11, $22, $80, $62, $06
@@ -610,7 +610,7 @@ Func_1f_5600_JPProto:
 	ret z
 	ld b, $90
 	call Func_00_3655
-	ld hl, wC5C1
+	ld hl, wParticleRise
 	ld a, [hl+]
 	ld l, [hl]
 	ld h, a
@@ -644,7 +644,7 @@ Func_1f_5600_JPProto:
 	and a, $e0
 	add a, $20
 	ld [wC5C3], a
-	ld de, wC5C1
+	ld de, wParticleRise
 	ld a, h
 	ld [de], a
 	inc de
@@ -654,7 +654,7 @@ Func_1f_5600_JPProto:
 .l565c_jpproto:
 	ld [hl+], a
 	ld b, a
-	ld de, wC5C1
+	ld de, wParticleRise
 	ld a, h
 	ld [de], a
 	inc de
@@ -699,7 +699,7 @@ Func_1f_5600_JPProto:
 	pop de
 	pop bc
 	push hl
-	ld hl, wC600
+	ld hl, wMapRowPointers
 .l56a0_jpproto:
 	ld a, [bc]
 	inc bc
@@ -722,7 +722,7 @@ Func_1f_5600_JPProto:
 .l56ba_jpproto:
 	ld [hl+], a
 	xor a, a
-	ld [wC5C0], a
+	ld [wParticleType], a
 	ld de, wD200_JP
 .l56c2_jpproto:
 	ld a, [bc]
@@ -731,14 +731,14 @@ Func_1f_5600_JPProto:
 	jr z, .l56d7_jpproto
 	call Func_1f_5706_JPProto
 	call Func_1f_5719_JPProto
-	ld a, [wC5C0]
+	ld a, [wParticleType]
 	inc a
-	ld [wC5C0], a
+	ld [wParticleType], a
 	jr .l56c2_jpproto
 .l56d7_jpproto:
 	xor a, a
 	ld [wC5C3], a
-	ld hl, wC5C1
+	ld hl, wParticleRise
 	pop bc
 	ld [hl], b
 	inc hl
@@ -759,7 +759,7 @@ Func_1f_56e8_JPProto:
 	call Func_1f_572d_JPProto
 	xor a, a
 	ld [wC5C3], a
-	ld hl, wC5C1
+	ld hl, wParticleRise
 	pop bc
 	ld [hl], b
 	inc hl
@@ -776,7 +776,7 @@ Func_1f_5706_JPProto:
 	swap a
 	and a, $f0
 	ld c, a
-	ld hl, Data_1f_5404
+	ld hl, Data_1f_4934
 	add hl, bc
 	pop bc
 	ret
@@ -803,7 +803,7 @@ Func_1f_5719_JPProto:
 	ret
 
 Func_1f_572d_JPProto:
-	ld hl, wC600
+	ld hl, wMapRowPointers
 .l5730_jpproto:
 	ld a, [bc]
 	inc bc
@@ -824,7 +824,7 @@ Func_1f_572d_JPProto:
 	jr .l5730_jpproto
 .l5749_jpproto:
 	xor a, a
-	ld [wC5C0], a
+	ld [wParticleType], a
 	ld de, wD200_JP
 .l5750_jpproto:
 	ld a, [bc]
@@ -833,9 +833,9 @@ Func_1f_572d_JPProto:
 	jr z, .l5765_jpproto
 	call Func_1f_5706_JPProto
 	call Func_1f_5719_JPProto
-	ld a, [wC5C0]
+	ld a, [wParticleType]
 	inc a
-	ld [wC5C0], a
+	ld [wParticleType], a
 	jr .l5750_jpproto
 .l5765_jpproto:
 	ret
@@ -844,7 +844,7 @@ Jump_1f_5766_jpproto:
 	push hl
 	ld a, $02
 	ld [wC5C0_JP], a
-	ld hl, wC600
+	ld hl, wMapRowPointers
 	ld e, $08
 	xor a, a
 .l5772_jpproto:
@@ -858,7 +858,7 @@ Jump_1f_5766_jpproto:
 	ld [hl+], a
 	dec e
 	jr nz, .l5772_jpproto
-	ld hl, wC600
+	ld hl, wMapRowPointers
 	ld d, $00
 	pop bc
 	ld e, $04
@@ -896,12 +896,12 @@ Jump_1f_57aa_jpproto:
 	ld hl, wD200_JP
 	ld bc, $8df0
 	ld d, $00
-	ld a, [wC5C0]
+	ld a, [wParticleType]
 	ld e, a
 	call Func_00_3423
 	pop bc
 	push af
-	ld hl, wC600
+	ld hl, wMapRowPointers
 	ld d, $00
 	ld e, $04
 	call Func_00_3423
@@ -927,7 +927,7 @@ Func_1f_57d6_JPProto:
 	jr .l57d7_jpproto
 .l57e6_jpproto:
 	pop de
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	ld b, a
 .l57eb_jpproto:
 	ld a, [hl+]
@@ -948,8 +948,6 @@ Func_1f_57d6_JPProto:
 	add a, b
 	ld e, a
 	jr .l57eb_jpproto
-
-Data_1f_492c:
 	baserom $0db5
 
 Func_1f_659f_JPProto:
@@ -991,7 +989,7 @@ Func_1f_659f_JPProto:
 	inc de
 	dec b
 	jr nz, .l65c9_jpproto
-	ld hl, Data_1f_5404
+	ld hl, Data_1f_4934
 	ld b, $fe
 .l65d3_jpproto:
 	ld a, [hl+]
@@ -1023,7 +1021,7 @@ Func_1f_659f_JPProto:
 	ret
 	ds 248, $00
 
-Data_1f_5404:
+Data_1f_4934:
 	baserom $07f0
 ENDC
 

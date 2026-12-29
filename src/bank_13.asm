@@ -1,5 +1,5 @@
 SECTION "Bank 13", ROMX[$4000], BANK[$13]
-	baserom $0001
+	db BANK(@)
 IF _US || _PROTO
 
 Tiles_Falls:

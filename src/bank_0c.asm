@@ -20,7 +20,10 @@ SpriteFrames_43:
 	baserom $0520
 
 SpriteFrames_63:
-	baserom $0400
+	baserom $01c0
+
+SpriteFrames_7E:
+	baserom $0240
 
 SpriteFrames_0F:
 	baserom_rest

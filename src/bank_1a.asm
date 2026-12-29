@@ -1,5 +1,5 @@
 SECTION "Bank 1a", ROMX[$4000], BANK[$1a]
-	baserom $0001
+	db BANK(@)
 IF !_PROTO
 
 Map_HauntedHollows:

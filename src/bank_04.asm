@@ -1,6 +1,6 @@
 SECTION "Bank 04", ROMX[$4000], BANK[$04]
 IF _US || _PROTO
-	baserom $0001
+	db BANK(@)
 
 Data_04_4001:
 	baserom $0088
@@ -288,7 +288,7 @@ Func_04_46bf:
 	ld a, [hFFA1]
 	and a, a
 	ret nz
-	ld hl, wC600
+	ld hl, wMapRowPointers
 	ld a, $3e
 	ld [hl+], a
 	xor a, a
@@ -330,7 +330,7 @@ Func_04_46bf:
 	dec d
 	jr nz, .l46e5
 	ld a, $10
-	ld hl, wC600
+	ld hl, wMapRowPointers
 	call Func_04_4118
 	ld c, $04
 	call Func_04_41b8
@@ -373,7 +373,7 @@ Data_04_5414:
 Data_04_5ffe:
 	baserom_rest
 ELIF _REVA
-	baserom $0001
+	db BANK(@)
 
 Data_04_4001:
 	baserom $0088
@@ -661,7 +661,7 @@ Func_04_46bf:
 	ld a, [hFFA1]
 	and a, a
 	ret nz
-	ld hl, wC600
+	ld hl, wMapRowPointers
 	ld a, $3e
 	ld [hl+], a
 	xor a, a
@@ -703,7 +703,7 @@ Func_04_46bf:
 	dec d
 	jr nz, .l46e5
 	ld a, $10
-	ld hl, wC600
+	ld hl, wMapRowPointers
 	call Func_04_4118
 	ld c, $04
 	call Func_04_41b8
@@ -746,7 +746,7 @@ Data_04_5414:
 Data_04_5ffe:
 	baserom_rest
 ELIF _JPPROTO
-	baserom $0001
+	db BANK(@)
 
 Data_04_4001:
 	baserom $0088
@@ -1034,7 +1034,7 @@ Func_04_46bf:
 	ld a, [hFFA1]
 	and a, a
 	ret nz
-	ld hl, wC600
+	ld hl, wMapRowPointers
 	ld a, $3e
 	ld [hl+], a
 	xor a, a
@@ -1076,7 +1076,7 @@ Func_04_46bf:
 	dec d
 	jr nz, .l46e5
 	ld a, $10
-	ld hl, wC600
+	ld hl, wMapRowPointers
 	call Func_04_4118
 	ld c, $04
 	call Func_04_41b8

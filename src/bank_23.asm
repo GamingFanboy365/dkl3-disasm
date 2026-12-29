@@ -123,7 +123,7 @@ Func_23_6ceb_JP:
 	ldh [rSCX], a
 	ldh [rSCY], a
 	ld [hFFE1], a
-	ld [hFFFB], a
+	ld [hTimeAttack], a
 	ld [hFFF9], a
 	ld [hFFFC], a
 	ld a, $ff
@@ -157,24 +157,24 @@ Func_23_6ceb_JP:
 	ld hl, Data_23_5805_JP
 	call Func_00_3b9d_JP
 	call Func_00_36d7
-	call Func_00_0636
+	call BlankPalettes
 	ld hl, rLCDC
 	set 1, [hl]
 	res 2, [hl]
 	res 5, [hl]
 	call Func_00_37ea_JP
 	ld a, $1a
-	ld [wDEAB], a
+	ld [wTemp], a
 	ld a, $02
 	call Func_00_39e7
 .l6d6d_jp:
 	ld b, $00
 	call Func_00_3655
-	call Func_00_0612
+	call UpdateFadeIn
 	call Func_00_386b
 	call Func_23_6e32_JP
 	call Func_00_39d6
-	call Func_00_064d
+	call PlayQueuedSfx
 	ld b, $90
 	call Func_00_3655
 	call hFF80
@@ -183,9 +183,9 @@ Func_23_6ceb_JP:
 	ld a, [hl]
 	and a, $3f
 	jr nz, .l6d9b_jp
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	dec a
-	ld [wDEAB], a
+	ld [wTemp], a
 	jr z, .l6dba_jp
 .l6d9b_jp:
 	ld a, [wDEA2]
@@ -217,7 +217,7 @@ Func_23_6ceb_JP:
 	ld [hFFAD], a
 	ld [hFFE5], a
 	dec a
-	ld [hFFA7], a
+	ld [hCheckpointLevel], a
 	ld [hFFE1], a
 	ld hl, hFFFC
 	ld a, [hl]
@@ -253,8 +253,8 @@ Func_23_6ceb_JP:
 	ld [hFFAC], a
 	xor a, a
 	ld [wDE9E], a
-	ld [wDEB4], a
-	call Func_00_0224
+	ld [wGfxPhase], a
+	call FarPlayLevel
 	jp Func_23_6ceb_JP
 
 Data_23_6e26_JP:
@@ -316,7 +316,7 @@ Func_23_6e61_JP:
 	or a, b
 	ld [hFFF9], a
 	ld a, $04
-	ld [wDF56], a
+	ld [wSfxRequest1], a
 	ret
 
 Data_23_6e86_JP:

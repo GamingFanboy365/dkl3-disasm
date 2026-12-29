@@ -8,7 +8,13 @@ SpriteFrames_11:
 	baserom $00e0
 
 SpriteFrames_15:
-	baserom $1340
+	baserom $0dc0
+
+SpriteFrames_73:
+	baserom $04e0
+
+SpriteFrames_72:
+	baserom $00a0
 
 SpriteFrames_4D:
 	baserom $0520

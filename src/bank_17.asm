@@ -1,5 +1,5 @@
 SECTION "Bank 17", ROMX[$4000], BANK[$17]
-	baserom $0001
+	db BANK(@)
 
 Map_RedWharf:
 	baserom $03df

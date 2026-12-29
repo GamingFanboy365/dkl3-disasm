@@ -1,7 +1,5 @@
 SECTION "Bank 06", ROMX[$4000], BANK[$06]
-IF !_JP
-	baserom $0001
-ELIF _JP
+IF _US || _REVA || _PROTO || _JPPROTO || _JP
 	db BANK(@)
 ENDC
 
@@ -122,16 +120,35 @@ ENDC
 	farptr SpriteFrames_69
 	farptr SpriteFrames_6A
 	farptr SpriteFrames_6B
-IF !_JP
-	baserom $0057
-ELIF _JP
-	db $00, $00, $00, $09, $6a, $20, $09, $61, $80, $09, $6c, $80, $0f, $61, $e0, $09
-	db $44, $00, $08, $6b, $60, $08, $66, $80, $00, $00, $00, $00, $00, $00, $00, $00
-	db $00, $0e, $78, $20, $0e, $71, $20, $00, $00, $00, $00, $00, $00, $00, $00, $00
-	db $09, $6c, $c0, $00, $00, $00, $0c, $6f, $20, $00, $00, $00, $00, $00, $00, $00
-	db $00, $00, $00, $00, $00, $0f, $66, $c0, $00, $00, $00, $00, $00, $00, $00, $00
-	db $00, $19, $5f, $40, $00, $00, $00
-ENDC
+	db $00, $00, $00
+	farptr SpriteFrames_6D
+	farptr SpriteFrames_6E
+	farptr SpriteFrames_6F
+	farptr SpriteFrames_70
+	farptr SpriteFrames_71
+	farptr SpriteFrames_72
+	farptr SpriteFrames_73
+	db $00, $00, $00
+	db $00, $00, $00
+	db $00, $00, $00
+	farptr SpriteFrames_77
+	farptr SpriteFrames_78
+	db $00, $00, $00
+	db $00, $00, $00
+	db $00, $00, $00
+	farptr SpriteFrames_7C
+	db $00, $00, $00
+	farptr SpriteFrames_7E
+	db $00, $00, $00
+	db $00, $00, $00
+	db $00, $00, $00
+	db $00, $00, $00
+	farptr SpriteFrames_83
+	db $00, $00, $00
+	db $00, $00, $00
+	db $00, $00, $00
+	farptr SpriteFrames_87
+	db $00, $00, $00
 
 SpriteFrames_1E:
 	baserom $0ea4

@@ -1,5 +1,5 @@
 SECTION "Bank 0a", ROMX[$4000], BANK[$0a]
-	baserom $0001
+	db BANK(@)
 
 SpriteFrames_24:
 	baserom $037f

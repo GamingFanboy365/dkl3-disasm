@@ -189,7 +189,7 @@ Func_03_420b:
 	jp Func_03_73aa
 .l421a:
 	ld a, $27
-	ld [wDF59], a
+	ld [wSfxRequest4], a
 	ld bc, Anim_03_4226
 	jp Func_03_73aa
 
@@ -386,7 +386,7 @@ Func_03_42d7:
 Func_03_431c:
 	ld h, d
 	ld l, e
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	ld c, a
 	ld b, $c2
 	push hl
@@ -582,7 +582,7 @@ Func_03_4408:
 	ld a, e
 	swap a
 	and a, $0f
-	ld hl, hFFB7
+	ld hl, hObjectDistances
 	add a, l
 	ld l, a
 	ld a, [hl]
@@ -700,7 +700,7 @@ Func_03_44bb:
 	ld [hl], a
 	ld d, a
 	and a, a
-	ld a, [wDF23]
+	ld a, [wKongLetters]
 	jr z, .l44cf
 .l44ca:
 	srl a
@@ -744,7 +744,7 @@ Func_03_44e9:
 	ld l, a
 	set 7, [hl]
 	ld a, $09
-	ld [wDF57], a
+	ld [wSfxRequest2], a
 	ld a, e
 	add a, $07
 	ld l, a
@@ -768,7 +768,7 @@ Func_03_44e9:
 	ld a, [hl+]
 	ld d, a
 	ld e, [hl]
-	ld hl, wDE91
+	ld hl, wScreenOffsetY
 	ld a, [hl+]
 	ld l, [hl]
 	ld h, a
@@ -776,7 +776,7 @@ Func_03_44e9:
 	ld a, l
 	sub a, $20
 	ld e, a
-	ld hl, wDE8F
+	ld hl, wScreenOffsetX
 	ld a, [hl+]
 	ld l, [hl]
 	ld h, a
@@ -801,7 +801,7 @@ Anim_03_4544:
 Func_03_4545:
 	ld h, d
 	ld l, e
-	ldh a, [hFFFB]
+	ldh a, [hTimeAttack]
 	and a, a
 	jp z, .l4553
 	ld bc, Anim_03_6bc6
@@ -835,7 +835,7 @@ Func_03_4562:
 	ld a, $01
 	ld [hl], a
 	ld a, $12
-	ld [wDF59], a
+	ld [wSfxRequest4], a
 IF !_PROTO
 	ld bc, Anim_03_459a
 ELIF _PROTO
@@ -892,7 +892,7 @@ Func_03_45a6:
 	ld h, d
 	ld l, e
 	ld bc, Anim_03_4668
-	ldh a, [hFFFB]
+	ldh a, [hTimeAttack]
 	and a, a
 	jp z, .l45b4
 	ld bc, Anim_03_6bc6
@@ -913,7 +913,7 @@ Func_03_45b7:
 	bit 0, [hl]
 	ret z
 	ld a, $08
-	ld [wDF57], a
+	ld [wSfxRequest2], a
 	ld a, e
 	add a, $1f
 	ld l, a
@@ -943,7 +943,7 @@ Func_03_45b7:
 	cp a, $0b
 	jr z, .l4652
 	push hl
-	ld hl, wC200
+	ld hl, wCollectibles
 	ld e, $14
 	ld bc, $0008
 	ld d, $ff
@@ -974,7 +974,7 @@ Func_03_45b7:
 	ld a, l
 	add a, $ea
 	ld l, a
-	call Func_00_15a7
+	call FarGetScreenPosition
 	pop hl
 	pop bc
 	ld [bc], a
@@ -1006,9 +1006,9 @@ Func_03_45b7:
 	ld a, $01
 	ld [bc], a
 	ld a, $78
-	ld [wDED2], a
+	ld [wBananaHudTimer], a
 	ld a, $07
-	ld [wDF57], a
+	ld [wSfxRequest2], a
 	ret
 .l4652:
 	ld a, l
@@ -1042,7 +1042,7 @@ Anim_03_4671:
 Func_03_4675:
 	ld h, d
 	ld l, e
-	ldh a, [hFFFB]
+	ldh a, [hTimeAttack]
 	and a, a
 	jp z, .l4683
 	ld bc, Anim_03_6bc6
@@ -1058,7 +1058,7 @@ Func_03_4675:
 	ld h, $c2
 	ld a, [bc]
 	ld [hl+], a
-	ld [wDEAB], a
+	ld [wTemp], a
 	xor a, a
 	ld [hl+], a
 	pop hl
@@ -1077,7 +1077,7 @@ Func_03_4675:
 	ld a, $a8
 	ld [hl], a
 	ld bc, Anim_03_471d
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	cp a, $02
 	jr nz, .l46b7
 	ld bc, Anim_03_4724
@@ -1087,7 +1087,7 @@ Func_03_4675:
 Func_03_46ba:
 	ld h, d
 	ld l, e
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	add a, $04
 	ld c, a
 	ld b, $c2
@@ -1135,14 +1135,14 @@ Func_03_46ba:
 	xor a, a
 	ld [hl], a
 	ld a, $02
-	ld [wDF67], a
-	ld a, [wC5E9]
+	ld [wPlayerLeaving], a
+	ld a, [wObjectExtraPtr]
 	ld c, a
 	ld b, $c2
 	ld a, [bc]
-	ld [wC5B1], a
+	ld [wExitCode], a
 	ld a, [wDF00]
-	ld [wC5F1], a
+	ld [wCharacterBeforeBonus], a
 	ld a, c
 	add a, $04
 	ld c, a
@@ -1167,7 +1167,7 @@ Anim_03_4724:
 Func_03_472b:
 	ld h, d
 	ld l, e
-	ldh a, [hFFFB]
+	ldh a, [hTimeAttack]
 	and a, a
 	jp z, .l4739
 	ld bc, Anim_03_6bc6
@@ -1177,11 +1177,11 @@ Func_03_472b:
 	and a, a
 	jr z, .l4759
 	ld a, [bc]
-	ld [wDF09], a
+	ld [wPlayerFacing], a
 	xor a, a
 	ld [wDF68], a
 	ld a, $23
-	ld [wDF69], a
+	ld [wPlayerFreezeTimer], a
 	ld bc, Anim_03_47a0
 	ld a, l
 	add a, $1f
@@ -1213,11 +1213,11 @@ Func_03_475f:
 	ld a, $01
 	ld [hl], a
 	ld a, $03
-	ld [wDF59], a
+	ld [wSfxRequest4], a
 	ldh a, [hFFA6]
-	ldh [hFFA7], a
-	ld a, [wDF23]
-	ldh [hFFA8], a
+	ldh [hCheckpointLevel], a
+	ld a, [wKongLetters]
+	ldh [hCheckpointLetters], a
 	ld a, [wDF00]
 	ldh [hFFA9], a
 	ld bc, Anim_03_48f5
@@ -1295,13 +1295,13 @@ Func_03_47d6:
 	ret nz
 	set 0, [hl]
 	ld a, $12
-	ld [wDF59], a
+	ld [wSfxRequest4], a
 	ld bc, Anim_03_48f5
 	call Func_03_73aa
 	ld hl, hFFAD
 	set 0, [hl]
 	ld a, $01
-	ld [wDF6B], a
+	ld [wPartnerIconDirty], a
 	ret
 
 Anim_03_4807:
@@ -1410,7 +1410,7 @@ Func_03_481d:
 	ld l, a
 	set 6, [hl]
 	ld a, $1a
-	ld [wDF57], a
+	ld [wSfxRequest2], a
 	ld bc, Anim_03_48f5
 	jp Func_03_73aa
 
@@ -1496,7 +1496,7 @@ Func_03_4905:
 	ld [hl], a
 	call Func_03_497b
 	push bc
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	inc a
 	ld e, a
 	ld d, $c2
@@ -1557,7 +1557,7 @@ Func_03_4905:
 	ld l, $12
 	set 1, [hl]
 	ld a, $03
-	ld [wDF59], a
+	ld [wSfxRequest4], a
 	pop bc
 	ld a, b
 	swap a
@@ -1618,7 +1618,7 @@ Func_03_49c9:
 	ld a, e
 	add a, $0d
 	ld l, a
-	ld a, [wDF20]
+	ld a, [wContactX]
 	rlca
 	and a, $01
 	ld [hl], a
@@ -1733,11 +1733,11 @@ Func_03_4a2c:
 	ld a, $08
 	call Func_00_39e7
 	ld a, $23
-	ld [wC5F3], a
+	ld [wLevelEndTimer], a
 	ld a, $03
-	ld [wC5B1], a
+	ld [wExitCode], a
 	ld a, $01
-	ld [wDF6E], a
+	ld [wStageCleared], a
 	ret
 
 Func_03_4a79:
@@ -1760,7 +1760,7 @@ ENDC
 	res 5, [hl]
 IF !_PROTO
 .l4a8e:
-	ld a, [wC5F3]
+	ld a, [wLevelEndTimer]
 	and a, a
 	ret nz
 ENDC
@@ -1773,11 +1773,11 @@ ENDC
 	bit 7, [hl]
 	ret z
 	ld a, $2d
-	ld [wC5F3], a
+	ld [wLevelEndTimer], a
 	ld a, $03
-	ld [wC5B1], a
+	ld [wExitCode], a
 	ld a, $01
-	ld [wDF6E], a
+	ld [wStageCleared], a
 	ld a, l
 	add a, $ff
 	ld l, a
@@ -1819,7 +1819,7 @@ Func_03_4ac2:
 	jr nz, .l4aff
 	ldh a, [hFFE9]
 	ld b, a
-	ldh a, [hFFA5]
+	ldh a, [hBonusIndex]
 	and a, a
 	jr nz, .l4af1
 	bit 3, b
@@ -1899,7 +1899,7 @@ Func_03_4b1f:
 	ld a, b
 	ldh [hFFE9], a
 	ld a, $09
-	ld [wDF57], a
+	ld [wSfxRequest2], a
 	ld a, l
 	add a, $ea
 	ld l, a
@@ -1911,7 +1911,7 @@ Func_03_4b1f:
 	ld a, [hl+]
 	ld d, a
 	ld e, [hl]
-	ld hl, wDE91
+	ld hl, wScreenOffsetY
 	ld a, [hl+]
 	ld l, [hl]
 	ld h, a
@@ -1919,7 +1919,7 @@ Func_03_4b1f:
 	ld a, l
 	sub a, $20
 	ld e, a
-	ld hl, wDE8F
+	ld hl, wScreenOffsetX
 	ld a, [hl+]
 	ld l, [hl]
 	ld h, a
@@ -2264,7 +2264,7 @@ Func_03_4d34:
 	jp Func_03_73aa
 
 Func_03_4d62:
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	ld c, a
 	ld b, $c2
 	push bc
@@ -2273,10 +2273,10 @@ Func_03_4d62:
 	and a, $0e
 	ld c, a
 	ld b, $00
-	ld hl, hFFB7
+	ld hl, hObjectDistances
 	add hl, bc
 	ld a, [hl]
-	ld [wDEAB], a
+	ld [wTemp], a
 	ld h, d
 	ld l, e
 	pop bc
@@ -2340,7 +2340,7 @@ Func_03_4d62:
 	ld a, $03
 	ld [hl], a
 	ld a, $03
-	ld [wDF57], a
+	ld [wSfxRequest2], a
 	ld c, $00
 	call Func_03_739a
 	ld bc, Anim_03_48f5
@@ -2349,7 +2349,7 @@ Func_03_4d62:
 	ld a, [bc]
 	and a, a
 	jr nz, .l4db4
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	bit 7, a
 	jr z, .l4df2
 	dec a
@@ -2398,7 +2398,7 @@ Func_03_4d62:
 	ld a, e
 	add a, $0d
 	ld l, a
-	ld a, [wDF20]
+	ld a, [wContactX]
 	cpl
 	rlca
 	and a, $01
@@ -2450,7 +2450,7 @@ Func_03_4d62:
 	ld a, e
 	add a, $0d
 	ld l, a
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	bit 7, a
 	jr z, .l4ea7
 	res 0, [hl]
@@ -2492,7 +2492,7 @@ Func_03_4d62:
 	jr nz, .l4ed3
 	bit 0, [hl]
 	jr z, .l4ed3
-	ld a, [wDF12]
+	ld a, [wPlayerPhysics]
 	and a, $0c
 	jr nz, .l4ed3
 	ld c, $0e
@@ -2659,12 +2659,12 @@ Func_03_4f48:
 	dec a
 	cpl
 	ld e, a
-	ld a, [wDE9A]
+	ld a, [wSpawnBlockX]
 	add a, e
 	ld [hl+], a
 	ld a, [hl]
 	ld e, a
-	ld a, [wDE9A]
+	ld a, [wSpawnBlockX]
 	add a, e
 	ld [hl+], a
 	ld b, c
@@ -2675,12 +2675,12 @@ Func_03_4f48:
 	dec a
 	cpl
 	ld e, a
-	ld a, [wDE9B]
+	ld a, [wSpawnBlockY]
 	add a, e
 	ld [hl+], a
 	ld a, [hl]
 	ld e, a
-	ld a, [wDE9B]
+	ld a, [wSpawnBlockY]
 	add a, e
 	ld [hl+], a
 	ld b, $00
@@ -2716,7 +2716,7 @@ Func_03_4fe3:
 	and a, a
 	jr nz, .l5004
 	push hl
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	add a, $05
 	ld c, a
 	ld b, $c2
@@ -2736,7 +2736,7 @@ Func_03_4fe3:
 	res 5, [hl]
 	pop hl
 .l500c:
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	ld c, a
 	ld b, $c2
 	ld a, [bc]
@@ -2829,7 +2829,7 @@ Jump_03_5070:
 	dec e
 	jr nz, .l5083
 	pop hl
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	ld c, a
 	ld b, $c2
 	ld a, [bc]
@@ -2853,7 +2853,7 @@ Jump_03_5070:
 	call Func_03_5237
 	pop bc
 	ret nz
-	ld a, [wDEA5]
+	ld a, [wForwardInputPressed]
 	bit 0, a
 	ret z
 	jp Func_03_4905
@@ -2874,7 +2874,7 @@ Jump_03_5070:
 	and a, a
 	ret nz
 	push hl
-	ld hl, wDF12
+	ld hl, wPlayerPhysics
 	res 0, [hl]
 	ld a, $12
 	ld [wDF8F], a
@@ -2886,7 +2886,7 @@ Jump_03_5070:
 	ld [bc], a
 	ret
 .l50e7:
-	ld a, [wDEA5]
+	ld a, [wForwardInputPressed]
 	bit 0, a
 	jr z, .l5105
 	ld a, c
@@ -2922,7 +2922,7 @@ Jump_03_5070:
 	ld a, [bc]
 	and a, a
 	ret z
-	ld a, [wDEA5]
+	ld a, [wForwardInputPressed]
 	bit 0, a
 	ret z
 	jr .l50f6
@@ -2983,7 +2983,7 @@ Jump_03_5070:
 	ld [bc], a
 	ret
 .l5160:
-	ld a, [wDEA5]
+	ld a, [wForwardInputPressed]
 	bit 0, a
 	jp z, .l517f
 	ld a, c
@@ -3017,7 +3017,7 @@ Jump_03_5070:
 	ld a, [bc]
 	and a, a
 	ret z
-	ld a, [wDEA5]
+	ld a, [wForwardInputPressed]
 	bit 0, a
 	ret z
 	jr .l5170
@@ -3082,7 +3082,7 @@ Jump_03_51e4:
 	ld a, c
 	add a, $05
 	ld c, a
-	ld a, [wDEA5]
+	ld a, [wForwardInputPressed]
 	bit 0, a
 	jr z, .l51fd
 	ld a, l
@@ -3279,7 +3279,7 @@ Func_03_528c:
 	jr z, .l530d
 	res 0, [hl]
 	ld a, $1a
-	ld [wDF57], a
+	ld [wSfxRequest2], a
 .l530d:
 	ld a, e
 	add a, $19
@@ -3407,7 +3407,7 @@ Func_03_5397:
 	ld l, $12
 	set 0, [hl]
 	set 1, [hl]
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	ld c, a
 	ld b, $c2
 	ld a, [bc]
@@ -3417,7 +3417,7 @@ Func_03_5397:
 	srl a
 	srl a
 	srl a
-	ld [wDF09], a
+	ld [wPlayerFacing], a
 	pop af
 	and a, $0f
 	ld b, a
@@ -3435,7 +3435,7 @@ Func_03_5397:
 	ld [hl], a
 	ld a, $04
 .l53f0:
-	jp Func_00_05e9
+	jp ChangeCharacter
 
 Anim_03_53f3:
 	anim_end
@@ -3494,7 +3494,7 @@ Func_03_5442:
 	ld l, a
 	ld a, [wDF10]
 	ld b, a
-	ld a, [wDF09]
+	ld a, [wPlayerFacing]
 	bit 0, a
 	jr nz, .l545c
 	ld a, $28
@@ -3517,7 +3517,7 @@ Func_03_5442:
 	and a, $e0
 	add a, $0d
 	ld l, a
-	ld a, [wDF09]
+	ld a, [wPlayerFacing]
 	ld [hl], a
 	push hl
 	ld a, e
@@ -3535,7 +3535,7 @@ Func_03_5442:
 	add a, $06
 	ld l, a
 	ld d, $00
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 7, a
 	jr z, .l5497
 	ld d, $14
@@ -3551,7 +3551,7 @@ Func_03_5442:
 Func_03_54a4:
 	ld h, d
 	ld l, e
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	add a, $04
 	ld c, a
 	ld b, $c2
@@ -3616,7 +3616,7 @@ Func_03_54a4:
 	bit 0, [hl]
 	jr z, .l550c
 	ld a, $1a
-	ld [wDF57], a
+	ld [wSfxRequest2], a
 	res 0, [hl]
 	jr .l5510
 .l550c:
@@ -3627,7 +3627,7 @@ Func_03_54a4:
 	ld bc, Anim_03_5583
 	jp Func_03_73aa
 .l5516:
-	ld a, [wDEA5]
+	ld a, [wForwardInputPressed]
 	bit 2, a
 	ret z
 	push hl
@@ -3789,13 +3789,13 @@ Func_03_55d0:
 	ld l, a
 	bit 0, [hl]
 	jr z, .l55f0
-	ld hl, hFFB7
+	ld hl, hObjectDistances
 	add hl, bc
 	ld a, [hl+]
 	cpl
 	jr .l55f5
 .l55f0:
-	ld hl, hFFB7
+	ld hl, hObjectDistances
 	add hl, bc
 	ld a, [hl+]
 .l55f5:
@@ -3818,7 +3818,7 @@ Func_03_55d0:
 	and a, $fe
 	ret z
 	ld b, $c2
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	add a, $02
 	ld c, a
 	ld a, [bc]
@@ -3834,7 +3834,7 @@ Func_03_55d0:
 	ld a, $01
 	ld [hl], a
 	ld a, $0e
-	ld [wDF57], a
+	ld [wSfxRequest2], a
 	dec c
 	dec c
 	ld a, [bc]
@@ -3905,7 +3905,7 @@ ENDC
 IF !_JP
 	ld de, hFFEC
 ELIF _JP
-	ld de, hFFED
+	ld de, hSavedBananas
 ENDC
 	add hl, de
 	ld d, h
@@ -3916,7 +3916,7 @@ ENDC
 	ld [hl], e
 .l568e:
 	ldh a, [hFFAC]
-	call Func_00_05e9
+	call ChangeCharacter
 	ld hl, wDF13
 	ld a, $ab
 	ld [hl], a
@@ -4066,7 +4066,7 @@ Func_03_572f:
 	ret z
 	cp a, $22
 	ret z
-	ld a, [wC5F2]
+	ld a, [wOnPlatform]
 	and a, a
 	ret nz
 	ld h, d
@@ -4087,7 +4087,7 @@ Func_03_572f:
 	cp a, $04
 	jr z, .l5785
 	ld a, $02
-	ld [wDF67], a
+	ld [wPlayerLeaving], a
 .l5785:
 	ld hl, wDF13
 	ld l, $13
@@ -4099,13 +4099,13 @@ Func_03_572f:
 	ld l, $0e
 	ld [hl+], a
 	ld a, $ff
-	ldh [hFFA7], a
+	ldh [hCheckpointLevel], a
 	ld a, $01
-	ld [wDF6E], a
+	ld [wStageCleared], a
 	ld a, $1a
 	call Func_00_39e7
 	ld a, $41
-	ld [wC5F3], a
+	ld [wLevelEndTimer], a
 	ret
 
 Unused_03_57a8:
@@ -4124,7 +4124,7 @@ Unused_03_57a8:
 	cp a, $21
 	jr z, .l57da
 	ld a, $03
-	ld [wDF57], a
+	ld [wSfxRequest2], a
 	ld a, $26
 	ld [hl], a
 	ld a, l
@@ -4226,9 +4226,9 @@ Func_03_582e:
 	ld a, [hl]
 	swap a
 	and a, $0f
-	ld [wC5B1], a
+	ld [wExitCode], a
 	ld a, $01
-	ld [wDF5A], a
+	ld [wExitLevel], a
 	ret
 
 Anim_03_584a:
@@ -4563,7 +4563,7 @@ Func_03_59f3:
 	ld a, e
 	swap a
 	and a, $0f
-	ld hl, hFFB7
+	ld hl, hObjectDistances
 	add a, l
 	ld l, a
 	ld a, [hl]
@@ -4669,7 +4669,7 @@ ENDC
 Func_03_5a88:
 	ld h, d
 	ld l, e
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	ld c, a
 	ld b, $c2
 	ld a, l
@@ -4812,7 +4812,7 @@ Func_03_5b29:
 	ld [hl-], a
 	ld a, [wDF10]
 	ld b, a
-	ld a, [wDF09]
+	ld a, [wPlayerFacing]
 	bit 0, a
 	ld a, $28
 	jr z, .l5b49
@@ -4878,14 +4878,14 @@ Func_03_5b6b:
 	ld c, $00
 	call Func_03_739a
 	ld a, $1a
-	ld [wDF57], a
+	ld [wSfxRequest2], a
 	ld a, e
 	add a, $1f
 	ld l, a
 	ld a, $01
 	ld [hl], a
 .l5bb0:
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	add a, $04
 	ld c, a
 	ld b, $c2
@@ -4987,7 +4987,7 @@ Anim_03_5c26:
 	anim_end
 
 Func_03_5c37:
-	ld a, [wDF12]
+	ld a, [wPlayerPhysics]
 	ld b, a
 	ld c, $05
 	ld a, [wDF00]
@@ -4996,7 +4996,7 @@ Func_03_5c37:
 	ldh a, [hFFAC]
 	cp a, $01
 	jr nz, .l5c55
-	ld a, [wDF15]
+	ld a, [wPlayerContact]
 	bit 0, a
 	jr nz, .l5c5d
 	ld c, $06
@@ -5007,7 +5007,7 @@ Func_03_5c37:
 	ld c, $02
 	jr .l5c76
 .l5c5d:
-	ld a, [wDF15]
+	ld a, [wPlayerContact]
 	bit 0, a
 	jr nz, .l5c68
 	ld c, $06
@@ -5047,7 +5047,7 @@ Func_03_5c86:
 	ld a, e
 	swap a
 	and a, $0f
-	ld hl, hFFB7
+	ld hl, hObjectDistances
 	add a, l
 	ld l, a
 	ld a, [hl]
@@ -5298,7 +5298,7 @@ Unused_03_5dca:
 	ld bc, Anim_03_5e1c
 	jp Func_03_73aa
 .l5e04:
-	ld a, [wDEB4]
+	ld a, [wGfxPhase]
 	cp a, $01
 	ret nz
 	ld a, l
@@ -5340,7 +5340,7 @@ Func_03_5e34:
 	ld a, [hl]
 	and a, a
 	ret z
-	ld a, [wDEB4]
+	ld a, [wGfxPhase]
 	cp a, $02
 	jr nz, .l5e7d
 	ld a, e
@@ -5370,8 +5370,8 @@ Func_03_5e34:
 	set 0, [hl]
 	set 1, [hl]
 	ld a, $07
-	call Func_00_05e9
-	ld hl, wDF15
+	call ChangeCharacter
+	ld hl, wPlayerContact
 	set 0, [hl]
 	ld l, $0a
 	ld a, $05
@@ -5430,24 +5430,24 @@ Func_03_5ea7:
 	and a, $0e
 	ld c, a
 	ld b, $00
-	ld hl, hFFB7
+	ld hl, hObjectDistances
 	add hl, bc
 	ld a, [hl+]
-	ld [wDEAB], a
+	ld [wTemp], a
 	ld a, [hl+]
-	ld [wDEAC], a
+	ld [wTemp2], a
 	ld h, d
 	ld a, e
 	add a, $0d
 	ld l, a
 	ld b, $01
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	bit 7, a
 	jp z, .l5edb
 	dec b
 .l5edb:
 	ld [hl], b
-	ld a, [wDEAC]
+	ld a, [wTemp2]
 	add a, $12
 	bit 7, a
 	jp z, .l5eeb
@@ -5458,7 +5458,7 @@ Func_03_5ea7:
 	and a, $78
 	sla a
 	ld b, a
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	call Func_03_5f76
 	and a, $78
 	sla a
@@ -5509,7 +5509,7 @@ Func_03_5ea7:
 	jr z, .l5f75
 	res 0, [hl]
 	set 4, [hl]
-	ld de, wDF09
+	ld de, wPlayerFacing
 	ld a, [de]
 	cpl
 	and a, $01
@@ -5607,7 +5607,7 @@ Func_03_5fad:
 	dec a
 	and a, b
 	ret nz
-	ld bc, wDF12
+	ld bc, wPlayerPhysics
 	ld a, [bc]
 	bit 2, a
 	ret z
@@ -5770,14 +5770,14 @@ Func_03_6061:
 	ld c, $00
 	call Func_03_739a
 	ld a, $1a
-	ld [wDF57], a
+	ld [wSfxRequest2], a
 	ld a, e
 	add a, $1f
 	ld l, a
 	ld a, $01
 	ld [hl], a
 .l60a4:
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	add a, $04
 	ld c, a
 	ld b, $c2
@@ -5841,8 +5841,8 @@ Func_03_60c9:
 	bit 0, [hl]
 	ret z
 	ld a, $1a
-	ld [wDF57], a
-	ld a, [wDF12]
+	ld [wSfxRequest2], a
+	ld a, [wPlayerPhysics]
 	bit 4, a
 	ret z
 	ld a, e
@@ -5893,7 +5893,7 @@ Func_03_60c9:
 	push de
 	ld c, a
 	ld b, $00
-	ld hl, hFFB7
+	ld hl, hObjectDistances
 	add hl, bc
 	ld d, h
 	ld e, l
@@ -6174,7 +6174,7 @@ Func_03_626f:
 	ld b, $00
 	ld c, $e7
 	ld a, $0f
-	ld [wDEAB], a
+	ld [wTemp], a
 	call Func_03_63bb
 	ret
 
@@ -6198,12 +6198,12 @@ Func_03_62f4:
 	push de
 	inc bc
 	inc bc
-	ld a, [wDE9A]
-	ld [wDEAB], a
+	ld a, [wSpawnBlockX]
+	ld [wTemp], a
 	call Func_03_7310
 	ld bc, Anim_03_63b4
 	call Func_03_73aa
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	add a, $a0
 	ld l, a
 	ld h, $c2
@@ -6238,7 +6238,7 @@ Func_03_631c:
 	ld b, a
 	ld c, $e2
 	xor a, a
-	ld [wDEAB], a
+	ld [wTemp], a
 	jp Func_03_63bb
 .l633d:
 	ld a, l
@@ -6278,7 +6278,7 @@ Func_03_631c:
 	sra d
 	rr e
 	push bc
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	add a, $06
 	ld c, a
 	ld b, $c2
@@ -6334,7 +6334,7 @@ Func_03_63bb:
 	ld l, a
 	ld a, $02
 	ld [hl], a
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	inc a
 	ld e, a
 	ld d, $c2
@@ -6359,7 +6359,7 @@ Func_03_63bb:
 	inc de
 	ld a, $1e
 	ld [hl+], a
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	ld [hl+], a
 	ld l, $0e
 	xor a, a
@@ -6374,7 +6374,7 @@ Func_03_63bb:
 	ld l, $12
 	set 1, [hl]
 	ld a, $03
-	ld [wDF59], a
+	ld [wSfxRequest4], a
 	ret
 
 Func_03_6406:
@@ -6590,7 +6590,7 @@ Func_03_6503:
 	ld [hl+], a
 	ld [hl+], a
 	ld a, $12
-	ld [wDF59], a
+	ld [wSfxRequest4], a
 	ld bc, Anim_03_656e
 	jp Func_03_73aa
 
@@ -6633,7 +6633,7 @@ Func_03_653b:
 	ld [hl+], a
 	ld [hl+], a
 	ld a, $12
-	ld [wDF59], a
+	ld [wSfxRequest4], a
 	ld bc, Anim_03_656e
 	jp Func_03_73aa
 
@@ -6660,7 +6660,7 @@ Anim_03_6574:
 
 Func_03_657c:
 	xor a, a
-	ld [wDEAC], a
+	ld [wTemp2], a
 	ld h, d
 	ld a, e
 	add a, $0e
@@ -6674,7 +6674,7 @@ Func_03_657c:
 	jp .l659c
 .l6591:
 	ld a, $01
-	ld [wDEAC], a
+	ld [wTemp2], a
 	inc c
 	ld a, [bc]
 	dec c
@@ -6683,8 +6683,8 @@ Func_03_657c:
 	push de
 	inc bc
 	inc bc
-	ld a, [wDE9A]
-	ld [wDEAB], a
+	ld a, [wSpawnBlockX]
+	ld [wTemp], a
 	call Func_03_7310
 	ld bc, Data_03_66af
 	call Func_03_73aa
@@ -6698,7 +6698,7 @@ Func_03_657c:
 	xor a, a
 	ld [hl+], a
 	ld [hl+], a
-	ld a, [wDEAC]
+	ld a, [wTemp2]
 	ld [hl+], a
 	ld a, [wDF8B]
 	ld [hl], a
@@ -6792,13 +6792,13 @@ Func_03_65d7:
 	ld b, a
 	ld c, $e2
 	ld a, $14
-	ld [wDEAB], a
+	ld [wTemp], a
 	push hl
 	call Func_03_63bb
 	pop hl
 	call Func_03_497b
 	push bc
-	ld hl, wDF0E
+	ld hl, wPlayerTargetXVel
 	sra b
 	sra c
 	ld l, $0e
@@ -6893,7 +6893,7 @@ Func_03_66f0:
 	xor a, a
 	ld [hl], a
 	ld a, $12
-	ld [wDF59], a
+	ld [wSfxRequest4], a
 	ld a, e
 	add a, $0d
 	ld l, a
@@ -6980,7 +6980,7 @@ Func_03_6771:
 	ret
 .l6782:
 	ld a, $12
-	ld [wDF59], a
+	ld [wSfxRequest4], a
 	ld c, $00
 	call Func_03_739a
 	ld bc, Anim_03_48f5
@@ -7056,7 +7056,7 @@ Func_03_67cf:
 Func_03_67e5:
 	ld h, d
 	ld l, e
-	ld a, [wDF9D]
+	ld a, [wScreenFlashes]
 	and a, a
 	ret z
 	ld a, e
@@ -7183,7 +7183,7 @@ Func_03_6877:
 	ld l, a
 	xor a, a
 	ld [hl], a
-	ld a, [wC5B8]
+	ld a, [wGameBeaten]
 	and a, a
 	jr nz, .l6887
 	ld a, $01
@@ -7192,7 +7192,7 @@ Func_03_6877:
 	ld a, e
 	add a, $0c
 	ld l, a
-	ld a, [wC5B8]
+	ld a, [wGameBeaten]
 	and a, a
 	jr z, .l6895
 	ld c, $6e
@@ -7213,7 +7213,7 @@ Func_03_6877:
 	jp Func_03_73aa
 
 Func_03_68ab:
-	ld a, [wC5B8]
+	ld a, [wGameBeaten]
 	and a, a
 	ret nz
 	ld bc, sA350
@@ -7235,7 +7235,7 @@ Func_03_68ab:
 	ld l, a
 	ld a, [wDEA2]
 	ld b, a
-	ld a, [wDF6B]
+	ld a, [wPartnerIconDirty]
 	and a, a
 	jr z, .l68d9
 	ld b, $00
@@ -7304,12 +7304,12 @@ Func_03_691b:
 	ld a, e
 	add a, $0d
 	ld l, a
-	ld a, [wDF09]
+	ld a, [wPlayerFacing]
 	ld [hl], a
 	ld a, e
 	add a, $15
 	ld l, a
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	ld b, $d3
 	bit 6, a
 	jp z, .l6940
@@ -7325,7 +7325,7 @@ Func_03_691b:
 	ld [hl-], a
 	ld a, [wDF10]
 	ld b, a
-	ld a, [wDF09]
+	ld a, [wPlayerFacing]
 	bit 0, a
 	ld a, $28
 	jr z, .l695b
@@ -7389,14 +7389,14 @@ Func_03_697d:
 	ld c, $00
 	call Func_03_739a
 	ld a, $1a
-	ld [wDF57], a
+	ld [wSfxRequest2], a
 	ld a, e
 	add a, $1f
 	ld l, a
 	ld a, $01
 	ld [hl], a
 .l69c0:
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	add a, $04
 	ld c, a
 	ld b, $c2
@@ -7461,12 +7461,12 @@ Func_03_69ff:
 	jr nc, .l6a13
 	ld a, $7f
 .l6a13:
-	ld [wDEAB], a
+	ld [wTemp], a
 	ld a, e
 	add a, $13
 	ld l, a
 	ld h, d
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	ld c, $ec
 	bit 7, a
 	jp z, .l6a27
@@ -7930,21 +7930,21 @@ Func_03_6c69:
 	ld l, a
 	ld h, $c2
 	ld a, [bc]
-	ld [wDEAB], a
+	ld [wTemp], a
 	inc c
 	ld a, [bc]
-	ld [wDEAC], a
+	ld [wTemp2], a
 	pop hl
 	ld a, e
 	add a, $0d
 	ld l, a
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	ld c, a
 	ld [hl], a
 	ld a, e
 	add a, $12
 	ld l, a
-	ld a, [wDEAC]
+	ld a, [wTemp2]
 	bit 0, c
 	jr z, .l6c96
 	cpl
@@ -7988,11 +7988,11 @@ Func_03_6cbf:
 	add a, $0d
 	ld e, a
 	ld c, $80
-	ld a, [wC5BA]
+	ld a, [wClockFrames]
 	and a, a
 	ret z
 	xor a, a
-	ld [wC5BA], a
+	ld [wClockFrames], a
 	push hl
 	ld a, $01
 	ld [de], a
@@ -8076,7 +8076,7 @@ ELIF _JAPANESE
 ENDC
 
 Jump_03_6dc6:
-	ld [wDEAB], a
+	ld [wTemp], a
 	ld a, l
 	and a, $e0
 	add a, $1f
@@ -8120,7 +8120,7 @@ Unused_03_6df8:
 
 Jump_03_6df9:
 	push de
-	ld de, wDF28
+	ld de, wCarriedSlot
 	ld a, l
 	add a, $f8
 	ld l, a
@@ -8184,12 +8184,12 @@ Jump_03_6df9:
 	set 1, [hl]
 	res 0, [hl]
 	ld a, $ff
-	ld [wDF28], a
+	ld [wCarriedSlot], a
 	ret
 .l6e6f:
 	ld a, l
 	and a, $e0
-	ld [wDF28], a
+	ld [wCarriedSlot], a
 	ld a, l
 	add a, $f7
 	ld l, a
@@ -8202,7 +8202,7 @@ Jump_03_6df9:
 	cp a, $29
 	jr nz, .l6e91
 	ld b, $c2
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	add a, $04
 	ld c, a
 	ld a, $d2
@@ -8224,7 +8224,7 @@ Jump_03_6df9:
 	jp Jump_03_7031
 .l6eac:
 	ld a, $ff
-	ld [wDF28], a
+	ld [wCarriedSlot], a
 	ld a, l
 	add a, $f7
 	ld l, a
@@ -8242,7 +8242,7 @@ Jump_03_6df9:
 	cp a, $29
 	jr nz, .l6ed3
 	ld b, $c2
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	add a, $04
 	ld c, a
 	ld a, $3c
@@ -8311,14 +8311,14 @@ Jump_03_6df9:
 	ld c, $0d
 	call Func_03_739a
 	ld a, $ff
-	ld [wDF28], a
+	ld [wCarriedSlot], a
 	pop hl
 	ld a, l
 	add a, $f6
 	ld l, a
 	ld a, $ec
 	ld [hl], a
-	ld a, [wDF09]
+	ld a, [wPlayerFacing]
 	ld c, a
 	ld a, l
 	add a, $f8
@@ -8387,15 +8387,15 @@ Jump_03_6f97:
 	ld a, [hl]
 	and a, $f0
 	ld [hl], a
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	and a, a
 	jr z, .l6fb5
 	ld a, $04
-	ld [wDF57], a
+	ld [wSfxRequest2], a
 	jr .l6fba
 .l6fb5:
 	ld a, $03
-	ld [wDF59], a
+	ld [wSfxRequest4], a
 .l6fba:
 	ld a, l
 	and a, $e0
@@ -8451,7 +8451,7 @@ Jump_03_7031:
 
 Func_03_704a:
 	push hl
-	ld de, wDF0A
+	ld de, wPlayerFrame
 	ld a, [de]
 	and a, $3f
 	add a, a
@@ -8677,7 +8677,7 @@ Func_03_7118:
 .l715c:
 	res 0, [hl]
 	set 4, [hl]
-	ld de, wDF09
+	ld de, wPlayerFacing
 	ld a, [de]
 	cpl
 	and a, $01
@@ -8807,7 +8807,7 @@ Jump_03_71ee:
 	rr e
 	sra d
 	rr e
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	ld c, a
 	ld b, $c2
 	ld a, l
@@ -8838,7 +8838,7 @@ Jump_03_71ee:
 	res 2, [hl]
 	ret
 .l723d:
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	ld c, a
 	ld b, $c2
 	inc c
@@ -8913,7 +8913,7 @@ Jump_03_725d:
 	sra d
 	rr e
 	push bc
-	ld a, [wC5E9]
+	ld a, [wObjectExtraPtr]
 	ld c, a
 	ld b, $c2
 	ld a, l
@@ -8961,13 +8961,13 @@ Unused_03_72cf:
 	ret
 
 Func_03_72e0:
-	ld a, [wDE9A]
-	ld [wDEAB], a
+	ld a, [wSpawnBlockX]
+	ld [wTemp], a
 	jr Jump_03_72f0
 
 Func_03_72e8:
-	ld a, [wDE9B]
-	ld [wDEAB], a
+	ld a, [wSpawnBlockY]
+	ld [wTemp], a
 	jr Jump_03_732c
 
 Jump_03_72f0:
@@ -8979,7 +8979,7 @@ Jump_03_72f0:
 	add a, $a0
 	ld l, a
 	ld h, $c2
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	ld d, a
 	ld a, [bc]
 	dec a
@@ -9006,7 +9006,7 @@ Func_03_7310:
 	add a, $a6
 	ld l, a
 	ld h, $c2
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	ld d, a
 	ld a, [bc]
 	dec a
@@ -9029,7 +9029,7 @@ Jump_03_732c:
 	add a, $a0
 	ld l, a
 	ld h, $c2
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	ld d, a
 	ld a, [bc]
 	inc bc
@@ -9145,7 +9145,7 @@ Func_03_73b7:
 	inc a
 	jp z, .l73db
 	push hl
-	ld hl, wC5E3
+	ld hl, wWaterLine
 	ld a, [hl+]
 	ld b, a
 	ld c, [hl]
@@ -9274,7 +9274,7 @@ ELIF _JP
 ENDC
 
 Func_03_7500:
-	ld hl, wDF12
+	ld hl, wPlayerPhysics
 	ld a, $03
 	ld [hl], a
 	ld l, $1a
@@ -9296,7 +9296,7 @@ Func_03_7500:
 	ld [hl+], a
 	dec e
 	jr nz, .l751b
-	ld a, [wDF62]
+	ld a, [wLevelProperties]
 	rrca
 	rrca
 	rrca
@@ -9355,7 +9355,7 @@ ENDC
 IF _US || _PROTO
 	ld hl, $9a04
 	ld c, $8a
-	jp Func_00_0684
+	jp ConvertText
 
 Data_03_7571:
 	db $75, $77, $75, $84, $75, $91, $53, $45, $4c, $45, $43, $54, $23, $23, $47, $41
@@ -9368,7 +9368,7 @@ Data_03_7593:
 ELIF _REVA
 	ld hl, $9a04
 	ld c, $8a
-	jp Func_00_0684
+	jp ConvertText
 
 Data_03_7571:
 	db $75, $77, $75, $84, $75, $91, $53, $45, $4c, $45, $43, $54, $23, $23, $47, $41
@@ -9539,11 +9539,11 @@ IF _JP
 	call Func_00_3b9d_JP
 ENDC
 	call Func_00_3697
-	call Func_00_0636
+	call BlankPalettes
 	ld a, $f0
-	ld [wDF7A], a
+	ld [wInBonusStage], a
 	ld a, $78
-	ld [wDEAB], a
+	ld [wTemp], a
 IF !_JP
 	call Func_00_39b4
 ELIF _JP
@@ -9554,12 +9554,12 @@ ENDC
 .l7665:
 	ld b, $00
 	call Func_00_3655
-	call Func_00_0612
+	call UpdateFadeIn
 	call Func_00_386b
 	call Func_00_39d6
 	ld b, $90
 	call Func_00_3655
-	ld hl, wDEAB
+	ld hl, wTemp
 	ld a, [hl]
 	and a, a
 	jr z, .l7683
@@ -9701,7 +9701,7 @@ ELIF _JPPROTO
 	ld de, $8800
 	ld bc, $99a0
 	ld a, $00
-	ld [wDEAB], a
+	ld [wTemp], a
 	call Func_00_0518_JPProto
 ELIF _JP
 	jr nz, .l76f1_jpproto
@@ -9712,13 +9712,13 @@ ELIF _JP
 	ld de, $8800
 	ld bc, $99a0
 	ld a, $00
-	ld [wDEAB], a
+	ld [wTemp], a
 	call Func_00_0518_JPProto
 ENDC
 	call Func_00_3709
-	call Func_00_0636
+	call BlankPalettes
 	ld a, $f0
-	ld [wDF7A], a
+	ld [wInBonusStage], a
 IF !_JP
 	call Func_00_39b4
 ELIF _JP
@@ -9729,17 +9729,17 @@ ENDC
 .l7721:
 	ld b, $00
 	call Func_00_3655
-	call Func_00_0612
+	call UpdateFadeIn
 	call Func_00_386b
 	call Func_00_39d6
 	ld b, $90
 	call Func_00_3655
-	ld hl, wDEAC
+	ld hl, wTemp2
 	inc [hl]
 	ld a, [hl]
 	and a, $03
 	jr nz, .l774b
-	ld hl, wDEAB
+	ld hl, wTemp
 	ld a, [hl]
 	cp a, $03
 	jr nc, .l7746
@@ -9767,7 +9767,7 @@ Func_03_775c:
 	push bc
 	push hl
 	push de
-	call Func_00_0684
+	call ConvertText
 	pop de
 	ld a, $14
 	add a, e
@@ -9838,7 +9838,7 @@ Func_03_775c:
 	push bc
 	push hl
 	push de
-	call Func_00_0684
+	call ConvertText
 	pop de
 	ld a, $14
 	add a, e
@@ -9909,17 +9909,17 @@ ENDC
 
 Func_03_78fd:
 	ld a, $80
-	ld [wDEAB], a
-	ld hl, wC600
+	ld [wTemp], a
+	ld hl, wMapRowPointers
 	ld de, $9841
 	call Func_03_7924
 	ld a, $b3
-	ld [wDEAB], a
+	ld [wTemp], a
 	ld hl, wC650
 	ld de, $98e1
 	call Func_03_7924
 	ld a, $e6
-	ld [wDEAB], a
+	ld [wTemp], a
 	ld hl, wC6A0
 	ld de, $9981
 
@@ -10151,7 +10151,7 @@ IF !_PROTO
 ENDC
 	push af
 	ld hl, sA350
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	ld l, a
 	ld a, $0a
 	ld [$0000], a

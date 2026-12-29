@@ -1,6 +1,7 @@
 SECTION "Bank 02", ROMX[$4000], BANK[$02]
 	db BANK(@)
 
+; 8 characters x (handler table, animation table), big-endian; entry 6 (Rattly) is 0,0
 CharacterStateTables:
 	dwbe KiddyStateHandlers
 	dwbe KiddyStateAnims
@@ -19,15 +20,17 @@ CharacterStateTables:
 	dwbe TobogganStateHandlers
 	dwbe TobogganStateAnims
 
-Data_02_4021:
+; 8 records x 8: start state, default state, character id, unused 0, ground accel, air accel, ground accel on ice, air accel on ice
+CharacterParams:
 	db $00, $14, $00, $00, $03, $03, $03, $03, $00, $14, $01, $00, $03, $03, $08, $03
 	db $00, $14, $02, $00, $13, $03, $35, $03, $00, $14, $03, $00, $13, $13, $13, $13
 	db $00, $14, $04, $00, $15, $15, $15, $15, $00, $14, $05, $00, $03, $03, $33, $03
 	db $00, $14, $06, $00, $03, $03, $33, $03, $00, $14, $07, $00, $35, $03, $35, $03
 
+; 44 big-endian handler pointers, index = wPlayerState & $7f; 0 = state does not exist
 SquawksStateHandlers:
-	dwbe Func_02_4111
-	dwbe Func_02_41dd
+	dwbe SquawksState_Fly
+	dwbe SquawksState_SpitEgg
 	dwbe 0
 	dwbe 0
 	dwbe 0
@@ -46,11 +49,11 @@ SquawksStateHandlers:
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Func_02_54a5
-	dwbe Func_02_54c5
-	dwbe Func_02_589c
-	dwbe Func_02_551d
-	dwbe Func_02_4227
+	dwbe PlayerState_Defeated
+	dwbe PlayerState_Bounce
+	dwbe PlayerState_DoNothing
+	dwbe PlayerState_InBarrel
+	dwbe SwimmerFlierState_Launched
 	dwbe 0
 	dwbe 0
 	dwbe 0
@@ -61,19 +64,20 @@ SquawksStateHandlers:
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Func_02_57cb
-	dwbe Func_02_5893
+	dwbe PlayerState_Swim
+	dwbe PlayerState_SwimTurn
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Func_02_589c
+	dwbe PlayerState_DoNothing
 
+; 44 big-endian player animation script pointers, same index as the handler table
 SquawksStateAnims:
-	dwbe Anim_02_41da
-	dwbe Anim_02_421d
+	dwbe SquawksAnim_Fly
+	dwbe SquawksAnim_SpitEgg
 	dwbe 0
 	dwbe 0
 	dwbe 0
@@ -92,11 +96,11 @@ SquawksStateAnims:
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Anim_02_4247
-	dwbe Anim_02_423b
-	dwbe Anim_02_424f
-	dwbe Data_02_5523
-	dwbe Anim_02_423b
+	dwbe SquawksAnim_Defeated
+	dwbe SquawksAnim_Launched
+	dwbe SquawksAnim_KnockbackSwap
+	dwbe PlayerAnim_InBarrel
+	dwbe SquawksAnim_Launched
 	dwbe 0
 	dwbe 0
 	dwbe 0
@@ -107,20 +111,21 @@ SquawksStateAnims:
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Anim_02_5890
-	dwbe Anim_02_5894
+	dwbe PlayerAnim_Swim
+	dwbe PlayerAnim_SwimTurn
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Anim_02_424f
+	dwbe SquawksAnim_KnockbackSwap
 
-Func_02_4111:
-	ld hl, wDF09
+; hover; B spits an egg, A flaps up; level $23 (Whiplash Dash) uses separate constant-lift code; states: Squawks $00
+SquawksState_Fly:
+	ld hl, wPlayerFacing
 	ld c, $00
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 4, a
 	jr z, .l4125
 	ld c, $19
@@ -129,8 +134,8 @@ Func_02_4111:
 	ld c, $23
 .l4125:
 	ld a, c
-	call Func_00_0bf9
-	ld a, [wDEA4]
+	call SetPlayerForwardSpeed
+	ld a, [wForwardInput]
 	bit 5, a
 	jr z, .l413b
 	ld l, $0e
@@ -145,7 +150,7 @@ Func_02_4111:
 	ld a, [hFFA6]
 	cp a, $23
 	jr z, .l41b0
-	ld a, [wDEA5]
+	ld a, [wForwardInputPressed]
 	bit 1, a
 	jp z, .l4155
 	ld a, [wDF70]
@@ -156,10 +161,10 @@ Func_02_4111:
 	ld [hl], a
 .l4155:
 	ld l, $25
-	ld a, [wDEA5]
+	ld a, [wForwardInputPressed]
 	bit 0, a
 	jr z, .l4171
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	ld b, a
 	ld a, $1e
 	bit 7, b
@@ -183,7 +188,7 @@ Func_02_4111:
 	ld [hl], a
 .l4181:
 	ld c, $ce
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 7, a
 	jr z, .l418c
 	ld c, $d8
@@ -204,7 +209,7 @@ Func_02_4111:
 .l419e:
 	ld l, $0f
 	ld [hl], c
-	ld a, [wDEB4]
+	ld a, [wGfxPhase]
 	and a, a
 	ret nz
 	ld l, $0a
@@ -215,7 +220,7 @@ Func_02_4111:
 	ld [hl], a
 	ret
 .l41b0:
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	ld c, a
 	ld a, $0d
 	ld b, $01
@@ -231,7 +236,7 @@ Func_02_4111:
 	add a, $ba
 	ld l, $0f
 	ld [hl], a
-	ld a, [wDEB4]
+	ld a, [wGfxPhase]
 	and a, a
 	ret nz
 	ld l, $0a
@@ -242,15 +247,17 @@ Func_02_4111:
 	ld [hl], a
 	ret
 
-Anim_02_41da:
+; player animation script; states: Squawks $00
+SquawksAnim_Fly:
 	panim_sprite $5f
 	panim_end
 
-Func_02_41dd:
+; on frame $0b spawns object $2a (egg) and sets a $14-frame cooldown; states: Squawks $01
+SquawksState_SpitEgg:
 	ld a, [wDF70]
 	and a, a
 	ret nz
-	ld hl, wDF0A
+	ld hl, wPlayerFrame
 	ld a, [hl]
 	and a, $0f
 	cp a, $0b
@@ -258,7 +265,7 @@ Func_02_41dd:
 	ld a, $14
 	ld [wDF70], a
 	ld a, $07
-	ld [wDF57], a
+	ld [wSfxRequest2], a
 	ld hl, wDF05
 	ld a, [hl+]
 	ld b, a
@@ -273,7 +280,7 @@ Func_02_41dd:
 	ld e, l
 IF _US || _REVA || _JPPROTO
 	ld hl, hFFF5
-	ld a, [wDF09]
+	ld a, [wPlayerFacing]
 	and a, a
 	jr nz, .l4211
 	ld hl, $000b
@@ -286,8 +293,8 @@ IF _US || _REVA || _JPPROTO
 	ld b, h
 	ld c, l
 ELIF _JP
-	ld hl, hFFF6
-	ld a, [wDF09]
+	ld hl, hBonusEndTimer
+	ld a, [wPlayerFacing]
 	and a, a
 	jr nz, .l4211
 	ld hl, $000b
@@ -308,7 +315,8 @@ ELIF _PROTO
 	ret
 ENDC
 
-Anim_02_421d:
+; player animation script; states: Squawks $01
+SquawksAnim_SpitEgg:
 	panim_sprite $5f
 	frame 7, 3
 	frame 8, 3
@@ -318,8 +326,9 @@ Anim_02_421d:
 	frame 12, 3
 	panim_state $80
 
-Func_02_4227:
-	call Func_02_552f
+; Launched state shared by Squawks and Enguarde; returns to state 0 when both launch timers expire; states: Squawks $18, Enguarde $18
+SwimmerFlierState_Launched:
+	call PlayerState_Launched
 	ld hl, wDF25
 	ld a, [hl]
 	and a, a
@@ -333,10 +342,12 @@ Func_02_4227:
 	ld [hl], a
 	ret
 
-Anim_02_423b:
+; player animation script; states: Squawks $15, Squawks $18
+SquawksAnim_Launched:
 	panim_sprite $5f
 
-Anim_02_423d:
+; loop point inside SquawksAnim_Launched
+SquawksAnim_Launched_Loop:
 	frame 0, 3
 	frame 1, 3
 	frame 2, 3
@@ -344,28 +355,31 @@ Anim_02_423d:
 	frame 4, 3
 	frame 5, 3
 	frame 6, 3
-	panim_jump Anim_02_423d
+	panim_jump SquawksAnim_Launched_Loop
 
-Anim_02_4247:
+; player animation script; states: Squawks $14
+SquawksAnim_Defeated:
 	panim_sprite $5f
 	panim_velocity $f3, $00
 	frame 13, 6
 	frame 13, 6
 	panim_end
 
-Anim_02_424f:
+; player animation script; states: Squawks $16, Squawks $2b
+SquawksAnim_KnockbackSwap:
 	panim_sprite $5f
 	panim_velocity $ec, $00
 	frame 13, 6
 	frame 13, 6
 	panim_state $80
 
+; 44 big-endian handler pointers, index = wPlayerState & $7f; 0 = state does not exist
 EnguardeStateHandlers:
-	dwbe Func_02_4315
-	dwbe Func_02_43d0
-	dwbe Func_02_43f3
-	dwbe Func_02_4315
-	dwbe Func_02_43f3
+	dwbe EnguardeState_Swim
+	dwbe EnguardeState_Turn
+	dwbe EnguardeState_Stab
+	dwbe EnguardeState_Swim
+	dwbe EnguardeState_Stab
 	dwbe 0
 	dwbe 0
 	dwbe 0
@@ -381,11 +395,11 @@ EnguardeStateHandlers:
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Func_02_54a5
-	dwbe Func_02_54c5
-	dwbe Func_02_43d0
-	dwbe Func_02_551d
-	dwbe Func_02_4227
+	dwbe PlayerState_Defeated
+	dwbe PlayerState_Bounce
+	dwbe EnguardeState_Turn
+	dwbe PlayerState_InBarrel
+	dwbe SwimmerFlierState_Launched
 	dwbe 0
 	dwbe 0
 	dwbe 0
@@ -396,7 +410,7 @@ EnguardeStateHandlers:
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Func_02_4315
+	dwbe EnguardeState_Swim
 	dwbe 0
 	dwbe 0
 	dwbe 0
@@ -404,14 +418,15 @@ EnguardeStateHandlers:
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Func_02_43d0
+	dwbe EnguardeState_Turn
 
+; 44 big-endian player animation script pointers, same index as the handler table
 EnguardeStateAnims:
-	dwbe Anim_02_43cd
-	dwbe Anim_02_43eb
-	dwbe Anim_02_4405
-	dwbe Anim_02_43cd
-	dwbe Anim_02_4308
+	dwbe EnguardeAnim_Swim
+	dwbe EnguardeAnim_Turn
+	dwbe EnguardeAnim_Stab
+	dwbe EnguardeAnim_Swim
+	dwbe EnguardeAnim_StabAlt
 	dwbe 0
 	dwbe 0
 	dwbe 0
@@ -427,11 +442,11 @@ EnguardeStateAnims:
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Anim_02_4422
-	dwbe Anim_02_4415
-	dwbe Anim_02_442a
-	dwbe Data_02_5523
-	dwbe Anim_02_4415
+	dwbe EnguardeAnim_Defeated
+	dwbe EnguardeAnim_BounceLaunched
+	dwbe EnguardeAnim_KnockbackSwap
+	dwbe PlayerAnim_InBarrel
+	dwbe EnguardeAnim_BounceLaunched
 	dwbe 0
 	dwbe 0
 	dwbe 0
@@ -442,7 +457,7 @@ EnguardeStateAnims:
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Anim_02_43cd
+	dwbe EnguardeAnim_Swim
 	dwbe 0
 	dwbe 0
 	dwbe 0
@@ -450,32 +465,35 @@ EnguardeStateAnims:
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Anim_02_442a
+	dwbe EnguardeAnim_KnockbackSwap
 
-Anim_02_4308:
+; player animation script; states: Enguarde $04
+EnguardeAnim_StabAlt:
 	panim_xvel $3f
 	frame 13, 3
 	panim_setloop $06
 
-Anim_02_430d:
+; loop point inside EnguardeAnim_StabAlt
+EnguardeAnim_StabAlt_Loop:
 	frame 0, 3
 	frame 2, 3
 	frame 4, 3
-	panim_loop Anim_02_430d
+	panim_loop EnguardeAnim_StabAlt_Loop
 	panim_state $80
 
-Func_02_4315:
-	ld hl, wDF09
+; horizontal/vertical swim, A starts a stab; states: Enguarde $00, Enguarde $03, Enguarde $23
+EnguardeState_Swim:
+	ld hl, wPlayerFacing
 	ld c, $00
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 4, a
 	jr z, .l4323
 	ld c, $1e
 .l4323:
 	ld a, c
-	call Func_00_0bf9
-	call Func_02_435c
-	ld a, [wDEA4]
+	call SetPlayerForwardSpeed
+	call EnguardeVerticalControl
+	ld a, [wForwardInput]
 	bit 5, a
 	jr z, .l433a
 	ld l, $0e
@@ -485,7 +503,7 @@ Func_02_4315:
 	ld a, $81
 	ld [hl], a
 .l433a:
-	ld a, [wDEA5]
+	ld a, [wForwardInputPressed]
 	bit 0, a
 	jr z, .l4346
 	ld l, $13
@@ -497,7 +515,7 @@ Func_02_4315:
 	ld a, [hl]
 	and a, b
 	ret nz
-	ld a, [wDEB4]
+	ld a, [wGfxPhase]
 	and a, a
 	ret nz
 	ld l, $0a
@@ -508,12 +526,13 @@ Func_02_4315:
 	ld [hl], a
 	ret
 
-Func_02_435c:
+; eases Y speed one unit per frame toward up $9c / down $d8 / neutral $ba; clamps at the water surface
+EnguardeVerticalControl:
 	ld l, $11
 	ld d, $00
 	ld e, $ba
 	ld c, $ba
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 6, a
 	jr z, .l4377
 	ld c, $9c
@@ -584,11 +603,13 @@ Func_02_435c:
 	ld [hl], a
 	ret
 
-Anim_02_43cd:
+; player animation script; states: Enguarde $00, Enguarde $03, Enguarde $23
+EnguardeAnim_Swim:
 	panim_sprite $61
 	panim_end
 
-Func_02_43d0:
+; stops X, keeps him below the surface; also used for knockback and swap spin; states: Enguarde $01, Enguarde $16, Enguarde $2b
+EnguardeState_Turn:
 	ld hl, wDF10
 	xor a, a
 	ld [hl], a
@@ -608,7 +629,8 @@ Func_02_43d0:
 	ld [hl], a
 	ret
 
-Anim_02_43eb:
+; player animation script; states: Enguarde $01
+EnguardeAnim_Turn:
 	panim_sprite $61
 	frame 8, 3
 	frame 9, 3
@@ -616,18 +638,20 @@ Anim_02_43eb:
 	frame 0, 3
 	panim_state $80
 
-Func_02_43f3:
-	ld hl, wDF1A
+; plays wall-hit sound $1a on contact, keeps vertical control; states: Enguarde $02, Enguarde $04
+EnguardeState_Stab:
+	ld hl, wPlayerFlags
 	ld a, [hl]
 	swap a
 	and a, $0f
 	jr z, .l4402
 	ld a, $1a
-	ld [wDF57], a
+	ld [wSfxRequest2], a
 .l4402:
-	jp Func_02_435c
+	jp EnguardeVerticalControl
 
-Anim_02_4405:
+; player animation script; states: Enguarde $02
+EnguardeAnim_Stab:
 	panim_sprite $61
 	frame 10, 3
 	frame 11, 3
@@ -642,10 +666,12 @@ Anim_02_4405:
 	frame 4, 5
 	panim_state $80
 
-Anim_02_4415:
+; player animation script; states: Enguarde $15, Enguarde $18
+EnguardeAnim_BounceLaunched:
 	panim_sprite $61
 
-Anim_02_4417:
+; loop point inside EnguardeAnim_BounceLaunched
+EnguardeAnim_BounceLaunched_Loop:
 	frame 0, 3
 	frame 1, 3
 	frame 2, 3
@@ -654,16 +680,18 @@ Anim_02_4417:
 	frame 5, 3
 	frame 6, 3
 	frame 7, 3
-	panim_jump Anim_02_4417
+	panim_jump EnguardeAnim_BounceLaunched_Loop
 
-Anim_02_4422:
+; player animation script; states: Enguarde $14
+EnguardeAnim_Defeated:
 	panim_sprite $61
 	panim_velocity $f1, $fb
 	frame 15, 6
 	frame 15, 6
 	panim_end
 
-Anim_02_442a:
+; player animation script; states: Enguarde $16, Enguarde $2b
+EnguardeAnim_KnockbackSwap:
 	panim_sprite $61
 	panim_velocity $c9, $b5
 	frame 15, 6
@@ -672,18 +700,19 @@ Anim_02_442a:
 	frame 15, 6
 	panim_state $80
 
+; 44 big-endian handler pointers, index = wPlayerState & $7f; 0 = state does not exist
 EllieStateHandlers:
-	dwbe Func_02_44e6
-	dwbe Func_02_4dde
-	dwbe Func_02_4506
-	dwbe Func_02_4506
-	dwbe Func_02_45a7
-	dwbe Func_02_503a
-	dwbe Func_02_50b6
-	dwbe Func_02_45fc
-	dwbe Func_02_512e
-	dwbe Func_02_45a7
-	dwbe Func_02_45a3
+	dwbe EllieState_Idle
+	dwbe PlayerState_Turn
+	dwbe EllieState_Walk
+	dwbe EllieState_Walk
+	dwbe EllieState_WaterSpray
+	dwbe DixieEllieState_Jump
+	dwbe DixieEllieState_Fall
+	dwbe EllieState_Land
+	dwbe PlayerState_Slide
+	dwbe EllieState_WaterSpray
+	dwbe EllieState_LaunchedSpray
 	dwbe 0
 	dwbe 0
 	dwbe 0
@@ -693,11 +722,11 @@ EllieStateHandlers:
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Func_02_54a5
-	dwbe Func_02_54c5
-	dwbe Func_02_550b
-	dwbe Func_02_551d
-	dwbe Func_02_4625
+	dwbe PlayerState_Defeated
+	dwbe PlayerState_Bounce
+	dwbe PlayerState_Knockback
+	dwbe PlayerState_InBarrel
+	dwbe EllieState_Launched
 	dwbe 0
 	dwbe 0
 	dwbe 0
@@ -708,28 +737,29 @@ EllieStateHandlers:
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Func_02_57cb
-	dwbe Func_02_5893
+	dwbe PlayerState_Swim
+	dwbe PlayerState_SwimTurn
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Func_02_589c
+	dwbe PlayerState_DoNothing
 
+; 44 big-endian player animation script pointers, same index as the handler table
 EllieStateAnims:
-	dwbe Anim_02_4639
-	dwbe Anim_02_4647
-	dwbe Anim_02_4651
-	dwbe Anim_02_4651
-	dwbe Anim_02_4658
-	dwbe Anim_02_466c
-	dwbe Anim_02_467e
-	dwbe Anim_02_4687
-	dwbe Anim_02_4690
-	dwbe Anim_02_4658
-	dwbe Anim_02_4661
+	dwbe EllieAnim_Idle
+	dwbe EllieAnim_Turn
+	dwbe EllieAnim_Walk
+	dwbe EllieAnim_Walk
+	dwbe EllieAnim_WaterSpray
+	dwbe EllieAnim_Jump
+	dwbe EllieAnim_Fall
+	dwbe EllieAnim_Land
+	dwbe EllieAnim_Slide
+	dwbe EllieAnim_WaterSpray
+	dwbe EllieAnim_LaunchedSpray
 	dwbe 0
 	dwbe 0
 	dwbe 0
@@ -739,11 +769,11 @@ EllieStateAnims:
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Anim_02_46b1
-	dwbe Anim_02_4699
-	dwbe Anim_02_4699
-	dwbe Data_02_5523
-	dwbe Anim_02_46a6
+	dwbe EllieAnim_Defeated
+	dwbe EllieAnim_BounceKnockback
+	dwbe EllieAnim_BounceKnockback
+	dwbe PlayerAnim_InBarrel
+	dwbe EllieAnim_Launched
 	dwbe 0
 	dwbe 0
 	dwbe 0
@@ -754,18 +784,19 @@ EllieStateAnims:
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Anim_02_5890
-	dwbe Anim_02_5894
+	dwbe PlayerAnim_Swim
+	dwbe PlayerAnim_SwimTurn
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Anim_02_46b9
+	dwbe EllieAnim_SwapSpin
 
-Func_02_44e6:
-	ld hl, wDF1A
+; ground transitions; if a hit is pending loads $84 but returns without storing it (missing ld [hl],a); states: Ellie $00
+EllieState_Idle:
+	ld hl, wPlayerFlags
 	ld a, [hl]
 	swap a
 	and a, $0f
@@ -782,10 +813,11 @@ Func_02_44e6:
 	res 4, [hl]
 	ld b, $0f
 .l4503:
-	jp Func_02_5ad7
+	jp CheckStateTransitions
 
-Func_02_4506:
-	ld hl, wDF1A
+; walk and run share this handler; states: Ellie $02, Ellie $03
+EllieState_Walk:
+	ld hl, wPlayerFlags
 	ld a, [hl]
 	swap a
 	and a, $0f
@@ -796,7 +828,7 @@ Func_02_4506:
 	ret
 
 Jump_02_4516:
-	ld hl, wDF1A
+	ld hl, wPlayerFlags
 	bit 1, [hl]
 	jr z, .l4523
 	ld l, $13
@@ -805,9 +837,9 @@ Jump_02_4516:
 	ret
 .l4523:
 	ld b, $0f
-	call Func_02_5ad7
+	call CheckStateTransitions
 	ld c, $00
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	and a, $12
 	cp a, $10
 	jr nz, .l4535
@@ -818,7 +850,7 @@ Jump_02_4516:
 	ld c, $23
 .l453b:
 	ld a, c
-	call Func_00_0bf9
+	call SetPlayerForwardSpeed
 	and a, a
 	jr nz, .l4557
 	ld l, $0a
@@ -862,7 +894,7 @@ Jump_02_4516:
 	jr c, .l45a2
 	xor a, a
 	ld [hl], a
-	ld a, [wDEB4]
+	ld a, [wGfxPhase]
 	and a, a
 	jr nz, .l45a2
 	ld l, $0a
@@ -888,15 +920,17 @@ Jump_02_4516:
 .l45a2:
 	ret
 
-Func_02_45a3:
-	call Func_02_552f
+; only runs the Launched handler: no water shot is created; states: Ellie $0a
+EllieState_LaunchedSpray:
+	call PlayerState_Launched
 	ret
 
-Func_02_45a7:
+; on frame 9 spawns object $44 (water shot) with cooldown; states: Ellie $04, Ellie $09
+EllieState_WaterSpray:
 	ld a, [wDF70]
 	and a, a
 	ret nz
-	ld hl, wDF0A
+	ld hl, wPlayerFrame
 	ld a, [hl]
 	and a, $0f
 	cp a, $09
@@ -904,7 +938,7 @@ Func_02_45a7:
 	ld a, $14
 	ld [wDF70], a
 	ld a, $07
-	ld [wDF57], a
+	ld [wSfxRequest2], a
 	ld hl, wDF05
 	ld a, [hl+]
 	ld b, a
@@ -916,7 +950,7 @@ Func_02_45a7:
 	ld h, b
 	ld l, c
 	ld bc, $001c
-	ld a, [wDF09]
+	ld a, [wPlayerFacing]
 	and a, a
 	jp z, .l45d8
 IF !_JP
@@ -933,14 +967,14 @@ ENDC
 IF !_JP
 	ld de, hFFF5
 ELIF _JP
-	ld de, hFFF6
+	ld de, hBonusEndTimer
 ENDC
 	add hl, de
 	ld d, h
 	ld e, l
 	ld a, $44
 	call Func_00_249f
-	ld hl, wDF0A
+	ld hl, wPlayerFrame
 	ld a, [hl]
 	and a, $0f
 	cp a, $09
@@ -954,18 +988,20 @@ ENDC
 .l45fb:
 	ret
 
-Func_02_45fc:
+; clamps speed to $23 then re-checks ground transitions; states: Ellie $07
+EllieState_Land:
 	ld l, $10
-	call Func_02_4610
+	call ClampSpeedEllie
 	ld l, $0e
-	call Func_02_4610
+	call ClampSpeedEllie
 	ld l, $15
 	bit 0, [hl]
 	ret z
 	ld b, $3e
-	jp Func_02_5ad7
+	jp CheckStateTransitions
 
-Func_02_4610:
+; clamps [hl] to +-$23
+ClampSpeedEllie:
 	ld a, [hl]
 	bit 7, a
 	jr z, .l4617
@@ -985,9 +1021,10 @@ Func_02_4610:
 	ld [hl], a
 	ret
 
-Func_02_4625:
-	call Func_02_552f
-	ld a, [wDEA4]
+; Launched handler plus B -> state $0a; states: Ellie $18
+EllieState_Launched:
+	call PlayerState_Launched
+	ld a, [wForwardInput]
 	bit 1, a
 	ret z
 	ld l, $13
@@ -998,20 +1035,23 @@ Func_02_4625:
 	ld [hl], a
 	ret
 
-Anim_02_4639:
+; player animation script; states: Ellie $00
+EllieAnim_Idle:
 	panim_sprite $54
 	panim_velocity $00, $00
 
-Anim_02_463e:
+; loop point inside EllieAnim_Idle
+EllieAnim_Idle_Loop:
 	frame 0, 6
 	frame 1, 6
 	frame 2, 6
 	frame 3, 6
 	frame 2, 6
 	frame 1, 6
-	panim_jump Anim_02_463e
+	panim_jump EllieAnim_Idle_Loop
 
-Anim_02_4647:
+; player animation script; states: Ellie $01
+EllieAnim_Turn:
 	panim_sprite $53
 	panim_velocity $0d, $00
 	frame 14, 3
@@ -1019,13 +1059,15 @@ Anim_02_4647:
 	frame 14, 3
 	panim_state $80
 
-Anim_02_4651:
+; player animation script; states: Ellie $02, Ellie $03
+EllieAnim_Walk:
 	panim_velocity $19, $00
 	panim_sprite $53
 	frame 0, 3
 	panim_end
 
-Anim_02_4658:
+; player animation script; states: Ellie $04, Ellie $09
+EllieAnim_WaterSpray:
 	panim_sprite $53
 	frame 8, 3
 	frame 9, 3
@@ -1034,7 +1076,8 @@ Anim_02_4658:
 	frame 12, 3
 	panim_state $80
 
-Anim_02_4661:
+; player animation script; states: Ellie $0a
+EllieAnim_LaunchedSpray:
 	panim_sprite $55
 	frame 8, 3
 	frame 9, 3
@@ -1044,7 +1087,8 @@ Anim_02_4661:
 	frame 12, 3
 	panim_end
 
-Anim_02_466c:
+; player animation script; states: Ellie $05
+EllieAnim_Jump:
 	panim_sprite $55
 	panim_xspeed $00
 	frame 0, 3
@@ -1058,14 +1102,16 @@ Anim_02_466c:
 	frame 2, 6
 	panim_state $86
 
-Anim_02_467e:
+; player animation script; states: Ellie $06
+EllieAnim_Fall:
 	panim_sprite $55
 	panim_xspeed $00
 	panim_sfx $0f, $80
 	frame 2, 3
 	panim_end
 
-Anim_02_4687:
+; player animation script; states: Ellie $07
+EllieAnim_Land:
 	panim_sprite $55
 	frame 2, 3
 	frame 2, 3
@@ -1073,15 +1119,18 @@ Anim_02_4687:
 	panim_xtarget $00
 	panim_state $80
 
-Anim_02_4690:
+; player animation script; states: Ellie $08
+EllieAnim_Slide:
 	panim_sprite $55
 
-Anim_02_4692:
+; loop point inside EllieAnim_Slide
+EllieAnim_Slide_Loop:
 	frame 2, 3
 	panim_velocity $00, $00
-	panim_jump Anim_02_4692
+	panim_jump EllieAnim_Slide_Loop
 
-Anim_02_4699:
+; player animation script; states: Ellie $15, Ellie $16
+EllieAnim_BounceKnockback:
 	panim_sprite $55
 	frame 2, 3
 	frame 2, 6
@@ -1092,7 +1141,8 @@ Anim_02_4699:
 	frame 2, 3
 	panim_end
 
-Anim_02_46a6:
+; player animation script; states: Ellie $18
+EllieAnim_Launched:
 	panim_sprite $55
 	frame 2, 3
 	frame 2, 6
@@ -1102,14 +1152,16 @@ Anim_02_46a6:
 	frame 2, 3
 	panim_end
 
-Anim_02_46b1:
+; player animation script; states: Ellie $14
+EllieAnim_Defeated:
 	panim_sprite $54
 	panim_velocity $f3, $00
 	frame 4, 6
 	frame 4, 6
 	panim_end
 
-Anim_02_46b9:
+; player animation script; states: Ellie $2b
+EllieAnim_SwapSpin:
 	panim_sprite $54
 	frame 4, 6
 	panim_yvel $00
@@ -1118,16 +1170,17 @@ Anim_02_46b9:
 	frame 4, 6
 	panim_state $80
 
+; 44 big-endian handler pointers, index = wPlayerState & $7f; 0 = state does not exist
 SquitterStateHandlers:
-	dwbe Func_02_47ad
-	dwbe Func_02_4dde
-	dwbe Func_02_47a5
-	dwbe Func_02_47a5
-	dwbe Func_02_47da
-	dwbe Func_02_4ac7
-	dwbe Func_02_4b1f
-	dwbe Func_02_4775
-	dwbe Func_02_512e
+	dwbe SquitterState_Idle
+	dwbe PlayerState_Turn
+	dwbe SquitterState_Walk
+	dwbe SquitterState_Walk
+	dwbe SquitterState_WebShot
+	dwbe KiddySquitterState_Jump
+	dwbe KiddySquitterState_Fall
+	dwbe SquitterState_Land
+	dwbe PlayerState_Slide
 	dwbe 0
 	dwbe 0
 	dwbe 0
@@ -1139,11 +1192,11 @@ SquitterStateHandlers:
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Func_02_54a5
-	dwbe Func_02_54c5
-	dwbe Func_02_550b
-	dwbe Func_02_551d
-	dwbe Func_02_552f
+	dwbe PlayerState_Defeated
+	dwbe PlayerState_Bounce
+	dwbe PlayerState_Knockback
+	dwbe PlayerState_InBarrel
+	dwbe PlayerState_Launched
 	dwbe 0
 	dwbe 0
 	dwbe 0
@@ -1154,26 +1207,27 @@ SquitterStateHandlers:
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Func_02_57cb
-	dwbe Func_02_5893
+	dwbe PlayerState_Swim
+	dwbe PlayerState_SwimTurn
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Func_02_589c
+	dwbe PlayerState_DoNothing
 
+; 44 big-endian player animation script pointers, same index as the handler table
 SquitterStateAnims:
-	dwbe Anim_02_47bb
-	dwbe Anim_02_47c9
-	dwbe Anim_02_47d3
-	dwbe Anim_02_47d3
-	dwbe Anim_02_47db
-	dwbe Anim_02_47dd
-	dwbe Anim_02_47f1
-	dwbe Anim_02_47fa
-	dwbe Anim_02_4804
+	dwbe SquitterAnim_Idle
+	dwbe SquitterAnim_Turn
+	dwbe SquitterAnim_Walk
+	dwbe SquitterAnim_Walk
+	dwbe SquitterAnim_WebShot
+	dwbe SquitterAnim_Jump
+	dwbe SquitterAnim_Fall
+	dwbe SquitterAnim_Land
+	dwbe SquitterAnim_Slide
 	dwbe 0
 	dwbe 0
 	dwbe 0
@@ -1185,11 +1239,11 @@ SquitterStateAnims:
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Anim_02_4825
-	dwbe Anim_02_480d
-	dwbe Anim_02_480d
-	dwbe Data_02_5523
-	dwbe Anim_02_481a
+	dwbe SquitterAnim_Defeated
+	dwbe SquitterAnim_BounceKnockback
+	dwbe SquitterAnim_BounceKnockback
+	dwbe PlayerAnim_InBarrel
+	dwbe SquitterAnim_Launched
 	dwbe 0
 	dwbe 0
 	dwbe 0
@@ -1200,32 +1254,34 @@ SquitterStateAnims:
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Anim_02_5890
-	dwbe Anim_02_5894
+	dwbe PlayerAnim_Swim
+	dwbe PlayerAnim_SwimTurn
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Anim_02_482c
+	dwbe SquitterAnim_SwapSpin
 
-Func_02_4775:
+; states: Squitter $07
+SquitterState_Land:
 	ld hl, wDF29
 	bit 4, [hl]
 	jr nz, .l4786
 	ld l, $10
-	call Func_02_4790
+	call ClampSpeedSquitter
 	ld l, $0e
-	call Func_02_4790
+	call ClampSpeedSquitter
 .l4786:
 	ld l, $15
 	bit 0, [hl]
 	ret z
 	ld b, $3e
-	jp Func_02_5ad7
+	jp CheckStateTransitions
 
-Func_02_4790:
+; clamps [hl] to +-$23 (copy)
+ClampSpeedSquitter:
 	ld a, [hl]
 	bit 7, a
 	jr z, .l4797
@@ -1245,34 +1301,39 @@ Func_02_4790:
 	ld [hl], a
 	ret
 
-Func_02_47a5:
-	ld hl, wDF1A
+; walk and run; states: Squitter $02, Squitter $03
+SquitterState_Walk:
+	ld hl, wPlayerFlags
 	res 0, [hl]
 	jp Jump_02_4516
 
-Func_02_47ad:
-	ld hl, wDF1A
+; states: Squitter $00
+SquitterState_Idle:
+	ld hl, wPlayerFlags
 	ld b, $3f
 	bit 1, [hl]
 	jr z, .l47b8
 	ld b, $0f
 .l47b8:
-	jp Func_02_5ad7
+	jp CheckStateTransitions
 
-Anim_02_47bb:
+; player animation script; states: Squitter $00
+SquitterAnim_Idle:
 	panim_sprite $5d
 	panim_velocity $00, $00
 
-Anim_02_47c0:
+; loop point inside SquitterAnim_Idle
+SquitterAnim_Idle_Loop:
 	frame 8, 6
 	frame 9, 6
 	frame 10, 6
 	frame 11, 6
 	frame 10, 6
 	frame 9, 6
-	panim_jump Anim_02_47c0
+	panim_jump SquitterAnim_Idle_Loop
 
-Anim_02_47c9:
+; player animation script; states: Squitter $01
+SquitterAnim_Turn:
 	panim_sprite $5d
 	panim_velocity $00, $00
 	frame 8, 3
@@ -1280,19 +1341,23 @@ Anim_02_47c9:
 	frame 8, 3
 	panim_state $80
 
-Anim_02_47d3:
+; player animation script; states: Squitter $02, Squitter $03
+SquitterAnim_Walk:
 	panim_velocity $19, $00
 	panim_sprite $5d
 	frame 0, 3
 	panim_end
 
-Func_02_47da:
+; ret; the web itself is spawned by 05:5c6c; states: Squitter $04
+SquitterState_WebShot:
 	ret
 
-Anim_02_47db:
+; player animation script; states: Squitter $04
+SquitterAnim_WebShot:
 	panim_state $80
 
-Anim_02_47dd:
+; player animation script; states: Squitter $05
+SquitterAnim_Jump:
 	panim_sprite $5e
 	panim_xspeed $00
 	frame 1, 3
@@ -1308,14 +1373,16 @@ Anim_02_47dd:
 	frame 4, 6
 	panim_state $86
 
-Anim_02_47f1:
+; player animation script; states: Squitter $06
+SquitterAnim_Fall:
 	panim_sprite $5e
 	panim_xspeed $00
 	panim_sfx $0f, $87
 	frame 4, 3
 	panim_end
 
-Anim_02_47fa:
+; player animation script; states: Squitter $07
+SquitterAnim_Land:
 	panim_sprite $5e
 	frame 3, 3
 	frame 2, 3
@@ -1324,15 +1391,18 @@ Anim_02_47fa:
 	panim_xtarget $00
 	panim_state $80
 
-Anim_02_4804:
+; player animation script; states: Squitter $08
+SquitterAnim_Slide:
 	panim_sprite $5e
 
-Anim_02_4806:
+; loop point inside SquitterAnim_Slide
+SquitterAnim_Slide_Loop:
 	frame 4, 3
 	panim_velocity $00, $00
-	panim_jump Anim_02_4806
+	panim_jump SquitterAnim_Slide_Loop
 
-Anim_02_480d:
+; player animation script; states: Squitter $15, Squitter $16
+SquitterAnim_BounceKnockback:
 	panim_sprite $5e
 	frame 3, 3
 	frame 4, 6
@@ -1343,7 +1413,8 @@ Anim_02_480d:
 	frame 4, 3
 	panim_end
 
-Anim_02_481a:
+; player animation script; states: Squitter $18
+SquitterAnim_Launched:
 	panim_sprite $5e
 	frame 3, 3
 	frame 4, 6
@@ -1353,13 +1424,15 @@ Anim_02_481a:
 	frame 4, 3
 	panim_end
 
-Anim_02_4825:
+; player animation script; states: Squitter $14
+SquitterAnim_Defeated:
 	panim_sprite $5d
 	panim_velocity $f3, $00
 	frame 12, 6
 	panim_end
 
-Anim_02_482c:
+; player animation script; states: Squitter $2b
+SquitterAnim_SwapSpin:
 	panim_sprite $5d
 	frame 12, 6
 	panim_yvel $00
@@ -1368,32 +1441,15 @@ Anim_02_482c:
 	frame 12, 6
 	panim_state $80
 
+; 44 big-endian handler pointers, index = wPlayerState & $7f; 0 = state does not exist
 TobogganStateHandlers:
-	dwbe Func_02_48e8
+	dwbe TobogganState_Ride
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Func_02_498b
-	dwbe Func_02_49a2
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe Func_02_49f3
-	dwbe Func_02_49a2
-	dwbe Func_02_49a2
-	dwbe Func_02_551d
-	dwbe Func_02_552f
+	dwbe TobogganState_Jump
+	dwbe TobogganState_Fall
 	dwbe 0
 	dwbe 0
 	dwbe 0
@@ -1404,42 +1460,43 @@ TobogganStateHandlers:
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Func_02_57cb
-	dwbe Func_02_5893
+	dwbe 0
+	dwbe 0
+	dwbe 0
+	dwbe TobogganState_Defeated
+	dwbe TobogganState_Fall
+	dwbe TobogganState_Fall
+	dwbe PlayerState_InBarrel
+	dwbe PlayerState_Launched
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Func_02_49f3
+	dwbe 0
+	dwbe 0
+	dwbe 0
+	dwbe 0
+	dwbe PlayerState_Swim
+	dwbe PlayerState_SwimTurn
+	dwbe 0
+	dwbe 0
+	dwbe 0
+	dwbe 0
+	dwbe 0
+	dwbe 0
+	dwbe TobogganState_Defeated
 
+; 44 big-endian player animation script pointers, same index as the handler table
 TobogganStateAnims:
-	dwbe Data_02_4989
+	dwbe TobogganAnim_Ride
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Anim_02_498e
-	dwbe Anim_02_49e4
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe 0
-	dwbe Anim_02_49fc
-	dwbe Anim_02_49e4
-	dwbe Anim_02_49e4
-	dwbe Data_02_5523
-	dwbe Anim_02_49ee
+	dwbe TobogganAnim_Jump
+	dwbe TobogganAnim_Fall
 	dwbe 0
 	dwbe 0
 	dwbe 0
@@ -1450,24 +1507,43 @@ TobogganStateAnims:
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Anim_02_5890
-	dwbe Anim_02_5894
+	dwbe 0
+	dwbe 0
+	dwbe 0
+	dwbe TobogganAnim_Defeated
+	dwbe TobogganAnim_Fall
+	dwbe TobogganAnim_Fall
+	dwbe PlayerAnim_InBarrel
+	dwbe TobogganAnim_Launched
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Anim_02_4a01
+	dwbe 0
+	dwbe 0
+	dwbe 0
+	dwbe 0
+	dwbe PlayerAnim_Swim
+	dwbe PlayerAnim_SwimTurn
+	dwbe 0
+	dwbe 0
+	dwbe 0
+	dwbe 0
+	dwbe 0
+	dwbe 0
+	dwbe TobogganAnim_SwapSpin
 
-Func_02_48e8:
-	call Func_02_497f
-	ld hl, wDF09
+; frame from slope, constant target X speed $32; states: Toboggan $00
+TobogganState_Ride:
+	call SetTobogganSprite
+	ld hl, wPlayerFacing
 	res 0, [hl]
 	ld hl, wDF00
 	ld b, $03
-	call Func_02_5ad7
-	ld a, [wDEB4]
+	call CheckStateTransitions
+	ld a, [wGfxPhase]
 	and a, a
 	ret nz
 	ld l, $15
@@ -1504,7 +1580,7 @@ Func_02_48e8:
 	ld b, $00
 	ld c, a
 	ld d, $00
-	ld hl, Data_02_4953
+	ld hl, UnusedTobogganSlopeSpeeds
 	ld e, $16
 	bit 5, a
 	jr z, .l4938
@@ -1513,13 +1589,13 @@ Func_02_48e8:
 	add hl, de
 	add hl, bc
 	ld a, [hl]
-	ld hl, wDF0E
+	ld hl, wPlayerTargetXVel
 	ld a, $32
 	ld [hl], a
 	ld l, $0f
 	ld a, $28
 	ld [hl], a
-	ld a, [wC5F3]
+	ld a, [wLevelEndTimer]
 	and a, a
 	ret z
 	ld l, $0e
@@ -1529,25 +1605,29 @@ Func_02_48e8:
 	ld [hl], a
 	ret
 
-Data_02_4953:
+UnusedTobogganSlopeSpeeds:
 	db $1e, $1e, $1e, $1e, $1c, $1c, $16, $13, $10, $10, $10, $26, $26, $26, $26, $23
 	db $23, $1c, $18, $15, $15, $15, $2f, $2f, $2f, $2f, $2b, $2b, $22, $1e, $1a, $1a
 	db $1a, $37, $37, $37, $37, $32, $32, $28, $23, $1e, $1e, $1e
 
-Func_02_497f:
+; wPlayerSprite = $77 + hKong
+SetTobogganSprite:
 	ld hl, wDF0B
 	ld a, [hFFAC]
 	add a, $77
 	ld [hl], a
 	ret
 
-Data_02_4989:
+; player animation script; states: Toboggan $00
+TobogganAnim_Ride:
 	db $17, $95
 
-Func_02_498b:
-	jp Func_02_497f
+; only refreshes the sprite; states: Toboggan $05
+TobogganState_Jump:
+	jp SetTobogganSprite
 
-Anim_02_498e:
+; player animation script; states: Toboggan $05
+TobogganAnim_Jump:
 	panim_yvel $bf
 	panim_xspeed $28
 	frame 8, 3
@@ -1563,17 +1643,18 @@ Anim_02_498e:
 	frame 8, 6
 	panim_state $80
 
-Func_02_49a2:
-	call Func_02_497f
+; air steering using TobogganAirSpeeds; also knockback/bounce; states: Toboggan $06, Toboggan $15, Toboggan $16
+TobogganState_Fall:
+	call SetTobogganSprite
 	ld d, $00
-	ld hl, Anim_02_49e0
+	ld hl, TobogganAirSpeedsRocketeer
 	ld a, [hFFA6]
 	cp a, $15
 	jr z, .l49b4
-	ld hl, Anim_02_49e1
+	ld hl, TobogganAirSpeeds
 .l49b4:
 	ld e, $01
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 4, a
 	jr z, .l49bf
 	ld e, $02
@@ -1584,10 +1665,10 @@ Func_02_49a2:
 .l49c5:
 	add hl, de
 	ld a, [hl]
-	ld hl, wDF0E
+	ld hl, wPlayerTargetXVel
 	ld [hl], a
 	ld l, $0a
-	ld a, [wDEB4]
+	ld a, [wGfxPhase]
 	and a, a
 	ret nz
 	ld a, [hl]
@@ -1603,38 +1684,45 @@ Func_02_49a2:
 	ld [hl], a
 	ret
 
-Anim_02_49e0:
+; level $15: back/neutral/forward = $1c,$23,$2b
+TobogganAirSpeedsRocketeer:
 	frame 7, 3
 
-Anim_02_49e1:
+; other levels: $23,$2b,$32 (overlaps the previous table)
+TobogganAirSpeeds:
 	frame 8, 6
 	frame 10, 6
 	frame 12, 5
 
-Anim_02_49e4:
+; player animation script; states: Toboggan $06, Toboggan $15, Toboggan $16
+TobogganAnim_Fall:
 	panim_xspeed $00
 	panim_sfx $0f, $80
 	panim_end
 	panim_sfx $0f, $80
 	panim_end
 
-Anim_02_49ee:
+; player animation script; states: Toboggan $18
+TobogganAnim_Launched:
 	panim_sfx $0f, $80
 	frame 8, 6
 	panim_end
 
-Func_02_49f3:
-	call Func_02_497f
-	ld hl, wDF09
+; sprite refresh, faces right; also used for swap spin; states: Toboggan $14, Toboggan $2b
+TobogganState_Defeated:
+	call SetTobogganSprite
+	ld hl, wPlayerFacing
 	res 0, [hl]
 	ret
 
-Anim_02_49fc:
+; player animation script; states: Toboggan $14
+TobogganAnim_Defeated:
 	panim_velocity $f3, $00
 	frame 8, 6
 	panim_end
 
-Anim_02_4a01:
+; player animation script; states: Toboggan $2b
+TobogganAnim_SwapSpin:
 	frame 8, 6
 	panim_yvel $00
 	panim_velocity $fb, $00
@@ -1642,107 +1730,110 @@ Anim_02_4a01:
 	frame 8, 6
 	panim_state $80
 
+; 47 big-endian handler pointers, index = wPlayerState & $7f; 0 = state does not exist
 KiddyStateHandlers:
-	dwbe Func_02_4da2
-	dwbe Func_02_4dde
-	dwbe Func_02_4e3e
-	dwbe Func_02_4ec0
-	dwbe Func_02_4f55
-	dwbe Func_02_4ac7
-	dwbe Func_02_4b1f
-	dwbe Func_02_50f7
-	dwbe Func_02_512e
-	dwbe Func_02_5151
-	dwbe Func_02_51bb
-	dwbe Func_02_51ed
-	dwbe Func_02_528f
-	dwbe Func_02_532c
-	dwbe Func_02_535e
-	dwbe Func_02_5377
-	dwbe Func_02_539f
-	dwbe Func_02_536d
-	dwbe Func_02_5456
-	dwbe Func_02_5492
-	dwbe Func_02_54a5
-	dwbe Func_02_54c5
-	dwbe Func_02_550b
-	dwbe Func_02_551d
-	dwbe Func_02_552f
-	dwbe Func_02_55b7
-	dwbe Func_02_55c6
-	dwbe Func_02_5632
-	dwbe Func_02_56f0
-	dwbe Func_02_5740
-	dwbe Func_02_574a
-	dwbe Func_02_5761
-	dwbe Func_02_57c0
-	dwbe Func_02_57aa
-	dwbe Func_02_5770
-	dwbe Func_02_57cb
-	dwbe Func_02_5893
+	dwbe KongState_Idle
+	dwbe PlayerState_Turn
+	dwbe KongState_Walk
+	dwbe KongState_Run
+	dwbe KongState_Attack
+	dwbe KiddySquitterState_Jump
+	dwbe KiddySquitterState_Fall
+	dwbe KongState_Land
+	dwbe PlayerState_Slide
+	dwbe KongState_HelicopterSpin
+	dwbe KongState_ClimbIdle
+	dwbe KongState_ClimbUp
+	dwbe KongState_ClimbDown
+	dwbe KongState_ClimbTurn
+	dwbe KongState_ClimbDismount
+	dwbe KongState_HangIdle
+	dwbe KongState_HangMove
+	dwbe KongState_ClimbEnterFromTop
+	dwbe KongState_Duck
+	dwbe KongState_StandUp
+	dwbe PlayerState_Defeated
+	dwbe PlayerState_Bounce
+	dwbe PlayerState_Knockback
+	dwbe PlayerState_InBarrel
+	dwbe PlayerState_Launched
+	dwbe KongState_PickUp
+	dwbe KongState_CarryIdle
+	dwbe KongState_CarryWalk
+	dwbe KongState_CarryJump
+	dwbe KongState_CarryFall
+	dwbe KongState_Throw
+	dwbe KongState_PutDown
+	dwbe KongState_SnapToObject
+	dwbe KongState_CarrySlide
+	dwbe KongState_CarryLand
+	dwbe PlayerState_Swim
+	dwbe PlayerState_SwimTurn
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Func_02_589c
-	dwbe Func_02_58c8
-	dwbe Func_02_58ec
-	dwbe Func_02_589c
+	dwbe PlayerState_DoNothing
+	dwbe KongState_WallCling
+	dwbe KongState_Updraft
+	dwbe PlayerState_DoNothing
 
+; 47 big-endian player animation script pointers, same index as the handler table
 KiddyStateAnims:
-	dwbe Anim_02_4b56
-	dwbe Anim_02_4b6a
-	dwbe Anim_02_4b7b
-	dwbe Anim_02_4b74
-	dwbe Anim_02_4b96
-	dwbe Anim_02_4c93
-	dwbe Anim_02_4cab
-	dwbe Anim_02_4cb4
-	dwbe Anim_02_4cbd
-	dwbe Anim_02_51b1
-	dwbe Anim_02_4bad
-	dwbe Anim_02_4bb6
-	dwbe Anim_02_4bb6
-	dwbe Anim_02_4bbd
-	dwbe Anim_02_4cda
-	dwbe Anim_02_4c8b
-	dwbe Anim_02_4c8f
-	dwbe Anim_02_4cd3
-	dwbe Anim_02_4b82
-	dwbe Anim_02_4b8d
-	dwbe Anim_02_4bf5
-	dwbe Anim_02_4bc9
-	dwbe Anim_02_4cc6
-	dwbe Data_02_5523
-	dwbe Anim_02_4bd8
-	dwbe Anim_02_4c1d
-	dwbe Anim_02_4c29
-	dwbe Anim_02_4c30
-	dwbe Anim_02_4c37
-	dwbe Anim_02_4c45
-	dwbe Anim_02_4c4d
-	dwbe Anim_02_4c62
-	dwbe Anim_02_4beb
-	dwbe Anim_02_4c77
-	dwbe Anim_02_4c6e
-	dwbe Anim_02_4c80
-	dwbe Anim_02_4c83
+	dwbe KiddyAnim_Idle
+	dwbe KiddyAnim_Turn
+	dwbe KiddyAnim_Walk
+	dwbe KiddyAnim_Run
+	dwbe KiddyAnim_Roll
+	dwbe KiddyAnim_Jump
+	dwbe KiddyAnim_Fall
+	dwbe KiddyAnim_Land
+	dwbe KiddyAnim_Slide
+	dwbe KongAnim_HelicopterSpin
+	dwbe KiddyAnim_ClimbIdle
+	dwbe KiddyAnim_ClimbUpDown
+	dwbe KiddyAnim_ClimbUpDown
+	dwbe KiddyAnim_ClimbTurn
+	dwbe KiddyAnim_ClimbDismount
+	dwbe KiddyAnim_HangIdle
+	dwbe KiddyAnim_HangMove
+	dwbe KiddyAnim_ClimbEnterFromTop
+	dwbe KiddyAnim_Duck
+	dwbe KiddyAnim_StandUp
+	dwbe KiddyAnim_Defeated
+	dwbe KiddyAnim_Bounce
+	dwbe KiddyAnim_Knockback
+	dwbe PlayerAnim_InBarrel
+	dwbe KiddyAnim_Launched
+	dwbe KiddyAnim_PickUp
+	dwbe KiddyAnim_CarryIdle
+	dwbe KiddyAnim_CarryWalk
+	dwbe KiddyAnim_CarryJump
+	dwbe KiddyAnim_CarryFall
+	dwbe KiddyAnim_Throw
+	dwbe KiddyAnim_PutDown
+	dwbe KiddyAnim_SnapToObject
+	dwbe KiddyAnim_CarrySlide
+	dwbe KiddyAnim_CarryLand
+	dwbe KiddyAnim_Swim
+	dwbe KiddyAnim_SwimTurn
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Anim_02_589d
-	dwbe Anim_02_58e1
-	dwbe Jump_02_5964
-	dwbe Anim_02_58ae
+	dwbe KongAnim_SwapSpin
+	dwbe KiddyAnim_WallCling
+	dwbe KiddyAnim_Updraft
+	dwbe KongAnim_TagInSpin
 
-Func_02_4ac7:
+; no B action in the air; states: Kiddy $05, Squitter $05
+KiddySquitterState_Jump:
 	ld b, $86
-	ld hl, wDF15
+	ld hl, wPlayerContact
 	bit 0, [hl]
 	jr z, .l4add
 	dec l
@@ -1756,10 +1847,10 @@ Func_02_4ac7:
 	ret
 .l4add:
 	ld l, $13
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 5, a
 	jr z, .l4afa
-	call Func_02_5acb
+	call CancelKickback
 	ld l, $09
 	ld a, [hl]
 	inc a
@@ -1772,7 +1863,7 @@ Func_02_4ac7:
 	res 4, [hl]
 	jr .l4b1a
 .l4afa:
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	ld l, $14
 	bit 2, [hl]
 	ld l, $13
@@ -1781,12 +1872,12 @@ Func_02_4ac7:
 	cp a, $12
 	jr nz, .l4b10
 	ld a, $28
-	jp Func_00_0bf9
+	jp SetPlayerForwardSpeed
 .l4b10:
 	bit 4, a
 	jr z, .l4b1a
 	ld a, $23
-	call Func_00_0bf9
+	call SetPlayerForwardSpeed
 	ret
 .l4b1a:
 	ld l, $0e
@@ -1794,9 +1885,10 @@ Func_02_4ac7:
 	ld [hl], a
 	ret
 
-Func_02_4b1f:
-	ld hl, wDF09
-	ld a, [wDEA4]
+; states: Kiddy $06, Squitter $06
+KiddySquitterState_Fall:
+	ld hl, wPlayerFacing
+	ld a, [wForwardInput]
 	bit 5, a
 	jr z, Jump_02_4b45
 	ld a, [hl]
@@ -1811,30 +1903,32 @@ Func_02_4b1f:
 	ret
 
 Unused_02_4b37:
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	and a, $12
 	cp a, $12
 	jr nz, Jump_02_4b45
 	ld a, $2d
-	jp Func_00_0bf9
+	jp SetPlayerForwardSpeed
 
 Jump_02_4b45:
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 4, a
 	jr z, .l4b51
 	ld a, $1e
-	jp Func_00_0bf9
+	jp SetPlayerForwardSpeed
 .l4b51:
 	ld l, $0e
 	xor a, a
 	ld [hl], a
 	ret
 
-Anim_02_4b56:
+; player animation script; states: Kiddy $00
+KiddyAnim_Idle:
 	panim_velocity $00, $00
 	panim_sprite $5b
 
-Anim_02_4b5b:
+; loop point inside KiddyAnim_Idle
+KiddyAnim_Idle_Loop:
 	frame 0, 6
 	frame 1, 6
 	frame 2, 6
@@ -1847,9 +1941,10 @@ Anim_02_4b5b:
 	frame 3, 6
 	frame 2, 6
 	frame 1, 6
-	panim_jump Anim_02_4b5b
+	panim_jump KiddyAnim_Idle_Loop
 
-Anim_02_4b6a:
+; player animation script; states: Kiddy $01
+KiddyAnim_Turn:
 	panim_velocity $00, $00
 	panim_sprite $58
 	frame 0, 3
@@ -1857,41 +1952,48 @@ Anim_02_4b6a:
 	frame 0, 3
 	panim_state $80
 
-Anim_02_4b74:
+; player animation script; states: Kiddy $03
+KiddyAnim_Run:
 	panim_velocity $23, $00
 	panim_sprite $59
 	frame 0, 3
 	panim_end
 
-Anim_02_4b7b:
+; player animation script; states: Kiddy $02
+KiddyAnim_Walk:
 	panim_velocity $19, $00
 	panim_sprite $47
 	frame 0, 3
 	panim_end
 
-Anim_02_4b82:
+; player animation script; states: Kiddy $12
+KiddyAnim_Duck:
 	panim_sprite $48
 	panim_velocity $00, $00
 	frame 0, 3
 	frame 1, 3
 
-Anim_02_4b89:
+; loop point inside KiddyAnim_Duck
+KiddyAnim_Duck_Loop:
 	frame 2, 3
-	panim_jump Anim_02_4b89
+	panim_jump KiddyAnim_Duck_Loop
 
-Anim_02_4b8d:
+; player animation script; states: Kiddy $13
+KiddyAnim_StandUp:
 	panim_sprite $48
 	panim_velocity $00, $00
 	frame 1, 3
 	frame 0, 3
 	panim_state $80
 
-Anim_02_4b96:
+; player animation script; states: Kiddy $04
+KiddyAnim_Roll:
 	panim_sprite $4b
 	frame 1, 3
 	frame 2, 3
 
-Anim_02_4b9a:
+; loop point inside KiddyAnim_Roll
+KiddyAnim_Roll_Loop:
 	frame 3, 3
 	frame 4, 3
 	frame 5, 3
@@ -1900,27 +2002,31 @@ Anim_02_4b9a:
 	frame 8, 3
 	frame 9, 3
 	frame 10, 3
-	panim_jumpif $00, Anim_02_4b9a
+	panim_jumpif $00, KiddyAnim_Roll_Loop
 	panim_velocity $00, $00
 	frame 11, 3
 	frame 12, 6
 	panim_state $80
 
-Anim_02_4bad:
+; player animation script; states: Kiddy $0a
+KiddyAnim_ClimbIdle:
 	panim_sprite $49
 	panim_velocity $00, $ba
 
-Anim_02_4bb2:
+; loop point inside KiddyAnim_ClimbIdle
+KiddyAnim_ClimbIdle_Loop:
 	frame 0, 3
-	panim_jump Anim_02_4bb2
+	panim_jump KiddyAnim_ClimbIdle_Loop
 
-Anim_02_4bb6:
+; player animation script; states: Kiddy $0b, Kiddy $0c
+KiddyAnim_ClimbUpDown:
 	panim_sprite $49
 	panim_velocity $00, $ba
 	frame 0, 3
 	panim_end
 
-Anim_02_4bbd:
+; player animation script; states: Kiddy $0d
+KiddyAnim_ClimbTurn:
 	panim_velocity $00, $ba
 	panim_sprite $4a
 	frame 0, 3
@@ -1930,10 +2036,12 @@ Anim_02_4bbd:
 	frame 0, 3
 	panim_state $8a
 
-Anim_02_4bc9:
+; player animation script; states: Kiddy $15
+KiddyAnim_Bounce:
 	panim_sprite $4b
 
-Anim_02_4bcb:
+; loop point inside KiddyAnim_Bounce
+KiddyAnim_Bounce_Loop:
 	frame 1, 3
 	frame 2, 3
 	frame 3, 3
@@ -1943,12 +2051,14 @@ Anim_02_4bcb:
 	frame 6, 3
 	frame 7, 3
 	frame 8, 3
-	panim_jump Anim_02_4bcb
+	panim_jump KiddyAnim_Bounce_Loop
 
-Anim_02_4bd8:
+; player animation script; states: Kiddy $18
+KiddyAnim_Launched:
 	panim_sprite $4b
 
-Anim_02_4bda:
+; loop point inside KiddyAnim_Launched
+KiddyAnim_Launched_Loop:
 	frame 1, 3
 	frame 2, 3
 	frame 3, 3
@@ -1959,9 +2069,10 @@ Anim_02_4bda:
 	frame 7, 3
 	panim_sfx $0f, $87
 	frame 8, 3
-	panim_jump Anim_02_4bda
+	panim_jump KiddyAnim_Launched_Loop
 
-Anim_02_4beb:
+; player animation script; states: Kiddy $20
+KiddyAnim_SnapToObject:
 	panim_velocity $00, $ba
 	panim_sprite $4c
 	frame 1, 3
@@ -1970,7 +2081,8 @@ Anim_02_4beb:
 	frame 4, 3
 	panim_end
 
-Anim_02_4bf5:
+; player animation script; states: Kiddy $14
+KiddyAnim_Defeated:
 	panim_sprite $51
 	frame 0, 6
 	panim_xspeed $00
@@ -1980,9 +2092,10 @@ Anim_02_4bf5:
 	frame 2, 3
 	frame 3, 3
 
-Anim_02_4bff:
+; loop point inside KiddyAnim_Defeated
+KiddyAnim_Defeated_Loop:
 	frame 4, 3
-	panim_jumpif $00, Anim_02_4bff
+	panim_jumpif $00, KiddyAnim_Defeated_Loop
 	panim_xvel $00
 	frame 5, 6
 	frame 6, 6
@@ -2001,15 +2114,17 @@ Anim_02_4c11:
 	frame 15, 6
 	panim_setloop $0c
 
-Anim_02_4c15:
+; loop point inside KiddyAnim_Defeated
+KiddyAnim_Defeated_Loop2:
 	frame 16, 3
 	frame 17, 3
 	frame 18, 3
 	frame 19, 3
-	panim_loop Anim_02_4c15
+	panim_loop KiddyAnim_Defeated_Loop2
 	panim_stop
 
-Anim_02_4c1d:
+; player animation script; states: Kiddy $19
+KiddyAnim_PickUp:
 	panim_velocity $00, $00
 	panim_sprite $4d
 	frame 0, 3
@@ -2019,19 +2134,22 @@ Anim_02_4c1d:
 	frame 4, 3
 	panim_state $9a
 
-Anim_02_4c29:
+; player animation script; states: Kiddy $1a
+KiddyAnim_CarryIdle:
 	panim_sprite $4e
 	panim_velocity $00, $00
 	frame 0, 6
 	panim_end
 
-Anim_02_4c30:
+; player animation script; states: Kiddy $1b
+KiddyAnim_CarryWalk:
 	panim_velocity $1e, $00
 	panim_sprite $4e
 	frame 0, 3
 	panim_end
 
-Anim_02_4c37:
+; player animation script; states: Kiddy $1c
+KiddyAnim_CarryJump:
 	panim_sprite $4e
 	panim_xspeed $00
 	panim_wait $03
@@ -2040,13 +2158,15 @@ Anim_02_4c37:
 	panim_sfx $05, $9d
 	panim_end
 
-Anim_02_4c45:
+; player animation script; states: Kiddy $1d
+KiddyAnim_CarryFall:
 	panim_sprite $4e
 	panim_xspeed $00
 	panim_sfx $0f, $9a
 	panim_end
 
-Anim_02_4c4d:
+; player animation script; states: Kiddy $1e
+KiddyAnim_Throw:
 	panim_velocity $00, $ba
 	panim_sprite $4f
 	frame 0, 3
@@ -2063,7 +2183,8 @@ Anim_02_4c4d:
 	frame 10, 3
 	panim_state $80
 
-Anim_02_4c62:
+; player animation script; states: Kiddy $1f
+KiddyAnim_PutDown:
 	panim_velocity $00, $00
 	panim_sprite $4d
 	frame 4, 3
@@ -2073,7 +2194,8 @@ Anim_02_4c62:
 	frame 0, 3
 	panim_state $80
 
-Anim_02_4c6e:
+; player animation script; states: Kiddy $22
+KiddyAnim_CarryLand:
 	panim_sprite $4e
 	panim_xspeed $00
 	frame 0, 3
@@ -2081,19 +2203,23 @@ Anim_02_4c6e:
 	frame 2, 3
 	panim_state $9a
 
-Anim_02_4c77:
+; player animation script; states: Kiddy $21
+KiddyAnim_CarrySlide:
 	panim_sprite $4e
 
-Anim_02_4c79:
+; loop point inside KiddyAnim_CarrySlide
+KiddyAnim_CarrySlide_Loop:
 	frame 5, 3
 	panim_velocity $00, $00
-	panim_jump Anim_02_4c79
+	panim_jump KiddyAnim_CarrySlide_Loop
 
-Anim_02_4c80:
+; player animation script; states: Kiddy $23
+KiddyAnim_Swim:
 	panim_sprite $52
 	panim_end
 
-Anim_02_4c83:
+; player animation script; states: Kiddy $24
+KiddyAnim_SwimTurn:
 	panim_sprite $57
 	frame 0, 3
 	frame 1, 3
@@ -2101,17 +2227,20 @@ Anim_02_4c83:
 	frame 0, 3
 	panim_state $a3
 
-Anim_02_4c8b:
+; player animation script; states: Kiddy $0f
+KiddyAnim_HangIdle:
 	panim_sprite $5c
 	frame 7, 3
 	panim_end
 
-Anim_02_4c8f:
+; player animation script; states: Kiddy $10
+KiddyAnim_HangMove:
 	panim_sprite $5c
 	frame 0, 3
 	panim_end
 
-Anim_02_4c93:
+; player animation script; states: Kiddy $05
+KiddyAnim_Jump:
 	panim_sprite $60
 	panim_xspeed $14
 	frame 0, 3
@@ -2130,14 +2259,16 @@ Anim_02_4c93:
 	frame 8, 6
 	panim_state $86
 
-Anim_02_4cab:
+; player animation script; states: Kiddy $06
+KiddyAnim_Fall:
 	panim_sprite $60
 	panim_xspeed $00
 	panim_sfx $0f, $87
 	frame 9, 3
 	panim_end
 
-Anim_02_4cb4:
+; player animation script; states: Kiddy $07
+KiddyAnim_Land:
 	panim_sprite $60
 	frame 8, 3
 	frame 9, 3
@@ -2145,15 +2276,18 @@ Anim_02_4cb4:
 	panim_xtarget $00
 	panim_state $80
 
-Anim_02_4cbd:
+; player animation script; states: Kiddy $08
+KiddyAnim_Slide:
 	panim_sprite $60
 
-Anim_02_4cbf:
+; loop point inside KiddyAnim_Slide
+KiddyAnim_Slide_Loop:
 	frame 7, 3
 	panim_velocity $00, $00
-	panim_jump Anim_02_4cbf
+	panim_jump KiddyAnim_Slide_Loop
 
-Anim_02_4cc6:
+; player animation script; states: Kiddy $16
+KiddyAnim_Knockback:
 	panim_sprite $60
 	panim_xspeed $00
 	panim_sfx $0f, $87
@@ -2162,14 +2296,16 @@ Anim_02_4cc6:
 	panim_velocity $00, $00
 	panim_end
 
-Anim_02_4cd3:
+; player animation script; states: Kiddy $11
+KiddyAnim_ClimbEnterFromTop:
 	panim_sprite $60
 	panim_xspeed $00
 	frame 6, 3
 	frame 7, 3
 	panim_end
 
-Anim_02_4cda:
+; player animation script; states: Kiddy $0e
+KiddyAnim_ClimbDismount:
 	panim_sprite $60
 	panim_velocity $28, $ba
 	frame 0, 3
@@ -2179,107 +2315,110 @@ Anim_02_4cda:
 	frame 8, 3
 	panim_state $86
 
+; 47 big-endian handler pointers, index = wPlayerState & $7f; 0 = state does not exist
 DixieStateHandlers:
-	dwbe Func_02_4da2
-	dwbe Func_02_4dde
-	dwbe Func_02_4e3e
-	dwbe Func_02_4ec0
-	dwbe Func_02_4f55
-	dwbe Func_02_503a
-	dwbe Func_02_50b6
-	dwbe Func_02_50f7
-	dwbe Func_02_512e
-	dwbe Func_02_5151
-	dwbe Func_02_51bb
-	dwbe Func_02_51ed
-	dwbe Func_02_528f
-	dwbe Func_02_532c
-	dwbe Func_02_535e
-	dwbe Func_02_5377
-	dwbe Func_02_539f
-	dwbe Func_02_536d
-	dwbe Func_02_5456
-	dwbe Func_02_5492
-	dwbe Func_02_54a5
-	dwbe Func_02_54c5
-	dwbe Func_02_550b
-	dwbe Func_02_551d
-	dwbe Func_02_552f
-	dwbe Func_02_55b7
-	dwbe Func_02_55c6
-	dwbe Func_02_5632
-	dwbe Func_02_56f0
-	dwbe Func_02_5740
-	dwbe Func_02_574a
-	dwbe Func_02_5761
-	dwbe Func_02_57c0
-	dwbe Func_02_57aa
-	dwbe Func_02_5770
-	dwbe Func_02_57cb
-	dwbe Func_02_5893
+	dwbe KongState_Idle
+	dwbe PlayerState_Turn
+	dwbe KongState_Walk
+	dwbe KongState_Run
+	dwbe KongState_Attack
+	dwbe DixieEllieState_Jump
+	dwbe DixieEllieState_Fall
+	dwbe KongState_Land
+	dwbe PlayerState_Slide
+	dwbe KongState_HelicopterSpin
+	dwbe KongState_ClimbIdle
+	dwbe KongState_ClimbUp
+	dwbe KongState_ClimbDown
+	dwbe KongState_ClimbTurn
+	dwbe KongState_ClimbDismount
+	dwbe KongState_HangIdle
+	dwbe KongState_HangMove
+	dwbe KongState_ClimbEnterFromTop
+	dwbe KongState_Duck
+	dwbe KongState_StandUp
+	dwbe PlayerState_Defeated
+	dwbe PlayerState_Bounce
+	dwbe PlayerState_Knockback
+	dwbe PlayerState_InBarrel
+	dwbe PlayerState_Launched
+	dwbe KongState_PickUp
+	dwbe KongState_CarryIdle
+	dwbe KongState_CarryWalk
+	dwbe KongState_CarryJump
+	dwbe KongState_CarryFall
+	dwbe KongState_Throw
+	dwbe KongState_PutDown
+	dwbe KongState_SnapToObject
+	dwbe KongState_CarrySlide
+	dwbe KongState_CarryLand
+	dwbe PlayerState_Swim
+	dwbe PlayerState_SwimTurn
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Func_02_589c
-	dwbe Func_02_58c8
-	dwbe Func_02_58ec
-	dwbe Func_02_589c
+	dwbe PlayerState_DoNothing
+	dwbe KongState_WallCling
+	dwbe KongState_Updraft
+	dwbe PlayerState_DoNothing
 
+; 47 big-endian player animation script pointers, same index as the handler table
 DixieStateAnims:
-	dwbe Anim_02_4dc8
-	dwbe Anim_02_4e37
-	dwbe Anim_02_4eb9
-	dwbe Anim_02_4f4e
-	dwbe Anim_02_5009
-	dwbe Anim_02_509d
-	dwbe Anim_02_50e9
-	dwbe Anim_02_5127
-	dwbe Anim_02_5148
-	dwbe Anim_02_51b1
-	dwbe Anim_02_51e6
-	dwbe Anim_02_5288
-	dwbe Anim_02_5288
-	dwbe Anim_02_5352
-	dwbe Anim_02_535f
-	dwbe Anim_02_5396
-	dwbe Anim_02_544f
-	dwbe Anim_02_536e
-	dwbe Anim_02_5489
-	dwbe Anim_02_549c
-	dwbe Anim_02_54a6
-	dwbe Anim_02_54fc
-	dwbe Anim_02_550c
-	dwbe Data_02_5523
-	dwbe Anim_02_55a4
-	dwbe Anim_02_55b8
-	dwbe Anim_02_5622
-	dwbe Anim_02_56e9
-	dwbe Anim_02_5732
-	dwbe Anim_02_5742
-	dwbe Anim_02_574b
-	dwbe Anim_02_5762
-	dwbe Anim_02_57c1
-	dwbe Anim_02_57b7
-	dwbe Anim_02_57a1
-	dwbe Anim_02_5890
-	dwbe Anim_02_5894
+	dwbe DixieAnim_Idle
+	dwbe DixieAnim_Turn
+	dwbe DixieAnim_Walk
+	dwbe DixieAnim_Run
+	dwbe DixieAnim_PonytailSpin
+	dwbe DixieAnim_Jump
+	dwbe DixieAnim_Fall
+	dwbe DixieAnim_Land
+	dwbe DixieAnim_Slide
+	dwbe KongAnim_HelicopterSpin
+	dwbe DixieAnim_ClimbIdle
+	dwbe DixieAnim_ClimbUpDown
+	dwbe DixieAnim_ClimbUpDown
+	dwbe DixieAnim_ClimbTurn
+	dwbe DixieAnim_ClimbDismount
+	dwbe DixieAnim_HangIdle
+	dwbe DixieAnim_HangMove
+	dwbe DixieAnim_ClimbEnterFromTop
+	dwbe DixieAnim_Duck
+	dwbe DixieAnim_StandUp
+	dwbe DixieAnim_Defeated
+	dwbe DixieAnim_Bounce
+	dwbe DixieAnim_Knockback
+	dwbe PlayerAnim_InBarrel
+	dwbe DixieAnim_Launched
+	dwbe DixieAnim_PickUp
+	dwbe DixieAnim_CarryIdle
+	dwbe DixieAnim_CarryWalk
+	dwbe DixieAnim_CarryJump
+	dwbe DixieAnim_CarryFall
+	dwbe DixieAnim_Throw
+	dwbe DixieAnim_PutDown
+	dwbe DixieAnim_SnapToObject
+	dwbe DixieAnim_CarrySlide
+	dwbe DixieAnim_CarryLand
+	dwbe PlayerAnim_Swim
+	dwbe PlayerAnim_SwimTurn
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
 	dwbe 0
-	dwbe Anim_02_589d
-	dwbe Anim_02_58d6
-	dwbe Unused_02_595a
-	dwbe Anim_02_58ae
+	dwbe KongAnim_SwapSpin
+	dwbe DixieAnim_WallCling
+	dwbe DixieAnim_Updraft
+	dwbe KongAnim_TagInSpin
 
-Func_02_4da2:
-	call Func_02_59dd
-	ld hl, wDF15
+; states: Kiddy $00, Dixie $00
+KongState_Idle:
+	call TryPickUpObject
+	ld hl, wPlayerContact
 	bit 4, [hl]
 	jr nz, .l4db8
 	ld l, $1a
@@ -2291,19 +2430,21 @@ Func_02_4da2:
 .l4db8:
 	ld b, $0a
 .l4dba:
-	call Func_02_5ad7
+	call CheckStateTransitions
 	ld l, $13
 	ld a, [hl]
 	cp a, $84
 	ret nz
 	ld a, $0f
-	jp Func_00_0bf9
+	jp SetPlayerForwardSpeed
 
-Anim_02_4dc8:
+; player animation script; states: Dixie $00
+DixieAnim_Idle:
 	panim_velocity $00, $00
 	panim_sprite $24
 
-Anim_02_4dcd:
+; loop point inside DixieAnim_Idle
+DixieAnim_Idle_Loop:
 	frame 0, 6
 	frame 1, 6
 	frame 2, 6
@@ -2314,14 +2455,16 @@ Anim_02_4dcd:
 	frame 1, 6
 	panim_setloop $0a
 
-Anim_02_4dd7:
+; loop point inside DixieAnim_Idle
+DixieAnim_Idle_Loop2:
 	frame 0, 6
-	panim_loop Anim_02_4dd7
-	panim_jump Anim_02_4dcd
+	panim_loop DixieAnim_Idle_Loop2
+	panim_jump DixieAnim_Idle_Loop
 
-Func_02_4dde:
+; flips facing, then sets walk/run target speed $19/$23; states: Kiddy $01, Dixie $01, Ellie $01, Squitter $01
+PlayerState_Turn:
 	ld b, $07
-	call Func_02_5ad7
+	call CheckStateTransitions
 	ld l, $29
 	res 4, [hl]
 	ld l, $15
@@ -2379,16 +2522,18 @@ Func_02_4dde:
 	res 1, [hl]
 	ret
 
-Anim_02_4e37:
+; player animation script; states: Dixie $01
+DixieAnim_Turn:
 	panim_sprite $27
 	frame 1, 3
 	panim_flip
 	frame 1, 3
 	panim_state $80
 
-Func_02_4e3e:
-	call Func_02_59dd
-	ld hl, wDF1A
+; target speed $19; animation rate from X speed; states: Kiddy $02, Dixie $02
+KongState_Walk:
+	call TryPickUpObject
+	ld hl, wPlayerFlags
 	bit 1, [hl]
 	jr z, .l4e4e
 	ld l, $13
@@ -2397,16 +2542,16 @@ Func_02_4e3e:
 	ret
 .l4e4e:
 	ld b, $8f
-	call Func_02_5ad7
+	call CheckStateTransitions
 	ld c, $00
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	and a, $12
 	cp a, $10
 	jr nz, .l4e60
 	ld c, $19
 .l4e60:
 	ld a, c
-	call Func_00_0bf9
+	call SetPlayerForwardSpeed
 	and a, a
 	jr nz, .l4e80
 	ld l, $0a
@@ -2448,7 +2593,7 @@ Func_02_4e3e:
 	jr c, .l4eae
 	xor a, a
 	ld [hl], a
-	ld a, [wDEB4]
+	ld a, [wGfxPhase]
 	and a, a
 	jr nz, .l4eae
 	ld l, $0a
@@ -2463,17 +2608,19 @@ Func_02_4e3e:
 	cp a, $84
 	ret nz
 	ld a, $23
-	jp Func_00_0bf9
+	jp SetPlayerForwardSpeed
 
-Anim_02_4eb9:
+; player animation script; states: Dixie $02
+DixieAnim_Walk:
 	panim_velocity $19, $00
 	panim_sprite $22
 	frame 0, 3
 	panim_end
 
-Func_02_4ec0:
-	call Func_02_59dd
-	ld hl, wDF1A
+; target speed $23; animation rate from X speed; states: Kiddy $03, Dixie $03
+KongState_Run:
+	call TryPickUpObject
+	ld hl, wPlayerFlags
 	bit 1, [hl]
 	jr z, .l4ed0
 	ld l, $13
@@ -2482,16 +2629,16 @@ Func_02_4ec0:
 	ret
 .l4ed0:
 	ld b, $af
-	call Func_02_5ad7
+	call CheckStateTransitions
 	ld c, $00
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	and a, $12
 	cp a, $12
 	jr nz, .l4ee2
 	ld c, $23
 .l4ee2:
 	ld a, c
-	call Func_00_0bf9
+	call SetPlayerForwardSpeed
 	and a, a
 	jr nz, .l4f02
 	ld l, $0a
@@ -2533,7 +2680,7 @@ Func_02_4ec0:
 	jr c, .l4f30
 	xor a, a
 	ld [hl], a
-	ld a, [wDEB4]
+	ld a, [wGfxPhase]
 	and a, a
 	jr nz, .l4f30
 	ld l, $0a
@@ -2548,7 +2695,7 @@ Func_02_4ec0:
 	cp a, $84
 	jr nz, .l4f3c
 	ld a, $23
-	call Func_00_0bf9
+	call SetPlayerForwardSpeed
 .l4f3c:
 	ld a, [hl]
 	cp a, $80
@@ -2563,13 +2710,15 @@ Func_02_4ec0:
 	ld [hl], a
 	ret
 
-Anim_02_4f4e:
+; player animation script; states: Dixie $03
+DixieAnim_Run:
 	panim_velocity $23, $00
 	panim_sprite $23
 	frame 0, 3
 	panim_end
 
-Func_02_4f55:
+; Kiddy roll / Dixie ponytail spin; may leave a ledge for $14 (Kiddy) or $05 (Dixie) frames; enemy hit with B held repeats and adds $0a speed up to $32; states: Kiddy $04, Dixie $04
+KongState_Attack:
 	ld hl, wDF00
 	ld d, $14
 	ld a, [hl]
@@ -2626,8 +2775,8 @@ Func_02_4f55:
 	and a, a
 	jr nz, .l4fd0
 	ld a, $1a
-	ld [wDF57], a
-	ld a, [wDEA4]
+	ld [wSfxRequest2], a
+	ld a, [wForwardInput]
 	bit 1, a
 	jr z, .l4fd0
 	ld l, $13
@@ -2658,7 +2807,7 @@ Func_02_4f55:
 	and a, $1f
 	cp a, $01
 	jr z, .l4fee
-	ld a, [wDEA5]
+	ld a, [wForwardInputPressed]
 	bit 0, a
 	jr z, .l4fee
 	ld l, $13
@@ -2671,7 +2820,7 @@ Func_02_4f55:
 	ld [hl], a
 	ret
 .l4fee:
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 5, a
 	ret z
 	ld l, $09
@@ -2691,7 +2840,8 @@ Func_02_4f55:
 	res 1, [hl]
 	ret
 
-Anim_02_5009:
+; player animation script; states: Dixie $04
+DixieAnim_PonytailSpin:
 	panim_sprite $2a
 	frame 1, 3
 	frame 2, 3
@@ -2701,7 +2851,7 @@ Anim_02_5009:
 	frame 7, 3
 	frame 8, 3
 	frame 9, 3
-	panim_jumpif $00, Anim_02_5022
+	panim_jumpif $00, DixieAnim_PonytailSpin_Loop
 	frame 10, 3
 	frame 11, 3
 	panim_velocity $00, $00
@@ -2711,14 +2861,15 @@ Anim_02_5009:
 	frame 15, 3
 	panim_state $80
 
-Anim_02_5022:
+; loop point inside DixieAnim_PonytailSpin
+DixieAnim_PonytailSpin_Loop:
 	panim_sprite $25
 	frame 0, 3
 	frame 2, 3
 	frame 3, 3
 	frame 4, 3
 	frame 5, 3
-	panim_jumpif $00, Anim_02_5022
+	panim_jumpif $00, DixieAnim_PonytailSpin_Loop
 	panim_sprite $2a
 	frame 10, 3
 	frame 11, 3
@@ -2729,8 +2880,9 @@ Anim_02_5022:
 	frame 15, 3
 	panim_state $80
 
-Func_02_503a:
-	ld hl, wDF15
+; B in the air -> state 9 (helicopter spin / water spray); states: Dixie $05, Ellie $05
+DixieEllieState_Jump:
+	ld hl, wPlayerContact
 	bit 0, [hl]
 	jr z, .l5050
 	dec l
@@ -2745,7 +2897,7 @@ Func_02_503a:
 	ret
 .l5050:
 	ld l, $13
-	ld a, [wDEA5]
+	ld a, [wForwardInputPressed]
 	bit 1, a
 	jr z, .l5061
 	ld a, $89
@@ -2755,10 +2907,10 @@ Func_02_503a:
 	ld [hl], a
 	ret
 .l5061:
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 5, a
 	jr z, .l5078
-	call Func_02_5acb
+	call CancelKickback
 	ld l, $09
 	ld a, [hl]
 	inc a
@@ -2769,7 +2921,7 @@ Func_02_503a:
 	ld [hl], a
 	jr .l5098
 .l5078:
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	ld l, $14
 	bit 2, [hl]
 	ld l, $13
@@ -2778,12 +2930,12 @@ Func_02_503a:
 	cp a, $12
 	jr nz, .l508e
 	ld a, $28
-	jp Func_00_0bf9
+	jp SetPlayerForwardSpeed
 .l508e:
 	bit 4, a
 	jr z, .l5098
 	ld a, $23
-	call Func_00_0bf9
+	call SetPlayerForwardSpeed
 	ret
 .l5098:
 	ld l, $0e
@@ -2791,7 +2943,8 @@ Func_02_503a:
 	ld [hl], a
 	ret
 
-Anim_02_509d:
+; player animation script; states: Dixie $05
+DixieAnim_Jump:
 	panim_sprite $26
 	panim_xspeed $14
 	frame 2, 3
@@ -2811,9 +2964,10 @@ Anim_02_509d:
 	frame 10, 6
 	panim_state $86
 
-Func_02_50b6:
-	ld hl, wDF09
-	ld a, [wDEA4]
+; states: Dixie $06, Ellie $06
+DixieEllieState_Fall:
+	ld hl, wPlayerFacing
+	ld a, [wForwardInput]
 	bit 5, a
 	jr z, Jump_02_50d8
 	ld a, [hl]
@@ -2826,52 +2980,56 @@ Func_02_50b6:
 	ret
 
 Unused_02_50ca:
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	and a, $12
 	cp a, $12
 	jr nz, Jump_02_50d8
 	ld a, $28
-	jp Func_00_0bf9
+	jp SetPlayerForwardSpeed
 
 Jump_02_50d8:
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 4, a
 	jr z, .l50e4
 	ld a, $23
-	jp Func_00_0bf9
+	jp SetPlayerForwardSpeed
 .l50e4:
 	ld l, $0e
 	xor a, a
 	ld [hl], a
 	ret
 
-Anim_02_50e9:
+; player animation script; states: Dixie $06
+DixieAnim_Fall:
 	panim_sprite $26
 	panim_xspeed $00
 	panim_sfx $0f, $87
 
-Anim_02_50f0:
+; loop point inside DixieAnim_Fall
+DixieAnim_Fall_Loop:
 	frame 9, 3
 	frame 10, 3
 	frame 11, 3
 	frame 10, 3
-	panim_jump Anim_02_50f0
+	panim_jump DixieAnim_Fall_Loop
 
-Func_02_50f7:
+; states: Kiddy $07, Dixie $07
+KongState_Land:
 	ld hl, wDF10
-	call Func_02_5112
+	call ClampSpeedKong
 	ld l, $0e
-	call Func_02_5112
+	call ClampSpeedKong
 	ld l, $15
 	bit 0, [hl]
 	jr z, .l510d
 	ld b, $3e
-	jp Func_02_5ad7
+	jp CheckStateTransitions
 .l510d:
 	ld b, $04
-	jp Func_02_5ad7
+	jp CheckStateTransitions
 
-Func_02_5112:
+; clamps [hl] to +-$23 (copy)
+ClampSpeedKong:
 	ld a, [hl]
 	bit 7, a
 	jr z, .l5119
@@ -2891,15 +3049,17 @@ Func_02_5112:
 	ld [hl], a
 	ret
 
-Anim_02_5127:
+; player animation script; states: Dixie $07
+DixieAnim_Land:
 	frame 13, 3
 	frame 14, 3
 	frame 15, 3
 	panim_xtarget $00
 	panim_state $80
 
-Func_02_512e:
-	ld hl, wDF14
+; steep slope: when wPlayerSlope bit 2 clears -> Land with X speed +-$20; states: Kiddy $08, Dixie $08, Ellie $08, Squitter $08
+PlayerState_Slide:
+	ld hl, wPlayerSlope
 	ld a, [hl]
 	bit 2, [hl]
 	ret nz
@@ -2916,16 +3076,19 @@ Func_02_512e:
 	ld [hl], b
 	ret
 
-Anim_02_5148:
+; player animation script; states: Dixie $08
+DixieAnim_Slide:
 	panim_sprite $26
 
-Anim_02_514a:
+; loop point inside DixieAnim_Slide
+DixieAnim_Slide_Loop:
 	frame 10, 3
 	panim_velocity $00, $00
-	panim_jump Anim_02_514a
+	panim_jump DixieAnim_Slide_Loop
 
-Func_02_5151:
-	ld hl, wDF15
+; target fall speed $c4 while B is held; reachable only by Dixie; states: Kiddy $09, Dixie $09
+KongState_HelicopterSpin:
+	ld hl, wPlayerContact
 	bit 0, [hl]
 	jr z, .l517c
 	ld l, $14
@@ -2940,10 +3103,10 @@ Func_02_5151:
 	ld [hl], a
 	ld l, $15
 	bit 1, [hl]
-	jp nz, Jump_02_5ab9
+	jp nz, StartSlide
 	ld l, $14
 	bit 2, [hl]
-	jp nz, Jump_02_5ab9
+	jp nz, StartSlide
 	ld l, $13
 	ld a, $80
 	ld [hl], a
@@ -2952,10 +3115,10 @@ Func_02_5151:
 	ld a, $c4
 	ld l, $0f
 	ld [hl], a
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 5, a
 	jr z, .l5196
-	call Func_02_5acb
+	call CancelKickback
 	ld l, $09
 	ld a, [hl]
 	inc a
@@ -2966,14 +3129,14 @@ Func_02_5151:
 	ld [hl], a
 .l5196:
 	ld c, $00
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 4, a
 	jr z, .l51a1
 	ld c, $23
 .l51a1:
 	ld a, c
-	call Func_00_0bf9
-	ld a, [wDEA4]
+	call SetPlayerForwardSpeed
+	ld a, [wForwardInput]
 	bit 1, a
 	ld l, $13
 	ret nz
@@ -2981,24 +3144,27 @@ Func_02_5151:
 	ld [hl], a
 	ret
 
-Anim_02_51b1:
+; player animation script; states: Kiddy $09, Dixie $09
+KongAnim_HelicopterSpin:
 	panim_sprite $25
 
-Anim_02_51b3:
+; loop point inside KongAnim_HelicopterSpin
+KongAnim_HelicopterSpin_Loop:
 	frame 0, 3
 	frame 2, 3
 	frame 3, 3
 	frame 4, 3
 	frame 5, 3
-	panim_jump Anim_02_51b3
+	panim_jump KongAnim_HelicopterSpin_Loop
 
-Func_02_51bb:
+; states: Kiddy $0a, Dixie $0a
+KongState_ClimbIdle:
 	ld hl, wDF13
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	and a, $21
 	cp a, $21
-	jp z, Jump_02_5a7a
-	ld a, [wDEA4]
+	jp z, ClimbJumpOff
+	ld a, [wForwardInput]
 	bit 4, a
 	jr z, .l51d7
 	ld a, $8d
@@ -3019,20 +3185,22 @@ Func_02_51bb:
 	ld [hl], a
 	ret
 
-Anim_02_51e6:
+; player animation script; states: Dixie $0a
+DixieAnim_ClimbIdle:
 	panim_sprite $28
 	panim_velocity $00, $ba
 	frame 0, 3
 	panim_end
 
-Func_02_51ed:
+; B = faster; states: Kiddy $0b, Dixie $0b
+KongState_ClimbUp:
 	ld hl, wDF00
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	ld l, $13
 	and a, $21
 	cp a, $21
-	jp z, Jump_02_5a7a
-	ld a, [wDEA4]
+	jp z, ClimbJumpOff
+	ld a, [wForwardInput]
 	bit 4, a
 	jr z, .l520b
 	ld a, $8d
@@ -3048,7 +3216,7 @@ Func_02_51ed:
 	ret
 .l5213:
 	ld c, $ba
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 6, a
 	jr z, .l5224
 	ld c, $ab
@@ -3105,7 +3273,7 @@ Func_02_51ed:
 	ret c
 	xor a, a
 	ld [hl], a
-	ld a, [wDEB4]
+	ld a, [wGfxPhase]
 	and a, a
 	ret nz
 	ld l, $0a
@@ -3126,20 +3294,22 @@ Func_02_51ed:
 	ld [hl], a
 	ret
 
-Anim_02_5288:
+; player animation script; states: Dixie $0b, Dixie $0c
+DixieAnim_ClimbUpDown:
 	panim_sprite $28
 	panim_velocity $00, $ba
 	frame 0, 3
 	panim_end
 
-Func_02_528f:
+; B = faster; states: Kiddy $0c, Dixie $0c
+KongState_ClimbDown:
 	ld hl, wDF00
 	ld l, $13
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	and a, $21
 	cp a, $21
-	jp z, Jump_02_5a7a
-	ld a, [wDEA4]
+	jp z, ClimbJumpOff
+	ld a, [wForwardInput]
 	bit 4, a
 	jr z, .l52ad
 	ld a, $8d
@@ -3155,7 +3325,7 @@ Func_02_528f:
 	ret
 .l52b5:
 	ld c, $ba
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 7, a
 	jr z, .l52c6
 	ld c, $c9
@@ -3213,7 +3383,7 @@ Func_02_528f:
 	ret c
 	xor a, a
 	ld [hl], a
-	ld a, [wDEB4]
+	ld a, [wGfxPhase]
 	and a, a
 	ret nz
 	ld l, $0a
@@ -3234,9 +3404,10 @@ Func_02_528f:
 	ld [hl], a
 	ret
 
-Func_02_532c:
+; A jumps off in the held direction; states: Kiddy $0d, Dixie $0d
+KongState_ClimbTurn:
 	ld hl, wDF00
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 0, a
 	ret z
 	ld l, $29
@@ -3245,7 +3416,7 @@ Func_02_532c:
 	bit 5, a
 	ret z
 	ld l, $13
-	jp Jump_02_5a7a
+	jp ClimbJumpOff
 .l5343:
 	bit 4, a
 	ret z
@@ -3255,9 +3426,10 @@ Func_02_532c:
 	and a, $01
 	ld [hl], a
 	ld l, $13
-	jp Jump_02_5a7a
+	jp ClimbJumpOff
 
-Anim_02_5352:
+; player animation script; states: Dixie $0d
+DixieAnim_ClimbTurn:
 	panim_velocity $00, $ba
 	panim_sprite $29
 	frame 0, 3
@@ -3267,10 +3439,12 @@ Anim_02_5352:
 	frame 0, 3
 	panim_state $8a
 
-Func_02_535e:
+; ret; states: Kiddy $0e, Dixie $0e
+KongState_ClimbDismount:
 	ret
 
-Anim_02_535f:
+; player animation script; states: Dixie $0e
+DixieAnim_ClimbDismount:
 	panim_sprite $26
 	panim_velocity $28, $ba
 	frame 4, 3
@@ -3282,10 +3456,12 @@ Anim_02_535f:
 	frame 11, 3
 	panim_state $86
 
-Func_02_536d:
+; ret; states: Kiddy $11, Dixie $11
+KongState_ClimbEnterFromTop:
 	ret
 
-Anim_02_536e:
+; player animation script; states: Dixie $11
+DixieAnim_ClimbEnterFromTop:
 	panim_sprite $26
 	panim_xspeed $00
 	frame 9, 3
@@ -3294,43 +3470,47 @@ Anim_02_536e:
 	frame 10, 3
 	panim_end
 
-Func_02_5377:
+; hanging from a horizontal rope: Down+A drops, A jumps; states: Kiddy $0f, Dixie $0f
+KongState_HangIdle:
 	ld hl, wDF13
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	and a, $81
 	cp a, $81
-	jp z, Jump_02_5a5a
-	ld a, [wDEA5]
+	jp z, HangDrop
+	ld a, [wForwardInputPressed]
 	bit 0, a
-	jp nz, Jump_02_5a66
-	ld a, [wDEA4]
+	jp nz, HangJump
+	ld a, [wForwardInput]
 	and a, $30
 	ret z
 	ld a, $90
 	ld [hl], a
 	ret
 
-Anim_02_5396:
+; player animation script; states: Dixie $0f
+DixieAnim_HangIdle:
 	panim_sprite $2b
 	panim_velocity $00, $ba
 
-Anim_02_539b:
+; loop point inside DixieAnim_HangIdle
+DixieAnim_HangIdle_Loop:
 	frame 0, 3
-	panim_jump Anim_02_539b
+	panim_jump DixieAnim_HangIdle_Loop
 
-Func_02_539f:
+; B = faster; states: Kiddy $10, Dixie $10
+KongState_HangMove:
 	ld hl, wDF00
 	ld a, [hl]
-	ld [wDEAB], a
+	ld [wTemp], a
 	ld hl, wDF13
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	and a, $81
 	cp a, $81
-	jp z, Jump_02_5a5a
-	ld a, [wDEA5]
+	jp z, HangDrop
+	ld a, [wForwardInputPressed]
 	bit 0, a
-	jp nz, Jump_02_5a66
-	ld a, [wDEA4]
+	jp nz, HangJump
+	ld a, [wForwardInput]
 	bit 5, a
 	jr z, .l53c9
 	ld l, $09
@@ -3340,7 +3520,7 @@ Func_02_539f:
 	ld [hl], a
 .l53c9:
 	ld c, $00
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	and a, $12
 	cp a, $10
 	jr nz, .l53d6
@@ -3351,7 +3531,7 @@ Func_02_539f:
 	ld c, $1e
 .l53dc:
 	ld a, c
-	call Func_00_0bf9
+	call SetPlayerForwardSpeed
 	and a, a
 	jr nz, .l53f8
 	ld l, $0a
@@ -3368,7 +3548,7 @@ Func_02_539f:
 	ld [hl], a
 	ret
 .l53f8:
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	bit 0, a
 	jp z, .l541e
 	ld l, $10
@@ -3415,7 +3595,7 @@ Func_02_539f:
 	ret c
 	xor a, a
 	ld [hl], a
-	ld a, [wDEB4]
+	ld a, [wGfxPhase]
 	and a, a
 	ret nz
 	ld l, $0a
@@ -3426,23 +3606,25 @@ Func_02_539f:
 	ld [hl], a
 	ret
 
-Anim_02_544f:
+; player animation script; states: Dixie $10
+DixieAnim_HangMove:
 	panim_sprite $2b
 	panim_velocity $00, $ba
 	frame 0, 3
 	panim_end
 
-Func_02_5456:
+; released Down on frame 2 -> StandUp; states: Kiddy $12, Dixie $12
+KongState_Duck:
 	ld hl, wDF00
 	ld b, $07
-	call Func_02_5ad7
-	call Func_02_5475
+	call CheckStateTransitions
+	call SlideOutOfDuck
 	ld l, $0a
 	ld a, [hl]
 	and a, $1f
 	cp a, $02
 	ret nz
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 7, a
 	ret nz
 	ld l, $13
@@ -3450,7 +3632,8 @@ Func_02_5456:
 	ld [hl], a
 	ret
 
-Func_02_5475:
+; when state was just set to $84, applies target speed $14 (d-pad held) or 0
+SlideOutOfDuck:
 	ld l, $13
 	ld a, [hl]
 	cp a, $84
@@ -3461,9 +3644,10 @@ Func_02_5475:
 	jr z, .l5486
 	ld c, $14
 .l5486:
-	jp Func_00_0bf9
+	jp SetPlayerForwardSpeed
 
-Anim_02_5489:
+; player animation script; states: Dixie $12
+DixieAnim_Duck:
 	panim_sprite $2c
 	panim_velocity $00, $00
 	frame 0, 3
@@ -3471,23 +3655,27 @@ Anim_02_5489:
 	frame 2, 3
 	panim_end
 
-Func_02_5492:
+; states: Kiddy $13, Dixie $13
+KongState_StandUp:
 	ld hl, wDF00
 	ld b, $07
-	call Func_02_5ad7
-	jr Func_02_5475
+	call CheckStateTransitions
+	jr SlideOutOfDuck
 
-Anim_02_549c:
+; player animation script; states: Dixie $13
+DixieAnim_StandUp:
 	panim_sprite $2c
 	panim_velocity $00, $00
 	frame 1, 3
 	frame 0, 3
 	panim_state $80
 
-Func_02_54a5:
+; ret; death animation only; states: Kiddy $14, Dixie $14, Ellie $14, Squawks $14, Enguarde $14, Squitter $14
+PlayerState_Defeated:
 	ret
 
-Anim_02_54a6:
+; player animation script; states: Dixie $14
+DixieAnim_Defeated:
 	panim_sprite $33
 	frame 0, 6
 	panim_xspeed $00
@@ -3497,9 +3685,10 @@ Anim_02_54a6:
 	frame 2, 3
 	frame 3, 3
 
-Anim_02_54b0:
+; loop point inside DixieAnim_Defeated
+DixieAnim_Defeated_Loop:
 	frame 4, 3
-	panim_jumpif $00, Anim_02_54b0
+	panim_jumpif $00, DixieAnim_Defeated_Loop
 	panim_xvel $00
 	frame 5, 4
 	frame 6, 4
@@ -3508,14 +3697,16 @@ Anim_02_54b0:
 	frame 9, 4
 	panim_setloop $0a
 
-Anim_02_54be:
+; loop point inside DixieAnim_Defeated
+DixieAnim_Defeated_Loop2:
 	frame 10, 6
 	frame 11, 6
 	frame 12, 6
-	panim_loop Anim_02_54be
+	panim_loop DixieAnim_Defeated_Loop2
 	panim_stop
 
-Func_02_54c5:
+; after stomping an enemy; air steering at $1e until landing; states: Kiddy $15, Dixie $15, Ellie $15, Squawks $15, Enguarde $15, Squitter $15
+PlayerState_Bounce:
 	ld hl, wDF11
 	bit 7, [hl]
 	jr nz, .l54d8
@@ -3527,10 +3718,10 @@ Func_02_54c5:
 	ld [hl], a
 	ret
 .l54d8:
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 5, a
 	jr z, .l54ed
-	call Func_02_5acb
+	call CancelKickback
 	ld l, $09
 	ld a, [hl]
 	inc a
@@ -3541,18 +3732,20 @@ Func_02_54c5:
 	ld [hl], a
 .l54ed:
 	ld c, $00
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 4, a
 	jr z, .l54f8
 	ld c, $1e
 .l54f8:
 	ld a, c
-	jp Func_00_0bf9
+	jp SetPlayerForwardSpeed
 
-Anim_02_54fc:
+; player animation script; states: Dixie $15
+DixieAnim_Bounce:
 	panim_sprite $32
 
-Anim_02_54fe:
+; loop point inside DixieAnim_Bounce
+DixieAnim_Bounce_Loop:
 	frame 0, 3
 	frame 1, 3
 	frame 2, 3
@@ -3562,33 +3755,39 @@ Anim_02_54fe:
 	frame 5, 3
 	frame 6, 3
 	frame 7, 3
-	panim_jump Anim_02_54fe
+	panim_jump DixieAnim_Bounce_Loop
 
-Func_02_550b:
+; ret; states: Kiddy $16, Dixie $16, Ellie $16, Squitter $16
+PlayerState_Knockback:
 	ret
 
-Anim_02_550c:
+; player animation script; states: Dixie $16
+DixieAnim_Knockback:
 	panim_sprite $26
 	panim_xspeed $00
 	panim_sfx $0f, $87
 
-Anim_02_5513:
+; loop point inside DixieAnim_Knockback
+DixieAnim_Knockback_Loop:
 	frame 9, 3
 	frame 10, 3
 	frame 11, 3
 	frame 10, 3
 	panim_velocity $00, $00
-	panim_jump Anim_02_5513
+	panim_jump DixieAnim_Knockback_Loop
 
-Func_02_551d:
+; clears wPlayerFlags bit 4; states: Kiddy $17, Dixie $17, Ellie $17, Squawks $17, Enguarde $17, Squitter $17, Toboggan $17
+PlayerState_InBarrel:
 	ld hl, wDF29
 	res 4, [hl]
 	ret
 
-Data_02_5523:
+; player animation script; states: Kiddy $17, Dixie $17, Ellie $17, Squawks $17, Enguarde $17, Squitter $17, Toboggan $17
+PlayerAnim_InBarrel:
 	db $81, $3c, $00, $04, $08, $0c, $10, $14, $18, $1c, $9b, $00
 
-Func_02_552f:
+; counts down wLaunchTimerY / wLaunchTimerX, then gives back air steering; states: Kiddy $18, Dixie $18, Squitter $18, Toboggan $18
+PlayerState_Launched:
 	ld hl, wDF25
 	ld a, [hl]
 	and a, a
@@ -3642,10 +3841,10 @@ Func_02_552f:
 .l557c:
 	ld l, $29
 	res 0, [hl]
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 5, a
 	jr z, .l5595
-	call Func_02_5acb
+	call CancelKickback
 	ld l, $09
 	ld a, [hl]
 	inc a
@@ -3656,18 +3855,20 @@ Func_02_552f:
 	ld [hl], a
 .l5595:
 	ld c, $00
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 4, a
 	jr z, .l55a0
 	ld c, $1e
 .l55a0:
 	ld a, c
-	jp Func_00_0bf9
+	jp SetPlayerForwardSpeed
 
-Anim_02_55a4:
+; player animation script; states: Dixie $18
+DixieAnim_Launched:
 	panim_sprite $32
 
-Anim_02_55a6:
+; loop point inside DixieAnim_Launched
+DixieAnim_Launched_Loop:
 	frame 0, 3
 	frame 1, 3
 	frame 2, 3
@@ -3678,12 +3879,14 @@ Anim_02_55a6:
 	frame 6, 3
 	panim_sfx $0f, $87
 	frame 7, 3
-	panim_jump Anim_02_55a6
+	panim_jump DixieAnim_Launched_Loop
 
-Func_02_55b7:
+; ret; states: Kiddy $19, Dixie $19
+KongState_PickUp:
 	ret
 
-Anim_02_55b8:
+; player animation script; states: Dixie $19
+DixieAnim_PickUp:
 	panim_velocity $00, $00
 	panim_sprite $3f
 	frame 0, 3
@@ -3695,8 +3898,9 @@ Anim_02_55b8:
 	frame 6, 3
 	panim_state $9a
 
-Func_02_55c6:
-	ld hl, wDF15
+; release B: throw, or put down with Down held; states: Kiddy $1a, Dixie $1a
+KongState_CarryIdle:
+	ld hl, wPlayerContact
 	ld a, [hl]
 	bit 0, a
 	jr nz, .l55d4
@@ -3706,7 +3910,7 @@ Func_02_55c6:
 	ret
 .l55d4:
 	ld l, $13
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 1, a
 	jr nz, .l55e9
 	bit 7, a
@@ -3719,7 +3923,7 @@ Func_02_55c6:
 	ld [hl], a
 	ret
 .l55e9:
-	ld a, [wDEA5]
+	ld a, [wForwardInputPressed]
 	bit 0, a
 	jr z, .l55fc
 	ld a, $9c
@@ -3731,7 +3935,7 @@ Func_02_55c6:
 	ld [hl], a
 	ret
 .l55fc:
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 5, a
 	jr z, .l560f
 	ld l, $09
@@ -3756,11 +3960,13 @@ Func_02_55c6:
 	ld [hl], a
 	ret
 
-Anim_02_5622:
+; player animation script; states: Dixie $1a
+DixieAnim_CarryIdle:
 	panim_sprite $42
 	panim_velocity $00, $00
 
-Anim_02_5627:
+; loop point inside DixieAnim_CarryIdle
+DixieAnim_CarryIdle_Loop:
 	frame 0, 6
 	frame 0, 6
 	frame 1, 6
@@ -3769,10 +3975,11 @@ Anim_02_5627:
 	frame 2, 6
 	frame 1, 6
 	frame 1, 6
-	panim_jump Anim_02_5627
+	panim_jump DixieAnim_CarryIdle_Loop
 
-Func_02_5632:
-	ld hl, wDF15
+; states: Kiddy $1b, Dixie $1b
+KongState_CarryWalk:
+	ld hl, wPlayerContact
 	ld a, [hl]
 	bit 0, a
 	jr nz, .l5640
@@ -3782,7 +3989,7 @@ Func_02_5632:
 	ret
 .l5640:
 	ld l, $13
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 1, a
 	jr nz, .l5655
 	bit 7, a
@@ -3795,7 +4002,7 @@ Func_02_5632:
 	ld [hl], a
 	ret
 .l5655:
-	ld a, [wDEA5]
+	ld a, [wForwardInputPressed]
 	bit 0, a
 	jr z, .l5668
 	ld a, $9c
@@ -3807,7 +4014,7 @@ Func_02_5632:
 	ld [hl], a
 	ret
 .l5668:
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 5, a
 	jr z, .l567e
 	ld a, $9a
@@ -3835,13 +4042,13 @@ Func_02_5632:
 	ret
 .l5691:
 	ld c, $00
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	and a, $30
 	jr z, .l569c
 	ld c, $1e
 .l569c:
 	ld a, c
-	call Func_00_0bf9
+	call SetPlayerForwardSpeed
 	and a, a
 	jr nz, .l56bc
 	ld l, $0a
@@ -3883,7 +4090,7 @@ Func_02_5632:
 	ret c
 	xor a, a
 	ld [hl], a
-	ld a, [wDEB4]
+	ld a, [wGfxPhase]
 	and a, a
 	ret nz
 	ld l, $0a
@@ -3894,13 +4101,15 @@ Func_02_5632:
 	ld [hl], a
 	ret
 
-Anim_02_56e9:
+; player animation script; states: Dixie $1b
+DixieAnim_CarryWalk:
 	panim_velocity $1e, $00
 	panim_sprite $40
 	frame 0, 3
 	panim_end
 
-Func_02_56f0:
+; states: Kiddy $1c, Dixie $1c
+KongState_CarryJump:
 	ld hl, wDF11
 	ld a, [hl]
 	cp a, $0a
@@ -3911,7 +4120,7 @@ Func_02_56f0:
 
 Jump_02_56fe:
 	ld hl, wDF13
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 1, a
 	jr nz, .l570c
 	ld a, $9e
@@ -3932,8 +4141,8 @@ Jump_02_56fe:
 	jr z, .l5720
 	ld a, $1e
 .l5720:
-	call Func_00_0bf9
-	ld a, [wDEB4]
+	call SetPlayerForwardSpeed
+	ld a, [wGfxPhase]
 	and a, a
 	ret nz
 	ld l, $0a
@@ -3944,7 +4153,8 @@ Jump_02_56fe:
 	ld [hl], a
 	ret
 
-Anim_02_5732:
+; player animation script; states: Dixie $1c
+DixieAnim_CarryJump:
 	panim_sprite $40
 	panim_xspeed $00
 	panim_wait $03
@@ -3953,19 +4163,23 @@ Anim_02_5732:
 	panim_sfx $05, $9d
 	panim_end
 
-Func_02_5740:
+; jumps into CarryJump after its apex test; states: Kiddy $1d, Dixie $1d
+KongState_CarryFall:
 	jr Jump_02_56fe
 
-Anim_02_5742:
+; player animation script; states: Dixie $1d
+DixieAnim_CarryFall:
 	panim_sprite $40
 	panim_xspeed $00
 	panim_sfx $0f, $9a
 	panim_end
 
-Func_02_574a:
+; ret; states: Kiddy $1e, Dixie $1e
+KongState_Throw:
 	ret
 
-Anim_02_574b:
+; player animation script; states: Dixie $1e
+DixieAnim_Throw:
 	panim_velocity $00, $ba
 	panim_sprite $41
 	frame 0, 3
@@ -3983,10 +4197,12 @@ Anim_02_574b:
 	frame 11, 3
 	panim_state $80
 
-Func_02_5761:
+; ret; states: Kiddy $1f, Dixie $1f
+KongState_PutDown:
 	ret
 
-Anim_02_5762:
+; player animation script; states: Dixie $1f
+DixieAnim_PutDown:
 	panim_velocity $00, $00
 	panim_sprite $3f
 	frame 6, 3
@@ -3998,12 +4214,13 @@ Anim_02_5762:
 	frame 0, 3
 	panim_state $80
 
-Func_02_5770:
-	ld hl, wDF15
+; no code ever stores state $22; states: Kiddy $22, Dixie $22
+KongState_CarryLand:
+	ld hl, wPlayerContact
 	bit 0, [hl]
 	ret z
 	ld l, $13
-	ld a, [wDEA5]
+	ld a, [wForwardInputPressed]
 	bit 0, a
 	jr z, .l578b
 	ld a, $9c
@@ -4015,7 +4232,7 @@ Func_02_5770:
 	ld [hl], a
 	ret
 .l578b:
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 5, a
 	jr z, .l579a
 	ld l, $09
@@ -4031,7 +4248,8 @@ Func_02_5770:
 	ld [hl], a
 	ret
 
-Anim_02_57a1:
+; player animation script; states: Dixie $22
+DixieAnim_CarryLand:
 	panim_sprite $40
 	panim_xtarget $00
 	frame 0, 3
@@ -4039,8 +4257,9 @@ Anim_02_57a1:
 	frame 2, 3
 	panim_state $9a
 
-Func_02_57aa:
-	ld hl, wDF14
+; states: Kiddy $21, Dixie $21
+KongState_CarrySlide:
+	ld hl, wPlayerSlope
 	ld a, [hl]
 	bit 2, [hl]
 	ret nz
@@ -4049,18 +4268,22 @@ Func_02_57aa:
 	ld [hl], a
 	ret
 
-Anim_02_57b7:
+; player animation script; states: Dixie $21
+DixieAnim_CarrySlide:
 	panim_sprite $40
 
-Anim_02_57b9:
+; loop point inside DixieAnim_CarrySlide
+DixieAnim_CarrySlide_Loop:
 	frame 5, 3
 	panim_velocity $00, $00
-	panim_jump Anim_02_57b9
+	panim_jump DixieAnim_CarrySlide_Loop
 
-Func_02_57c0:
+; ret; entered only through collision class $0b, which no object uses; states: Kiddy $20, Dixie $20
+KongState_SnapToObject:
 	ret
 
-Anim_02_57c1:
+; player animation script; states: Dixie $20
+DixieAnim_SnapToObject:
 	panim_velocity $00, $ba
 	panim_sprite $45
 	frame 1, 3
@@ -4069,10 +4292,11 @@ Anim_02_57c1:
 	frame 4, 3
 	panim_end
 
-Func_02_57cb:
-	ld hl, wDF09
+; A = stroke ($3c timer, -$14 with Down, +$14 with Up); at the surface A jumps out; states: Kiddy $23, Dixie $23, Ellie $23, Squawks $23, Squitter $23, Toboggan $23
+PlayerState_Swim:
+	ld hl, wPlayerFacing
 	ld c, $00
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 4, a
 	jr z, .l57df
 	ld c, $0f
@@ -4091,8 +4315,8 @@ Func_02_57cb:
 	ld c, a
 .l57ed:
 	ld a, c
-	call Func_00_0bf9
-	ld a, [wDEA4]
+	call SetPlayerForwardSpeed
+	ld a, [wForwardInput]
 	bit 5, a
 	jr z, .l5801
 	ld l, $0e
@@ -4103,10 +4327,10 @@ Func_02_57cb:
 	ld [hl], a
 .l5801:
 	ld l, $25
-	ld a, [wDEA5]
+	ld a, [wForwardInputPressed]
 	bit 0, a
 	jr z, .l581d
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	ld b, a
 	ld a, $3c
 	bit 7, b
@@ -4130,7 +4354,7 @@ Func_02_57cb:
 	ld [hl], a
 .l582d:
 	ld c, $c4
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 7, a
 	jr z, .l5838
 	ld c, $ce
@@ -4155,7 +4379,7 @@ Func_02_57cb:
 	jr nz, .l5879
 	bit 7, c
 	jr z, .l5879
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 0, a
 	jr z, .l5877
 	ld l, $13
@@ -4186,7 +4410,7 @@ Func_02_57cb:
 	ld a, [hl]
 	and a, b
 	ret nz
-	ld a, [wDEB4]
+	ld a, [wGfxPhase]
 	and a, a
 	ret nz
 	ld l, $0a
@@ -4197,14 +4421,17 @@ Func_02_57cb:
 	ld [hl], a
 	ret
 
-Anim_02_5890:
+; player animation script; states: Dixie $23, Ellie $23, Squawks $23, Squitter $23, Toboggan $23
+PlayerAnim_Swim:
 	panim_sprite $2d
 	panim_end
 
-Func_02_5893:
+; ret; states: Kiddy $24, Dixie $24, Ellie $24, Squawks $24, Squitter $24, Toboggan $24
+PlayerState_SwimTurn:
 	ret
 
-Anim_02_5894:
+; player animation script; states: Dixie $24, Ellie $24, Squawks $24, Squitter $24, Toboggan $24
+PlayerAnim_SwimTurn:
 	panim_sprite $56
 	frame 0, 3
 	frame 1, 3
@@ -4212,10 +4439,12 @@ Anim_02_5894:
 	frame 0, 3
 	panim_state $a3
 
-Func_02_589c:
+; ret; used for states $16, $2b, $2e where only animation and physics run; states: Kiddy $2b, Kiddy $2e, Dixie $2b, Dixie $2e, Ellie $2b, Squawks $16, Squawks $2b, Squitter $2b
+PlayerState_DoNothing:
 	ret
 
-Anim_02_589d:
+; player animation script; states: Kiddy $2b, Dixie $2b
+KongAnim_SwapSpin:
 	panim_velocity $00, $ba
 	panim_yvel $00
 	panim_sprite $3c
@@ -4229,14 +4458,16 @@ Anim_02_589d:
 	frame 7, 3
 	panim_state $80
 
-Anim_02_58ae:
+; player animation script; states: Kiddy $2e, Dixie $2e
+KongAnim_TagInSpin:
 	panim_velocity $00, $ba
 	panim_xvel $00
 	panim_yvel $00
 	panim_sprite $3c
 	panim_setloop $02
 
-Anim_02_58b9:
+; loop point inside KongAnim_TagInSpin
+KongAnim_TagInSpin_Loop:
 	frame 0, 3
 	frame 1, 3
 	frame 2, 3
@@ -4245,19 +4476,21 @@ Anim_02_58b9:
 	frame 5, 3
 	frame 6, 3
 	frame 7, 3
-	panim_loop Anim_02_58b9
+	panim_loop KongAnim_TagInSpin_Loop
 	panim_yvel $af
 	panim_state $85
 
-Func_02_58c8:
+; only pressing away + A (jump) leaves it; states: Kiddy $2c, Dixie $2c
+KongState_WallCling:
 	ld hl, wDF13
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 5, a
 	ret z
 	ld b, $02
-	jp Func_02_5ad7
+	jp CheckStateTransitions
 
-Anim_02_58d6:
+; player animation script; states: Dixie $2c
+DixieAnim_WallCling:
 	panim_velocity $00, $ba
 	panim_xvel $00
 	panim_yvel $00
@@ -4265,7 +4498,8 @@ Anim_02_58d6:
 	frame 0, 3
 	panim_end
 
-Anim_02_58e1:
+; player animation script; states: Kiddy $2c
+KiddyAnim_WallCling:
 	panim_velocity $00, $ba
 	panim_xvel $00
 	panim_yvel $00
@@ -4273,10 +4507,11 @@ Anim_02_58e1:
 	frame 1, 3
 	panim_end
 
-Func_02_58ec:
-	ld hl, wDF09
+; rides an updraft while wUpdraftActive is set, Up/Down vary lift; never entered (see notes); states: Kiddy $2d, Dixie $2d
+KongState_Updraft:
+	ld hl, wPlayerFacing
 	ld c, $00
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 4, a
 	jr z, .l5900
 	ld c, $0f
@@ -4285,8 +4520,8 @@ Func_02_58ec:
 	ld c, $14
 .l5900:
 	ld a, c
-	call Func_00_0bf9
-	ld a, [wDEA4]
+	call SetPlayerForwardSpeed
+	ld a, [wForwardInput]
 	bit 5, a
 	jr z, .l5912
 	ld l, $09
@@ -4295,7 +4530,7 @@ Func_02_58ec:
 	and a, $01
 	ld [hl], a
 .l5912:
-	ld a, [wC5C1]
+	ld a, [wParticleRise]
 	and a, a
 	jr z, .l5945
 	ld l, $11
@@ -4303,7 +4538,7 @@ Func_02_58ec:
 	ld l, $0f
 	jr z, .l5933
 	ld b, $b2
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 7, a
 	jr z, .l592b
 	ld b, $b6
@@ -4346,7 +4581,8 @@ Func_02_58ec:
 	ld [hl], a
 	ret
 
-Unused_02_595a:
+; player animation script; states: Dixie $2d
+DixieAnim_Updraft:
 	add a, c
 	inc d
 	inc bc
@@ -4362,7 +4598,8 @@ ELIF _PROTO
 	ld c, e
 ENDC
 
-Jump_02_5964:
+; player animation script; states: Kiddy $2d
+KiddyAnim_Updraft:
 	add a, c
 	inc d
 	rla
@@ -4379,10 +4616,10 @@ ELIF _PROTO
 ENDC
 	ld c, a
 	ld a, d
-	ld [wDEAB], a
+	ld [wTemp], a
 	push hl
-	ld hl, hFFB7
-	ld de, wC100
+	ld hl, hObjectDistances
+	ld de, wObjects
 .l597a:
 	ld a, [de]
 	inc a
@@ -4414,7 +4651,7 @@ ENDC
 	cp a, $08
 	jr nc, .l59d2
 .l59a6:
-	ld a, [wDF09]
+	ld a, [wPlayerFacing]
 	bit 0, a
 	ld a, [hl]
 	jr z, .l59b0
@@ -4426,7 +4663,7 @@ ENDC
 	cp a, b
 	jr nc, .l59d2
 	push de
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	ld d, a
 	inc l
 	ld a, [hl-]
@@ -4456,13 +4693,14 @@ ENDC
 	ccf
 	ret
 
-Func_02_59dd:
-	ld a, [wDEA4]
+; B held: scans the 8 objects for one of collision class 9, $0d or $0f in reach (dx -3..$0e, dy -7..6), sets state $99 (PickUp) and pops the caller
+TryPickUpObject:
+	ld a, [wForwardInput]
 	bit 1, a
 	ret z
 	push hl
-	ld hl, hFFB7
-	ld de, wC100
+	ld hl, hObjectDistances
+	ld de, wObjects
 .l59ea:
 	ld a, [de]
 	inc a
@@ -4508,7 +4746,7 @@ Func_02_59dd:
 	cp a, $0f
 	jr nz, .l5a50
 .l5a29:
-	ld a, [wDF09]
+	ld a, [wPlayerFacing]
 	bit 0, a
 	ld a, [hl]
 	jr z, .l5a33
@@ -4542,7 +4780,8 @@ Func_02_59dd:
 	pop hl
 	ret
 
-Jump_02_5a5a:
+; clears climb/hang bits, state Fall
+HangDrop:
 	ld l, $12
 	res 2, [hl]
 	res 3, [hl]
@@ -4551,7 +4790,8 @@ Jump_02_5a5a:
 	ld [hl], a
 	ret
 
-Jump_02_5a66:
+; clears climb/hang bits, state Jump with Y speed $af
+HangJump:
 	ld l, $12
 	res 2, [hl]
 	res 3, [hl]
@@ -4565,7 +4805,8 @@ Jump_02_5a66:
 	ld [hl], a
 	ret
 
-Jump_02_5a7a:
+; leaves the rope: Jump, flips facing, snaps X to the adjacent tile, X speed $28
+ClimbJumpOff:
 	ld l, $12
 	res 2, [hl]
 	ld l, $13
@@ -4605,9 +4846,10 @@ Jump_02_5a7a:
 	ld [hl], a
 .l5ab4:
 	ld a, $28
-	jp Func_00_0bf9
+	jp SetPlayerForwardSpeed
 
-Jump_02_5ab9:
+; state Slide ($88), facing taken from the slope direction
+StartSlide:
 	ld l, $14
 	ld a, [hl]
 	cpl
@@ -4621,7 +4863,8 @@ Jump_02_5ab9:
 	ld [hl], a
 	ret
 
-Func_02_5acb:
+; if wPlayerFlags1a bit 2 is set, clears it and zeroes X speed
+CancelKickback:
 	ld l, $1a
 	bit 2, [hl]
 	ret z
@@ -4631,7 +4874,8 @@ Func_02_5acb:
 	ld [hl], a
 	ret
 
-Func_02_5ad7:
+; b = allowed transitions: bit0 airborne->Fall, 1 A->Jump, 2 B->Attack, 3 back->Turn, 4 forward+B->Run, 5 forward->Walk, 6 neutral->Idle, 7 down->Duck
+CheckStateTransitions:
 	ld hl, wDF00
 	ld l, $13
 	bit 0, b
@@ -4648,7 +4892,7 @@ Func_02_5ad7:
 	ld l, $13
 	bit 1, b
 	jr z, .l5b06
-	ld a, [wDEA5]
+	ld a, [wForwardInputPressed]
 	bit 0, a
 	jr z, .l5b06
 	ld a, $85
@@ -4662,7 +4906,7 @@ Func_02_5ad7:
 .l5b06:
 	bit 2, b
 	jr z, .l5b15
-	ld a, [wDEA5]
+	ld a, [wForwardInputPressed]
 	bit 1, a
 	jr z, .l5b15
 	ld a, $84
@@ -4671,7 +4915,7 @@ Func_02_5ad7:
 .l5b15:
 	bit 3, b
 	jr z, .l5b24
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 5, a
 	jr z, .l5b24
 	ld a, $81
@@ -4696,7 +4940,7 @@ Func_02_5ad7:
 	ld [hl], a
 	ret
 .l5b40:
-	ld a, [wDEA4]
+	ld a, [wForwardInput]
 	bit 7, b
 	jr z, .l5b4f
 	bit 7, a
@@ -4734,7 +4978,8 @@ Func_02_5b5a_JPProto:
 	res 1, [hl]
 ENDC
 
-Func_02_5b5a:
+; world map: copies SRAM $a300 to $cf00, draws the current map, runs it until a node is chosen; result in hLevelId ($fd Bear shop, $fe Wrinkly, $ff = map changed)
+WorldMapMain:
 	xor a, a
 IF _ENGLISH
 	ld [wDE9E], a
@@ -4747,7 +4992,7 @@ ELIF _JP
 	inc a
 	ld [wC5C0_JP], a
 ENDC
-	call Func_02_6079
+	call UpdateWorldCompletionFlags
 	ld hl, sA300
 	ld bc, wCF00
 	ld e, $28
@@ -4764,17 +5009,17 @@ ENDC
 	jr nz, .l5b6e
 	xor a, a
 	ld [$0000], a
-	ld a, [wC5B8]
+	ld a, [wGameBeaten]
 	and a, a
 	jr z, .l5b8e
 	ld a, $01
-	ld [wC5F5], a
+	ld [wMapAutoWalk], a
 	ld a, $06
 	ldh [hFFAE], a
 	ld a, $04
 	ldh [hFFAF], a
 .l5b8e:
-	ld a, [wC5F5]
+	ld a, [wMapAutoWalk]
 	and a, a
 	jr z, .l5ba2
 	ldh a, [hFFAF]
@@ -4785,7 +5030,7 @@ ENDC
 	ld a, $06
 	ldh [hFFAE], a
 .l5ba2:
-	call Func_02_60ef
+	call InitWorldMap
 	ld a, [wDF90]
 	ld h, a
 	ld a, [wDF91]
@@ -4798,17 +5043,17 @@ ENDC
 .l5bb4:
 	ld l, a
 	ld a, [hl+]
-	ld [wDE80], a
+	ld [wScrollX], a
 	ld a, [hl+]
-	ld [wDE82], a
+	ld [wScrollY], a
 	ld b, $00
-	call Func_00_0595
+	call SetHudHeight
 	call Func_00_340f
 	call Func_00_336d
-	call Func_02_600b
+	call LoadMapGraphics
 	call hFF80
 	call Func_00_3671
-	call Func_00_0636
+	call BlankPalettes
 	ld a, $04
 	call Func_00_39e7
 	ldh a, [hFFAE]
@@ -4828,9 +5073,9 @@ ENDC
 	inc a
 	ld [hl], a
 .l5bf4:
-	call Func_02_5efa
-	call Func_02_5f17
-	call Func_02_5d51
+	call LoadMapPathPtr
+	call LoadMapLinkPtr
+	call FindFurthestMapNode
 	ld d, $02
 	ld hl, $8000
 	call Func_00_397b
@@ -4844,23 +5089,24 @@ ELIF _JP
 	call Func_00_37ea_JP
 ENDC
 	ld a, $1e
-	ld [wC5F3], a
+	ld [wLevelEndTimer], a
 	xor a, a
 	ld [wDEA1], a
-.l5c19:
-	call Func_02_5dea
-	ld a, [wC5F3]
+
+WorldMapLoop_2:
+	call UpdateMapScroll
+	ld a, [wLevelEndTimer]
 	and a, a
 	jr z, .l5c2e
 	dec a
-	ld [wC5F3], a
+	ld [wLevelEndTimer], a
 	and a, a
 	jr nz, .l5c3c
-	call Func_02_5d2e
+	call QueueMapAutoWalk
 	jr .l5c3c
 .l5c2e:
 	call Func_00_386b
-	ld a, [wC5B8]
+	ld a, [wGameBeaten]
 	and a, a
 	jr z, .l5c3c
 	ld a, $03
@@ -4868,32 +5114,32 @@ ENDC
 .l5c3c:
 	call Func_00_39d6
 	call Func_00_2231
-	call Func_02_5e19
-	call Func_02_5e19
-	call Func_02_5da5
-	call Func_00_1277
+	call HandleMapInput
+	call HandleMapInput
+	call DrawMapPlayerIcon
+	call FarAnimateWorldMap
 IF _ENGLISH
-	call Func_02_5f72
+	call DrawMapNodeName
 ELIF _JAPANESE
 	call Func_02_5f7a
 ENDC
 	call Func_00_33ee
 IF _ENGLISH
-	ld bc, wC100
+	ld bc, wObjects
 	ld hl, $9c00
 	ld d, $04
 	call Func_00_3935
 ELIF _JAPANESE
-	call Func_02_5dea
-	call Func_02_5dea
+	call UpdateMapScroll
+	call UpdateMapScroll
 ENDC
-	call Func_00_0612
+	call UpdateFadeIn
 	ld hl, wDE9E
 	inc [hl]
 	ld bc, hFFA6
 	ld a, [bc]
 	bit 7, a
-	jr z, .l5c19
+	jr z, WorldMapLoop_2
 	and a, $7f
 	ld [bc], a
 IF _JP
@@ -4909,7 +5155,7 @@ IF !_JP
 	ld b, $04
 .l5c80:
 	push bc
-	call Func_02_5dea
+	call UpdateMapScroll
 	ld b, $7f
 	call Func_00_3655
 	xor a, a
@@ -4960,7 +5206,7 @@ ENDC
 	ldh [hFFA6], a
 	ret
 .l5cd8:
-	ld a, [wC5B8]
+	ld a, [wGameBeaten]
 	and a, a
 	ret nz
 	ldh a, [hFFAE]
@@ -4972,14 +5218,14 @@ ENDC
 	ld a, [wC5BF]
 	bit 1, a
 	jr nz, .l5d01
-	call Func_00_0523
+	call FarRunLostWorldGate
 	ld a, [wC5BF]
 	bit 1, a
 	jr nz, .l5d01
 	ldh a, [hFFB5]
 	cp a, $35
 IF _ENGLISH
-	jp c, Func_02_5b5a
+	jp c, WorldMapMain
 ELIF _JAPANESE
 	jp c, Func_02_5b5a_JPProto
 ENDC
@@ -5000,7 +5246,7 @@ ENDC
 	ld a, [wC5BF]
 	bit 0, a
 	ret nz
-	call Func_00_0523
+	call FarRunLostWorldGate
 IF !_PROTO
 	ldh a, [hFFB5]
 	cp a, $42
@@ -5013,7 +5259,7 @@ ENDC
 	jr nc, .l5d2d
 IF _ENGLISH
 .l5d2a:
-	jp Func_02_5b5a
+	jp WorldMapMain
 ELIF _JAPANESE
 .l5d2a:
 	jp Func_02_5b5a_JPProto
@@ -5021,10 +5267,11 @@ ENDC
 .l5d2d:
 	ret
 
-Func_02_5d2e:
+; after clearing a new level, injects the d-pad direction from the auto-walk table into wHeldButtons
+QueueMapAutoWalk:
 	xor a, a
 	ld [wDEA1], a
-	ld a, [wC5F5]
+	ld a, [wMapAutoWalk]
 	and a, a
 	ret z
 	ld a, [wDF92]
@@ -5041,16 +5288,17 @@ Func_02_5d2e:
 	ld a, [hl+]
 	ld [wDEA1], a
 	xor a, a
-	ld [wC5F5], a
+	ld [wMapAutoWalk], a
 	ret
 
-Func_02_5d51:
+; counts nodes until the first level that is not cleared; result in $df7a, the limit for forward travel
+FindFurthestMapNode:
 	ldh a, [hFFAE]
 	cp a, $06
 	jr nz, .l5d6f
 	xor a, a
 .l5d58:
-	ld [wDF7A], a
+	ld [wInBonusStage], a
 	add a, $24
 	cp a, $2a
 	ret z
@@ -5060,13 +5308,13 @@ Func_02_5d51:
 	ld a, [bc]
 	bit 0, a
 	ret z
-	ld a, [wDF7A]
+	ld a, [wInBonusStage]
 	inc a
 	jr .l5d58
 .l5d6f:
 	xor a, a
 .l5d70:
-	ld [wDF7A], a
+	ld [wInBonusStage], a
 	and a, $3f
 	push af
 	ld a, [wDF9A]
@@ -5096,12 +5344,12 @@ Func_02_5d51:
 	bit 0, a
 	ret z
 .l5d9f:
-	ld a, [wDF7A]
+	ld a, [wInBonusStage]
 	inc a
 	jr .l5d70
 
-Func_02_5da5:
-	ld a, [wDE80]
+DrawMapPlayerIcon:
+	ld a, [wScrollX]
 	ld d, a
 	cp a, $b0
 	jr c, .l5db2
@@ -5109,12 +5357,12 @@ Func_02_5da5:
 	ld d, a
 	jr .l5dba
 .l5db2:
-	ld a, [wC5C6]
+	ld a, [wCameraStepX]
 	cp a, $50
 	jr nz, .l5dba
 	ld d, a
 .l5dba:
-	ld a, [wDE82]
+	ld a, [wScrollY]
 	add a, $1e
 	ld e, a
 	ldh a, [hFFAC]
@@ -5131,7 +5379,7 @@ Func_02_5da5:
 	and a, $1c
 	add a, $0a
 	ld h, a
-	ld bc, Data_02_5de6
+	ld bc, MapPlayerIconLayout
 	ld a, l
 	and a, a
 IF !_JP
@@ -5145,7 +5393,7 @@ ENDC
 IF _JP
 .l5db0_jp:
 	ld a, $04
-	ld [wDED0], a
+	ld [wSpriteAttributes], a
 ENDC
 .l5de1:
 	ld a, $02
@@ -5156,14 +5404,16 @@ ELIF _PROTO
 	ret
 ENDC
 
-Data_02_5de6:
+; 2 sprite offset pairs
+MapPlayerIconLayout:
 	db $f8, $00, $00, $08
 
-Func_02_5dea:
+; rSCX = clamp(map X - $50, 0, $60)
+UpdateMapScroll:
 	xor a, a
 	ldh [rSCX], a
-	ld [wC5C6], a
-	ld hl, wDE80
+	ld [wCameraStepX], a
+	ld hl, wScrollX
 	ld a, [hl]
 	cp a, $50
 	jr c, .l5e07
@@ -5174,7 +5424,7 @@ Func_02_5dea:
 .l5e00:
 	ldh [rSCX], a
 	ld a, $50
-	ld [wC5C6], a
+	ld [wCameraStepX], a
 .l5e07:
 	xor a, a
 	ld d, a
@@ -5192,10 +5442,11 @@ Func_02_5dea:
 .l5e18:
 	ret
 
-Func_02_5e19:
+; moves along a path in progress, or reads d-pad / A at a node
+HandleMapInput:
 	ld a, [wC5B5]
 	and a, a
-	jp nz, .l5e9f
+	jp nz, MapAdvancePath
 	ld a, [wDEA1]
 	and a, a
 	ret z
@@ -5208,16 +5459,16 @@ Func_02_5e19:
 	ld l, a
 	ld a, d
 	bit 6, a
-	jr nz, .l5e60
+	jr nz, MapTryMove
 	inc hl
 	bit 7, a
-	jr nz, .l5e60
+	jr nz, MapTryMove
 	inc hl
 	bit 5, a
-	jr nz, .l5e60
+	jr nz, MapTryMove
 	inc hl
 	bit 4, a
-	jr nz, .l5e60
+	jr nz, MapTryMove
 	bit 0, a
 	ret z
 	ld a, [wDF9A]
@@ -5238,7 +5489,9 @@ Func_02_5e19:
 	xor a, a
 	ld [wDF8E], a
 	ret
-.l5e60:
+
+; b = signed node delta from the link table; forward moves need the node to be unlocked
+MapTryMove:
 	ld b, [hl]
 	ld a, b
 	and a, a
@@ -5270,8 +5523,8 @@ ELIF _JAPANESE
 	jr .l5e9f_jpproto
 ENDC
 .l5e84:
-	call Func_02_5efa
-	ld hl, wDF7A
+	call LoadMapPathPtr
+	ld hl, wInBonusStage
 	ld c, [hl]
 	ld hl, hFFAF
 	ld a, [hl]
@@ -5293,7 +5546,8 @@ ENDC
 .l5e99:
 	ld [wC5B5], a
 	ld [wDF86], a
-.l5e9f:
+
+MapAdvancePath:
 	ld hl, wDF86
 	ld a, [hl]
 	dec a
@@ -5303,13 +5557,13 @@ ENDC
 	ld a, [wC5B6]
 	and a, a
 	jr z, .l5eb9
-	call Func_02_5f4d
+	call PrevMapPathSegment
 	ld a, [wDF86]
 	cp a, $ff
 	ret nz
 	jr .l5ec2
 .l5eb9:
-	call Func_02_5f31
+	call NextMapPathSegment
 	ld a, [wDF82]
 	cp a, $ff
 	ret nz
@@ -5317,23 +5571,24 @@ ENDC
 	xor a, a
 	ld [wC5B5], a
 	ld [wC5B6], a
-	call Func_02_5f17
-	call Func_02_5efa
+	call LoadMapLinkPtr
+	call LoadMapPathPtr
 	ret
 .l5ed0:
 	ld hl, wDF82
 	ld a, [hl+]
 	ld b, a
 	ld a, [hl]
-	ld hl, wDE80
-	call Func_02_5ee5
+	ld hl, wScrollX
+	call AddMapVelocity
 	ld hl, wDF84
 	ld a, [hl+]
 	ld b, a
 	ld a, [hl]
-	ld hl, wDE82
+	ld hl, wScrollY
 
-Func_02_5ee5:
+; [hl] 8.8 position += or -= b/256, sign in a
+AddMapVelocity:
 	ld d, [hl]
 	inc hl
 	and a, a
@@ -5354,7 +5609,8 @@ Func_02_5ee5:
 	ld [hl], d
 	ret
 
-Func_02_5efa:
+; wMapPathPtr = path list for the node hMapNode
+LoadMapPathPtr:
 	push bc
 	ld a, [wDF98]
 	ld b, a
@@ -5377,7 +5633,8 @@ Func_02_5efa:
 	pop bc
 	ret
 
-Func_02_5f17:
+; wMapLinkPtr = link record (4 bytes) for hMapNode
+LoadMapLinkPtr:
 	ld a, [wDF94]
 	ld b, a
 	ld a, [wDF95]
@@ -5396,7 +5653,8 @@ Func_02_5f17:
 	ld [hl], c
 	ret
 
-Func_02_5f31:
+; copies the next 5-byte segment
+NextMapPathSegment:
 	ld bc, wDF87
 	ld a, [bc]
 	ld h, a
@@ -5419,7 +5677,8 @@ Func_02_5f31:
 	ld [bc], a
 	ret
 
-Func_02_5f4d:
+; steps back one 5-byte segment and inverts both signs
+PrevMapPathSegment:
 	ld bc, wDF87
 	ld a, [bc]
 	ld h, a
@@ -5454,8 +5713,9 @@ Func_02_5f4d:
 	ret
 IF _ENGLISH
 
-Func_02_5f72:
-	ld hl, wC100
+; two name lines plus completion marks: level flag bit 6 -> tiles $f9/$fa, bit 1 (DK coin) -> $fb-$fe
+DrawMapNodeName:
+	ld hl, wObjects
 	ld d, $08
 	call Func_00_397b
 ENDC
@@ -5476,10 +5736,10 @@ IF _ENGLISH
 	ld d, a
 	ld hl, wC104
 	ld c, $df
-	call Func_00_0684
+	call ConvertText
 	ld hl, wC124
 	ld c, $df
-	call Func_00_0684
+	call ConvertText
 ELIF _JAPANESE
 	ld b, a
 	ld c, [hl]
@@ -5514,7 +5774,7 @@ ENDC
 .l5fc2:
 	and a, $7f
 	ld bc, wCF1C
-	ld [wDEAB], a
+	ld [wTemp], a
 	ld e, $00
 	ldh a, [hFFAE]
 	cp a, $06
@@ -5522,7 +5782,7 @@ ENDC
 	ld bc, wCF0D
 	ld e, $01
 .l5fd7:
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	add a, c
 	ld c, a
 .l5fdc:
@@ -5559,7 +5819,8 @@ ENDC
 	ld [hl+], a
 	ret
 
-Func_02_600b:
+; tiles and tilemap from MapGraphicsTable; Kiddy/Dixie icon tiles, ending and teleport variants
+LoadMapGraphics:
 	ld d, $04
 	ld hl, $9a40
 	call Func_00_397b
@@ -5571,7 +5832,7 @@ Func_02_600b:
 	ld c, a
 	ld b, $00
 IF _US || _PROTO
-	ld hl, Data_02_6149
+	ld hl, MapGraphicsTable
 ELIF _REVA
 	ld hl, Data_02_6149_RevA
 ELIF _JAPANESE
@@ -5600,7 +5861,7 @@ ENDC
 	ld a, e
 	call Func_00_3ab0
 IF _US
-	ld hl, Data_02_62a3
+	ld hl, MapAutoWalkTinCanValley
 ELIF _REVA
 	ld hl, Data_02_6240_RevA
 ELIF _PROTO
@@ -5663,7 +5924,7 @@ ELIF _JPPROTO
 ELIF _JP
 	ld hl, $604c
 ENDC
-	ld a, [wC5B8]
+	ld a, [wGameBeaten]
 	and a, a
 	jr nz, .l605a
 IF _US || _PROTO
@@ -5679,7 +5940,7 @@ ENDC
 	and a, a
 	jr z, .l605a
 IF _US
-	ld hl, Func_02_60ef
+	ld hl, InitWorldMap
 ELIF _REVA
 	ld hl, $608c
 ELIF _PROTO
@@ -5714,13 +5975,14 @@ ENDC
 	ld b, a
 	ret
 
-Func_02_6079:
+; for each of the 7 maps ANDs bits 6 and 1 of every node into SRAM $a30d+map (bosses are exempt from the DK coin bit)
+UpdateWorldCompletionFlags:
 	xor a, a
-	ld [wDEAC], a
+	ld [wTemp2], a
 .l607d:
 	push af
 IF _US || _REVA
-	ld hl, Data_02_6341
+	ld hl, MapNodeTables
 ELIF _PROTO
 	ld hl, Data_02_632b_Proto
 ELIF _JPPROTO
@@ -5752,7 +6014,7 @@ ENDC
 	push hl
 	ld hl, sA31C
 .l60a4:
-	ld [wDEAB], a
+	ld [wTemp], a
 	ld e, a
 	ld d, $00
 	add hl, de
@@ -5766,7 +6028,7 @@ ENDC
 	jr nz, .l60bc
 	res 6, c
 .l60bc:
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	cp a, $24
 	jr nc, .l608d
 	bit 1, d
@@ -5786,22 +6048,23 @@ ENDC
 	ld [$0000], a
 	ld a, b
 	inc a
-	ld [wDEAC], a
+	ld [wTemp2], a
 	cp a, $07
 	jr nz, .l607d
 	ret
 .l60e6:
 	push hl
-	ld a, [wDEAC]
+	ld a, [wTemp2]
 	ld hl, sA316
 	jr .l60a4
 
-Func_02_60ef:
+; window, RNG seed and the six table pointers for the current map
+InitWorldMap:
 	ld a, $e7
 	ld [wDEAA], a
 	call Func_00_3837
 	ld a, $1e
-	ld [wC5F3], a
+	ld [wLevelEndTimer], a
 	ld a, $07
 	ldh [rWX], a
 	ld a, $80
@@ -5819,7 +6082,7 @@ Func_02_60ef:
 	ld d, $00
 	ld e, a
 IF _US || _REVA
-	ld hl, Data_02_62bb
+	ld hl, MapNodeCoordTables
 ELIF _PROTO
 	ld hl, Data_02_62a5_Proto
 ELIF _JPPROTO
@@ -5828,9 +6091,9 @@ ELIF _JP
 	ld hl, Data_02_62e1_JP
 ENDC
 	ld bc, wDF90
-	call Func_02_6141
+	call CopyMapTablePtr
 IF _US || _REVA
-	ld hl, Data_02_6271
+	ld hl, MapAutoWalkTables
 ELIF _PROTO
 	ld hl, Data_02_625b_Proto
 ELIF _JPPROTO
@@ -5838,9 +6101,9 @@ ELIF _JPPROTO
 ELIF _JP
 	ld hl, Data_02_6297_JP
 ENDC
-	call Func_02_6141
+	call CopyMapTablePtr
 IF _US || _REVA
-	ld hl, Data_02_6173
+	ld hl, MapLinkTables
 ELIF _PROTO
 	ld hl, Data_02_615d_Proto
 ELIF _JPPROTO
@@ -5848,9 +6111,9 @@ ELIF _JPPROTO
 ELIF _JP
 	ld hl, Data_02_6199_JP
 ENDC
-	call Func_02_6141
+	call CopyMapTablePtr
 IF _US || _REVA
-	ld hl, Data_02_68a8
+	ld hl, MapNameTables
 ELIF _PROTO
 	ld hl, Data_02_6892_Proto
 ELIF _JPPROTO
@@ -5858,9 +6121,9 @@ ELIF _JPPROTO
 ELIF _JP
 	ld hl, Data_02_68ce_JP
 ENDC
-	call Func_02_6141
+	call CopyMapTablePtr
 IF _US || _REVA
-	ld hl, Data_02_6392
+	ld hl, MapPathTables
 ELIF _PROTO
 	ld hl, Data_02_637c_Proto
 ELIF _JPPROTO
@@ -5868,9 +6131,9 @@ ELIF _JPPROTO
 ELIF _JP
 	ld hl, Data_02_659e
 ENDC
-	call Func_02_6141
+	call CopyMapTablePtr
 IF _US || _REVA
-	ld hl, Data_02_6341
+	ld hl, MapNodeTables
 ELIF _PROTO
 	ld hl, Data_02_632b_Proto
 ELIF _JPPROTO
@@ -5879,7 +6142,8 @@ ELIF _JP
 	ld hl, Data_02_6367_JP
 ENDC
 
-Func_02_6141:
+; [bc] = word hl[de]
+CopyMapTablePtr:
 	add hl, de
 	ld a, [hl+]
 	ld [bc], a
@@ -5890,12 +6154,13 @@ Func_02_6141:
 	ret
 IF _US
 
-Data_02_6149:
+; 7 maps x (tiles bank, ptr hi, lo, tilemap bank, ptr hi, lo)
+MapGraphicsTable:
 	db $1b, $40, $00, $1b, $71, $f5, $1b, $4a, $bb, $1b, $73, $60, $1b, $54, $e1, $1b
 	db $75, $1e, $1b, $5e, $b8, $1b, $76, $d5, $1b, $67, $82, $1b, $78, $7a, $1c, $51
 	db $d0, $14, $40, $01, $1c, $5f, $86, $1b, $7c, $af
 
-Data_02_6173:
+MapLinkTables:
 	db $61, $81, $61, $a5, $61, $c9, $61, $ed, $62, $11, $62, $35, $62, $59, $01, $00
 ELIF _REVA
 
@@ -5904,11 +6169,12 @@ Data_02_6149_RevA:
 	db $75, $1e, $1b, $5e, $b8, $1b, $76, $d5, $1b, $67, $82, $1b, $78, $7a, $1c, $51
 	db $d1, $14, $40, $01, $1c, $5f, $87, $1b, $7c, $b8
 
-Data_02_6173:
+MapLinkTables:
 	db $61, $81, $61, $a5, $61, $c9, $61, $ed, $62, $11, $62, $35, $62, $59, $01, $00
 ELIF _PROTO
 
-Data_02_6149:
+; 7 maps x (tiles bank, ptr hi, lo, tilemap bank, ptr hi, lo)
+MapGraphicsTable:
 	db $1b, $40, $00, $1b, $71, $f5, $1b, $4a, $bb, $1b, $73, $60, $1b, $54, $e1, $1b
 	db $75, $1e, $1b, $5e, $b8, $1b, $76, $d5, $1b, $67, $82, $1b, $78, $7a, $1c, $51
 	db $d0, $14, $40, $01, $1c, $5f, $86, $1b, $7c, $af
@@ -5956,7 +6222,7 @@ IF _US
 	db $01, $ff, $00, $ff, $ff, $00, $01, $00, $01, $00, $01, $00, $01, $ff, $00, $ff
 	db $ff, $01, $00, $00, $ff, $01, $00, $01, $ff, $01, $ff, $00, $ff, $00
 
-Data_02_6271:
+MapAutoWalkTables:
 	db $62, $7f, $62, $88, $62, $91, $62, $9a, $62, $a3, $62, $ac, $62, $b5, $20, $20
 ELIF _REVA
 	db $00, $00, $00, $ff, $ff, $00, $01, $00, $00, $00, $01, $ff, $ff, $00, $00, $ff
@@ -5974,7 +6240,7 @@ Data_02_6240_RevA:
 	db $ff, $00, $ff, $ff, $01, $00, $00, $ff, $01, $00, $01, $ff, $01, $ff, $00, $ff
 	db $00
 
-Data_02_6271:
+MapAutoWalkTables:
 	db $62, $7f, $62, $88, $62, $91, $62, $9a, $62, $a3, $62, $ac, $62, $b5, $20, $20
 ELIF _PROTO
 	db $00, $00, $00, $ff, $ff, $00, $01, $00, $00, $00, $01, $ff, $ff, $00, $00, $ff
@@ -6031,17 +6297,18 @@ ENDC
 IF _US
 	db $40, $00
 
-Data_02_62a3:
+; joypad direction injected after first clearing node n ($10 right, $20 left, $40 up, $80 down)
+MapAutoWalkTinCanValley:
 	db $10, $10, $80, $80, $10, $10, $10, $10, $00, $10, $10, $10, $10, $10, $10, $40
 	db $40, $00, $40, $40, $10, $10, $80, $00
 
-Data_02_62bb:
+MapNodeCoordTables:
 	db $62, $c9, $62, $db, $62, $ed, $62, $ff, $63, $11, $63, $23, $63, $35, $e1, $5a
 ELIF _REVA
 	db $40, $00, $10, $10, $80, $80, $10, $10, $10, $10, $00, $10, $10, $10, $10, $10
 	db $10, $40, $40, $00, $40, $40, $10, $10, $80, $00
 
-Data_02_62bb:
+MapNodeCoordTables:
 	db $62, $c9, $62, $db, $62, $ed, $62, $ff, $63, $11, $63, $23, $63, $35, $e1, $5a
 ELIF _PROTO
 	db $40, $00, $10, $10, $80, $80, $10, $10, $10, $10, $00, $10, $10, $10, $10, $10
@@ -6075,7 +6342,7 @@ ENDC
 	db $61, $17, $b4, $18, $d5, $4b
 IF _US || _REVA
 
-Data_02_6341:
+MapNodeTables:
 	db $63, $4f, $63, $59, $63, $63, $63, $6d, $63, $77, $63, $81, $63, $8b, $8c, $80
 ELIF _PROTO
 
@@ -6097,7 +6364,7 @@ IF _US
 	db $a3, $a0, $99, $9d, $fd, $fe, $a1, $9a, $a9, $ff, $80, $81, $82, $83, $84, $85
 	db $ff
 
-Data_02_6392:
+MapPathTables:
 	db $63, $a0, $64, $70, $65, $87, $66, $21, $66, $c5, $67, $73, $68, $17, $63, $b8
 	db $63, $c8, $63, $e2, $63, $f7, $64, $11, $64, $21, $64, $36, $64, $50, $64, $6a
 	db $26, $ff, $7f, $ff, $3c, $ff, $4c, $ff, $60, $ff, $40, $20, $ff, $00, $ff, $20
@@ -6141,9 +6408,10 @@ Data_02_63f3:
 Data_02_659e:
 	baserom $030a
 
-Data_02_68a8:
+MapNameTables:
 	db $68, $b6, $68, $c8, $68, $da, $68, $ec, $68, $fe, $69, $10, $69, $22
 
+; 60 big-endian pointers, 9 per world and 6 for the overworld
 LevelNamePointers:
 	dwbe Name_RedWharf
 	dwbe Name_SeabedShanty
@@ -6206,6 +6474,7 @@ LevelNamePointers:
 	dwbe Name_TinCanValley
 	dwbe Name_TheLostWorld
 
+; name strings: two $ff-terminated lines each
 Name_SheepyShop:
 	db "  SHEEPY", $ff
 	db "   SHOP", $ff
@@ -6416,7 +6685,7 @@ ELIF _REVA
 Data_02_6390_RevA:
 	db $85, $ff
 
-Data_02_6392:
+MapPathTables:
 	db $63, $a0, $64, $70, $65, $87, $66, $21, $66, $c5, $67, $73, $68, $17, $63, $b8
 	db $63, $c8, $63, $e2, $63, $f7, $64, $11, $64, $21, $64, $36, $64, $50, $64, $6a
 	db $26, $ff, $7f, $ff, $3c, $ff, $4c, $ff, $60, $ff, $40, $20, $ff, $00, $ff, $20
@@ -6450,9 +6719,10 @@ Data_02_6392:
 Data_02_659e:
 	baserom $036d
 
-Data_02_68a8:
+MapNameTables:
 	db $68, $b6, $68, $c8, $68, $da, $68, $ec, $68, $fe, $69, $10, $69, $22
 
+; 60 big-endian pointers, 9 per world and 6 for the overworld
 LevelNamePointers:
 	dwbe Name_RedWharf
 	dwbe Name_SeabedShanty
@@ -6515,6 +6785,7 @@ LevelNamePointers:
 	dwbe Name_TinCanValley
 	dwbe Name_TheLostWorld
 
+; name strings: two $ff-terminated lines each
 Name_SheepyShop:
 	db "  SHEEPY", $ff
 	db "   SHOP", $ff
@@ -6772,6 +7043,7 @@ Data_02_659e:
 Data_02_6892_Proto:
 	db $68, $a0, $68, $b2, $68, $c4, $68, $d6, $68, $e8, $68, $fa, $69, $0c
 
+; 60 big-endian pointers, 9 per world and 6 for the overworld
 LevelNamePointers:
 	dwbe Name_RedWharf
 	dwbe Name_SeabedShanty
@@ -6834,6 +7106,7 @@ LevelNamePointers:
 	dwbe Name_TinCanValley
 	dwbe Name_TheLostWorld
 
+; name strings: two $ff-terminated lines each
 Name_SheepyShop:
 	db "  SHEEPY", $ff
 	db "   SHOP", $ff
@@ -7112,49 +7385,63 @@ Data_02_68ce_JP:
 	db $5b, $ef, $5c, $02, $5c, $15
 ENDC
 
-Func_02_6ce3:
+; Wrinkly scene: SAVE / LEAVE menu
+WrinklyRefugeMain:
 	xor a, a
 	ldh [hFFFC], a
 IF _US || _REVA
-	ld bc, Data_02_7b7c
-	jr .l6cf0
-.l6ceb:
-	ld bc, Data_02_7b87
+	ld bc, WrinklyScript_Welcome
+	jr Jump_02_6cf0
+
+; same scene, speech after saving
+WrinklyRefugeAfterSave:
+	ld bc, WrinklyScript_Saved
 ELIF _PROTO
 	ld bc, Data_02_7b6b_Proto
-	jr .l6cf0
-.l6ceb:
+	jr Jump_02_6cf0
+
+; same scene, speech after saving
+WrinklyRefugeAfterSave:
 	ld bc, Data_02_7b76_Proto
 ELIF _JPPROTO
 	ld bc, Data_02_7198_JPProto
-	jr .l692e_jpproto
-.l6ceb:
+	jr Jump_02_692e_jpproto
+
+; same scene, speech after saving
+WrinklyRefugeAfterSave:
 	ld bc, Data_02_71a3_JPProto
 ELIF _JP
 	ld bc, Data_02_7209_JP
-	jr .l692e_jpproto
-.l6ceb:
+	jr Jump_02_692e_jpproto
+
+; same scene, speech after saving
+WrinklyRefugeAfterSave:
 	ld bc, Data_02_7214_JP
 ENDC
 	ld a, $01
 IF _ENGLISH
-.l6cf0:
+
+Jump_02_6cf0:
 	ld [wDE81], a
 ELIF _JPPROTO
-.l692e_jpproto:
+
+Jump_02_692e_jpproto:
 	ld [wDE81], a
 	ld a, $32
 	ld [wC5C8], a
 	xor a, a
-.l6cf0:
+
+Jump_02_6cf0:
 	ld [wC5C0_JPProto], a
 ELIF _JP
-.l692e_jpproto:
+
+Jump_02_692e_jpproto:
 	ld [wDE81], a
 	ld a, $32
 	ld [wC5C8], a
 	xor a, a
-.l6cf0:
+
+Jump_02_6cf0:
 	ld [wC5C0_JP], a
 ENDC
 	ld hl, wDF8B
@@ -7167,15 +7454,15 @@ ENDC
 	xor a, a
 	ldh [rSCY], a
 	ldh [rSCX], a
-	ld [wDF7A], a
+	ld [wInBonusStage], a
 	ld [wDF70], a
 	ld [wDF65], a
 	inc a
-	ld [wC5B9], a
+	ld [wFlatFloorMode], a
 	ld [wDF80], a
 	ld a, $b4
 	ld [wDF82], a
-	call Func_02_6df7
+	call ResetSceneScroll
 	ld a, $07
 	ldh [rWX], a
 	ld a, $80
@@ -7232,7 +7519,7 @@ IF _ENGLISH
 	call Func_00_3754
 ENDC
 	call hFF80
-	call Func_00_0636
+	call BlankPalettes
 	ld a, $1c
 	call Func_00_39e7
 	ld a, $98
@@ -7241,10 +7528,10 @@ ENDC
 	ld [wDEA1], a
 	ld b, $00
 IF _ENGLISH
-	call Func_00_0595
+	call SetHudHeight
 	call Func_00_3697
 ELIF _JAPANESE
-	call Func_00_0595
+	call SetHudHeight
 	call Func_00_3697
 	call Func_02_6a58_JPProto
 ENDC
@@ -7254,7 +7541,7 @@ ENDC
 	ld a, $28
 	ld [wDF06], a
 .l6d80:
-	call Func_02_7ebd
+	call ClearSceneObjects
 	call Func_00_340f
 	call Func_00_336d
 	ld bc, $0052
@@ -7268,18 +7555,19 @@ IF !_JP
 ELIF _JP
 	call Func_00_37ea_JP
 ENDC
-.l6d9b:
+
+WrinklyRefugeLoop:
 	call Func_00_2231
 	call Func_00_386b
-	call Func_02_7e80
+	call SceneControlPlayer
 	ld a, [wDEA2]
 	and a, $cf
 	ld [wDEA2], a
 	call Func_00_39d6
-	call Func_00_064d
-	call Func_00_1907
+	call PlayQueuedSfx
+	call FarUpdatePlayerAndObjects
 IF _ENGLISH
-	call Func_02_6faf
+	call RunShopScript
 ELIF _JAPANESE
 	call Func_02_6c30_JPProto
 	ld hl, wDF7E
@@ -7296,10 +7584,10 @@ ELIF _JAPANESE
 	call Func_00_0500_JPProto
 ENDC
 	call Func_00_33c9
-	call Func_00_0612
+	call UpdateFadeIn
 	ld hl, wDE9E
 	inc [hl]
-	ld a, [wDEB4]
+	ld a, [wGfxPhase]
 	and a, a
 	jr nz, .l6dcf
 	ld hl, wDF2B
@@ -7309,7 +7597,7 @@ ENDC
 .l6dcf:
 	ld a, [wDF70]
 	and a, a
-	jr z, .l6d9b
+	jr z, WrinklyRefugeLoop
 IF _JP
 	call Func_00_3800_JP
 ENDC
@@ -7332,10 +7620,10 @@ ENDC
 	ld a, [wDF65]
 	and a, a
 	ret z
-	call Func_02_7c59
-	jp .l6ceb
+	call SaveGameScreen
+	jp WrinklyRefugeAfterSave
 
-Func_02_6df7:
+ResetSceneScroll:
 	ld hl, rLCDC
 	set 0, [hl]
 	res 1, [hl]
@@ -7344,7 +7632,7 @@ Func_02_6df7:
 	ldh [rSCX], a
 	ld [wC5E8], a
 	ldh [hFFE9], a
-	ld [wDF69], a
+	ld [wPlayerFreezeTimer], a
 	ret
 IF _JPPROTO
 
@@ -7371,13 +7659,14 @@ Data_02_6abb_JP:
 	db $38, $78, $30, $70, $20, $60, $00
 ENDC
 
-Jump_02_6e0c:
+; runs the won or lost script after the card game
+SheepyShopAfterCards:
 	ld a, $01
 	ld [wDE81], a
 	ldh [hFFFC], a
 	ld hl, wDF8B
 IF _US || _REVA
-	ld bc, Data_02_7ac4
+	ld bc, ShopScript_CardsLost
 ELIF _PROTO
 	ld bc, Data_02_7ab3_Proto
 ELIF _JPPROTO
@@ -7391,7 +7680,7 @@ ENDC
 	ld a, $8a
 	ld [wDE8C], a
 IF _US || _REVA
-	ld bc, Data_02_7ab2
+	ld bc, ShopScript_CardsWon
 ELIF _PROTO
 	ld bc, Data_02_7aa1_Proto
 ELIF _JPPROTO
@@ -7411,7 +7700,8 @@ ELIF _JAPANESE
 	jr Jump_02_6aee_jpproto
 ENDC
 
-Func_02_6e2c:
+; Bear shop; picks the script from the shop flags at $a316+world and the bonus coin count
+SheepyShopMain:
 	xor a, a
 	ldh [hFFFC], a
 	ld hl, sA315
@@ -7433,7 +7723,7 @@ Func_02_6e2c:
 	xor a, a
 	ld [wDE81], a
 IF _US || _REVA
-	ld bc, Data_02_7ac8
+	ld bc, ShopScript_PlayAgain
 ELIF _PROTO
 	ld bc, Data_02_7ab7_Proto
 ELIF _JPPROTO
@@ -7452,7 +7742,7 @@ ENDC
 	and a, $01
 	jr nz, .l6e7d
 IF _US || _REVA
-	ld bc, Data_02_7a5f
+	ld bc, ShopScript_NotEnoughBonusCoins
 ELIF _PROTO
 	ld bc, Data_02_7a4e_Proto
 ELIF _JPPROTO
@@ -7460,7 +7750,7 @@ ELIF _JPPROTO
 ELIF _JP
 	ld bc, Data_02_7163_JP
 ENDC
-	ld de, Data_02_6fa9
+	ld de, BonusCoinRequirements
 	ldh a, [hFFAE]
 	add a, e
 	jr nc, .l6e72
@@ -7473,7 +7763,7 @@ ENDC
 	cp a, d
 	jr c, .l6e7d
 IF _US || _REVA
-	ld bc, Data_02_7a83
+	ld bc, ShopScript_OfferCards
 ELIF _PROTO
 	ld bc, Data_02_7a72_Proto
 ELIF _JPPROTO
@@ -7509,18 +7799,18 @@ Jump_02_6e87:
 	set 0, [hl]
 	res 1, [hl]
 	xor a, a
-	ld [wDE80], a
+	ld [wScrollX], a
 	ldh [rSCY], a
 	ldh [rSCX], a
-	ld [wDF7A], a
+	ld [wInBonusStage], a
 	ld [wDF70], a
 	ld [wDF65], a
 	inc a
-	ld [wC5B9], a
+	ld [wFlatFloorMode], a
 	ld [wDF80], a
 	ld a, $b4
 	ld [wDF82], a
-	call Func_02_6df7
+	call ResetSceneScroll
 	ld a, $07
 	ldh [rWX], a
 	ld a, $80
@@ -7540,7 +7830,7 @@ ELIF _REVA
 	ld bc, $7e35
 ELIF _JPPROTO
 	ld a, $14
-	ld bc, Data_02_7fff
+	ld bc, Bank02Pad7fff
 ELIF _JP
 	ld a, $14
 	ld bc, Data_02_7bbd_JPProto
@@ -7572,7 +7862,7 @@ IF _ENGLISH
 	call Func_00_3754
 ENDC
 	call hFF80
-	call Func_00_0636
+	call BlankPalettes
 	ld a, $05
 	call Func_00_39e7
 	ld a, $98
@@ -7581,10 +7871,10 @@ ENDC
 	ld [wDEA1], a
 	ld b, $00
 IF _ENGLISH
-	call Func_00_0595
+	call SetHudHeight
 	call Func_00_3697
 ELIF _JAPANESE
-	call Func_00_0595
+	call SetHudHeight
 	call Func_00_3697
 	call Func_02_6a58_JPProto
 ENDC
@@ -7594,14 +7884,14 @@ ENDC
 	ld a, $28
 	ld [wDF06], a
 .l6f11:
-	call Func_02_7ebd
+	call ClearSceneObjects
 	call Func_00_340f
 	call Func_00_336d
 	ld bc, $0074
 	ld de, $003f
 	ld a, $48
 	call Func_00_249f
-	call Func_02_73aa
+	call InitBearCoinCounter
 	ld a, $67
 	ldh [rLCDC], a
 IF !_JP
@@ -7609,19 +7899,20 @@ IF !_JP
 ELIF _JP
 	call Func_00_37ea_JP
 ENDC
-.l6f2f:
+
+SheepyShopLoop:
 	call Func_00_2231
 	call Func_00_386b
-	call Func_02_7e80
-	call Func_02_73c1
+	call SceneControlPlayer
+	call UpdateBearCoinCounter
 	ld a, [wDEA2]
 	and a, $cf
 	ld [wDEA2], a
 	call Func_00_39d6
-	call Func_00_064d
-	call Func_00_1907
+	call PlayQueuedSfx
+	call FarUpdatePlayerAndObjects
 IF _ENGLISH
-	call Func_02_6faf
+	call RunShopScript
 ELIF _JAPANESE
 	call Func_02_6c30_JPProto
 	ld hl, wDF7E
@@ -7638,10 +7929,10 @@ ELIF _JAPANESE
 	call Func_00_0500_JPProto
 ENDC
 	call Func_00_33c9
-	call Func_00_0612
+	call UpdateFadeIn
 	ld hl, wDE9E
 	inc [hl]
-	ld a, [wDEB4]
+	ld a, [wGfxPhase]
 	and a, a
 	jr nz, .l6f66
 	ld hl, wDF2B
@@ -7651,7 +7942,7 @@ ENDC
 .l6f66:
 	ld a, [wDF70]
 	and a, a
-	jr z, .l6f2f
+	jr z, SheepyShopLoop
 IF _JP
 	call Func_00_3800_JP
 ENDC
@@ -7668,7 +7959,7 @@ ENDC
 	ld hl, rLCDC
 	res 1, [hl]
 	xor a, a
-	ld [wC5F5], a
+	ld [wMapAutoWalk], a
 IF !_JP
 	call Func_00_3998
 ELIF _JP
@@ -7687,37 +7978,39 @@ ENDC
 	set 0, [hl]
 	xor a, a
 	ld [$0000], a
-	call Func_00_0501
+	call FarRunCardGame
 	xor a, a
 	ld [wDF65], a
-	jp Jump_02_6e0c
+	jp SheepyShopAfterCards
 IF _JAPANESE
 
 Data_02_6c1e_JPProto:
 	db $a0, $80, $20, $10, $30, $20, $40, $50, $60, $00, $70, $70
 ENDC
 
-Data_02_6fa9:
+; BCD bonus coins needed for each world's card game: 08 21 32 45 60 77
+BonusCoinRequirements:
 	db $08, $21, $32, $45, $60, $77
 IF _JPPROTO
 
 Func_02_6c30_JPProto:
 	ld a, [wC5C0_JPProto]
 	and a, a
-	jr z, Func_02_6faf
+	jr z, RunShopScript
 	xor a, a
-	ld [wDF61], a
+	ld [wClimbingOntoRope], a
 ELIF _JP
 
 Func_02_6c30_JPProto:
 	ld a, [wC5C0_JP]
 	and a, a
-	jr z, Func_02_6faf
+	jr z, RunShopScript
 	xor a, a
-	ld [wDF61], a
+	ld [wClimbingOntoRope], a
 ENDC
 
-Func_02_6faf:
+; interpreter: opcode < $80 through ShopScriptOps; $80-$84 = menu choice
+RunShopScript:
 	ld hl, wDF8B
 	ld b, [hl]
 	inc hl
@@ -7725,10 +8018,10 @@ Func_02_6faf:
 	ld a, [bc]
 	inc bc
 	bit 7, a
-	jp nz, Jump_02_7270
+	jp nz, ShopHandleChoice
 	and a, $7f
 	add a, a
-	ld hl, Data_02_6fca
+	ld hl, ShopScriptOps
 	ld e, a
 	ld d, $00
 	add hl, de
@@ -7737,25 +8030,27 @@ Func_02_6faf:
 	ld h, a
 	jp hl
 
-Data_02_6fca:
-	dwbe Func_02_7200
-	dwbe Func_02_71e8
-	dwbe Func_02_71e1
-	dwbe Func_02_71b4
-	dwbe Func_02_71a2
-	dwbe Func_02_7162
-	dwbe Func_02_7142
-	dwbe Func_02_70cb
-	dwbe Func_02_7095
-	dwbe Func_02_703c
-	dwbe Func_02_7020
-	dwbe Func_02_6fe2
+; 12 handlers
+ShopScriptOps:
+	dwbe ShopOp_TextRandom
+	dwbe ShopOp_Text
+	dwbe ShopOp_MenuText
+	dwbe ShopOp_Hint
+	dwbe ShopOp_End
+	dwbe ShopOp_Teleport
+	dwbe ShopOp_Skip3
+	dwbe ShopOp_GivePrizes
+	dwbe ShopOp_TextSeconds
+	dwbe ShopOp_CheckRecord
+	dwbe ShopOp_SkipIfNoTeleport
+	dwbe ShopOp_TextCoinsNeeded
 
-Func_02_6fe2:
+; 0b ptr: text with the required bonus coins inserted
+ShopOp_TextCoinsNeeded:
 	ld a, [wDF80]
 	and a, a
 IF _ENGLISH
-	jp z, Jump_02_7223
+	jp z, ShopWaitText
 ELIF _JAPANESE
 	jp z, .l6c85_jpproto
 ENDC
@@ -7770,13 +8065,13 @@ ENDC
 	inc bc
 	ld a, l
 	ld [bc], a
-	call Func_02_7348
+	call DrawShopText
 IF _ENGLISH
 	ld b, $90
 	call Func_00_3655
 	ld hl, $99ee
 	ld b, $ce
-	ld de, Data_02_6fa9
+	ld de, BonusCoinRequirements
 ELIF _JPPROTO
 	ret
 .l6c85_jpproto:
@@ -7815,7 +8110,7 @@ ELIF _JAPANESE
 	ld a, [de]
 	call Func_02_6c9f_JPProto
 ENDC
-	jp Jump_02_7223
+	jp ShopWaitText
 IF _JAPANESE
 
 Func_02_6c9f_JPProto:
@@ -7837,23 +8132,25 @@ Func_02_6c9f_JPProto:
 	ret
 ENDC
 
-Func_02_7020:
+; 0a: if the teleporter is out of order skips $0f bytes (the whole offer)
+ShopOp_SkipIfNoTeleport:
 	ld a, $0a
 	ld [$0000], a
 	ld a, [sA340]
-	ld [wDEAB], a
+	ld [wTemp], a
 	xor a, a
 	ld [$0000], a
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	bit 6, a
-	jp nz, Jump_02_712f
+	jp nz, ShopScriptAdvance1
 	ld c, $0f
-	jp Func_02_7151
+	jp AdvanceShopScript
 
-Func_02_703c:
+; 09 ptr: if the time beats $a315 stores it, queues 5 prizes and shows the text; else skips 7 bytes
+ShopOp_CheckRecord:
 	ld a, [wDF80]
 	and a, a
-	jp z, Jump_02_7223
+	jp z, ShopWaitText
 	ld hl, sA315
 	ld a, $0a
 	ld [$0000], a
@@ -7872,8 +8169,8 @@ Func_02_703c:
 	ld a, $01
 	ld [wDE81], a
 	xor a, a
-	ld [wDE80], a
-	ld hl, wDE82
+	ld [wScrollX], a
+	ld hl, wScrollY
 	ld a, $82
 	ld e, $05
 .l7072:
@@ -7907,22 +8204,23 @@ ELIF _JP
 	pop hl
 	pop de
 ENDC
-	call Func_02_7348
-	jp Jump_02_7223
+	call DrawShopText
+	jp ShopWaitText
 .l7085:
 	ld c, $07
-	call Func_02_7151
+	call AdvanceShopScript
 	ld a, $01
 	ld [wDF80], a
 	ld a, $b4
 	ld [wDF82], a
 	ret
 
-Func_02_7095:
+; 08 ptr: text with the card game time inserted
+ShopOp_TextSeconds:
 	ld a, [wDF80]
 	and a, a
 IF _ENGLISH
-	jp z, Jump_02_7223
+	jp z, ShopWaitText
 ELIF _JAPANESE
 	jp z, .l6d4b_jpproto
 ENDC
@@ -7938,17 +8236,17 @@ ENDC
 	ld a, l
 	ld [bc], a
 IF _ENGLISH
-	call Func_02_7348
+	call DrawShopText
 	ld b, $90
 	call Func_00_3655
 	ld hl, $9a06
 	ld b, $ce
 ELIF _JPPROTO
-	jp Func_02_7348
+	jp DrawShopText
 .l6d4b_jpproto:
 	ld hl, wD240_JPProto
 ELIF _JP
-	jp Func_02_7348
+	jp DrawShopText
 .l6d4b_jpproto:
 	ld hl, wD240_JP
 ENDC
@@ -7973,9 +8271,10 @@ ELIF _JAPANESE
 	and a, $f0
 	call Func_02_6c9f_JPProto
 ENDC
-	jp Jump_02_7223
+	jp ShopWaitText
 
-Func_02_70cb:
+; 07: walks the matched cards at $de82 and spawns a prize object ($4a) for each
+ShopOp_GivePrizes:
 	ld a, [wDE81]
 	and a, a
 	ret z
@@ -7987,21 +8286,21 @@ Func_02_70cb:
 	ld a, $0a
 	ld [$0000], a
 	ld a, [hl]
-	ld [wDEAB], a
+	ld [wTemp], a
 	xor a, a
 	ld [$0000], a
-	ld hl, wDE82
-	ld a, [wDE80]
+	ld hl, wScrollY
+	ld a, [wScrollX]
 	ld c, a
 	cp a, $0b
-	jp z, Jump_02_712f
+	jp z, ShopScriptAdvance1
 	inc a
-	ld [wDE80], a
+	ld [wScrollX], a
 	ld b, $00
 	add hl, bc
 	bit 7, [hl]
 	ret z
-	ld a, [wC5B8]
+	ld a, [wGameBeaten]
 	and a, a
 	jr z, .l7106
 	ld a, $04
@@ -8011,13 +8310,13 @@ Func_02_70cb:
 	and a, $0f
 	cp a, $03
 	jr nz, .l7113
-	ld hl, wDEAB
+	ld hl, wTemp
 	bit 1, [hl]
 	ret nz
 .l7113:
 	cp a, $0a
 	jr nz, .l711f
-	ld hl, wDEAB
+	ld hl, wTemp
 	bit 6, [hl]
 	ret nz
 	jr .l7122
@@ -8036,9 +8335,9 @@ ELIF _PROTO
 	ret
 ENDC
 
-Jump_02_712f:
+ShopScriptAdvance1:
 	ld c, $01
-	call Func_02_7151
+	call AdvanceShopScript
 	ld a, $01
 	ld [wDF80], a
 	ld a, $b4
@@ -8047,16 +8346,18 @@ Jump_02_712f:
 	ldh [hFFFC], a
 	ret
 
-Func_02_7142:
+; 06: skips the next 3-byte op
+ShopOp_Skip3:
 	ld c, $04
-	call Func_02_7151
+	call AdvanceShopScript
 	ld a, $01
 	ld [wDF80], a
 	xor a, a
 	ld [wDF82], a
 	ret
 
-Func_02_7151:
+; wShopScriptPtr += c
+AdvanceShopScript:
 	ld hl, wDF8B
 	ld a, [hl+]
 	ld l, [hl]
@@ -8070,7 +8371,8 @@ Func_02_7151:
 	ld [hl], c
 	ret
 
-Func_02_7162:
+; 05 ptr: works only when Barbos's Bastion flag bit 6 ($a340) is set, else shows the out-of-order text
+ShopOp_Teleport:
 	ld a, [wDF80]
 	and a, a
 	ret z
@@ -8079,14 +8381,14 @@ Func_02_7162:
 	ld a, $0a
 	ld [$0000], a
 	ld a, [sA340]
-	ld [wDEAB], a
+	ld [wTemp], a
 	xor a, a
 	ld [$0000], a
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	bit 6, a
 	jr nz, .l7195
 IF _ENGLISH
-	ld hl, Data_02_794b
+	ld hl, TextTeleportBroken
 ELIF _JPPROTO
 	ld hl, Data_02_70db_JPProto
 ELIF _JP
@@ -8098,9 +8400,9 @@ ENDC
 	inc bc
 	ld a, l
 	ld [bc], a
-	call Func_02_7348
+	call DrawShopText
 	ld a, $01
-	ld [wDF7A], a
+	ld [wInBonusStage], a
 	ret
 .l7195:
 	ldh a, [hFFAE]
@@ -8110,22 +8412,24 @@ ENDC
 	ld a, $01
 	ld [wDF8E], a
 
-Func_02_71a2:
-	ld a, [wC5B8]
+; 04: the Kong walks out (in the ending: sets $df9d instead)
+ShopOp_End:
+	ld a, [wGameBeaten]
 	and a, a
 	jr z, .l71ae
 	ld a, $01
-	ld [wDF9D], a
+	ld [wScreenFlashes], a
 	ret
 .l71ae:
 	ld a, $01
-	ld [wDF7A], a
+	ld [wInBonusStage], a
 	ret
 
-Func_02_71b4:
+; 03 ptr: hint table[world*2 + toggle]
+ShopOp_Hint:
 	ld a, [wDF80]
 	and a, a
-	jr z, Jump_02_7223
+	jr z, ShopWaitText
 	ld a, [bc]
 	ld h, a
 	inc bc
@@ -8153,17 +8457,19 @@ Func_02_71b4:
 	inc bc
 	ld a, l
 	ld [bc], a
-	jp Func_02_7348
+	jp DrawShopText
 
-Func_02_71e1:
+; 02 ptr: like Text but clears the timer and cursor; followed by a choice byte
+ShopOp_MenuText:
 	xor a, a
 	ld [wDF82], a
-	ld [wC5BA], a
+	ld [wClockFrames], a
 
-Func_02_71e8:
+; 01 ptr
+ShopOp_Text:
 	ld a, [wDF80]
 	and a, a
-	jr z, Jump_02_7223
+	jr z, ShopWaitText
 	ld a, [bc]
 	ld h, a
 	inc bc
@@ -8175,13 +8481,14 @@ Func_02_71e8:
 	inc bc
 	ld a, l
 	ld [bc], a
-	call Func_02_7348
-	jr Jump_02_7223
+	call DrawShopText
+	jr ShopWaitText
 
-Func_02_7200:
+; 00 ptr: one of 4 text pointers, chosen by wFrameCounter & 3
+ShopOp_TextRandom:
 	ld a, [wDF80]
 	and a, a
-	jr z, Jump_02_7223
+	jr z, ShopWaitText
 	ld a, [bc]
 	ld h, a
 	inc bc
@@ -8202,21 +8509,24 @@ Func_02_7200:
 	inc bc
 	ld a, l
 	ld [bc], a
-	call Func_02_7348
+	call DrawShopText
 IF _ENGLISH
 
-Jump_02_7223:
+; timer or button press advances by 3; pressing Left leaves the shop
+ShopWaitText:
 	ld a, [wDE9E]
 ELIF _JPPROTO
 
-Jump_02_7223:
+; timer or button press advances by 3; pressing Left leaves the shop
+ShopWaitText:
 	ld a, [wC5C0_JPProto]
 	and a, a
 	ret nz
 	ld a, [wDE9E]
 ELIF _JP
 
-Jump_02_7223:
+; timer or button press advances by 3; pressing Left leaves the shop
+ShopWaitText:
 	ld a, [wC5C0_JP]
 	and a, a
 	ret nz
@@ -8225,22 +8535,22 @@ ENDC
 	and a, $01
 	ld c, a
 	ld hl, wDF82
-	ld a, [wDF7A]
+	ld a, [wInBonusStage]
 	and a, a
 	jr nz, .l724f
 	ldh a, [hFFFC]
 	and a, a
 	jr nz, .l7244
-	ld a, [wDF61]
+	ld a, [wClimbingOntoRope]
 	bit 5, a
 	jr z, .l7244
 	ld a, $01
-	ld [wDF7A], a
+	ld [wInBonusStage], a
 	ret
 .l7244:
 	bit 0, a
 	jr z, .l724f
-	ld a, [wDEA3]
+	ld a, [wAHeldFrames]
 	cp a, $01
 	jr z, .l7253
 .l724f:
@@ -8265,19 +8575,20 @@ ENDC
 	ld [hl], c
 	ld a, $01
 	ld [wDF80], a
-	ld hl, wDEA3
+	ld hl, wAHeldFrames
 	inc [hl]
 	ret
 
-Jump_02_7270:
+; Left/Right moves the cursor, A confirms
+ShopHandleChoice:
 	and a, $7f
-	ld [wDF9C], a
+	ld [wLevelWind], a
 	xor a, a
 	ld [wC5E8], a
-	ld a, [wDF61]
+	ld a, [wClimbingOntoRope]
 	bit 0, a
 	jr z, .l7287
-	ld a, [wDEA3]
+	ld a, [wAHeldFrames]
 	cp a, $01
 IF !_PROTO
 	jr z, .l72b0
@@ -8286,7 +8597,7 @@ ELIF _PROTO
 ENDC
 .l7287:
 	ld c, $01
-	ld a, [wDF61]
+	ld a, [wClimbingOntoRope]
 	bit 4, a
 IF _US || _REVA
 	jr nz, .l7295
@@ -8308,7 +8619,7 @@ ELIF _JAPANESE
 	ld b, $ff
 ENDC
 	ld a, c
-	ld [wC5BA], a
+	ld [wClockFrames], a
 	ld c, $00
 	cp a, $01
 IF !_PROTO
@@ -8326,10 +8637,10 @@ ENDC
 	ld [hl], c
 	ret
 .l72b0:
-	ld a, [wC5BA]
+	ld a, [wClockFrames]
 	and a, a
-	jr nz, .l7322
-	ld a, [wDF9C]
+	jr nz, ShopChoiceDone
+	ld a, [wLevelWind]
 	cp a, $00
 	jr z, .l7308
 	cp a, $01
@@ -8341,16 +8652,16 @@ ENDC
 	ld a, $01
 	ld [wDF65], a
 	ld [wDF70], a
-	jr .l7322
+	jr ShopChoiceDone
 .l72d3:
 	ldh a, [hFFB3]
 	cp a, $05
-	jr c, .l7315
+	jr c, ShopChoiceCannotAfford
 	sub a, $05
 	daa
 	ldh [hFFB3], a
 .l72de:
-	ld bc, Data_02_6fa9
+	ld bc, BonusCoinRequirements
 	ldh a, [hFFAE]
 	add a, c
 	jr nc, .l72e7
@@ -8361,29 +8672,31 @@ ENDC
 	ld b, a
 	ldh a, [hFFB4]
 	cp a, b
-	jr c, .l7315
+	jr c, ShopChoiceCannotAfford
 	ld a, $01
 	ld [wDF65], a
 	ld a, $01
 	ld [wDF70], a
-	jr .l7322
+	jr ShopChoiceDone
 .l72fb:
 	ldh a, [hFFB3]
 	cp a, $05
-	jr c, .l7315
+	jr c, ShopChoiceCannotAfford
 	sub a, $05
 	daa
 	ldh [hFFB3], a
-	jr .l7322
+	jr ShopChoiceDone
 .l7308:
 	ldh a, [hFFB3]
 	cp a, $02
-	jr c, .l7315
+	jr c, ShopChoiceCannotAfford
 	sub a, $02
 	daa
 	ldh [hFFB3], a
-	jr .l7322
-.l7315:
+	jr ShopChoiceDone
+
+; script += 5
+ShopChoiceCannotAfford:
 	ld hl, wDF8B
 	ld a, [hl+]
 	ld l, [hl]
@@ -8393,16 +8706,18 @@ ENDC
 	inc hl
 	inc hl
 	inc hl
-	jr .l7336
-.l7322:
+	jr Jump_02_7336
+
+; script += 1 for YES, += 8 for NO
+ShopChoiceDone:
 	ld hl, wDF8B
 	ld a, [hl+]
 	ld l, [hl]
 	ld h, a
 	inc hl
-	ld a, [wC5BA]
+	ld a, [wClockFrames]
 	and a, a
-	jr z, .l7336
+	jr z, Jump_02_7336
 	inc hl
 	inc hl
 	inc hl
@@ -8410,7 +8725,8 @@ ENDC
 	inc hl
 	inc hl
 	inc hl
-.l7336:
+
+Jump_02_7336:
 	ld a, h
 	ld c, l
 	ld hl, wDF8B
@@ -8422,7 +8738,8 @@ ENDC
 	ld [wDF82], a
 	ret
 
-Func_02_7348:
+; first byte = line count (1-3), then $ff-terminated lines; leaves wTextPtr after the text
+DrawShopText:
 	xor a, a
 	ld [wC5E8], a
 IF _ENGLISH
@@ -8437,7 +8754,7 @@ ELIF _JP
 	inc a
 	ld [wC5C0_JP], a
 ENDC
-	ld hl, wC600
+	ld hl, wMapRowPointers
 	ld d, $0c
 IF _ENGLISH
 	call Func_00_397b
@@ -8453,19 +8770,19 @@ IF _ENGLISH
 	jr z, .l7388
 	cp a, $02
 	jr z, .l7382
-	ld hl, wC600
-	call Func_00_0684
+	ld hl, wMapRowPointers
+	call ConvertText
 	ld hl, wC620
-	call Func_00_0684
+	call ConvertText
 	ld hl, wC640
-	call Func_00_0684
+	call ConvertText
 	jr .l738e
 .l7382:
-	ld hl, wC600
-	call Func_00_0684
+	ld hl, wMapRowPointers
+	call ConvertText
 .l7388:
 	ld hl, wC620
-	call Func_00_0684
+	call ConvertText
 .l738e:
 	ld a, d
 	ld [wDF7E], a
@@ -8473,7 +8790,7 @@ IF _ENGLISH
 	ld [wDF7F], a
 	ld b, $90
 	call Func_00_3655
-	ld bc, wC600
+	ld bc, wMapRowPointers
 	ld hl, $99e0
 	ld d, $06
 	call Func_00_3935
@@ -8486,7 +8803,8 @@ ENDC
 Func_02_73a9:
 	ret
 
-Func_02_73aa:
+; spawns object $15 and forces a redraw
+InitBearCoinCounter:
 	ld bc, hFFD7
 	ld a, $00
 	ld [bc], a
@@ -8495,18 +8813,19 @@ Func_02_73aa:
 	ld a, $15
 	call Func_00_249f
 	ld a, $ff
-	ld [wDED3], a
+	ld [wDrawnBananas], a
 	ret
 
-Func_02_73c1:
-	ld a, [wDEB4]
+; streams the two digit tiles of hBearCoins and draws them
+UpdateBearCoinCounter:
+	ld a, [wGfxPhase]
 	and a, a
 IF !_JP
 	jr z, .l7411
 ELIF _JP
 	jr z, .l70c8_jp
 ENDC
-	ld hl, wDED3
+	ld hl, wDrawnBananas
 	ld a, [hl]
 	ld d, a
 	ldh a, [hFFB3]
@@ -8553,12 +8872,12 @@ ELIF _JP
 ENDC
 .l740b:
 	ld a, $ff
-	ld [wDED3], a
+	ld [wDrawnBananas], a
 	ret
 IF _JP
 .l70c8_jp:
 	ld a, $06
-	ld [wDED0], a
+	ld [wSpriteAttributes], a
 ENDC
 .l7411:
 	ld e, $12
@@ -8566,7 +8885,7 @@ ENDC
 	ld h, $e8
 	ld l, $00
 IF _ENGLISH
-	ld bc, Data_02_7421
+	ld bc, CoinCounterLayout
 ELIF _JAPANESE
 	ld bc, Data_02_706c_JPProto
 ENDC
@@ -8574,10 +8893,11 @@ ENDC
 	jp Func_00_2192
 IF _US
 
-Data_02_7421:
+; 2 sprite offset pairs
+CoinCounterLayout:
 	baserom $052a
 
-Data_02_794b:
+TextTeleportBroken:
 	db $03, $20, $53, $4f, $52, $52, $59, $20, $4b, $4f, $4e, $47, $53, $2e, $20, $49
 	db "T'S", $ff
 	db "  STOPPED WORKIN"
@@ -8605,29 +8925,34 @@ Data_02_794b:
 	db "YOU'RE PASSING B"
 	db $59, $2e, $2e, $2e, $ff
 
-Data_02_7a5f:
+; first visits without the required bonus coins
+ShopScript_NotEnoughBonusCoins:
 	db $00, $78, $28, $01, $78, $a0, $02, $79, $ae, $80, $03, $75, $ba, $06, $00, $79
 	db $bf, $0a, $01, $78, $d8, $02, $79, $ae, $81, $05, $79, $14, $06, $00, $79, $bf
 	db $0b, $79, $85, $04
 
-Data_02_7a83:
+; card game not played yet, enough bonus coins
+ShopScript_OfferCards:
 	db $01, $74, $25, $02, $79, $ae, $82, $03, $75, $ba, $06, $01, $74, $5c, $01, $78
 	db $a0, $02, $79, $ae, $80, $03, $75, $ba, $06, $00, $79, $bf, $0a, $01, $78, $d8
 	db $02, $79, $ae, $81, $05, $79, $14, $06, $00, $79, $bf, $01, $7a, $37, $04
 
-Data_02_7ab2:
+ShopScript_CardsWon:
 	db $01, $74, $f9, $07, $08, $75, $34, $09, $75, $5a, $07, $01, $75, $7f, $01, $7a
 	db $37, $04
 
-Data_02_7ac4:
+; falls through into ShopScript_PlayAgain
+ShopScript_CardsLost:
 	db $01, $74, $96, $07
 
-Data_02_7ac8:
+; card game already played: 5 bear coins
+ShopScript_PlayAgain:
 	db $01, $74, $be, $02, $79, $ae, $83, $03, $75, $ba, $06, $00, $79, $bf, $01, $78
 	db $a0, $02, $79, $ae, $80, $03, $75, $ba, $06, $00, $79, $bf, $0a, $01, $78, $d8
 	db $02, $79, $ae, $81, $05, $79, $14, $06, $00, $79, $bf, $01, $7a, $37, $04
 
-Data_02_7af7:
+; King K. Rool farewell
+EndingScript:
 	db $01, $7b, $02, $01, $7b, $3f, $07, $01, $7b, $3f, $04, $03, $49, $20, $44, $4f
 	db "N'T BELIEVE IT,", $ff
 	db "YOU PESKY KONGS "
@@ -8640,10 +8965,11 @@ Data_02_7af7:
 	db "BEAT THE TIME TR"
 	db "IAL.", $ff
 
-Data_02_7b7c:
+; the last 4 bytes (05 7914 06) are never executed
+WrinklyScript_Welcome:
 	db $00, $7b, $9f, $02, $7b, $8b, $84, $05, $79, $14, $06
 
-Data_02_7b87:
+WrinklyScript_Saved:
 	db $01, $7c, $1a, $04, $01, $20, $20, $61, $53, $41, $56, $45, $20, $20, $20, $20
 	db " LEAVE ", $ff
 	db $7b, $a7, $7b, $e0, $7b, $a7, $7b, $e0, $03, $20, $57, $48, $59, $2c, $20, $49
@@ -8666,10 +8992,11 @@ Data_02_7bb5:
 	db $2e, $ff
 ELIF _REVA
 
-Data_02_7421:
+; 2 sprite offset pairs
+CoinCounterLayout:
 	baserom $052a
 
-Data_02_794b:
+TextTeleportBroken:
 	db $03, $20, $53, $4f, $52, $52, $59, $20, $4b, $4f, $4e, $47, $53, $2e, $20, $49
 	db "T'S", $ff
 	db "  STOPPED WORKIN"
@@ -8697,29 +9024,34 @@ Data_02_794b:
 	db "YOU'RE PASSING B"
 	db $59, $2e, $2e, $2e, $ff
 
-Data_02_7a5f:
+; first visits without the required bonus coins
+ShopScript_NotEnoughBonusCoins:
 	db $00, $78, $28, $01, $78, $a0, $02, $79, $ae, $80, $03, $75, $ba, $06, $00, $79
 	db $bf, $0a, $01, $78, $d8, $02, $79, $ae, $81, $05, $79, $14, $06, $00, $79, $bf
 	db $0b, $79, $85, $04
 
-Data_02_7a83:
+; card game not played yet, enough bonus coins
+ShopScript_OfferCards:
 	db $01, $74, $25, $02, $79, $ae, $82, $03, $75, $ba, $06, $01, $74, $5c, $01, $78
 	db $a0, $02, $79, $ae, $80, $03, $75, $ba, $06, $00, $79, $bf, $0a, $01, $78, $d8
 	db $02, $79, $ae, $81, $05, $79, $14, $06, $00, $79, $bf, $01, $7a, $37, $04
 
-Data_02_7ab2:
+ShopScript_CardsWon:
 	db $01, $74, $f9, $07, $08, $75, $34, $09, $75, $5a, $07, $01, $75, $7f, $01, $7a
 	db $37, $04
 
-Data_02_7ac4:
+; falls through into ShopScript_PlayAgain
+ShopScript_CardsLost:
 	db $01, $74, $96, $07
 
-Data_02_7ac8:
+; card game already played: 5 bear coins
+ShopScript_PlayAgain:
 	db $01, $74, $be, $02, $79, $ae, $83, $03, $75, $ba, $06, $00, $79, $bf, $01, $78
 	db $a0, $02, $79, $ae, $80, $03, $75, $ba, $06, $00, $79, $bf, $0a, $01, $78, $d8
 	db $02, $79, $ae, $81, $05, $79, $14, $06, $00, $79, $bf, $01, $7a, $37, $04
 
-Data_02_7af7:
+; King K. Rool farewell
+EndingScript:
 	db $01, $7b, $02, $01, $7b, $3f, $07, $01, $7b, $3f, $04, $03, $49, $20, $44, $4f
 	db "N'T BELIEVE IT,", $ff
 	db "YOU PESKY KONGS "
@@ -8732,10 +9064,11 @@ Data_02_7af7:
 	db "BEAT THE TIME TR"
 	db "IAL.", $ff
 
-Data_02_7b7c:
+; the last 4 bytes (05 7914 06) are never executed
+WrinklyScript_Welcome:
 	db $00, $7b, $9f, $02, $7b, $8b, $84, $05, $79, $14, $06
 
-Data_02_7b87:
+WrinklyScript_Saved:
 	db $01, $7c, $1a, $04, $01, $20, $20, $61, $53, $41, $56, $45, $20, $20, $20, $20
 	db " LEAVE ", $ff
 	db $7b, $a7, $7b, $e0, $7b, $a7, $7b, $e0, $03, $20, $57, $48, $59, $2c, $20, $49
@@ -8757,10 +9090,11 @@ Data_02_7bbe_RevA:
 	db $2e, $ff
 ELIF _PROTO
 
-Data_02_7421:
+; 2 sprite offset pairs
+CoinCounterLayout:
 	baserom $052a
 
-Data_02_794b:
+TextTeleportBroken:
 	db $03, $20, $53, $4f, $52, $52, $59, $20, $4b, $4f, $4e, $47, $53, $2e, $20, $49
 	db "T'S", $ff
 	db "  STOPPED WORKIN"
@@ -8952,29 +9286,32 @@ Data_02_7214_JP:
 	db $62, $b4, $03, $62, $b4, $02, $62, $f7
 ENDC
 
-Func_02_7c41:
+; saves with hWorld = 4 without opening the save screen
+SaveGameAfterKRool:
 	ld a, $02
 	ld [wDF64], a
 	ld a, $04
 	ldh [hFFAE], a
-	call Func_02_7d74
-	jp Func_02_7d92
+	call CopySaveFilesToWram
+	jp WriteSaveFile
 
-Func_02_7c50:
-	call Func_02_7d74
+; file select in load mode (Select toggles to CLEAR GAME)
+LoadGameScreen:
+	call CopySaveFilesToWram
 	xor a, a
 	ld [wDF64], a
-	jr Jump_02_7c66
+	jr FileSelectMain
 
-Func_02_7c59:
+; file select in save mode; writes the save first
+SaveGameScreen:
 	ld a, $02
 	ld [wDF64], a
-	call Func_02_7d74
-	call Func_02_7d92
+	call CopySaveFilesToWram
+	call WriteSaveFile
 	ld a, $01
 
-Jump_02_7c66:
-	ld [wDF6B], a
+FileSelectMain:
+	ld [wPartnerIconDirty], a
 	ld hl, rLCDC
 	set 0, [hl]
 	res 1, [hl]
@@ -8999,7 +9336,7 @@ ENDC
 	call Func_00_3754
 	ld bc, $8a00
 	ld hl, $8b80
-	call Func_02_7d53
+	call BuildTallDigitTiles
 	ld a, $1b
 IF _US
 	ld bc, Data_02_7bb5
@@ -9030,11 +9367,11 @@ ELIF _JP
 	ld hl, $563b
 	call Func_00_3b9d_JP
 ENDC
-	call Func_00_0519
+	call FarPrintFileSlots
 	ld b, $00
-	call Func_00_0595
+	call SetHudHeight
 	call Func_00_3697
-	call Func_02_7ebd
+	call ClearSceneObjects
 	call Func_00_340f
 	call Func_00_336d
 	ld bc, $0094
@@ -9042,11 +9379,11 @@ ENDC
 	ld a, $43
 	call Func_00_249f
 	xor a, a
-	ld [wDF7A], a
+	ld [wInBonusStage], a
 	ld [wDF70], a
 	inc a
-	ld [wC5B9], a
-	call Func_00_0636
+	ld [wFlatFloorMode], a
+	call BlankPalettes
 	ld a, $47
 	ldh [rLCDC], a
 IF !_JP
@@ -9056,19 +9393,20 @@ ELIF _JP
 ENDC
 	ld a, $03
 	call Func_00_39e7
-.l7ce5:
+
+FileSelectLoop:
 	call Func_00_2231
 	call Func_00_386b
 	call Func_00_39d6
-	call Func_00_064d
+	call PlayQueuedSfx
 	call Func_00_3765
-	call Func_00_1919
+	call FarRunObjects
 	call Func_00_33c9
-	call Func_00_050f
-	call Func_00_0612
+	call FarPrintFileMenuAction
+	call UpdateFadeIn
 	ld hl, wDE9E
 	inc [hl]
-	ld a, [wDF6B]
+	ld a, [wPartnerIconDirty]
 	and a, a
 	jr nz, .l7d1a
 	ld a, [wDEA2]
@@ -9081,34 +9419,34 @@ ENDC
 .l7d1a:
 	ld a, [wDEA2]
 	and a, $0b
-	jr z, .l7ce5
+	jr z, FileSelectLoop
 	ld a, [wDF64]
 	cp a, $01
 	jr nz, .l7d39
 IF _ENGLISH
-	call Func_02_7d3c
+	call FadeOutScene
 	call Func_00_3716
 ELIF _JPPROTO
-	call Func_02_7d3c
+	call FadeOutScene
 	call Func_00_04e0_JPProto
 ELIF _JP
 	call Func_02_7344_JP
 	call Func_00_04e0_JPProto
 ENDC
 	inc b
-	call nz, Func_02_7e0a
+	call nz, EraseSaveFile
 	xor a, a
 	ld [wDF64], a
-	jp Func_02_7c50
+	jp LoadGameScreen
 .l7d39:
-	call Func_02_7e45
+	call LoadSaveFile
 IF _JP
 
 Func_02_7344_JP:
 	call Func_00_3800_JP
 ENDC
 
-Func_02_7d3c:
+FadeOutScene:
 	di
 	call Func_00_364a
 	call Func_00_3634
@@ -9128,10 +9466,11 @@ ELIF _JP
 	jp Unused_00_3988
 ENDC
 
-Func_02_7d53:
+; makes 10 8x16 digits: 8 blank bytes, 16 tile bytes, 8 blank bytes
+BuildTallDigitTiles:
 	ld d, $0a
 .l7d55:
-	call Func_02_7d6a
+	call Clear8Bytes
 	ld e, $08
 .l7d5a:
 	ld a, [bc]
@@ -9142,12 +9481,12 @@ Func_02_7d53:
 	ld [hl+], a
 	dec e
 	jr nz, .l7d5a
-	call Func_02_7d6a
+	call Clear8Bytes
 	dec d
 	jr nz, .l7d55
 	ret
 
-Func_02_7d6a:
+Clear8Bytes:
 	xor a, a
 	ld [hl+], a
 	ld [hl+], a
@@ -9159,10 +9498,11 @@ Func_02_7d6a:
 	ld [hl+], a
 	ret
 
-Func_02_7d74:
+; $a000-$a0ef (3 files x $50) -> $c600
+CopySaveFilesToWram:
 	ld hl, sA000
 	ld e, $50
-	ld bc, wC600
+	ld bc, wMapRowPointers
 	ld a, $0a
 	ld [$0000], a
 .l7d81:
@@ -9181,9 +9521,10 @@ Func_02_7d74:
 	ld [$0000], a
 	ret
 
-Func_02_7d92:
+; work area $a300 + hLives.. ($ffac-$ffb6) -> selected file, then checksum and 3 copies
+WriteSaveFile:
 	ld bc, sA300
-	ld hl, wC600
+	ld hl, wMapRowPointers
 	ldh a, [hFFA3]
 	add a, l
 	ld l, a
@@ -9213,10 +9554,11 @@ Func_02_7d92:
 	inc c
 	dec e
 	jr nz, .l7db9
-	jr Jump_02_7dc1
+	jr ChecksumAndStoreFile
 
-Jump_02_7dc1:
-	ld hl, wC600
+; 16-bit big-endian sum of the $4e bytes after the checksum
+ChecksumAndStoreFile:
+	ld hl, wMapRowPointers
 	ldh a, [hFFA3]
 	add a, l
 	ld l, a
@@ -9246,12 +9588,13 @@ Jump_02_7dc1:
 	ldh a, [hFFA3]
 	add a, c
 	ld c, a
-	call Func_02_7df1
+	call StoreFileCopy
 	inc b
-	call Func_02_7df1
+	call StoreFileCopy
 	inc b
 
-Func_02_7df1:
+; 80 bytes hl -> bc in SRAM
+StoreFileCopy:
 	push hl
 	push bc
 	ld a, $0a
@@ -9272,9 +9615,10 @@ Func_02_7df1:
 	pop hl
 	ret
 
-Func_02_7e0a:
+; zeroes the file and corrupts the matching time-attack checksum so that record resets as well
+EraseSaveFile:
 	ldh a, [hFFA3]
-	ld hl, wC600
+	ld hl, wMapRowPointers
 	add a, l
 	ld l, a
 	ld a, $0a
@@ -9309,18 +9653,19 @@ ENDC
 	xor a, a
 	ld [$0000], a
 IF !_PROTO
-	jp Jump_02_7dc1
+	jp ChecksumAndStoreFile
 ELIF _PROTO
-	jr Jump_02_7dc1
+	jr ChecksumAndStoreFile
 ENDC
 
-Func_02_7e45:
-	ld a, [wDF6B]
+; selected file -> $a300 and $ffac-$ffb6; returns to the overworld map at the saved world
+LoadSaveFile:
+	ld a, [wPartnerIconDirty]
 	and a, a
 	ret nz
 	ld bc, sA300
 	ldh a, [hFFA3]
-	ld hl, wC600
+	ld hl, wMapRowPointers
 	add a, l
 	ld l, a
 	push hl
@@ -9355,10 +9700,11 @@ Func_02_7e45:
 	ldh [hFFAE], a
 	ret
 
-Func_02_7e80:
+; hides real input from the player code and walks the Kong in, to the left exit, or right into the teleporter
+SceneControlPlayer:
 	ld hl, wDEA2
 	ld a, [hl]
-	ld [wDF61], a
+	ld [wClimbingOntoRope], a
 	xor a, a
 	ld [hl], a
 	ld hl, wDEA1
@@ -9366,8 +9712,8 @@ Func_02_7e80:
 	ld [wDF6F], a
 	xor a, a
 	ld [hl], a
-	ld [wDEA5], a
-	ld a, [wDF7A]
+	ld [wForwardInputPressed], a
+	ld a, [wInBonusStage]
 	and a, a
 	jr nz, .l7ea4
 	ld a, [wDF06]
@@ -9392,16 +9738,17 @@ Func_02_7e80:
 	ld [wDF70], a
 	ret
 
-Func_02_7ebd:
+; resets camera offsets to $30, empties the 8 object slots and tile allocations
+ClearSceneObjects:
 	ld bc, $0030
-	ld hl, wDE8F
+	ld hl, wScreenOffsetX
 	ld a, b
 	ld [hl+], a
 	ld [hl], c
-	ld hl, wDE91
+	ld hl, wScreenOffsetY
 	ld [hl+], a
 	ld [hl], c
-	ld hl, wC100
+	ld hl, wObjects
 	ld e, $08
 	ld bc, $0020
 	ld a, $ff
@@ -9419,7 +9766,8 @@ Func_02_7ebd:
 	jr nz, .l7ee0
 	ret
 
-Func_02_7ee5:
+; after beating the final fight: sets hWatches to $12, saves, runs EndingScript; does nothing if already $12
+KRoolFarewellScene:
 	ldh a, [hFFB6]
 	cp a, $12
 	ret z
@@ -9436,11 +9784,11 @@ ELIF _JP
 ENDC
 	ld a, $12
 	ldh [hFFB6], a
-	call Func_02_7c41
+	call SaveGameAfterKRool
 	xor a, a
-	ld [wDF9D], a
+	ld [wScreenFlashes], a
 IF _US || _REVA
-	ld bc, Data_02_7af7
+	ld bc, EndingScript
 ELIF _PROTO
 	ld bc, Data_02_7ae6_Proto
 ELIF _JPPROTO
@@ -9459,18 +9807,18 @@ ENDC
 	ldh [hFFAC], a
 	ldh [rSCY], a
 	ldh [rSCX], a
-	ld [wDF7A], a
+	ld [wInBonusStage], a
 	ld [wDF70], a
 	inc a
-	ld [wC5B9], a
+	ld [wFlatFloorMode], a
 	ld [wDF80], a
 	ld a, $b4
 	ld [wDF82], a
 	ld a, $01
 	ld [wDE81], a
 	xor a, a
-	ld [wDE80], a
-	ld hl, wDE82
+	ld [wScrollX], a
+	ld hl, wScrollY
 	ld a, $82
 	ld e, $06
 .l7f2e:
@@ -9491,7 +9839,7 @@ IF !_PROTO
 ELIF _PROTO
 	jp nz, .l7f35
 ENDC
-	call Func_02_6df7
+	call ResetSceneScroll
 	ld a, $07
 	ldh [rWX], a
 	ld de, $9000
@@ -9539,7 +9887,7 @@ IF _ENGLISH
 	call Func_00_3754
 ENDC
 	call hFF80
-	call Func_00_0636
+	call BlankPalettes
 	ld a, $05
 	call Func_00_39e7
 	ld a, $98
@@ -9547,11 +9895,11 @@ ENDC
 	xor a, a
 	ld [wDEA1], a
 	ld b, $08
-	call Func_00_0595
+	call SetHudHeight
 	call Func_00_3697
 	ld a, $28
 	ld [wDF06], a
-	call Func_02_7ebd
+	call ClearSceneObjects
 	call Func_00_340f
 	call Func_00_336d
 	ld bc, $0074
@@ -9569,17 +9917,18 @@ IF !_JP
 ELIF _JP
 	call Func_00_37ea_JP
 ENDC
-.l7fad:
+
+KRoolFarewellLoop:
 	call Func_00_2231
 	call Func_00_386b
-	call Func_02_7e80
+	call SceneControlPlayer
 	ld a, [wDEA2]
 	and a, $0f
 	ld [wDEA2], a
 	call Func_00_39d6
-	call Func_00_1907
+	call FarUpdatePlayerAndObjects
 IF _ENGLISH
-	call Func_02_6faf
+	call RunShopScript
 ELIF _JAPANESE
 	call Func_02_6c30_JPProto
 	ld hl, wDF7E
@@ -9596,10 +9945,10 @@ ELIF _JAPANESE
 	call Func_00_0500_JPProto
 ENDC
 	call Func_00_3403
-	call Func_00_0612
+	call UpdateFadeIn
 	ld hl, wDE9E
 	inc [hl]
-	ld a, [wDEB4]
+	ld a, [wGfxPhase]
 	and a, a
 	jr nz, .l7fde
 	ld hl, wDF2B
@@ -9609,7 +9958,7 @@ ENDC
 .l7fde:
 	ld a, [wDF70]
 	and a, a
-	jr z, .l7fad
+	jr z, KRoolFarewellLoop
 IF _JP
 	call Func_00_3800_JP
 ENDC
@@ -9626,7 +9975,7 @@ ENDC
 	ld hl, rLCDC
 	res 1, [hl]
 	xor a, a
-	ld [wC5F5], a
+	ld [wMapAutoWalk], a
 IF !_JP
 	call Func_00_3998
 ELIF _JP
@@ -9635,7 +9984,8 @@ ENDC
 	ret
 IF _ENGLISH
 
-Data_02_7fff:
+; last byte of the bank, unused
+Bank02Pad7fff:
 	baserom_rest
 ELIF _JPPROTO
 
@@ -9648,7 +9998,8 @@ Data_02_7bbd_JPProto:
 Data_02_7e49_JPProto:
 	baserom $00a5
 
-Data_02_7fff:
+; last byte of the bank, unused
+Bank02Pad7fff:
 	baserom_rest
 ELIF _JP
 

@@ -1,5 +1,5 @@
 SECTION "Bank 12", ROMX[$4000], BANK[$12]
-	baserom $0001
+	db BANK(@)
 
 Tiles_Coral:
 	baserom $0794

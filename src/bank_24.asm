@@ -30,7 +30,7 @@ Func_24_5845_JP:
 	xor a, a
 	ldh [rSCX], a
 	ldh [rSCY], a
-	ld [wDF62], a
+	ld [wLevelProperties], a
 	ld a, $24
 	ld bc, Data_24_5001_JP
 	ld hl, $9800
@@ -56,20 +56,20 @@ Func_24_5845_JP:
 	ld hl, Data_24_5805_JP
 	call Func_00_3b9d_JP
 	call Func_00_365b
-	call Func_00_0636
+	call BlankPalettes
 	call Func_00_37ea_JP
 	ld a, $b4
-	ld [wDEAB], a
+	ld [wTemp], a
 	ld a, $00
 	call Func_00_39e7
 .l58a5_jp:
 	ld b, $00
 	call Func_00_3655
-	call Func_00_0612
+	call UpdateFadeIn
 	call Func_00_39d6
-	ld a, [wDEAB]
+	ld a, [wTemp]
 	dec a
-	ld [wDEAB], a
+	ld [wTemp], a
 	jr nz, .l58a5_jp
 	call Func_00_3a31
 	call Func_00_3800_JP

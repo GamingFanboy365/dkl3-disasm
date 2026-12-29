@@ -1,5 +1,5 @@
 SECTION "Bank 16", ROMX[$4000], BANK[$16]
-	baserom $0001
+	db BANK(@)
 IF !_PROTO
 
 Map_SeabedShanty:

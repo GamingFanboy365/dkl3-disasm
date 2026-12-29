@@ -1,5 +1,5 @@
 SECTION "Bank 10", ROMX[$4000], BANK[$10]
-	baserom $0001
+	db BANK(@)
 IF !_JP
 
 LevelMasterTable:
