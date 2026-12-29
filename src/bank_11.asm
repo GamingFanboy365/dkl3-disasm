@@ -1,6 +1,6 @@
 SECTION "Bank 11", ROMX[$4000], BANK[$11]
 
-Metatiles_Wharf:
+Metatiles_Stilt:
 	baserom $007f
 
 Metatiles_Tree:

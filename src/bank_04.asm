@@ -984,14 +984,14 @@ LoadSGBBorder:
 	call SendPacketAndWait
 	ld a, $04
 	ld [$2000], a
-	ld hl, SgbTransferDataSentAt04
+	ld hl, SGBBorderTiles0
 	ld de, SGBPacket_ChrTransfer0
 	call SGBTransferTiles
-	ld hl, SgbTransferDataSentAt04_2
+	ld hl, SGBBorderTiles1
 	ld de, SGBPacket_ChrTransfer1
 	call SGBTransferTiles
 	ld de, SGBPacket_PctTransfer
-	ld hl, SgbTransferDataSentAt04_3
+	ld hl, SGBBorderMap
 	call SGBTransferTiles
 	ld hl, rLCDC
 	res 7, [hl]
@@ -1421,13 +1421,16 @@ Data_04_4748_RevA:
 SGBAttributeMap_Title:
 	baserom $0055
 
-SgbTransferDataSentAt04:
+; compressed (00:3a55 format, tile count 0=256 then prefix-coded bytes): 4096 bytes = 128 SNES 4bpp tiles, plus 1 spare byte
+SGBBorderTiles0:
 	baserom $0c70
 
-SgbTransferDataSentAt04_2:
+; compressed: 3680 bytes = 115 SNES 4bpp tiles, plus 1 spare byte
+SGBBorderTiles1:
 	baserom $0be9
 
-SgbTransferDataSentAt04_3:
+; compressed: 2144 bytes = 32x32 SNES tilemap + 3 16-colour palettes, plus 1 spare byte
+SGBBorderMap:
 	baserom $05c5
 
 Data_04_65c0_RevA:
@@ -1700,14 +1703,14 @@ LoadSGBBorder:
 	call SendPacketAndWait
 	ld a, $04
 	ld [$2000], a
-	ld hl, SgbTransferDataSentAt04
+	ld hl, SGBBorderTiles0
 	ld de, SGBPacket_ChrTransfer0
 	call SGBTransferTiles
-	ld hl, SgbTransferDataSentAt04_2
+	ld hl, SGBBorderTiles1
 	ld de, SGBPacket_ChrTransfer1
 	call SGBTransferTiles
 	ld de, SGBPacket_PctTransfer
-	ld hl, SgbTransferDataSentAt04_3
+	ld hl, SGBBorderMap
 	call SGBTransferTiles
 	ld hl, rLCDC
 	res 7, [hl]
@@ -2137,13 +2140,16 @@ Data_04_4748_RevA:
 SGBAttributeMap_Title:
 	baserom $0055
 
-SgbTransferDataSentAt04:
+; compressed (00:3a55 format, tile count 0=256 then prefix-coded bytes): 4096 bytes = 128 SNES 4bpp tiles, plus 1 spare byte
+SGBBorderTiles0:
 	baserom $0c71
 
-SgbTransferDataSentAt04_2:
+; compressed: 3680 bytes = 115 SNES 4bpp tiles, plus 1 spare byte
+SGBBorderTiles1:
 	baserom $0bea
 
-SgbTransferDataSentAt04_3:
+; compressed: 2144 bytes = 32x32 SNES tilemap + 3 16-colour palettes, plus 1 spare byte
+SGBBorderMap:
 	baserom $05c5
 
 Data_04_65c0_RevA:

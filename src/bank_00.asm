@@ -11501,57 +11501,19 @@ ReadNibble:
 .l3cf8:
 	inc de
 	ret
-IF _US
+IF _US || _REVA
 
 ; 18 ff 40 db 8f a6: filler, differs per version, not referenced
 UnusedFiller3cfa:
 	baserom $0006
-
-; node n: value for bit 0 (next node, or output byte)
-HuffmanZeroBranch:
-	baserom $0100
-
-; node n: value for bit 1
-HuffmanOneBranch:
-	baserom $0100
-
-; node n: bit 3 = bit-0 value is a node, bit 7 = bit-1 value is a node; root is node $fe, entry $ff unused
-HuffmanNodeFlags:
-	baserom_rest
-ELIF _REVA
-
-; 18 ff 40 db 8f a6: filler, differs per version, not referenced
-UnusedFiller3cfa:
-	baserom $0106
-
-; node n: value for bit 1
-HuffmanOneBranch:
-	baserom $0100
-
-; node n: bit 3 = bit-0 value is a node, bit 7 = bit-1 value is a node; root is node $fe, entry $ff unused
-HuffmanNodeFlags:
-	baserom_rest
 ELIF _PROTO
 
-; 18 ff 40 db 8f a6: filler, differs per version, not referenced
-UnusedFiller3cfa:
+Padding_00:
 	baserom $0003
-
-; node n: value for bit 0 (next node, or output byte)
-HuffmanZeroBranch:
-	baserom $0100
-
-; node n: value for bit 1
-HuffmanOneBranch:
-	baserom $0100
-
-; node n: bit 3 = bit-0 value is a node, bit 7 = bit-1 value is a node; root is node $fe, entry $ff unused
-HuffmanNodeFlags:
-	baserom_rest
 ELIF _JPPROTO
 
-Data_00_3cf2_JPProto:
-	baserom_rest
+Padding_00:
+	baserom $000e
 ELIF _JP
 
 Func_00_3b41_JP:
@@ -11883,11 +11845,19 @@ Jump_00_3ce2_jp:
 	pop de
 	pop bc
 	jp Func_00_3bd2_JP
-	baserom $0155
 
-UnusedByte3a09_2:
-	baserom $0001
-
-Data_00_3cf2_JPProto:
-	baserom_rest
+Padding_00:
+	baserom $0014
 ENDC
+
+; node n: value for bit 0 (next node, or output byte)
+HuffmanZeroBranch:
+	baserom $0100
+
+; node n: value for bit 1
+HuffmanOneBranch:
+	baserom $0100
+
+; node n: bit 3 = bit-0 value is a node, bit 7 = bit-1 value is a node; root is node $fe, entry $ff unused
+HuffmanNodeFlags:
+	baserom_rest

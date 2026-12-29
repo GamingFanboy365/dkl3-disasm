@@ -667,10 +667,8 @@ Data_05_442c_JPProto:
 	db $03, $02, $47, $41, $4d, $45, $20, $53, $54, $4f, $52, $59, $ff
 	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $ff, $01, $02, $4c
 	db ".LOVEDAY", $ff
-	db $03, $02, $54, $45, $53, $54, $49, $4e, $47, $20
-
-Data_05_4476_JPProto:
-	db "RARE UK", $ff
+	db $03, $02, $54, $45, $53, $54, $49, $4e, $47, $20, $52, $41, $52, $45, $20, $55
+	db $4b, $ff
 	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d
 	db $2d, $ff, $01, $02, $4d, $2e, $50, $45, $4e, $4e, $59, $ff, $00, $02
 
@@ -1315,12 +1313,11 @@ Data_05_46d6_JPProto:
 	db $48, $ff
 	db $0a, $fe, $0a, $02, $48, $5b, $60, $6d, $ff
 	db $0a, $fe, $0a, $02, $4d, $47, $73, $66, $ff
-	db $0a, $fe, $0a, $02, $4a, $6b, $5c
-
-Data_05_47f8_JP:
-	db $ff, $0a, $fe, $0a, $02, $4a, $4a, $ff, $0a, $fe, $0a, $02, $6b, $76, $52, $71
-	db $76, $69, $76, $68, $ff, $0a, $fe, $0a, $02, $48, $5c, $76, $4c, $74, $ff, $0a
-	db $fe, $0a, $02, $48, $50, $74, $46, $ff
+	db $0a, $fe, $0a, $02, $4a, $6b, $5c, $ff
+	db $0a, $fe, $0a, $02, $4a, $4a, $ff
+	db $0a, $fe, $0a, $02, $6b, $76, $52, $71, $76, $69, $76, $68, $ff
+	db $0a, $fe, $0a, $02, $48, $5c, $76, $4c, $74, $ff
+	db $0a, $fe, $0a, $02, $48, $50, $74, $46, $ff
 	db $0a, $fe, $0a, $02, $69, $45, $60, $52, $71, $69, $4d, $ff
 	db $0a, $fe, $0a, $02, $5b, $5a, $76, $50, $ff
 	db $0a, $fe, $0a, $02, $69, $73, $83, $76, $ff, $0a, $fe, $0a, $02, $48, $5a, $4d
@@ -3755,13 +3752,10 @@ IF _US || _REVA
 
 ; 3 big-endian pointers (all to $4B3E), then (last column, value 0/1) pairs; no reader
 OldColumnTables2_Unused:
-	db $4b, $3e, $4b, $3e, $4b, $3e, $03, $00, $11
-
-Data_05_4b41:
-	db $01, $18, $00, $24, $01, $2e, $00, $30, $01, $33, $00, $35, $01, $38, $00, $3e
-	db $01, $4e, $00, $53, $01, $55, $00, $62, $01, $63, $00, $65, $01, $66, $00, $68
-	db $01, $6b, $00, $6d, $01, $71, $00, $7b, $01, $83, $00, $8d, $01, $90, $00, $94
-	db $01, $99, $00
+	db $4b, $3e, $4b, $3e, $4b, $3e, $03, $00, $11, $01, $18, $00, $24, $01, $2e, $00
+	db $30, $01, $33, $00, $35, $01, $38, $00, $3e, $01, $4e, $00, $53, $01, $55, $00
+	db $62, $01, $63, $00, $65, $01, $66, $00, $68, $01, $6b, $00, $6d, $01, $71, $00
+	db $7b, $01, $83, $00, $8d, $01, $90, $00, $94, $01, $99, $00
 
 Data_05_4b74:
 	db $9c, $01, $a7, $00
@@ -3771,11 +3765,8 @@ ELIF _PROTO
 OldColumnTables2_Unused_2:
 	db $4b, $25, $4b, $25, $4b, $25, $03, $00, $11, $01, $18, $00, $24, $01, $2e, $00
 	db $30, $01, $33, $00, $35, $01, $38, $00, $3e, $01, $4e, $00, $53, $01, $55, $00
-	db $62, $01
-
-Data_05_4b41_Proto:
-	db $63, $00, $65, $01, $66, $00, $68, $01, $6b, $00, $6d, $01, $71, $00, $7b, $01
-	db $83, $00, $8d, $01, $90, $00, $94, $01, $99, $00, $9c, $01, $a7, $00
+	db $62, $01, $63, $00, $65, $01, $66, $00, $68, $01, $6b, $00, $6d, $01, $71, $00
+	db $7b, $01, $83, $00, $8d, $01, $90, $00, $94, $01, $99, $00, $9c, $01, $a7, $00
 ELIF _JPPROTO
 	db $03, $dc, $00, $e9, $03, $ec, $00, $fa, $03, $ff, $00, $14, $00, $ff, $00, $53
 	db $49, $53, $49, $53, $49, $03, $00, $11, $01, $18, $00, $24, $01, $2e, $00, $30
@@ -5811,11 +5802,7 @@ TimeAttackMenuInit:
 	inc a
 	ldh [hFFAA], a
 	ld de, $9000
-IF _US || _PROTO
 	ld hl, TimeAttackMenuTiles
-ELIF _REVA || _JPPROTO || _JP
-	ld hl, TimeAttackScreen_Tiles
-ENDC
 	ld a, $1c
 	call DecompressTiles
 	call ClearTilemaps
@@ -6567,15 +6554,7 @@ TimeAttackCompleteScreen:
 	call DecompressTiles
 	call ClearTilemaps
 	ld a, $1b
-IF _US
-	ld bc, Anim_05_7a84
-ELIF _REVA
-	ld bc, Anim_05_7a8d
-ELIF _PROTO
-	ld bc, $7a84
-ELIF _JAPANESE
-	ld bc, $7a8c
-ENDC
+	ld bc, TrophyTilemap
 	ld hl, $9824
 	call DecompressTilemap
 IF _ENGLISH
@@ -6844,15 +6823,7 @@ ENDC
 	ld a, $14
 	call DecompressTiles
 	ld a, $14
-IF _US || _REVA
-	ld bc, Data_05_4b41
-ELIF _PROTO
-	ld bc, Data_05_4b41_Proto
-ELIF _JPPROTO
-	ld bc, $4b41
-ELIF _JP
-	ld bc, Data_05_47f8_JP
-ENDC
+	ld bc, MatchingGameTilemap
 	ld hl, $9800
 	call DecompressTilemap
 	ld de, $80a0
@@ -7446,7 +7417,7 @@ IF _ENGLISH
 	call DecompressTiles
 	call ClearTilemaps
 	ld a, $14
-	ld bc, $4476
+	ld bc, CopyrightScreenTilemap
 	ld hl, $9800
 	call DecompressTilemap
 	ld hl, $8a00
@@ -7524,7 +7495,7 @@ ELIF _JPPROTO
 	call DecompressTiles
 	call ClearTilemaps
 	ld a, $14
-	ld bc, Data_05_4476_JPProto
+	ld bc, CopyrightScreenTilemap
 	ld hl, $9800
 	call DecompressTilemap
 	ld hl, $8a00
@@ -7615,24 +7586,12 @@ ENDC
 	cp a, $02
 	jr nz, .l623f
 	ld de, $9000
-IF _US || _PROTO
 	ld hl, BashTheBaddiesTiles
-ELIF _REVA || _JPPROTO || _JP
-	ld hl, GroupPicture_Tiles
-ENDC
 	ld a, $1c
 	call DecompressTiles
 	call ClearTilemaps
 	ld a, $1b
-IF _US || _PROTO
-	ld bc, $7c55
-ELIF _REVA
-	ld bc, Data_05_7c5e_RevA
-ELIF _JPPROTO
-	ld bc, Data_05_7c5d_JPProto
-ELIF _JP
-	ld bc, Data_05_7c5d_JP
-ENDC
+	ld bc, BashTheBaddiesTilemap
 	ld hl, $9822
 	call DecompressTilemap
 IF _ENGLISH
@@ -7666,11 +7625,7 @@ ENDC
 	call DecompressTiles
 	call ClearTilemaps
 	ld a, $1b
-IF !_JP
-	ld bc, Data_05_7f6f
-ELIF _JP
-	ld bc, Data_05_7f7b_JP
-ENDC
+	ld bc, CollectTheStarsTilemap
 	ld hl, $9823
 	call DecompressTilemap
 IF _ENGLISH
@@ -7704,11 +7659,7 @@ ENDC
 	call DecompressTiles
 	call ClearTilemaps
 	ld a, $1b
-IF !_JP
-	ld bc, Data_05_7f0a
-ELIF _JP
-	ld bc, Data_05_7f16_JP
-ENDC
+	ld bc, FindTheTokenTilemap
 	ld hl, $9823
 	call DecompressTilemap
 IF _ENGLISH
@@ -10481,7 +10432,7 @@ KRoolDefeat:
 KRoolDefeatPath:
 	db $14, $10, $14, $04, $ff
 
-; state 5: opens the vulnerable phase and drops a barrel unless one exists
+; state 5: if no barrel exists, drops one and opens the vulnerable phase; otherwise just advances
 KRoolSpawnBarrel:
 	pop hl
 	bit 4, e
@@ -12031,8 +11982,6 @@ Anim_05_7a80:
 Anim_05_7a82:
 	frame 0, 3
 	frame 1, 3
-
-Anim_05_7a84:
 	frame 2, 3
 	frame 3, 3
 	frame 4, 3
@@ -12042,8 +11991,6 @@ Anim_05_7a84:
 	frame 6, 3
 	frame 5, 3
 	frame 4, 3
-
-Anim_05_7a8d:
 	frame 3, 3
 	frame 2, 3
 	frame 1, 3
@@ -12370,11 +12317,7 @@ ENDC
 	ld e, a
 	ld d, $00
 	push hl
-IF !_REVA
 	ld hl, ArichSpitVelocities
-ELIF _REVA
-	ld hl, ArichSpitVelocities_2
-ENDC
 	add hl, de
 	ld a, [hl+]
 	ldh [hSpawnParam0], a
@@ -12393,19 +12336,10 @@ ENDC
 	ld [wSfxRequest1], a
 	ld a, $4c
 	jp SpawnObject
-IF !_REVA
 
 ; 5 x (X speed, Y speed) for object $4C; the fifth (straight down) is never used
 ArichSpitVelocities:
 	db $05, $0f, $fb, $0f, $0f, $0a, $f1, $0f, $00, $0f
-ELIF _REVA
-
-ArichSpitVelocities_2:
-	db $05, $0f, $fb, $0f, $0f, $0a, $f1
-
-Data_05_7c5e_RevA:
-	db $0f, $00, $0f
-ENDC
 
 ; adds the signed parameter to the script pointer (always backwards)
 BossScriptJump:
@@ -12883,64 +12817,13 @@ SetObjectCollisionType:
 	or a, b
 	ld [hl], a
 	ret
-IF _US
+IF !_JP
 
 ; unused tail of the bank: memory residue, no structure and no reference
 Bank05Padding:
-	baserom $002d
-
-Data_05_7f0a:
-	baserom $0065
-
-Data_05_7f6f:
-	baserom_rest
-ELIF _REVA
-
-; unused tail of the bank: memory residue, no structure and no reference
-Bank05Padding:
-	baserom $0036
-
-Data_05_7f0a:
-	baserom $0065
-
-Data_05_7f6f:
-	baserom_rest
-ELIF _PROTO
-
-; unused tail of the bank: memory residue, no structure and no reference
-Bank05Padding:
-	baserom $0056
-
-Data_05_7f0a:
-	baserom $0065
-
-Data_05_7f6f:
-	baserom_rest
-ELIF _JPPROTO
-
-; unused tail of the bank: memory residue, no structure and no reference
-Bank05Padding:
-	baserom $0035
-
-Data_05_7c5d_JPProto:
-	baserom $02b9
-
-Data_05_7f0a:
-	baserom $0065
-
-Data_05_7f6f:
 	baserom_rest
 ELIF _JP
 
 Bank05Padding_2:
-	ds 184, $00
-
-Data_05_7c5d_JP:
-	ds 697, $00
-
-Data_05_7f16_JP:
-	ds 101, $00
-
-Data_05_7f7b_JP:
-	ds 133, $00
+	ds 1115, $00
 ENDC

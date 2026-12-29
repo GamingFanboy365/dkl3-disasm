@@ -41,7 +41,8 @@ GameOverTiles:
 	baserom $0901
 ELIF _REVA
 
-GameOverScreen_Tiles:
+; huffman tiles (00:3a55): count byte + MSB-first bitstream, 199 tiles; GAME OVER picture (03:7637); ends with 1 zero pad byte
+GameOverTiles:
 	baserom $0902
 ENDC
 
@@ -53,74 +54,33 @@ IF _US || _PROTO
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 212 tiles; title screen (05:406e); ends with 1 zero pad byte
 TitleScreenTiles:
 	baserom $098e
-
-; huffman tiles (00:3a55): count byte + MSB-first bitstream, 32 tiles; world map walking sprite when hKong = 0: 8 frames of 16x16 (8x16 OBJ order), loaded to $80a0 (02:604f); ends with 1 zero pad byte
-MapSpriteTiles_Kong0:
-	baserom $0167
-
-; huffman tiles (00:3a55): count byte + MSB-first bitstream, 32 tiles; world map walking sprite when hKong != 0: 8 frames of 16x16 (02:6057); ends with 1 zero pad byte
-MapSpriteTiles_Kong1:
-	baserom $01b4
-
-; huffman tiles (00:3a55): count byte + MSB-first bitstream, 32 tiles; spinning round craft used on the world map when $DF8E != 0: 8 frames of 16x16 (02:603d); ends with 1 zero pad byte
-MapSpriteTiles_Vehicle:
-	baserom $0150
-
-; huffman tiles (00:3a55): count byte + MSB-first bitstream, 32 tiles; K. Rool map sprite used when $C5B8 != 0 (set after the K. Rool Duel / Last Stand levels $28/$29): 8 frames of 16x16 (02:6046); ends
-MapSpriteTiles_KRool:
-	baserom $01ab
 ELIF _REVA
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 212 tiles; title screen (05:406e); ends with 1 zero pad byte
 TitleScreenTiles:
 	baserom $092a
-
-WorldMapAnimTiles_5f25:
-	baserom $0167
-
-WorldMapAnimTiles_608c:
-	baserom $01b4
-
-WorldMapAnimTiles_6240:
-	baserom $0150
-
-WorldMapAnimTiles_6390:
-	baserom $01ab
-ELIF _JPPROTO
+ELIF _JAPANESE
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 212 tiles; title screen (05:406e); ends with 1 zero pad byte
 TitleScreenTiles:
 	baserom $0930
-
-WorldMapAnimTiles_5f2a:
-	baserom $0167
-
-WorldMapAnimTiles_6091:
-	baserom $01b4
-
-WorldMapAnimTiles_6245:
-	baserom $0150
-
-WorldMapAnimTiles_6395:
-	baserom $01ab
-ELIF _JP
-
-; huffman tiles (00:3a55): count byte + MSB-first bitstream, 212 tiles; title screen (05:406e); ends with 1 zero pad byte
-TitleScreenTiles:
-	baserom $0930
-
-WorldMapAnimTiles_5be1:
-	baserom $0167
-
-WorldMapAnimTiles_5d48:
-	baserom $01b4
-
-WorldMapAnimTiles_5efc:
-	baserom $0150
-
-WorldMapAnimTiles_604c:
-	baserom $01ab
 ENDC
+
+; huffman tiles (00:3a55): count byte + MSB-first bitstream, 32 tiles; world map walking sprite when hKong = 0 (Kiddy): 8 frames of 16x16 (8x16 OBJ order), loaded to $80a0 (02:604f); ends with 1 zero pa
+MapSpriteTiles_Kiddy:
+	baserom $0167
+
+; huffman tiles (00:3a55): count byte + MSB-first bitstream, 32 tiles; world map walking sprite when hKong != 0 (Dixie): 8 frames of 16x16 (02:6057); ends with 1 zero pad byte
+MapSpriteTiles_Dixie:
+	baserom $01b4
+
+; huffman tiles (00:3a55): count byte + MSB-first bitstream, 32 tiles; spinning round object, the player marker when $DF8E != 0 (set on entering the overview map, 02:719f): 8 frames of 16x16 (02:603d); 
+MapSpriteTiles_Overview:
+	baserom $0150
+
+; huffman tiles (00:3a55): count byte + MSB-first bitstream, 32 tiles; K. Rool map sprite used when $C5B8 != 0 (set after the K. Rool Duel / Last Stand levels $28/$29): 8 frames of 16x16 (02:6046); ends
+MapSpriteTiles_KRool:
+	baserom $01ab
 
 ; bit-packed tilemap (00:3ab0): width, height, LSB-first bitstream, 20x16; START banner scene (02:7f4d)
 TimeAttackUnlockTilemap:
@@ -134,27 +94,35 @@ FindTheTokenTiles:
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 204 tiles; START banner scene, shown once after K Rools Last Stand is beaten, when the player is given the six watches (02:7f43); ends with 1
 TimeAttackUnlockTiles:
 	baserom $09a2
+
+; single $f0 byte before the first demo; not read (demo pointer is 14:73ba)
+DemoLeadByte:
+	baserom $0001
 ELIF _REVA
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 90 tiles; FIND THE TOKEN bonus intro picture, stage type 0 (05:6267); ends with 1 zero pad byte
 FindTheTokenTiles:
 	baserom $03bf
 
-StartGateScene_Tiles:
+; huffman tiles (00:3a55): count byte + MSB-first bitstream, 204 tiles; START banner scene, shown once after K Rools Last Stand is beaten, when the player is given the six watches (02:7f43); ends with 1
+TimeAttackUnlockTiles:
 	baserom $09a3
+
+DemoInputPrefix:
+	baserom $0001
 ELIF _JAPANESE
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 90 tiles; FIND THE TOKEN bonus intro picture, stage type 0 (05:6267); ends with 1 zero pad byte
 FindTheTokenTiles:
 	baserom $03be
 
-StartGateScene_Tiles:
+; huffman tiles (00:3a55): count byte + MSB-first bitstream, 204 tiles; START banner scene, shown once after K Rools Last Stand is beaten, when the player is given the six watches (02:7f43); ends with 1
+TimeAttackUnlockTiles:
 	baserom $09a3
-ENDC
 
-; single $f0 byte before the first demo; not read (demo pointer is 14:73ba)
-DemoLeadByte:
+DemoInputPrefix:
 	baserom $0001
+ENDC
 
 ; demo input recording 0: (buttons, frames) pairs, read by the joypad routine
 DemoInput0:
@@ -186,14 +154,14 @@ Padding_14:
 	baserom_rest
 ELIF _JPPROTO
 
-LogCabinShop_Tilemap:
+SheepyShopTilemap:
 	baserom $00b3
 
 Padding_14:
 	baserom_rest
 ELIF _JP
 
-LogCabinShop_Tilemap:
+SheepyShopTilemap:
 	baserom $00b3
 
 Padding_14_2:

@@ -3867,8 +3867,6 @@ WebVanishAnim:
 
 WebVanishAnim_Loop:
 	frame 2, 3
-
-Anim_03_5595:
 	frame 1, 3
 	frame 2, 3
 	frame 3, 6
@@ -9868,24 +9866,12 @@ ShowGameOverScreen:
 	ldh [hDemoActive], a
 	ldh [hFFDF], a
 	ld de, $9000
-IF !_REVA
 	ld hl, GameOverTiles
-ELIF _REVA
-	ld hl, GameOverScreen_Tiles
-ENDC
 	ld a, $14
 	call DecompressTiles
 	call ClearTilemaps
 	ld a, $14
-IF _US || _JPPROTO
-	ld bc, WebVanishAnim_Loop
-ELIF _REVA
-	ld bc, Anim_03_5595
-ELIF _PROTO
-	ld bc, $5594
-ELIF _JP
-	ld bc, $524b
-ENDC
+	ld bc, GameOverTilemap
 	ld hl, $9822
 	call DecompressTilemap
 IF _JP
@@ -9962,11 +9948,7 @@ ShowLostWorldScreen:
 	call DecompressTiles
 	call ClearTilemaps
 	ld a, $1b
-IF !_JP
-	ld bc, Data_03_7b65
-ELIF _JP
-	ld bc, Data_03_7b6d_JP
-ENDC
+	ld bc, KRoolPictureTilemap
 	ld hl, $9822
 	call DecompressTilemap
 IF _ENGLISH
@@ -10588,35 +10570,13 @@ UnusedFileInfoRow1:
 ; tile row, address loaded and then overwritten without being read
 UnusedFileInfoRow2:
 	baserom $0011
-IF _US
+IF !_JP
 
 ; unused end of the bank, uninitialised bytes; differs in every build
 EndFiller:
-	baserom $00bd
-
-Data_03_7b65:
-	baserom_rest
-ELIF _REVA || _PROTO
-
-; unused end of the bank, uninitialised bytes; differs in every build
-EndFiller:
-	baserom $00c6
-
-Data_03_7b65:
-	baserom_rest
-ELIF _JPPROTO
-
-; unused end of the bank, uninitialised bytes; differs in every build
-EndFiller:
-	baserom $0273
-
-Data_03_7b65:
 	baserom_rest
 ELIF _JP
 
 EndFiller_2:
-	ds 570, $00
-
-Data_03_7b6d_JP:
-	ds 1171, $00
+	ds 1741, $00
 ENDC

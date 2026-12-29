@@ -26,7 +26,7 @@ Tiles_Cave:
 	baserom $0b57
 ENDC
 
-Tiles_Wharf:
+Tiles_Stilt:
 	baserom $09c2
 IF _US || _PROTO
 

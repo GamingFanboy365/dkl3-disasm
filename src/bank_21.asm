@@ -23,7 +23,7 @@ GBCMetatileAttrs_River:
 GBCMetatileAttrs_Snow:
 	baserom $0040
 
-GBCMetatileAttrs_Wharf:
+GBCMetatileAttrs_Stilt:
 	baserom $0040
 
 GBCMetatileAttrs_Tree:

@@ -1266,6 +1266,8 @@ Func_1f_659f_JPProto:
 	dec b
 	jr nz, .l65d3_jpproto
 	ret
+
+Padding_1f:
 	baserom $0011
 
 Data_1f_6600_JPProto:

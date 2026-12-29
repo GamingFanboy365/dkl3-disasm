@@ -4961,10 +4961,16 @@ IF _US
 Bank02Pad5b59:
 	db $6f
 ELIF _REVA
+
+Bank02Pad5b59_2:
 	db $5d
 ELIF _PROTO
+
+Bank02Pad5b59_3:
 	db $79, $22
 ELIF _JPPROTO
+
+Bank02Pad5b59_4:
 	db $7f
 
 Func_02_5b5a_JPProto:
@@ -4972,6 +4978,8 @@ Func_02_5b5a_JPProto:
 	set 0, [hl]
 	res 1, [hl]
 ELIF _JP
+
+Bank02Pad5b59_5:
 	db $00
 
 Func_02_5b5a_JPProto:
@@ -5915,39 +5923,15 @@ ENDC
 	ld a, [wMenuState8E]
 	and a, a
 	jr nz, .l605a
-IF _US || _PROTO
 	ld hl, MapSpriteTiles_KRool
-ELIF _REVA
-	ld hl, WorldMapAnimTiles_6390
-ELIF _JPPROTO
-	ld hl, WorldMapAnimTiles_6395
-ELIF _JP
-	ld hl, WorldMapAnimTiles_604c
-ENDC
 	ld a, [wGameBeaten]
 	and a, a
 	jr nz, .l605a
-IF _US || _PROTO
-	ld hl, MapSpriteTiles_Kong0
-ELIF _REVA
-	ld hl, WorldMapAnimTiles_5f25
-ELIF _JPPROTO
-	ld hl, WorldMapAnimTiles_5f2a
-ELIF _JP
-	ld hl, WorldMapAnimTiles_5be1
-ENDC
+	ld hl, MapSpriteTiles_Kiddy
 	ldh a, [hFFAC]
 	and a, a
 	jr z, .l605a
-IF _US || _PROTO
-	ld hl, MapSpriteTiles_Kong1
-ELIF _REVA
-	ld hl, WorldMapAnimTiles_608c
-ELIF _JPPROTO
-	ld hl, WorldMapAnimTiles_6091
-ELIF _JP
-	ld hl, WorldMapAnimTiles_5d48
-ENDC
+	ld hl, MapSpriteTiles_Dixie
 .l605a:
 	ld a, $14
 	ld de, $80a0
@@ -5959,13 +5943,7 @@ ELIF _JAPANESE
 	call DecompressTiles
 ENDC
 	ld de, $8f90
-IF _US || _PROTO
 	ld hl, WorldMapIconTiles
-ELIF _REVA
-	ld hl, MapMiscTiles
-ELIF _JAPANESE
-	ld hl, WorldMapAnimTiles_71a0
-ENDC
 	ld a, $1b
 	call DecompressTiles
 	ldh a, [hFFAE]
@@ -6217,22 +6195,12 @@ MapLinksPrimatePlains:
 	db $00, $01, $01, $00, $ff, $01, $00, $00, $01, $ff, $01, $ff, $00, $ff, $01, $00
 	db $00, $00, $01, $ff, $ff, $01, $ff, $01, $00, $00, $ff, $01, $01, $ff, $00, $00
 	db $00, $ff, $ff, $00
-IF !_JP
 
 ; 9 nodes x 4 signed node deltas in the order Up, Down, Left, Right (0 = blocked)
 MapLinksBlackforestPlateau:
 	db $01, $00, $00, $00, $01, $ff, $ff, $00, $00, $ff, $ff, $01, $00, $00, $ff, $01
 	db $00, $00, $ff, $01, $00, $01, $ff, $01, $ff, $00, $00, $01, $00, $00, $ff, $01
 	db $00, $ff, $00, $00
-ELIF _JP
-
-MapLinksBlackforestPlateau_2:
-	db $01, $00, $00, $00, $01, $ff, $ff, $00
-
-Data_02_61f7_JP:
-	db $00, $ff, $ff, $01, $00, $00, $ff, $01, $00, $00, $ff, $01, $00, $01, $ff, $01
-	db $ff, $00, $00, $01, $00, $00, $ff, $01, $00, $ff, $00, $00
-ENDC
 
 ; 9 nodes x 4 signed node deltas in the order Up, Down, Left, Right (0 = blocked)
 MapLinksGreatApeLakes:
@@ -6566,22 +6534,8 @@ MapPathPrimatePlains5:
 	db $54, $00, $12, $6c, $ff
 	db $48, $00, $0e, $30, $ff
 	db $78, $00, $15, $68, $ff, $4e, $00, $14, $75, $ff, $00, $00, $58, $72, $ff, $48
-IF _US || _PROTO || _JP
 	db $ff, $2b, $09, $ff, $7e, $ff, $1c, $80, $00, $80, $ff, $10, $6c, $00, $3c, $ff
 	db $15, $82, $00, $00, $00, $0a, $ff
-ELIF _REVA
-	db $ff
-
-Data_02_653b_RevA:
-	db $2b, $09, $ff, $7e, $ff, $1c, $80, $00, $80, $ff, $10, $6c, $00, $3c, $ff, $15
-	db $82, $00, $00, $00, $0a, $ff
-ELIF _JPPROTO
-	db $ff, $2b, $09, $ff, $7e, $ff, $1c, $80, $00, $80, $ff, $10, $6c, $00, $3c, $ff
-	db $15, $82, $00
-
-Data_02_6540_JPProto:
-	db $00, $00, $0a, $ff
-ENDC
 
 ; path segments of 5 bytes (dX/256, sign, dY/256, sign, frames), $ff end
 MapPathPrimatePlains6:
@@ -6597,70 +6551,40 @@ MapPathPrimatePlains7:
 ; path segments of 5 bytes (dX/256, sign, dY/256, sign, frames), $ff end
 MapPathPrimatePlains8:
 	db $00, $00, $00, $ff, $ff, $00, $ff
-IF _US
+IF _US || _REVA
 
 ; 9 pointers; path n leads from node n to n+1, the bytes before it are walked backwards
 MapPathsBlackforestPlateau:
 	db $65, $9f, $65, $af, $65, $bf, $65, $ca, $65, $df, $65, $ef, $66, $04, $66, $0f
 	db $66, $1a
-
-; segment list in front of node 0; not reachable because node 0 has no link of -1
-MapPathBlackforestPlateauEntry:
-	db $cc, $ff, $99, $ff, $0f
-
-Data_02_659e:
-	db $ff
-ELIF _REVA
-
-; 9 pointers; path n leads from node n to n+1, the bytes before it are walked backwards
-MapPathsBlackforestPlateau:
-	db $65, $9f, $65, $af, $65, $bf, $65, $ca, $65, $df, $65, $ef, $66, $04, $66, $0f
-	db $66, $1a
-
-MapPathBlackforestPlateauEntry_2:
-	db $cc, $ff, $99, $ff, $0f, $ff
 ELIF _PROTO
 
 MapPathsBlackforestPlateau_2:
 	db $65, $89, $65, $99, $65, $a9, $65, $b4, $65, $c9, $65, $d9, $65, $ee, $65, $f9
 	db $66, $04
-
-MapPathBlackforestPlateauEntry_2:
-	db $cc, $ff, $99, $ff, $0f, $ff
 ELIF _JPPROTO
 
 MapPathsBlackforestPlateau_3:
 	db $65, $92, $65, $a2, $65, $b2, $65, $bd, $65, $d2, $65, $e2, $65, $f7, $66, $02
 	db $66, $0d
-
-MapPathBlackforestPlateauEntry_2:
-	db $cc, $ff, $99, $ff, $0f, $ff
 ELIF _JP
 
 MapPathsBlackforestPlateau_4:
 	db $65, $c5, $65, $d5, $65, $e5, $65, $f0, $66, $05, $66, $15, $66, $2a, $66, $35
 	db $66, $40
-
-MapPathBlackforestPlateauEntry_2:
-	db $cc, $ff, $99, $ff, $0f, $ff
 ENDC
+
+; segment list in front of node 0; not reachable because node 0 has no link of -1
+MapPathBlackforestPlateauEntry:
+	db $cc, $ff, $99, $ff, $0f, $ff
 
 ; path segments of 5 bytes (dX/256, sign, dY/256, sign, frames), $ff end
 MapPathBlackforestPlateau0:
 	db $06, $ff, $82, $ff, $14, $07, $ff, $82, $ff, $14, $f7, $00, $1a, $ff, $14, $ff
-IF !_PROTO
 
 ; path segments of 5 bytes (dX/256, sign, dY/256, sign, frames), $ff end
 MapPathBlackforestPlateau1:
 	db $d8, $00, $90, $ff, $07, $39, $ff, $f7, $ff, $0d, $a0, $00, $c8, $ff, $0a, $ff
-ELIF _PROTO
-
-MapPathBlackforestPlateau1_2:
-	db $d8, $00, $90, $ff, $07
-
-Data_02_659e_Proto:
-	db $39, $ff, $f7, $ff, $0d, $a0, $00, $c8, $ff, $0a, $ff
-ENDC
 
 ; path segments of 5 bytes (dX/256, sign, dY/256, sign, frames), $ff end
 MapPathBlackforestPlateau2:
@@ -7598,23 +7522,11 @@ ENDC
 	ld hl, $9a40
 	call ClearMemory8
 	ld de, $9000
-IF _US || _PROTO
 	ld hl, WrinklyRefugeTiles
-ELIF _REVA || _JPPROTO || _JP
-	ld hl, WrinklySRoom_Tiles
-ENDC
 	ld a, $1c
 	call DecompressTiles
 	ld a, $1b
-IF _US || _PROTO
-	ld bc, $7e41
-ELIF _REVA
-	ld bc, $7e4a
-ELIF _JPPROTO
-	ld bc, Data_02_7e49_JPProto
-ELIF _JP
-	ld bc, Data_02_7e49_JP
-ENDC
+	ld bc, WrinklyRefugeTilemap
 	ld hl, $9800
 	call DecompressTilemap
 IF _JP
@@ -7945,18 +7857,12 @@ Jump_02_6e87:
 	ld hl, SheepyShopTiles
 	ld a, $1c
 	call DecompressTiles
-IF _US || _PROTO
+IF _ENGLISH
 	ld a, $1c
-	ld bc, $7e33
-ELIF _REVA
-	ld a, $1c
-	ld bc, $7e35
-ELIF _JPPROTO
+	ld bc, SheepyShopTilemap_2
+ELIF _JAPANESE
 	ld a, $14
-	ld bc, Data_02_7fff_RevA
-ELIF _JP
-	ld a, $14
-	ld bc, Data_02_7bbd_JPProto
+	ld bc, SheepyShopTilemap
 ENDC
 	ld hl, $9800
 	call DecompressTilemap
@@ -8234,11 +8140,30 @@ ELIF _JAPANESE
 	call Func_02_6c9f_JPProto
 ENDC
 	jp ShopWaitText
-IF _JAPANESE
+IF _JPPROTO
 
 Func_02_6c9f_JPProto:
 	push de
-	ld de, Data_02_7fec_Proto
+	ld de, Padding_02
+	add a, e
+	ld e, a
+	jr nc, .l6ca8_jpproto
+	inc d
+.l6ca8_jpproto:
+	ld c, $10
+.l6caa_jpproto:
+	ld a, [de]
+	inc de
+	ld [hl+], a
+	dec c
+	jr nz, .l6caa_jpproto
+	pop de
+	ret
+ELIF _JP
+
+Func_02_6c9f_JPProto:
+	push de
+	ld de, Data_02_7635_JP
 	add a, e
 	ld e, a
 	jr nc, .l6ca8_jpproto
@@ -9014,7 +8939,7 @@ ENDC
 ; 2 x (dy,dx)
 CoinCounterLayout:
 	db $00, $fc, $00, $08
-IF _US
+IF _US || _REVA
 
 ; text, 3 line(s): "WHOA! YOUR POCKETS / ARE BULGING! WANT / TO PLAY CARDS?"
 TextPlayCards:
@@ -9337,357 +9262,10 @@ WrinklyGreetingPointers:
 
 ; text, 3 line(s): "WHY, IF IT ISN'T / DONKEY - OR IS IT / FUNKY? NO, DIDDY!"
 TextWrinklyGreeting1:
-	db $03, $20, $57, $48, $59, $2c, $20, $49, $46, $20, $49, $54, $20, $49
-
-Data_02_7bb5:
-	db "SN'T", $ff
-	db " DONKEY - OR IS "
-	db "IT", $ff
-	db " FUNKY? NO, DIDD"
-	db $59, $21, $ff
-
-; text, 3 line(s): "TEA'S READY - I'LL / SAVE YOUR GAME / WHILE YOU DRINK IT."
-TextWrinklyGreeting2:
-	db $03, $20, $54, $45, $41, $27, $53, $20, $52, $45, $41, $44, $59, $20, $2d, $20
-	db "I'LL", $ff
-	db "  SAVE YOUR GAME"
-	db $ff, "WHILE YOU DRINK"
-	db " IT.", $ff
-
-; text, 2 line(s): "KEEP AN EYE OUT FOR / THOSE KREMLINS."
-TextWrinklySaved:
-	db $02, $4b, $45, $45, $50, $20, $41, $4e, $20, $45, $59, $45, $20, $4f, $55, $54
-	db " FOR", $ff
-	db "  THOSE KREMLINS"
-	db $2e, $ff
-ELIF _REVA
-
-; text, 3 line(s): "WHOA! YOUR POCKETS / ARE BULGING! WANT / TO PLAY CARDS?"
-TextPlayCards:
-	db $03, $57, $48, $4f, $41, $21, $20, $59, $4f, $55, $52, $20, $50, $4f, $43, $4b
-	db "ETS", $ff
-	db "ARE BULGING! WAN"
-	db $54, $ff
-	db "  TO PLAY CARDS?"
-	db $ff
-
-; text, 3 line(s): "KEEPING A TIGHT / GRIP ON THE WALLET / HUH? NO PROBLEM."
-TextKeepingTightGrip:
-	db $03, $20, $20, $4b, $45, $45, $50, $49, $4e, $47, $20, $41, $20, $54, $49, $47
-	db "HT", $ff
-	db " GRIP ON THE WAL"
-	db "LET", $ff
-	db "  HUH? NO PROBLE"
-	db $4d, $2e, $ff
-
-; text, 2 line(s): "OUCH! CLOSE, BUT NO / BANANA. BAD LUCK!"
-TextCardsLost:
-	db $02, $4f, $55, $43, $48, $21, $20, $43, $4c, $4f, $53, $45, $2c, $20, $42, $55
-	db "T NO", $ff
-	db " BANANA. BAD LUC"
-	db $4b, $21, $ff
-
-; text, 3 line(s): "5 COINS TO PLAY / AGAIN. HEY, I GOTTA / MAKE A LIVING TOO!"
-TextPlayAgain:
-	db $03, $20, $20, $35, $20, $43, $4f, $49, $4e, $53, $20, $54, $4f, $20, $50, $4c
-	db "AY", $ff
-	db "AGAIN. HEY, I GO"
-	db "TTA", $ff
-	db " MAKE A LIVING T"
-	db "OO!", $ff
-
-; text, 3 line(s): "GREAT GOING! LET'S / SEE WHAT I CAN / RUSTLE UP FOR YOU .."
-TextCardsWon:
-	db $03, $20, $47, $52, $45, $41, $54, $20, $47, $4f, $49, $4e, $47, $21, $20, $4c
-	db "ET'S", $ff
-	db "  SEE WHAT I CAN"
-	db $ff, "RUSTLE UP FOR Y"
-	db $4f, $55, $20, $2e, $2e, $ff
-
-; text, 2 line(s): "AND IT ONLY TOOK / YOU    SECONDS!"
-TextCardsTime:
-	db $02, $20, $20, $41, $4e, $44, $20, $49, $54, $20, $4f, $4e, $4c, $59, $20, $54
-	db "OOK", $ff
-	db "  YOU    SECONDS"
-	db $21, $ff
-
-; text, 2 line(s): "I'VE NEVER SEEN IT / DONE THAT FAST!"
-TextCardsRecord:
-	db $02, $49, $27, $56, $45, $20, $4e, $45, $56, $45, $52, $20, $53, $45, $45, $4e
-	db " IT", $ff
-	db " DONE THAT FAST!"
-	db $ff
-
-; text, 3 line(s): "YOU'VE BEATEN THE / RECORD, ON THE TITLE / ENTER THIS: UUDLR"
-TextCheatCode:
-	db $03, $20, $59, $4f, $55, $27, $56, $45, $20, $42, $45, $41, $54, $45, $4e, $20
-	db "THE", $ff
-	db "RECORD, ON THE T"
-	db "ITLE", $ff
-	db "ENTER THIS: UUDL"
-	db $52, $ff
-
-; 12 pointers: 2 hints per world, alternating
-HintTextPointers:
-	db $75, $d2, $76, $07, $76, $3a, $76, $6f, $76, $a3, $76, $d2, $77, $03, $77, $33
-	db $77, $64, $77, $99, $77, $ce, $77, $fc
-
-; text, 3 line(s): "TOTAL REKOIL, / GO TO THE LEFT AND / JUMP INTO THE AIR."
-HintTotalRekoil:
-	db $03, $54, $4f, $54, $41, $4c, $20, $52, $45, $4b, $4f, $49, $4c, $2c, $ff
-	db "GO TO THE LEFT A"
-	db "ND", $ff
-	db "JUMP INTO THE AI"
-	db $52, $2e, $ff
-
-; text, 3 line(s): "KOCO CHANNEL, / FIND SQUITTER AND / HEAD TO THE LEFT."
-HintKocoChannel:
-	db $03, $4b, $4f, $43, $4f, $20, $43, $48, $41, $4e, $4e, $45, $4c, $2c, $ff
-	db "FIND SQUITTER AN"
-	db $44, $ff
-	db "HEAD TO THE LEFT"
-	db $2e, $ff
-
-; text, 3 line(s): "CORAL QUARREL, / BELOW THE LETTER O / IS THE WAY TO GO."
-HintCoralQuarrel:
-	db $03, $43, $4f, $52, $41, $4c, $20, $51, $55, $41, $52, $52, $45, $4c, $2c, $ff
-	db "BELOW THE LETTER"
-	db $20, $4f, $ff
-	db "IS THE WAY TO GO"
-	db $2e, $ff
-
-; text, 3 line(s): "MILLER INSTINCT, / MOVE AWAY TO THE / RIGHT FROM KOIN."
-HintMillerInstinct:
-	db $03, $4d, $49, $4c, $4c, $45, $52, $20, $49, $4e, $53, $54, $49, $4e, $43, $54
-	db ",", $ff, "MOVE AWAY TO T"
-	db "HE", $ff
-	db "RIGHT FROM KOIN."
-	db $ff
-
-; text, 3 line(s): "TUNDRA BLUNDA, / FROM THE START GO / TO THE LEFT."
-HintTundraBlunda:
-	db $03, $54, $55, $4e, $44, $52, $41, $20, $42, $4c, $55, $4e, $44, $41, $2c, $ff
-	db "FROM THE START G"
-	db $4f, $ff
-	db "TO THE LEFT.", $ff
-
-; text, 3 line(s): "SURFACE TENSION, / DROP DOWN BEFORE / YOU SPELL KO."
-HintSurfaceTension:
-	db $03, $53, $55, $52, $46, $41, $43, $45, $20, $54, $45, $4e, $53, $49, $4f, $4e
-	db ",", $ff, "DROP DOWN BEFO"
-	db "RE", $ff
-	db "YOU SPELL KO.", $ff
-
-; text, 3 line(s): "DEEP REEF GRIEF, / TAKE A RIGHT AT / THE LETTER O."
-HintDeepReefGrief:
-	db $03, $44, $45, $45, $50, $20, $52, $45, $45, $46, $20, $47, $52, $49, $45, $46
-	db ",", $ff, "TAKE A RIGHT A"
-	db $54, $ff
-	db "THE LETTER O.", $ff
-
-; text, 3 line(s): "KARBINE KAOS, / YOU WILL NEED HELP / WITH THIS ONE."
-HintKarbineKaos:
-	db $03, $4b, $41, $52, $42, $49, $4e, $45, $20, $4b, $41, $4f, $53, $2c, $ff
-	db "YOU WILL NEED HE"
-	db "LP", $ff
-	db "WITH THIS ONE.", $ff
-
-; text, 3 line(s): "RICKETY RAPIDS, / TAKE THE FALL / BEFORE YOU SEE STARS."
-HintRicketyRapids:
-	db $03, $52, $49, $43, $4b, $45, $54, $59, $20, $52, $41, $50, $49, $44, $53, $2c
-	db $ff, "TAKE THE FALL", $ff, "B"
-	db "EFORE YOU SEE ST"
-	db "ARS.", $ff
-
-; text, 3 line(s): "CLIFFTOP CRITTERS, / FIND THE G AND / HEAD TO THE LEFT"
-HintClifftopCritters:
-	db $03, $43, $4c, $49, $46, $46, $54, $4f, $50, $20, $43, $52, $49, $54, $54, $45
-	db "RS,", $ff
-	db "FIND THE G AND ", $ff
-	db "HEAD TO THE LEFT"
-	db $ff
-
-; text, 3 line(s): "WHIPLASH DASH, / GO BEYOND WHAT / YOU FIRST SEE."
-HintWhiplashDash:
-	db $03, $57, $48, $49, $50, $4c, $41, $53, $48, $20, $44, $41, $53, $48, $2c, $ff
-	db "GO BEYOND WHAT", $ff
-	db "YOU FIRST SEE.", $ff
-
-; text, 3 line(s): "HAUNTED HOLLOWS, / LOOK ABOVE / KRUSHA'S HEAD."
-HintHauntedHollows:
-	db $03, $48, $41, $55, $4e, $54, $45, $44, $20, $48, $4f, $4c, $4c, $4f, $57, $53
-	db ",", $ff, "LOOK ABOVE", $ff, "KRU"
-	db "SHA'S HEAD.", $ff
-
-; 4 pointers (2 texts, each twice)
-BearGreetingPointers:
-	db $78, $30, $78, $6b, $78, $30, $78, $6b
-
-; text, 3 line(s): "IF IT ISN'T MY BIG / BAD KONG PALS! / GREAT TO SEE YOU!"
-TextBearGreeting1:
-	db $03, $20, $49, $46, $20, $49, $54, $20, $49, $53, $4e, $27, $54, $20, $4d, $59
-	db " BIG", $ff
-	db "   BAD KONG PALS"
-	db "!", $ff, "  GREAT TO SEE"
-	db " YOU!", $ff
-
-; text, 3 line(s): "YOU ARE QUITE / A WAY FROM HOME. / WHAT GIVES?"
-TextBearGreeting2:
-	db $03, $20, $20, $20, $59, $4f, $55, $20, $41, $52, $45, $20, $51, $55, $49, $54
-	db $45, $ff
-	db "  A WAY FROM HOM"
-	db $45, $2e, $ff
-	db "    WHAT GIVES?", $ff
-
-; text, 3 line(s): "CAN I TEMPT YOU TO / SPEND 2 COINS ON / SOME USEFUL INFO?"
-TextSellHint:
-	db $03, $43, $41, $4e, $20, $49, $20, $54, $45, $4d, $50, $54, $20, $59, $4f, $55
-	db " TO", $ff
-	db " SPEND 2 COINS O"
-	db $4e, $ff
-	db "SOME USEFUL INFO"
-	db $3f, $ff
-
-; text, 3 line(s): "5 COINS WILL BUY / YOU A TEST DRIVE IN / MY NEW TELEPORT..."
-TextSellTeleport:
-	db $03, $20, $20, $35, $20, $43, $4f, $49, $4e, $53, $20, $57, $49, $4c, $4c, $20
-	db "BUY", $ff
-	db "YOU A TEST DRIVE"
-	db " IN", $ff
-	db " MY NEW TELEPORT"
-	db $2e, $2e, $2e, $ff
-
-; text, 3 line(s): "GREAT! HOP IN AND / WAVE YOUR HAIRY / ATOMS GOODBYE!"
-TextTeleportGo:
-	db $03, $20, $47, $52, $45, $41, $54, $21, $20, $48, $4f, $50, $20, $49, $4e, $20
-	db "AND", $ff
-	db "  WAVE YOUR HAIR"
-	db $59, $ff
-	db "  ATOMS GOODBYE!"
-	db $ff
-
-; text, 3 line(s): "SORRY KONGS. IT'S / STOPPED WORKING. / TRY AGAIN LATER."
-TextTeleportBroken:
-	db $03, $20, $53, $4f, $52, $52, $59, $20, $4b, $4f, $4e, $47, $53, $2e, $20, $49
-	db "T'S", $ff
-	db "  STOPPED WORKIN"
-	db $47, $2e, $ff
-	db "  TRY AGAIN LATE"
-	db $52, $2e, $ff
-
-; text, 2 line(s): "I NEED TO SEE XX OF / THOSE BONUS COINS!"
-TextNeedBonusCoins:
-	db $02, $49, $20, $4e, $45, $45, $44, $20, $54, $4f, $20, $53, $45, $45, $20, $58
-	db "X OF", $ff
-	db " THOSE BONUS COI"
-	db "NS!", $ff
-
-; text, 1 line(s): "aYES      NO"
-TextMenuYesNo:
-	db $01, $20, $20, $61, $59, $45, $53, $20, $20, $20, $20, $20, $20, $4e, $4f, $20
-	db $ff
-
-; 4 pointers (2 texts, each twice)
-NoCreditPointers:
-	db $79, $c7, $79, $ff, $79, $c7, $79, $ff
-
-; text, 3 line(s): "SORRY CHIMPS, / YOUR CREDIT WON'T / STRETCH THAT FAR."
-TextNoCredit1:
-	db $03, $20, $20, $20, $53, $4f, $52, $52, $59, $20, $43, $48, $49, $4d, $50, $53
-	db ",", $ff, " YOUR CREDIT W"
-	db "ON'T", $ff
-	db " STRETCH THAT FA"
-	db $52, $2e, $ff
-
-; text, 3 line(s): "UH-OH. LOOKS LIKE / YOU'VE BLOWN YOUR / BANK BALANCE."
-TextNoCredit2:
-	db $03, $20, $55, $48, $2d, $4f, $48, $2e, $20, $4c, $4f, $4f, $4b, $53, $20, $4c
-	db "IKE", $ff
-	db " YOU'VE BLOWN YO"
-	db "UR", $ff
-	db "   BANK BALANCE."
-	db $ff
-
-; text, 2 line(s): "POP IN AGAIN IF / YOU'RE PASSING BY..."
-TextPopInAgain:
-	db $02, $20, $20, $50, $4f, $50, $20, $49, $4e, $20, $41, $47, $41, $49, $4e, $20
-	db "IF", $ff
-	db "YOU'RE PASSING B"
-	db $59, $2e, $2e, $2e, $ff
-
-; shop script; first visits without the required bonus coins
-ShopScript_NotEnoughBonusCoins:
-	db $00, $78, $28, $01, $78, $a0, $02, $79, $ae, $80, $03, $75, $ba, $06, $00, $79
-	db $bf, $0a, $01, $78, $d8, $02, $79, $ae, $81, $05, $79, $14, $06, $00, $79, $bf
-	db $0b, $79, $85, $04
-
-; shop script; card game not played yet, enough bonus coins
-ShopScript_OfferCards:
-	db $01, $74, $25, $02, $79, $ae, $82, $03, $75, $ba, $06, $01, $74, $5c, $01, $78
-	db $a0, $02, $79, $ae, $80, $03, $75, $ba, $06, $00, $79, $bf, $0a, $01, $78, $d8
-	db $02, $79, $ae, $81, $05, $79, $14, $06, $00, $79, $bf, $01, $7a, $37, $04
-
-; shop script
-ShopScript_CardsWon:
-	db $01, $74, $f9, $07, $08, $75, $34, $09, $75, $5a, $07, $01, $75, $7f, $01, $7a
-	db $37, $04
-
-; shop script; falls through into ShopScript_PlayAgain
-ShopScript_CardsLost:
-	db $01, $74, $96, $07
-
-; shop script; card game already played: 5 bear coins
-ShopScript_PlayAgain:
-	db $01, $74, $be, $02, $79, $ae, $83, $03, $75, $ba, $06, $00, $79, $bf, $01, $78
-	db $a0, $02, $79, $ae, $80, $03, $75, $ba, $06, $00, $79, $bf, $0a, $01, $78, $d8
-	db $02, $79, $ae, $81, $05, $79, $14, $06, $00, $79, $bf, $01, $7a, $37, $04
-
-; shop script; King K. Rool farewell
-EndingScript:
-	db $01, $7b, $02, $01, $7b, $3f, $07, $01, $7b, $3f, $04
-
-; text, 3 line(s): "I DON'T BELIEVE IT, / YOU PESKY KONGS HAVE / BEATEN ME AGAIN..."
-TextKRoolBeaten:
-	db $03, $49, $20, $44, $4f, $4e, $27, $54, $20, $42, $45, $4c, $49, $45, $56, $45
-	db " IT,", $ff
-	db "YOU PESKY KONGS "
-	db "HAVE", $ff
-	db "BEATEN ME AGAIN."
-	db $2e, $2e, $ff
-
-; text, 3 line(s): "TAKE MY SIX WATCHES / AND SEE IF YOU CAN / BEAT THE TIME TRIAL."
-TextKRoolWatches:
-	db $03, $54, $41, $4b, $45, $20, $4d, $59, $20, $53, $49, $58, $20, $57, $41, $54
-	db "CHES", $ff
-	db "AND SEE IF YOU C"
-	db "AN", $ff
-	db "BEAT THE TIME TR"
-	db "IAL.", $ff
-
-; shop script; the last 4 bytes (05 7914 06) are never executed
-WrinklyScript_Welcome:
-	db $00, $7b, $9f, $02, $7b, $8b, $84, $05, $79, $14, $06
-
-; shop script
-WrinklyScript_Saved:
-	db $01, $7c, $1a, $04
-
-; text, 1 line(s): "aSAVE     LEAVE"
-TextMenuSaveLeave:
-	db $01, $20, $20, $61, $53, $41, $56, $45, $20, $20, $20, $20, $20, $4c, $45, $41
-	db "VE ", $ff
-
-; 4 pointers (2 texts, each twice)
-WrinklyGreetingPointers:
-	db $7b, $a7, $7b, $e0, $7b, $a7, $7b, $e0
-
-TextWrinklyGreeting1_2:
 	db $03, $20, $57, $48, $59, $2c, $20, $49, $46, $20, $49, $54, $20, $49, $53, $4e
 	db $27, $54, $ff
-	db " DON"
-
-Data_02_7bbe_RevA:
-	db "KEY - OR IS IT", $ff
+	db " DONKEY - OR IS "
+	db "IT", $ff
 	db " FUNKY? NO, DIDD"
 	db $59, $21, $ff
 
@@ -10014,13 +9592,12 @@ TextMenuSaveLeave:
 WrinklyGreetingPointers_2:
 	db $7b, $96, $7b, $cf, $7b, $96, $7b, $cf
 
-TextWrinklyGreeting1_2:
+; text, 3 line(s): "WHY, IF IT ISN'T / DONKEY - OR IS IT / FUNKY? NO, DIDDY!"
+TextWrinklyGreeting1:
 	db $03, $20, $57, $48, $59, $2c, $20, $49, $46, $20, $49, $54, $20, $49, $53, $4e
 	db $27, $54, $ff
-	db " DONKEY - OR"
-
-Data_02_7bb5_Proto:
-	db " IS IT", $ff
+	db " DONKEY - OR IS "
+	db "IT", $ff
 	db " FUNKY? NO, DIDD"
 	db $59, $21, $ff
 
@@ -10172,10 +9749,8 @@ FileSelectMain:
 	ldh [rSCX], a
 	ld [wMenuScrollY], a
 	ld de, $9000
-IF _US || _PROTO
+IF _ENGLISH
 	ld hl, FileSelectTiles
-ELIF _REVA
-	ld hl, FileSelectScreen_Tiles
 ELIF _JAPANESE
 	ld hl, WorldMapAnimTiles_597f
 ENDC
@@ -10192,17 +9767,7 @@ ENDC
 	ld hl, $8b80
 	call BuildTallDigitTiles
 	ld a, $1b
-IF _US
-	ld bc, Data_02_7bb5
-ELIF _REVA
-	ld bc, Data_02_7bbe_RevA
-ELIF _PROTO
-	ld bc, Data_02_7bb5_Proto
-ELIF _JPPROTO
-	ld bc, Data_02_7bbd_JPProto
-ELIF _JP
-	ld bc, Data_02_7bbd_JP
-ENDC
+	ld bc, FileSelectTilemap
 	ld hl, $9800
 IF !_JP
 	call DecompressTilemap
@@ -10697,25 +10262,11 @@ ENDC
 	ld a, $07
 	ldh [rWX], a
 	ld de, $9000
-IF _US || _PROTO
 	ld hl, TimeAttackUnlockTiles
-ELIF _REVA || _JPPROTO || _JP
-	ld hl, StartGateScene_Tiles
-ENDC
 	ld a, $14
 	call DecompressTiles
 	ld a, $14
-IF _US
-	ld bc, Data_02_659e
-ELIF _REVA
-	ld bc, Data_02_653b_RevA
-ELIF _PROTO
-	ld bc, Data_02_659e_Proto
-ELIF _JPPROTO
-	ld bc, Data_02_6540_JPProto
-ELIF _JP
-	ld bc, Data_02_61f7_JP
-ENDC
+	ld bc, TimeAttackUnlockTilemap
 	ld hl, $9800
 	call DecompressTilemap
 IF _JP
@@ -10836,57 +10387,17 @@ ELIF _JP
 	call UnusedLcdOff
 ENDC
 	ret
-IF _US
+IF _US || _REVA
 
 ; last byte of the bank, unused
 Bank02Pad7fff:
 	baserom_rest
-ELIF _REVA
+ELIF _PROTO || _JPPROTO
 
-Data_02_7fff_RevA:
-	baserom_rest
-ELIF _PROTO
-
-Data_02_7fec_Proto:
-	baserom $0003
-
-; last byte of the bank, unused
-Bank02Pad7fff:
-	baserom $0001
-
-Data_02_7fff_RevA:
-	baserom_rest
-ELIF _JPPROTO
-
-Data_02_7fec_Proto:
-	baserom $0633
-
-Data_02_7bbd_JPProto:
-	baserom $002e
-
-; last byte of the bank, unused
-Bank02Pad7fff:
-	baserom $0001
-
-Data_02_7bec_JPProto:
-	baserom $025d
-
-Data_02_7e49_JPProto:
-	baserom $00a5
-
-Data_02_7fff_RevA:
+Padding_02:
 	baserom_rest
 ELIF _JP
 
-Data_02_7fec_Proto:
-	baserom $0570
-
-Data_02_7bbd_JPProto:
-	baserom $0018
-
-Data_02_7bbd_JP:
-	ds 652, $00
-
-Data_02_7e49_JP:
-	ds 439, $00
+Data_02_7635_JP:
+	baserom_rest
 ENDC

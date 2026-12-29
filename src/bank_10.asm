@@ -604,10 +604,14 @@ StageHeader_FordKnocks_Bonus1:
 	db $44, $02, $02, $00, $f3, $07, $ff ; map, tileset, objects, flags, music, water row, particles
 	db $02, $15, $02 ; stage type, time limit (BCD), item count (BCD)
 	db $02, $06, $02, $07 ; start X/Y, Y below which the player dies
+IF !_JP
 
 ; 2 surplus bytes $01,$60 at the end of a 16-byte stage header; never read (see notes)
 StageHeader_FordKnocks_Bonus1_Extra:
 	baserom $0002
+ELIF _JP
+	baserom $0002
+ENDC
 
 StageHeader_FordKnocks_Bonus2:
 	db $45, $02, $02, $00, $f3, $09, $ff ; map, tileset, objects, flags, music, water row, particles
@@ -617,10 +621,14 @@ ELIF _PROTO
 	db $02, $15, $05 ; stage type, time limit (BCD), item count (BCD)
 ENDC
 	db $02, $02, $02, $04 ; start X/Y, Y below which the player dies
+IF _US || _REVA || _JPPROTO
 
 ; 2 surplus bytes $01,$00 at the end of a 16-byte stage header; never read (see notes)
 StageHeader_FordKnocks_Bonus2_Extra:
 	baserom $0002
+ELIF _PROTO || _JP
+	baserom $0002
+ENDC
 
 StageHeader_JettyJitters_Bonus1:
 	db $46, $02, $02, $00, $f3, $07, $ff ; map, tileset, objects, flags, music, water row, particles
@@ -1081,7 +1089,7 @@ LevelMapPointers:
 LevelTilesetPointers:
 	farptr Tiles_Mill
 	farptr Tiles_Snow
-	farptr Tiles_Wharf
+	farptr Tiles_Stilt
 	farptr Tiles_River
 	farptr Tiles_Coral
 	farptr Tiles_Tree
@@ -1097,8 +1105,8 @@ LevelMetatilePointers:
 	farptr MetatileProps_Mill
 	farptr_le Metatiles_Snow
 	farptr MetatileProps_Snow
-	farptr_le Metatiles_Wharf
-	farptr MetatileProps_Wharf
+	farptr_le Metatiles_Stilt
+	farptr MetatileProps_Stilt
 	farptr_le Metatiles_River
 	farptr MetatileProps_River
 	farptr_le Metatiles_Coral
@@ -1124,8 +1132,8 @@ LevelPalettePointers:
 	farptr_le GBCMetatileAttrs_Mill
 	farptr_le GBCMetatiles_Snow
 	farptr_le GBCMetatileAttrs_Snow
-	farptr_le GBCMetatiles_Wharf
-	farptr_le GBCMetatileAttrs_Wharf
+	farptr_le GBCMetatiles_Stilt
+	farptr_le GBCMetatileAttrs_Stilt
 	farptr_le GBCMetatiles_River
 	farptr_le GBCMetatileAttrs_River
 	farptr_le GBCMetatiles_Coral
@@ -1189,7 +1197,7 @@ LevelSpriteSetPointers:
 LevelObjectLayoutPointers:
 	farptr ObjectLayout_Mill
 	farptr ObjectLayout_Snow
-	farptr ObjectLayout_Wharf
+	farptr ObjectLayout_Stilt
 	farptr ObjectLayout_River
 	farptr ObjectLayout_Coral
 	farptr ObjectLayout_Tree
@@ -1203,7 +1211,7 @@ LevelObjectLayoutPointers:
 BonusObjectLayoutPointers:
 	farptr BonusObjectLayout_Mill
 	farptr BonusObjectLayout_Snow
-	farptr BonusObjectLayout_Wharf
+	farptr BonusObjectLayout_Stilt
 	farptr BonusObjectLayout_River
 	farptr BonusObjectLayout_Coral
 	farptr BonusObjectLayout_Tree
@@ -1230,11 +1238,11 @@ ObjectLayout_River:
 	baserom $0123
 IF !_PROTO
 
-ObjectLayout_Wharf:
+ObjectLayout_Stilt:
 	baserom $015c
 ELIF _PROTO
 
-ObjectLayout_Wharf:
+ObjectLayout_Stilt:
 	baserom $0159
 ENDC
 
@@ -1296,11 +1304,11 @@ BonusObjectLayout_River:
 	baserom $0057
 IF !_PROTO
 
-BonusObjectLayout_Wharf:
+BonusObjectLayout_Stilt:
 	baserom $0063
 ELIF _PROTO
 
-BonusObjectLayout_Wharf:
+BonusObjectLayout_Stilt:
 	baserom $0060
 ENDC
 
@@ -1473,7 +1481,7 @@ MetatileProps_Mill:
 MetatileProps_River:
 	baserom $01a0
 
-MetatileProps_Wharf:
+MetatileProps_Stilt:
 	baserom $01fc
 
 MetatileProps_Tree:

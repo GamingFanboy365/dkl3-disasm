@@ -8,6 +8,25 @@ WorldMapTiles_CapeCodswallop:
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 220 tiles; world map tileset, world 1 (PrimatePlains), loaded to $9000 via 02:6149; ends with 2 zero pad bytes
 WorldMapTiles_PrimatePlains:
 	baserom $0a26
+ELIF _REVA
+
+; huffman tiles (00:3a55): count byte + MSB-first bitstream, 223 tiles; world map tileset, world 0 (CapeCodswallop), loaded to $9000 via 02:6149; ends with 1 zero pad byte
+WorldMapTiles_CapeCodswallop:
+	baserom $0abc
+
+; huffman tiles (00:3a55): count byte + MSB-first bitstream, 220 tiles; world map tileset, world 1 (PrimatePlains), loaded to $9000 via 02:6149; ends with 2 zero pad bytes
+WorldMapTiles_PrimatePlains:
+	baserom $0a25
+ELIF _JAPANESE
+
+; huffman tiles (00:3a55): count byte + MSB-first bitstream, 223 tiles; world map tileset, world 0 (CapeCodswallop), loaded to $9000 via 02:6149; ends with 1 zero pad byte
+WorldMapTiles_CapeCodswallop:
+	baserom $0abb
+
+; huffman tiles (00:3a55): count byte + MSB-first bitstream, 220 tiles; world map tileset, world 1 (PrimatePlains), loaded to $9000 via 02:6149; ends with 2 zero pad bytes
+WorldMapTiles_PrimatePlains:
+	baserom $0a25
+ENDC
 
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 218 tiles; world map tileset, world 2 (BlackforestPlateau), loaded to $9000 via 02:6149; ends with 1 zero pad byte
 WorldMapTiles_BlackforestPlateau:
@@ -24,47 +43,6 @@ WorldMapTiles_TinCanValley:
 ; huffman tiles (00:3a55): count byte + MSB-first bitstream, 6 tiles; exclamation mark and DK coin sprite tiles, loaded to $8f90 on world maps (02:606b); ends with 1 zero pad byte
 WorldMapIconTiles:
 	baserom $0054
-ELIF _REVA
-
-; huffman tiles (00:3a55): count byte + MSB-first bitstream, 223 tiles; world map tileset, world 0 (CapeCodswallop), loaded to $9000 via 02:6149; ends with 1 zero pad byte
-WorldMapTiles_CapeCodswallop:
-	baserom $0abc
-
-WorldMap1_Tiles:
-	baserom $0a25
-
-WorldMap2_Tiles:
-	baserom $09d7
-
-WorldMap3_Tiles:
-	baserom $08ca
-
-WorldMap4_Tiles:
-	baserom $0a1f
-
-MapMiscTiles:
-	baserom $0054
-ELIF _JAPANESE
-
-; huffman tiles (00:3a55): count byte + MSB-first bitstream, 223 tiles; world map tileset, world 0 (CapeCodswallop), loaded to $9000 via 02:6149; ends with 1 zero pad byte
-WorldMapTiles_CapeCodswallop:
-	baserom $0abb
-
-WorldMap1_Tiles:
-	baserom $0a25
-
-WorldMap2_Tiles:
-	baserom $09d7
-
-WorldMap3_Tiles:
-	baserom $08ca
-
-WorldMap4_Tiles:
-	baserom $0a1f
-
-WorldMapAnimTiles_71a0:
-	baserom $0054
-ENDC
 
 ; bit-packed tilemap (00:3ab0): width, height, LSB-first bitstream, 32x18; world map screen, world 0 (CapeCodswallop), via 02:6149
 WorldMapTilemap_CapeCodswallop:
@@ -117,8 +95,8 @@ FileSelectTilemap:
 BashTheBaddiesTilemap:
 	baserom $005a
 
-; bit-packed tilemap (00:3ab0): width, height, LSB-first bitstream, 32x18; world map screen, hWorld 6, the overview map that links the six worlds, via 02:6149
-WorldMapTilemap_NorthernKremisphere:
+; bit-packed tilemap (00:3ab0): width, height, LSB-first bitstream, 32x18; world map screen, world 6, the overview map that links the six worlds, via 02:6149
+WorldMapTilemap_Overview:
 	baserom $0192
 IF _ENGLISH
 

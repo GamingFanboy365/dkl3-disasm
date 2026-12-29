@@ -2,7 +2,7 @@ IF _JP
 
 SECTION "Bank 20", ROMX[$4000], BANK[$20]
 
-GBCMetatiles_Wharf:
+GBCMetatiles_Stilt:
 	baserom $007f
 
 GBCMetatiles_Tree:
