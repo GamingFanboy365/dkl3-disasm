@@ -1086,20 +1086,20 @@ EllieAnim_LaunchedSpray:
 	frame 9, 3
 	frame 10, 3
 	frame 11, 3
-	panim_sfx $0f, $87
+	panim_landing $0f, $87
 	frame 12, 3
 	panim_end
 
 ; player animation script; states: Ellie $05
 EllieAnim_Jump:
 	panim_sprite $55
-	panim_xspeed $00
+	panim_ytarget $00
 	frame 0, 3
-	panim_27 $07
+	panim_jumphold $07
 	frame 1, 3
 	frame 2, 3
 	frame 2, 6
-	panim_sfx $0f, $87
+	panim_landing $0f, $87
 	frame 2, 6
 	frame 2, 6
 	frame 2, 6
@@ -1108,8 +1108,8 @@ EllieAnim_Jump:
 ; player animation script; states: Ellie $06
 EllieAnim_Fall:
 	panim_sprite $55
-	panim_xspeed $00
-	panim_sfx $0f, $80
+	panim_ytarget $00
+	panim_landing $0f, $80
 	frame 2, 3
 	panim_end
 
@@ -1137,10 +1137,10 @@ EllieAnim_BounceKnockback:
 	panim_sprite $55
 	frame 2, 3
 	frame 2, 6
-	panim_xspeed $00
+	panim_ytarget $00
 	frame 2, 6
 	frame 2, 3
-	panim_sfx $0f, $87
+	panim_landing $0f, $87
 	frame 2, 3
 	panim_end
 
@@ -1151,7 +1151,7 @@ EllieAnim_Launched:
 	frame 2, 6
 	frame 2, 6
 	frame 2, 3
-	panim_sfx $0f, $87
+	panim_landing $0f, $87
 	frame 2, 3
 	panim_end
 
@@ -1362,14 +1362,14 @@ SquitterAnim_WebShot:
 ; player animation script; states: Squitter $05
 SquitterAnim_Jump:
 	panim_sprite $5e
-	panim_xspeed $00
+	panim_ytarget $00
 	frame 1, 3
-	panim_27 $07
+	panim_jumphold $07
 	frame 2, 3
 	frame 3, 3
 	frame 4, 6
 	frame 4, 6
-	panim_sfx $0f, $87
+	panim_landing $0f, $87
 	frame 4, 6
 	frame 4, 6
 	frame 4, 6
@@ -1379,8 +1379,8 @@ SquitterAnim_Jump:
 ; player animation script; states: Squitter $06
 SquitterAnim_Fall:
 	panim_sprite $5e
-	panim_xspeed $00
-	panim_sfx $0f, $87
+	panim_ytarget $00
+	panim_landing $0f, $87
 	frame 4, 3
 	panim_end
 
@@ -1409,10 +1409,10 @@ SquitterAnim_BounceKnockback:
 	panim_sprite $5e
 	frame 3, 3
 	frame 4, 6
-	panim_xspeed $00
+	panim_ytarget $00
 	frame 4, 6
 	frame 4, 3
-	panim_sfx $0f, $87
+	panim_landing $0f, $87
 	frame 4, 3
 	panim_end
 
@@ -1423,7 +1423,7 @@ SquitterAnim_Launched:
 	frame 4, 6
 	frame 4, 6
 	frame 4, 3
-	panim_sfx $0f, $87
+	panim_landing $0f, $87
 	frame 4, 3
 	panim_end
 
@@ -1633,14 +1633,14 @@ TobogganState_Jump:
 ; player animation script; states: Toboggan $05
 TobogganAnim_Jump:
 	panim_yvel $bf
-	panim_xspeed $28
+	panim_ytarget $28
 	frame 8, 3
-	panim_27 $07
+	panim_jumphold $07
 	frame 8, 3
 	frame 8, 3
 	frame 8, 6
 	frame 8, 6
-	panim_sfx $0f, $80
+	panim_landing $0f, $80
 	frame 8, 6
 	frame 8, 6
 	frame 8, 6
@@ -1700,15 +1700,15 @@ TobogganAirSpeeds:
 
 ; player animation script; states: Toboggan $06, Toboggan $15, Toboggan $16
 TobogganAnim_Fall:
-	panim_xspeed $00
-	panim_sfx $0f, $80
+	panim_ytarget $00
+	panim_landing $0f, $80
 	panim_end
-	panim_sfx $0f, $80
+	panim_landing $0f, $80
 	panim_end
 
 ; player animation script; states: Toboggan $18
 TobogganAnim_Launched:
-	panim_sfx $0f, $80
+	panim_landing $0f, $80
 	frame 8, 6
 	panim_end
 
@@ -2051,7 +2051,7 @@ KiddyAnim_Bounce_Loop:
 	frame 2, 3
 	frame 3, 3
 	frame 4, 3
-	panim_xspeed $00
+	panim_ytarget $00
 	frame 5, 3
 	frame 6, 3
 	frame 7, 3
@@ -2068,11 +2068,11 @@ KiddyAnim_Launched_Loop:
 	frame 2, 3
 	frame 3, 3
 	frame 4, 3
-	panim_sfx $0f, $87
+	panim_landing $0f, $87
 	frame 5, 3
 	frame 6, 3
 	frame 7, 3
-	panim_sfx $0f, $87
+	panim_landing $0f, $87
 	frame 8, 3
 	panim_jump KiddyAnim_Launched_Loop
 
@@ -2090,7 +2090,7 @@ KiddyAnim_SnapToObject:
 KiddyAnim_Defeated:
 	panim_sprite $51
 	frame 0, 6
-	panim_xspeed $00
+	panim_ytarget $00
 	frame 1, 6
 	frame 1, 6
 	frame 1, 6
@@ -2156,18 +2156,18 @@ KiddyAnim_CarryWalk:
 ; player animation script; states: Kiddy $1c
 KiddyAnim_CarryJump:
 	panim_sprite $4e
-	panim_xspeed $00
+	panim_ytarget $00
 	panim_wait $03
-	panim_27 $07
+	panim_jumphold $07
 	panim_wait $12
-	panim_sfx $05, $9d
+	panim_landing $05, $9d
 	panim_end
 
 ; player animation script; states: Kiddy $1d
 KiddyAnim_CarryFall:
 	panim_sprite $4e
-	panim_xspeed $00
-	panim_sfx $0f, $9a
+	panim_ytarget $00
+	panim_landing $0f, $9a
 	panim_end
 
 ; player animation script; states: Kiddy $1e
@@ -2202,7 +2202,7 @@ KiddyAnim_PutDown:
 ; player animation script; states: Kiddy $22
 KiddyAnim_CarryLand:
 	panim_sprite $4e
-	panim_xspeed $00
+	panim_ytarget $00
 	frame 0, 3
 	frame 1, 3
 	frame 2, 3
@@ -2247,17 +2247,17 @@ KiddyAnim_HangMove:
 ; player animation script; states: Kiddy $05
 KiddyAnim_Jump:
 	panim_sprite $60
-	panim_xspeed $14
+	panim_ytarget $14
 	frame 0, 3
-	panim_27 $07
+	panim_jumphold $07
 	frame 1, 3
 	frame 2, 3
 	frame 3, 3
 	frame 4, 3
 	frame 5, 3
 	frame 6, 3
-	panim_xspeed $00
-	panim_sfx $0f, $87
+	panim_ytarget $00
+	panim_landing $0f, $87
 	frame 7, 6
 	frame 7, 6
 	frame 8, 6
@@ -2267,8 +2267,8 @@ KiddyAnim_Jump:
 ; player animation script; states: Kiddy $06
 KiddyAnim_Fall:
 	panim_sprite $60
-	panim_xspeed $00
-	panim_sfx $0f, $87
+	panim_ytarget $00
+	panim_landing $0f, $87
 	frame 9, 3
 	panim_end
 
@@ -2294,8 +2294,8 @@ KiddyAnim_Slide_Loop:
 ; player animation script; states: Kiddy $16
 KiddyAnim_Knockback:
 	panim_sprite $60
-	panim_xspeed $00
-	panim_sfx $0f, $87
+	panim_ytarget $00
+	panim_landing $0f, $87
 	frame 6, 3
 	frame 7, 6
 	panim_velocity $00, $00
@@ -2304,7 +2304,7 @@ KiddyAnim_Knockback:
 ; player animation script; states: Kiddy $11
 KiddyAnim_ClimbEnterFromTop:
 	panim_sprite $60
-	panim_xspeed $00
+	panim_ytarget $00
 	frame 6, 3
 	frame 7, 3
 	panim_end
@@ -2951,17 +2951,17 @@ DixieEllieState_Jump:
 ; player animation script; states: Dixie $05
 DixieAnim_Jump:
 	panim_sprite $26
-	panim_xspeed $14
+	panim_ytarget $14
 	frame 2, 3
-	panim_27 $07
+	panim_jumphold $07
 	frame 3, 3
 	frame 4, 3
 	frame 5, 3
 	frame 6, 3
 	frame 7, 3
 	frame 8, 3
-	panim_xspeed $00
-	panim_sfx $0f, $87
+	panim_ytarget $00
+	panim_landing $0f, $87
 	frame 8, 3
 	frame 9, 3
 	frame 10, 6
@@ -3008,8 +3008,8 @@ Jump_02_50d8:
 ; player animation script; states: Dixie $06
 DixieAnim_Fall:
 	panim_sprite $26
-	panim_xspeed $00
-	panim_sfx $0f, $87
+	panim_ytarget $00
+	panim_landing $0f, $87
 
 ; loop point inside DixieAnim_Fall
 DixieAnim_Fall_Loop:
@@ -3469,7 +3469,7 @@ KongState_ClimbEnterFromTop:
 ; player animation script; states: Dixie $11
 DixieAnim_ClimbEnterFromTop:
 	panim_sprite $26
-	panim_xspeed $00
+	panim_ytarget $00
 	frame 9, 3
 	frame 10, 3
 	frame 11, 3
@@ -3684,7 +3684,7 @@ PlayerState_Defeated:
 DixieAnim_Defeated:
 	panim_sprite $33
 	frame 0, 6
-	panim_xspeed $00
+	panim_ytarget $00
 	frame 1, 6
 	frame 1, 6
 	frame 1, 6
@@ -3756,7 +3756,7 @@ DixieAnim_Bounce_Loop:
 	frame 1, 3
 	frame 2, 3
 	frame 3, 3
-	panim_xspeed $00
+	panim_ytarget $00
 	frame 4, 3
 	frame 5, 3
 	frame 6, 3
@@ -3770,8 +3770,8 @@ PlayerState_Knockback:
 ; player animation script; states: Dixie $16
 DixieAnim_Knockback:
 	panim_sprite $26
-	panim_xspeed $00
-	panim_sfx $0f, $87
+	panim_ytarget $00
+	panim_landing $0f, $87
 
 ; loop point inside DixieAnim_Knockback
 DixieAnim_Knockback_Loop:
@@ -3879,11 +3879,11 @@ DixieAnim_Launched_Loop:
 	frame 1, 3
 	frame 2, 3
 	frame 3, 3
-	panim_sfx $0f, $87
+	panim_landing $0f, $87
 	frame 4, 3
 	frame 5, 3
 	frame 6, 3
-	panim_sfx $0f, $87
+	panim_landing $0f, $87
 	frame 7, 3
 	panim_jump DixieAnim_Launched_Loop
 
@@ -4162,11 +4162,11 @@ Jump_02_56fe:
 ; player animation script; states: Dixie $1c
 DixieAnim_CarryJump:
 	panim_sprite $40
-	panim_xspeed $00
+	panim_ytarget $00
 	panim_wait $03
-	panim_27 $07
+	panim_jumphold $07
 	panim_wait $12
-	panim_sfx $05, $9d
+	panim_landing $05, $9d
 	panim_end
 
 ; jumps into CarryJump after its apex test; states: Kiddy $1d, Dixie $1d
@@ -4176,8 +4176,8 @@ KongState_CarryFall:
 ; player animation script; states: Dixie $1d
 DixieAnim_CarryFall:
 	panim_sprite $40
-	panim_xspeed $00
-	panim_sfx $0f, $9a
+	panim_ytarget $00
+	panim_landing $0f, $9a
 	panim_end
 
 ; ret; states: Kiddy $1e, Dixie $1e
@@ -4589,37 +4589,30 @@ KongState_Updraft:
 
 ; player animation script; states: Dixie $2d
 DixieAnim_Updraft:
-	add a, c
-	inc d
-	inc bc
-	rlca
-	dec bc
-	rrca
-	inc de
-	add a, b
-	ld e, c
-IF !_PROTO
-	ld e, l
-ELIF _PROTO
-	ld c, e
-ENDC
+	panim_sprite $14
+	frame 0, 6
+
+Anim_02_595d:
+	frame 1, 6
+	frame 2, 6
+	frame 3, 6
+	frame 4, 6
+	panim_jump Anim_02_595d
 
 ; player animation script; states: Kiddy $2d
 KiddyAnim_Updraft:
-	add a, c
-	inc d
-	rla
-	dec de
-	rra
-	inc hl
-	daa
-	add a, b
-	ld e, c
-IF !_PROTO
-	ld h, a
-ELIF _PROTO
-	ld d, l
-ENDC
+	panim_sprite $14
+	frame 5, 6
+
+Anim_02_5967:
+	frame 6, 6
+	frame 7, 6
+	frame 8, 6
+	frame 9, 6
+	panim_jump Anim_02_5967
+
+; UNREFERENCED in all 5 builds: b/d = X/Y reach, c = state; an object of class 2-7, $0e, $0f (or $0c with its +$1f bit 1 set) in front within reach sets that player state and returns carry
+UnusedFindTargetInRange:
 	ld c, a
 	ld a, d
 	ld [wTemp], a
@@ -5922,42 +5915,26 @@ ENDC
 	ld a, [wTeleporting]
 	and a, a
 	jr nz, .l605a
-IF _US
-	ld hl, Data_02_63f3
-ELIF _REVA
-	ld hl, Data_02_6390_RevA
-ELIF _PROTO
-	ld hl, Data_02_63f3_Proto
-ELIF _JPPROTO
-	ld hl, Data_02_6395_JPProto
+IF !_JP
+	ld hl, Data_14_63f3
 ELIF _JP
-	ld hl, $604c
+	ld hl, Data_14_5f88
 ENDC
 	ld a, [wGameBeaten]
 	and a, a
 	jr nz, .l605a
-IF _US || _PROTO
-	ld hl, $5f88
-ELIF _REVA
-	ld hl, $5f25
-ELIF _JPPROTO
-	ld hl, $5f2a
+IF !_JP
+	ld hl, Data_14_5f88
 ELIF _JP
-	ld hl, $5be1
+	ld hl, Data_14_4c93
 ENDC
 	ldh a, [hFFAC]
 	and a, a
 	jr z, .l605a
-IF _US
-	ld hl, InitWorldMap
-ELIF _REVA
-	ld hl, $608c
-ELIF _PROTO
-	ld hl, $60ef
-ELIF _JPPROTO
-	ld hl, $6091
+IF !_JP
+	ld hl, Data_14_60ef
 ELIF _JP
-	ld hl, $5d48
+	ld hl, Data_14_55fa
 ENDC
 .l605a:
 	ld a, $14
@@ -5970,13 +5947,7 @@ ELIF _JAPANESE
 	call Func_00_3a55
 ENDC
 	ld de, $8f90
-IF _ENGLISH
-	ld hl, $71a1
-ELIF _JPPROTO
-	ld hl, Data_02_71a0_JPProto
-ELIF _JP
-	ld hl, Data_02_71a0_JP
-ENDC
+	ld hl, Data_1b_71a1
 	ld a, $1b
 	call Func_00_3a55
 	ldh a, [hFFAE]
@@ -6440,27 +6411,11 @@ MapNodesTinCanValley:
 ; 9 bytes: $80|level id, $fd = Wrinkly, $fe = Bear shop; $ff end
 MapNodesLostWorld:
 	db $a3, $a0, $99, $9d, $fd, $fe, $a1, $9a, $a9, $ff
-IF _US
 
 ; 6 bytes: $80|world, $fd = Wrinkly, $fe = Bear shop; $ff end
 MapNodesOverworld:
 	db $80, $81, $82, $83, $84, $85, $ff
-
-; 7 big-endian pointers to path list tables, index hWorld (6 = overworld)
-MapPathTables:
-	db $63, $a0, $64, $70, $65, $87, $66, $21, $66, $c5, $67, $73, $68, $17
-
-; 9 pointers; path n leads from node n to n+1, the bytes before it are walked backwards
-MapPathsCapeCodswallop:
-	db $63, $b8, $63, $c8, $63, $e2, $63, $f7, $64, $11, $64, $21, $64, $36, $64, $50
-	db $64, $6a
-ELIF _REVA
-
-MapNodesOverworld_2:
-	db $80, $81, $82, $83, $84
-
-Data_02_6390_RevA:
-	db $85, $ff
+IF _US || _REVA
 
 ; 7 big-endian pointers to path list tables, index hWorld (6 = overworld)
 MapPathTables:
@@ -6472,29 +6427,15 @@ MapPathsCapeCodswallop:
 	db $64, $6a
 ELIF _PROTO
 
-; 6 bytes: $80|world, $fd = Wrinkly, $fe = Bear shop; $ff end
-MapNodesOverworld:
-	db $80, $81, $82, $83, $84, $85, $ff
-
 MapPathTables_2:
 	db $63, $8a, $64, $5a, $65, $71, $66, $0b, $66, $af, $67, $5d, $68, $01, $63, $a2
 	db $63, $b2, $63, $cc, $63, $e1, $63, $fb, $64, $0b, $64, $20, $64, $3a, $64, $54
 ELIF _JPPROTO
 
-; 6 bytes: $80|world, $fd = Wrinkly, $fe = Bear shop; $ff end
-MapNodesOverworld:
-	db $80, $81, $82, $83, $84, $85, $ff
-
 MapPathTables_3:
 	db $63, $93, $64, $63, $65, $7a, $66, $14, $66, $b8, $67, $66, $68, $0a, $63, $ab
-
-Data_02_6395_JPProto:
 	db $63, $bb, $63, $d5, $63, $ea, $64, $04, $64, $14, $64, $29, $64, $43, $64, $5d
 ELIF _JP
-
-; 6 bytes: $80|world, $fd = Wrinkly, $fe = Bear shop; $ff end
-MapNodesOverworld:
-	db $80, $81, $82, $83, $84, $85, $ff
 
 MapPathTables_4:
 	db $63, $c6, $64, $96, $65, $ad, $66, $47, $66, $eb, $67, $99, $68, $3d, $63, $de
@@ -6519,26 +6460,12 @@ MapPathCapeCodswallop1:
 ; path segments of 5 bytes (dX/256, sign, dY/256, sign, frames), $ff end
 MapPathCapeCodswallop2:
 	db $82, $ff, $00, $ff, $18, $69, $ff, $4d, $00, $26, $75, $ff, $34, $ff, $14, $84
-IF _US
-	db $ff
-
-Data_02_63f3:
-	db $00, $00, $0b, $ff
-ELIF !_US
 	db $ff, $00, $00, $0b, $ff
-ENDC
 
 ; path segments of 5 bytes (dX/256, sign, dY/256, sign, frames), $ff end
 MapPathCapeCodswallop3:
 	db $84, $ff, $00, $00, $0b, $75, $ff, $34, $00, $14, $56, $ff, $56, $00, $0c, $80
-IF !_PROTO
 	db $ff, $00, $00, $16, $65, $ff, $57, $ff, $12, $ff
-ELIF _PROTO
-	db $ff, $00
-
-Data_02_63f3_Proto:
-	db $00, $16, $65, $ff, $57, $ff, $12, $ff
-ENDC
 
 ; path segments of 5 bytes (dX/256, sign, dY/256, sign, frames), $ff end
 MapPathCapeCodswallop4:
@@ -6777,14 +6704,7 @@ MapPathGreatApeLakesEntry:
 ; path segments of 5 bytes (dX/256, sign, dY/256, sign, frames), $ff end
 MapPathGreatApeLakes0:
 	db $20, $00, $80, $00, $10, $7d, $00, $0a, $ff, $33, $84, $00, $00, $00, $15, $5a
-IF !_JP
 	db $00, $5a, $ff
-ELIF _JP
-	db $00
-
-Data_02_6670_JP:
-	db $5a, $ff
-ENDC
 	db $09, $82, $00, $00, $00, $1a, $1c, $00, $7e, $00, $12, $80, $00, $00, $00, $20
 	db $ff
 
@@ -7011,7 +6931,7 @@ MapPathOverworld4:
 ; path segments of 5 bytes (dX/256, sign, dY/256, sign, frames), $ff end
 MapPathOverworld5:
 	db $00, $00, $00, $00, $ff, $00, $ff
-IF _US
+IF _US || _REVA
 
 ; 7 big-endian pointers to level name tables, index hWorld (6 = overworld)
 MapNameTables:
@@ -7131,283 +7051,6 @@ Name_JettyJitters:
 
 Name_BlackIceBlitz:
 	db " BLACK ICE", $ff
-	db $20, $20
-
-Data_02_6a17:
-	db " BLITZ", $ff
-
-Name_RiverbankRiot:
-	db " RIVERBANK", $ff
-	db "   RIOT", $ff
-
-Name_MillerInstinct:
-	db "  MILLER", $ff
-	db " INSTINCT", $ff
-
-Name_BleakMagic:
-	db "   BLEAK", $ff
-	db "   MAGIC", $ff
-
-Name_RocketeerRally:
-	db " ROCKETEER", $ff
-	db "   RALLY", $ff
-
-Name_VertigoVerge:
-	db "  VERTIGO"
-
-Data_02_6a73:
-	db $ff, "   VERGE", $ff
-
-Name_PolarPitfalls:
-	db "   POLAR", $ff
-	db " PITFALLS", $ff
-
-Name_SurfaceTension:
-	db "  SURFACE", $ff
-	db "  TENSION", $ff
-
-Name_TundraBlunda:
-	db "  TUNDRA", $ff
-	db "  BLUNDA", $ff
-
-Name_RedwoodRampage:
-	db "  REDWOOD", $ff
-	db "  RAMPAGE", $ff
-
-Name_ArichAttack:
-	db "   ARICH", $ff
-	db "  ATTACK", $ff
-
-Name_JungleJeopardy:
-	db "  JUNGLE", $ff
-	db " JEOPARDY", $ff
-
-Name_FootlooseFalls:
-	db " FOOTLOOSE", $ff
-	db "   FALLS", $ff
-
-Name_DeepReefGrief:
-	db " DEEP REEF", $ff
-	db "   GRIEF", $ff
-
-Name_KarbineKaos:
-	db "  KARBINE", $ff
-	db "   KAOS", $ff
-
-Name_SimianShimmy:
-	db "  SIMIAN", $ff
-	db "  SHIMMY", $ff
-
-Name_RockfaceChase:
-	db " ROCKFACE", $ff
-	db "   CHASE", $ff
-
-Name_KrazyKaos:
-	db "  KRAZY", $ff
-	db "   KAOS", $ff
-
-Name_TropicalTightropes:
-	db " TROPICAL", $ff
-	db "TIGHTROPES", $ff
-
-Name_ClifftopCritters:
-	db " CLIFFTOP", $ff
-	db " CRITTERS", $ff
-
-Name_RicketyRapids:
-	db "  RICKETY", $ff
-	db "  RAPIDS", $ff
-
-Name_BazukaBombard:
-	db "  BAZUKA", $ff
-	db " BOMBARD", $ff
-
-Name_UglyDucting:
-	db "   UGLY", $ff
-	db " DUCTING", $ff
-
-Name_StalagmiteFrights:
-	db "STALAGMITE", $ff
-	db "  FRIGHTS", $ff
-
-Name_KRoolDuel:
-	db "  K ROOL", $ff
-	db "   DUEL", $ff
-
-Name_WhiplashDash:
-	db " WHIPLASH", $ff
-	db "   DASH", $ff
-
-Name_KuchukaKarnage:
-	db "  KUCHUKA", $ff
-	db "  KARNAGE", $ff
-
-Name_HauntedHollows:
-	db "  HAUNTED", $ff
-	db "  HOLLOWS", $ff
-
-Name_RainforestRumble:
-	db "RAINFOREST", $ff
-	db "  RUMBLE", $ff
-
-Name_BarrelBoulevard:
-	db "  BARREL", $ff
-	db " BOULEVARD", $ff
-
-Name_GhoulishGrotto:
-	db " GHOULISH", $ff
-	db "  GROTTO", $ff
-
-Name_KRoolsLastStand:
-	db " K ROOLS", $ff
-	db "LAST STAND", $ff
-
-Name_CapeCodswallop:
-	db "   CAPE", $ff
-	db "CODSWALLOP", $ff
-
-Name_PrimatePlains:
-	db "  PRIMATE", $ff
-	db "  PLAINS", $ff
-
-Name_BlackforestPlateau:
-	db "BLACKFOREST", $ff
-	db "  PLATEAU", $ff
-
-Name_GreatApeLakes:
-	db " GREAT APE", $ff
-	db "   LAKES", $ff
-
-Name_TinCanValley:
-	db "  TIN CAN", $ff
-	db "  VALLEY", $ff
-
-Name_TheLostWorld:
-	db "  THE LOST", $ff
-	db "   WORLD", $ff
-ELIF _REVA
-
-; 7 big-endian pointers to level name tables, index hWorld (6 = overworld)
-MapNameTables:
-	db $68, $b6, $68, $c8, $68, $da, $68, $ec, $68, $fe, $69, $10, $69, $22
-
-; 60 big-endian pointers, 9 per world and 6 for the overworld
-LevelNamePointers:
-	dwbe Name_RedWharf
-	dwbe Name_SeabedShanty
-	dwbe Name_WrinklyRefuge
-	dwbe Name_FordKnocks
-	dwbe Name_TotalRekoil
-	dwbe Name_SheepyShop
-	dwbe Name_KocoChannel
-	dwbe Name_LiftshaftLottery
-	dwbe Name_BarbosBastion
-	dwbe Name_CoralQuarrel
-	dwbe Name_MinkyMischief
-	dwbe Name_JettyJitters
-	dwbe Name_WrinklyRefuge
-	dwbe Name_BlackIceBlitz
-	dwbe Name_SheepyShop
-	dwbe Name_RiverbankRiot
-	dwbe Name_MillerInstinct
-	dwbe Name_BleakMagic
-	dwbe Name_RocketeerRally
-	dwbe Name_VertigoVerge_2
-	dwbe Name_PolarPitfalls
-	dwbe Name_SheepyShop
-	dwbe Name_SurfaceTension
-	dwbe Name_WrinklyRefuge
-	dwbe Name_TundraBlunda
-	dwbe Name_RedwoodRampage
-	dwbe Name_ArichAttack
-	dwbe Name_JungleJeopardy
-	dwbe Name_FootlooseFalls
-	dwbe Name_DeepReefGrief
-	dwbe Name_WrinklyRefuge
-	dwbe Name_SheepyShop
-	dwbe Name_KarbineKaos
-	dwbe Name_SimianShimmy
-	dwbe Name_RockfaceChase
-	dwbe Name_KrazyKaos
-	dwbe Name_TropicalTightropes
-	dwbe Name_ClifftopCritters
-	dwbe Name_RicketyRapids
-	dwbe Name_BazukaBombard
-	dwbe Name_SheepyShop
-	dwbe Name_WrinklyRefuge
-	dwbe Name_UglyDucting
-	dwbe Name_StalagmiteFrights
-	dwbe Name_KRoolDuel
-	dwbe Name_WhiplashDash
-	dwbe Name_KuchukaKarnage
-	dwbe Name_HauntedHollows
-	dwbe Name_RainforestRumble
-	dwbe Name_WrinklyRefuge
-	dwbe Name_SheepyShop
-	dwbe Name_BarrelBoulevard
-	dwbe Name_GhoulishGrotto
-	dwbe Name_KRoolsLastStand
-	dwbe Name_CapeCodswallop
-	dwbe Name_PrimatePlains
-	dwbe Name_BlackforestPlateau
-	dwbe Name_GreatApeLakes
-	dwbe Name_TinCanValley
-	dwbe Name_TheLostWorld
-
-; name strings: two $ff-terminated lines each
-Name_SheepyShop:
-	db "  SHEEPY", $ff
-	db "   SHOP", $ff
-
-Name_WrinklyRefuge:
-	db "  WRINKLY", $ff
-	db "  REFUGE", $ff
-
-Name_RedWharf:
-	db $20, $20, $20, $20, $52, $45, $44, $ff
-	db "   WHARF", $ff
-
-Name_SeabedShanty:
-	db "  SEABED", $ff
-	db "  SHANTY", $ff
-
-Name_FordKnocks:
-	db "   FORD", $ff
-	db "  KNOCKS", $ff
-
-Name_TotalRekoil:
-	db "  TOTAL", $ff
-	db "  REKOIL", $ff
-
-Name_KocoChannel:
-	db "   KOCO", $ff
-	db "  CHANNEL", $ff
-
-Name_LiftshaftLottery:
-	db " LIFTSHAFT", $ff
-	db $20
-
-Data_02_69b5_RevA:
-	db " LOTTERY", $ff
-
-Name_BarbosBastion:
-	db "  BARBOS", $ff
-	db "  BASTION", $ff
-
-Name_CoralQuarrel:
-	db "   CORAL", $ff
-	db "  QUARREL", $ff
-
-Name_MinkyMischief:
-	db "   MINKY", $ff
-	db " MISCHIEF", $ff
-
-Name_JettyJitters:
-	db "   JETTY", $ff
-	db "  JITTERS", $ff
-
-Name_BlackIceBlitz:
-	db " BLACK ICE", $ff
 	db "   BLITZ", $ff
 
 Name_RiverbankRiot:
@@ -7426,12 +7069,9 @@ Name_RocketeerRally:
 	db " ROCKETEER", $ff
 	db "   RALLY", $ff
 
-Name_VertigoVerge_2:
+Name_VertigoVerge:
 	db "  VERTIGO", $ff
-	db $20
-
-Data_02_6a75_RevA:
-	db "  VERGE", $ff
+	db "   VERGE", $ff
 
 Name_PolarPitfalls:
 	db "   POLAR", $ff
@@ -7586,7 +7226,7 @@ LevelNamePointers:
 	dwbe Name_MillerInstinct
 	dwbe Name_BleakMagic
 	dwbe Name_RocketeerRally
-	dwbe Name_VertigoVerge_2
+	dwbe Name_VertigoVerge
 	dwbe Name_PolarPitfalls
 	dwbe Name_SheepyShop
 	dwbe Name_SurfaceTension
@@ -7683,10 +7323,7 @@ Name_BlackIceBlitz:
 
 Name_RiverbankRiot:
 	db " RIVERBANK", $ff
-	db $20, $20, $20, $52
-
-Data_02_6a17_Proto:
-	db "IOT", $ff
+	db "   RIOT", $ff
 
 Name_MillerInstinct:
 	db "  MILLER", $ff
@@ -7700,16 +7337,13 @@ Name_RocketeerRally:
 	db " ROCKETEER", $ff
 	db "   RALLY", $ff
 
-Name_VertigoVerge_2:
+Name_VertigoVerge:
 	db "  VERTIGO", $ff
 	db "   VERGE", $ff
 
 Name_PolarPitfalls:
 	db "   POLAR", $ff
-	db " PI"
-
-Data_02_6a73_Proto:
-	db "TFALLS", $ff
+	db " PITFALLS", $ff
 
 Name_SurfaceTension:
 	db "  SURFACE", $ff
@@ -7946,15 +7580,7 @@ ENDC
 	ld hl, $9a40
 	call Func_00_397b
 	ld de, $9000
-IF _US
-	ld hl, Data_02_6a73
-ELIF _REVA
-	ld hl, Data_02_6a75_RevA
-ELIF _PROTO
-	ld hl, Data_02_6a73_Proto
-ELIF _JAPANESE
-	ld hl, $6bf3
-ENDC
+	ld hl, Data_1c_6a73
 	ld a, $1c
 	call Func_00_3a55
 	ld a, $1b
@@ -8294,7 +7920,7 @@ Jump_02_6e87:
 	ld hl, $9a40
 	call Func_00_397b
 	ld de, $9000
-	ld hl, $4a76
+	ld hl, Data_1c_4a76
 	ld a, $1c
 	call Func_00_3a55
 IF _US || _PROTO
@@ -10434,10 +10060,7 @@ Data_02_718a_JPProto:
 	db $01, $71, $92, $07, $01, $71, $95, $04, $03, $62, $3b, $03, $62, $76
 
 Data_02_7198_JPProto:
-	db $00, $71, $aa, $02, $71, $a7, $84, $05
-
-Data_02_71a0_JPProto:
-	db $70, $d8, $06
+	db $00, $71, $aa, $02, $71, $a7, $84, $05, $70, $d8, $06
 
 Data_02_71a3_JPProto:
 	db $01, $71, $b8, $04, $01, $62, $b0, $71, $b2, $71, $b5, $71, $b2, $71, $b5, $03
@@ -10467,11 +10090,8 @@ Data_02_7163_JP:
 
 Data_02_7187_JP:
 	db $01, $70, $e1, $02, $71, $52, $82, $03, $70, $f9, $06, $01, $70, $e4, $01, $71
-	db $43, $02, $71, $52, $80, $03, $70, $f9, $06
-
-Data_02_71a0_JP:
-	db $00, $71, $55, $0a, $01, $71, $46, $02, $71, $52, $81, $05, $71, $49, $06, $00
-	db $71, $55, $01, $71, $60, $04
+	db $43, $02, $71, $52, $80, $03, $70, $f9, $06, $00, $71, $55, $0a, $01, $71, $46
+	db $02, $71, $52, $81, $05, $71, $49, $06, $00, $71, $55, $01, $71, $60, $04
 
 Data_02_71b6_JP:
 	db $01, $70, $ed, $07, $08, $70, $f0, $09, $70, $f3, $07, $01, $70, $f6, $01, $71
@@ -10530,11 +10150,7 @@ FileSelectMain:
 	ldh [rSCX], a
 	ld [wTextScrollY], a
 	ld de, $9000
-IF _US || _PROTO
-	ld hl, $597e
-ELIF _REVA || _JPPROTO || _JP
-	ld hl, $597f
-ENDC
+	ld hl, Data_1c_597e
 	ld a, $1c
 	call Func_00_3a55
 	call Func_00_3927
@@ -11053,16 +10669,10 @@ ENDC
 	ld a, $07
 	ldh [rWX], a
 	ld de, $9000
-IF _US
-	ld hl, Data_02_6a17
-ELIF _REVA
-	ld hl, Data_02_69b5_RevA
-ELIF _PROTO
-	ld hl, Data_02_6a17_Proto
-ELIF _JPPROTO
-	ld hl, $69b9
+IF !_JP
+	ld hl, Data_14_6a17
 ELIF _JP
-	ld hl, Data_02_6670_JP
+	ld hl, Data_14_63f3
 ENDC
 	ld a, $14
 	call Func_00_3a55

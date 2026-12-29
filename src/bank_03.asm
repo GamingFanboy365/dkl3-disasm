@@ -1266,7 +1266,7 @@ Anim_03_47a0:
 	anim_xvel $f7
 	frame 0, 3
 	anim_xvel $00
-	anim_poke $03, $03
+	anim_sfx $03, $03
 	anim_jump Anim_03_48f5
 
 Func_03_47ce:
@@ -3467,7 +3467,7 @@ Anim_03_53f4:
 	anim_xvel $f7
 	anim_wait $00
 	anim_xvel $00
-	anim_poke $03, $03
+	anim_sfx $03, $03
 	anim_state $83
 	anim_sprite $43
 	anim_xvel $00
@@ -9352,7 +9352,7 @@ ENDC
 	ld a, [hl+]
 	ld e, [hl]
 	ld d, a
-IF _US || _PROTO
+IF _ENGLISH
 	ld hl, $9a04
 	ld c, $8a
 	jp ConvertText
@@ -9361,23 +9361,7 @@ Data_03_7571:
 	db $75, $77, $75, $84, $75, $91, $53, $45, $4c, $45, $43, $54, $23, $23, $47, $41
 	db "ME", $ff
 	db "#CLEAR#GAME#", $ff
-	db $23, $47
-
-Data_03_7593:
-	db "AME#SAVED#", $ff
-ELIF _REVA
-	ld hl, $9a04
-	ld c, $8a
-	jp ConvertText
-
-Data_03_7571:
-	db $75, $77, $75, $84, $75, $91, $53, $45, $4c, $45, $43, $54, $23, $23, $47, $41
-	db "ME", $ff
-	db "#CLEAR#GAME#", $ff
-	db "#GAM"
-
-Data_03_7595_RevA:
-	db "E#SAVED#", $ff
+	db "#GAME#SAVED#", $ff
 ELIF _JAPANESE
 	ld hl, $9a03
 .l756c_jpproto:
@@ -9505,9 +9489,9 @@ Func_03_7624:
 	ldh [hFFDF], a
 	ld de, $9000
 IF !_JP
-	ld hl, $4c93
+	ld hl, Data_14_4c93
 ELIF _JP
-	ld hl, $494a
+	ld hl, Data_14_4c4d
 ENDC
 	ld a, $14
 	call Func_00_3a55
@@ -9592,13 +9576,7 @@ Func_03_7694:
 	ldh [hFFE1], a
 	ldh [hFFDF], a
 	ld de, $9000
-IF _US || _PROTO
-	ld hl, Data_03_7593
-ELIF _REVA
-	ld hl, Data_03_7595_RevA
-ELIF _JAPANESE
-	ld hl, $7713
-ENDC
+	ld hl, Data_1c_7593
 	ld a, $1c
 	call Func_00_3a55
 	call Func_00_3927

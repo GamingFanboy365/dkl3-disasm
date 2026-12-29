@@ -677,10 +677,7 @@ Data_05_449c_JPProto:
 	db $00, $02, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $2d, $ff, $01, $02
 	db "M.KELBAUGH", $ff
 	db $00, $02, $53, $2e, $4f, $53, $42, $4f, $52, $4e, $45, $ff
-	db $00, $02, $54, $2e, $42, $45, $43, $48
-
-Data_05_4500_JPProto:
-	db "TEL", $ff
+	db $00, $02, $54, $2e, $42, $45, $43, $48, $54, $45, $4c, $ff
 	db $00, $02, $4b, $2e, $42, $55, $43, $48
 
 Data_05_450c_JPProto:
@@ -1337,10 +1334,8 @@ Data_05_47f8_JP:
 	db $60, $48, $5b, $76, $ff
 	db $0a, $fe, $0a, $02, $48, $57, $0a, $2c, $ff
 	db $0a, $fe, $0a, $02, $d1, $5b, $76, $ff, $0a, $fe, $0a, $02, $d1, $60, $ca, $76
-	db $68, $ff, $0a, $fe, $0a, $02, $4d, $48, $44, $73, $4f, $76, $ff, $0a, $fe
-
-Data_05_4904_JP:
-	db $0a, $02, $4d, $4a, $76, $48, $4d, $ff
+	db $68, $ff, $0a, $fe, $0a, $02, $4d, $48, $44, $73, $4f, $76, $ff, $0a, $fe, $0a
+	db $02, $4d, $4a, $76, $48, $4d, $ff
 	db $0a, $fe, $0a, $ff
 ENDC
 
@@ -1388,14 +1383,14 @@ Func_05_4052:
 	ld a, $ff
 	ld [wDEA1], a
 	ld de, $9000
-	ld hl, $55fa
+	ld hl, Data_14_55fa
 	ld a, $14
 	call Func_00_3a55
 	call Func_00_3927
 	ld hl, wC000
 	ld d, $14
 	call Func_00_397b
-	ld bc, $7a00
+	ld bc, Data_1b_7a00
 	ld hl, $9800
 	ld a, $1b
 	call Func_00_3ab0
@@ -1590,14 +1585,14 @@ Func_05_4052:
 	ld a, $ff
 	ld [wDEA1], a
 	ld de, $9000
-	ld hl, $55fb
+	ld hl, Data_14_55fa
 	ld a, $14
 	call Func_00_3a55
 	call Func_00_3927
 	ld hl, wC000
 	ld d, $14
 	call Func_00_397b
-	ld bc, $7a00
+	ld bc, Data_1b_7a00
 	ld hl, $9800
 	ld a, $1b
 	call Func_00_3ab0
@@ -1792,14 +1787,14 @@ Func_05_4052:
 	ld a, $ff
 	ld [wDEA1], a
 	ld de, $9000
-	ld hl, Jump_05_4def
+	ld hl, Data_14_55fa
 	ld a, $14
 	call Func_00_3a55
 	call Func_00_3927
 	ld hl, wC000
 	ld d, $14
 	call Func_00_397b
-	ld bc, Data_05_79ff_JPProto
+	ld bc, Data_1b_7a00
 	ld hl, $9800
 	ld a, $1b
 	call Func_00_3ab0
@@ -3806,10 +3801,10 @@ Func_05_4c0a:
 .l4c22:
 	ld a, [wDF00]
 	cp a, $05
-	jp nz, Jump_05_4c4d
+	jp nz, .l4c4d
 	ld a, [wDF7B]
 	inc a
-	jp z, Jump_05_4c4d
+	jp z, .l4c4d
 	ld hl, wWaterLine
 	ld a, [hl+]
 	ld b, a
@@ -3826,12 +3821,11 @@ ENDC
 	add hl, de
 	add hl, bc
 	bit 7, h
-	jr nz, Jump_05_4c4d
+	jr nz, .l4c4d
 	ld hl, wPlayerContact
 	set 0, [hl]
 	set 5, [hl]
-
-Jump_05_4c4d:
+.l4c4d:
 	ld a, [wDF00]
 	cp a, $07
 	jp nz, .l4c64
@@ -4107,9 +4101,9 @@ Func_05_4dbb:
 	add hl, bc
 	bit 7, h
 IF !_JP
-	jr nz, Jump_05_4e1c
+	jr nz, .l4e1c
 ELIF _JP
-	jr nz, Jump_05_55bd_jp
+	jr nz, .l55bd_jp
 ENDC
 	ld b, h
 	ld c, l
@@ -4120,9 +4114,9 @@ ENDC
 	dec a
 	ld [hl], a
 IF !_JP
-	jr Jump_05_4e1c
+	jr .l4e1c
 ELIF _JP
-	jr Jump_05_55bd_jp
+	jr .l55bd_jp
 ENDC
 .l4de2:
 	call Func_00_380d
@@ -4131,19 +4125,18 @@ ENDC
 	ld [hl], a
 	ld hl, wC5CA
 	ld e, $04
-
-Jump_05_4def:
+.l4def:
 	ld a, [hl+]
 	inc a
 	jr z, .l4dfa
 	inc hl
 	inc hl
 	dec e
-	jr nz, Jump_05_4def
+	jr nz, .l4def
 IF !_JP
-	jr Jump_05_4e1c
+	jr .l4e1c
 ELIF _JP
-	jr Jump_05_55bd_jp
+	jr .l55bd_jp
 ENDC
 .l4dfa:
 	ld a, $7f
@@ -4169,13 +4162,11 @@ ENDC
 .l4e1b:
 	ld [hl+], a
 IF _JP
-
-Jump_05_55bd_jp:
+.l55bd_jp:
 	ld a, $03
 	ld [wSpriteAttributes], a
 ENDC
-
-Jump_05_4e1c:
+.l4e1c:
 	ld hl, wC5CA
 	call Func_05_4e28
 	call Func_05_4e28
@@ -5665,27 +5656,17 @@ Func_05_5702:
 	inc a
 	ldh [hFFAA], a
 	ld de, $9000
-IF _US || _PROTO
-	ld hl, $7344
-ELIF _REVA
-	ld hl, $7346
-ELIF _JPPROTO
-	ld hl, Data_05_74c4_JPProto
-ELIF _JP
-	ld hl, Data_05_74c4_JP
-ENDC
+	ld hl, Data_1c_7344
 	ld a, $1c
 	call Func_00_3a55
 	call Func_00_3927
 	ld hl, wC000
 	ld d, $14
 	call Func_00_397b
-IF _US || _PROTO
-	ld bc, $7ad1
-ELIF _REVA
-	ld bc, $7ada
-ELIF _JAPANESE
-	ld bc, $7ad9
+IF !_JP
+	ld bc, Data_1b_7ad1
+ELIF _JP
+	ld bc, Data_1b_7a00
 ENDC
 	ld hl, $9800
 	ld a, $1b
@@ -6395,17 +6376,7 @@ Func_05_5ba5:
 	ldh [hFFE1], a
 	ldh [hFFDF], a
 	ld de, $9000
-IF _US
-	ld hl, Anim_05_7a83
-ELIF _REVA
-	ld hl, Anim_05_7a85
-ELIF _PROTO
-	ld hl, Func_05_7aac
-ELIF _JPPROTO
-	ld hl, $7c03
-ELIF _JP
-	ld hl, Data_05_7c03_JP
-ENDC
+	ld hl, Data_1c_7a83
 	ld a, $1c
 	call Func_00_3a55
 	call Func_00_3927
@@ -6672,12 +6643,10 @@ Func_05_5d16:
 	ld hl, $9a40
 	call Func_00_397b
 	ld de, $9000
-IF _ENGLISH
-	ld hl, $4500
-ELIF _JPPROTO
-	ld hl, Data_05_4500_JPProto
+IF !_JP
+	ld hl, Data_14_4500
 ELIF _JP
-	ld hl, $41b7
+	ld hl, Data_14_41b7
 ENDC
 	ld a, $14
 	call Func_00_3a55
@@ -6694,12 +6663,10 @@ ENDC
 	ld hl, $9800
 	call Func_00_3ab0
 	ld de, $80a0
-IF _US || _REVA
-	ld hl, Jump_05_4c4d
-ELIF _PROTO || _JPPROTO
-	ld hl, $4c4d
+IF !_JP
+	ld hl, Data_14_4c4d
 ELIF _JP
-	ld hl, Data_05_4904_JP
+	ld hl, Data_14_4500
 ENDC
 	ld a, $14
 IF !_JP
@@ -7265,7 +7232,7 @@ Func_05_6123:
 IF _ENGLISH
 	ld [wLevelProperties], a
 	ld de, $9000
-	ld hl, $41b7
+	ld hl, Data_14_41b7
 	ld a, $14
 	call Func_00_3a55
 	call Func_00_3927
@@ -7339,7 +7306,7 @@ Func_05_61fc:
 ELIF _JPPROTO
 	ld [wLevelProperties], a
 	ld de, $9000
-	ld hl, $41b7
+	ld hl, Data_14_41b7
 	ld a, $14
 	call Func_00_3a55
 	call Func_00_3927
@@ -7431,11 +7398,7 @@ ENDC
 	cp a, $02
 	jr nz, .l623f
 	ld de, $9000
-IF _ENGLISH
-	ld hl, $5b70
-ELIF _JAPANESE
-	ld hl, $5cee
-ENDC
+	ld hl, Data_1c_5b70
 	ld a, $1c
 	call Func_00_3a55
 	call Func_00_3927
@@ -7477,16 +7440,10 @@ ENDC
 	cp a, $01
 	jr nz, .l6261
 	ld de, $9000
-IF _US
-	ld hl, Data_05_7b78
-ELIF _REVA
-	ld hl, $7b17
-ELIF _PROTO
-	ld hl, $7b78
-ELIF _JPPROTO
-	ld hl, $7b1b
+IF !_JP
+	ld hl, Data_14_7b78
 ELIF _JP
-	ld hl, $77d2
+	ld hl, Data_14_6659
 ENDC
 	ld a, $14
 	call Func_00_3a55
@@ -7525,14 +7482,10 @@ ENDC
 	cp a, $00
 	ret nz
 	ld de, $9000
-IF _US || _PROTO
-	ld hl, $6659
-ELIF _REVA
-	ld hl, $65f6
-ELIF _JPPROTO
-	ld hl, $65fb
+IF !_JP
+	ld hl, Data_14_6659
 ELIF _JP
-	ld hl, $62b2
+	ld hl, Data_14_60ef
 ENDC
 	ld a, $14
 	call Func_00_3a55
@@ -10904,11 +10857,7 @@ Func_05_75b8:
 	xor a, a
 	ld [wShopScriptPtr], a
 	ld [wDF8C], a
-IF !_JP
 	ld bc, Data_05_77f6
-ELIF _JP
-	ld bc, Data_05_74be_JP
-ENDC
 	call Func_05_7d2c
 	ld c, $03
 	call Func_05_7ecd
@@ -11227,26 +11176,12 @@ ELIF _JP
 	ld bc, Data_05_7540_JP
 ENDC
 	call Func_05_7ec0
-IF !_JPPROTO
 	ld bc, Data_05_776b
 	ld de, Data_05_776b
-ELIF _JPPROTO
-	ld bc, Data_05_74b6_JPProto
-	ld de, Data_05_74b6_JPProto
-ENDC
 	jp Jump_05_7dd3
-IF !_JPPROTO
 
 Data_05_776b:
 	db $11, $19, $11, $1f, $08, $1f, $11, $1f, $1b, $1f, $11, $1f, $11, $17, $ff
-ELIF _JPPROTO
-
-Data_05_74b6_JPProto:
-	db $11, $19, $11, $1f, $08, $1f, $11, $1f, $1b, $1f, $11, $1f, $11, $17
-
-Data_05_74c4_JPProto:
-	db $ff
-ENDC
 
 Func_05_777a:
 	pop hl
@@ -11320,27 +11255,19 @@ ENDC
 
 Data_05_77e7:
 	db $11, $20, $08, $20, $1b, $20, $08, $20, $1b, $20, $11, $20, $11, $17, $ff
-IF !_JP
 
 Data_05_77f6:
 	db $00, $0a, $01, $00, $01, $01, $00, $19, $01, $00, $01, $01, $00, $23, $05, $00
 	db $00, $10, $02, $00, $02, $01, $01, $00, $00, $40, $02, $00, $02, $01, $00, $10
 	db $01, $01, $00, $40, $05, $00, $06, $d8, $00, $64, $04, $00, $00, $28, $01, $00
 	db $01, $01, $00, $14, $05, $00, $00, $0a, $02, $00, $02, $01, $00, $10, $01, $01
+IF !_JP
 	db $00, $40, $02, $00, $02, $01, $00, $10, $01, $00, $00, $40, $05, $00, $06, $da
 	db $00, $64, $04, $00, $00, $28, $01, $00, $01, $01, $00, $14, $05, $00, $02, $00
 	db $02, $01, $00, $10, $01, $01, $00, $1e, $02, $00, $02, $01, $00, $10, $01, $00
 	db $00, $28, $05, $00, $06, $de, $00, $64, $04, $00, $00, $28, $07, $00, $03, $00
 ELIF _JP
-
-Data_05_74be_JP:
-	db $00, $0a, $01, $00, $01, $01
-
-Data_05_74c4_JP:
-	db $00, $19, $01, $00, $01, $01, $00, $23, $05, $00, $00, $10, $02, $00, $02, $01
-	db $01, $00, $00, $40, $02, $00, $02, $01, $00, $10, $01, $01, $00, $40, $05, $00
-	db $06, $d8, $00, $64, $04, $00, $00, $28, $01, $00, $01, $01, $00, $14, $05, $00
-	db $00, $0a, $02, $00, $02, $01, $00, $10, $01, $01, $00
+	db $00
 
 Data_05_74ff_JP:
 	db $40, $02, $00, $02, $01, $00, $10, $01, $00, $00, $40, $05, $00, $06, $da, $00
@@ -11731,14 +11658,10 @@ Anim_05_7a80:
 
 Anim_05_7a82:
 	frame 0, 3
-
-Anim_05_7a83:
 	frame 1, 3
 
 Anim_05_7a84:
 	frame 2, 3
-
-Anim_05_7a85:
 	frame 3, 3
 	frame 4, 3
 	frame 5, 3
@@ -11920,28 +11843,13 @@ ELIF _JP
 	ld bc, Data_05_79be_JP
 ENDC
 	call Func_05_7ec0
-IF _US
 .l7b6d:
 	ld bc, Data_05_7b76
 	ld de, Data_05_7b76
-ELIF !_US
-.l7b6d:
-	ld bc, Data_05_7b76_RevA
-	ld de, Data_05_7b76_RevA
-ENDC
 	jp Jump_05_7dd3
-IF _US
 
 Data_05_7b76:
-	db $11, $0e
-
-Data_05_7b78:
-	db $11, $0e, $ff
-ELIF !_US
-
-Data_05_7b76_RevA:
 	db $11, $0e, $11, $0e, $ff
-ENDC
 
 Func_05_7b7b:
 	pop hl
@@ -12146,20 +12054,10 @@ Data_05_7c82:
 	db $01, $00, $04, $00, $00, $0a, $04, $02, $00, $64, $03, $00, $05, $f2, $01, $01
 	db $06, $00, $01, $00, $04, $00, $00, $0a, $04, $02, $00, $0a, $04, $04, $00, $64
 	db $03, $00, $05, $ee, $01, $01, $06, $00, $01, $00, $04, $00, $00, $0a, $04, $02
-IF !_JPPROTO
 	db $00, $0a, $04, $04, $00, $0a, $04, $06, $00, $64, $03, $00, $05, $ea, $01, $01
 	db $06, $00, $01, $00, $04, $00, $00, $0a, $04, $02, $00, $0a, $04, $04, $00, $0a
 	db $04, $06, $00, $28, $04, $04, $00, $0a, $04, $06, $00, $64, $03, $00, $05, $e2
 	db $01, $01, $06, $00, $02, $00
-ELIF _JPPROTO
-	db $00, $0a
-
-Data_05_79ff_JPProto:
-	db $04, $04, $00, $0a, $04, $06, $00, $64, $03, $00, $05, $ea, $01, $01, $06, $00
-	db $01, $00, $04, $00, $00, $0a, $04, $02, $00, $0a, $04, $04, $00, $0a, $04, $06
-	db $00, $28, $04, $04, $00, $0a, $04, $06, $00, $64, $03, $00, $05, $e2, $01, $01
-	db $06, $00, $02, $00
-ENDC
 
 Data_05_7ce8:
 	db $81, $4c, $00, $95
@@ -12627,10 +12525,7 @@ Data_05_7f0a:
 Data_05_7f6f:
 	baserom_rest
 ELIF _JP
-	ds 94, $00
-
-Data_05_7c03_JP:
-	ds 90, $00
+	ds 184, $00
 
 Data_05_7c5d_JP:
 	ds 697, $00

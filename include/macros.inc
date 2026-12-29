@@ -80,10 +80,10 @@ ENDM
 MACRO anim_wait
 	db $9c, \1
 ENDM
-MACRO anim_clearflag
+MACRO anim_nocollide
 	db $9e
 ENDM
-MACRO anim_poke
+MACRO anim_sfx
 	db $9f, \1, \2
 ENDM
 
@@ -112,7 +112,7 @@ ENDM
 MACRO panim_waitair
 	db $87, \1
 ENDM
-MACRO panim_xspeed
+MACRO panim_ytarget
 	db $88, \1
 ENDM
 MACRO panim_xtarget
@@ -124,7 +124,7 @@ ENDM
 MACRO panim_xvel
 	db $91, \1
 ENDM
-MACRO panim_sfx
+MACRO panim_landing
 	db $92, \1, \2
 ENDM
 MACRO panim_jumpif
@@ -148,7 +148,7 @@ ENDM
 MACRO panim_wait
 	db $9c, \1
 ENDM
-MACRO panim_27
+MACRO panim_jumphold
 	db $9d, \1
 ENDM
 
